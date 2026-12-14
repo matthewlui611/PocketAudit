@@ -472,7 +472,7 @@
               <th scope="col" class="px-6 py-3.5" data-i18n="merchantColumn">商戶／客戶名稱 / Merchant</th>
               <th scope="col" class="whitespace-nowrap px-6 py-3.5 text-right" data-i18n="amountColumn">金額 / Amount</th>
               <th scope="col" class="px-6 py-3.5" data-i18n="statusColumn">狀態 / Status</th>
-              <th scope="col" class="px-6 py-3.5" data-i18n="tagColumn">風險／分類標記 / Tag</th>
+              <th id="tag-column-header" scope="col" class="px-6 py-3.5" data-i18n="tagColumnPersonal">消費分類</th>
             </tr>
           </thead>
           <tbody id="transaction-rows" class="divide-y divide-slate-100"></tbody>
@@ -554,6 +554,8 @@
     </section>
   </div>
 
+  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
+
   <div id="manual-entry-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="manual-entry-title">
     <section class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
       <header class="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
@@ -607,6 +609,8 @@
     </section>
   </div>
 
+  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
+
   <div id="wrapped-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="wrapped-title">
     <section class="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
       <header class="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
@@ -621,6 +625,8 @@
       </footer>
     </section>
   </div>
+
+  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
 
   <div id="iou-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="iou-modal-title">
     <section class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
@@ -760,6 +766,8 @@
     </section>
   </div>
 
+  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
+
   <div id="help-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <section class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
       <header class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
@@ -803,6 +811,8 @@
       </footer>
     </section>
   </div>
+
+  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
 
   <div id="quick-dock" class="fixed left-1/2 z-[80] hidden w-[calc(100vw-1rem)] max-w-md -translate-x-1/2 flex-col items-center -translate-y-3 opacity-0 transition-all duration-300" style="top: calc(env(safe-area-inset-top, 0px) + 0.75rem);">
     <div class="inline-flex max-w-full items-center gap-1 rounded-full border border-white/15 bg-slate-950/90 px-2 py-1.5 text-white shadow-2xl backdrop-blur-xl">
@@ -1194,7 +1204,8 @@
         clearDataConfirm: "Permanently delete all personal and merchant transactions from this device? This cannot be undone.",
         backupExported: "SQLite backup downloaded.", backupRestored: "Backup restored successfully.", backupInvalid: "The selected file is not a valid PocketAudit SQLite backup.",
         dataCleared: "All local transaction data has been cleared.", persistenceDeleteFailed: "Data was cleared, but the local saved copy could not be deleted.",
-        dateColumn: "Date", merchantColumn: "Merchant / Customer", amountColumn: "Amount", statusColumn: "Status", tagColumn: "Risk / Category tag",
+        dateColumn: "Date", merchantColumn: "Merchant / Customer", amountColumn: "Amount", statusColumn: "Status", tagColumn: "Category",
+        tagColumnPersonal: "Category", tagColumnMerchant: "Risk / Audit Flag",
         emptyTitle: "No transactions recorded yet", emptyDescription: "Select “Load sample data” to preview local analysis results.",
         footerNote: "PocketAudit MVP · Sample records are for demonstration only",
         footerLocal: "Local SQLite Engine · Data Stored Exclusively On-Device",
@@ -1206,9 +1217,11 @@
         closePreview: "Close review window",
         ocrModalInstructions: "Check and correct the date, merchant, and amount. OCR may make mistakes; records are written to the local SQL database only after you confirm.",
         addTransactionRow: "+ Add transaction row", cancel: "Cancel", confirmImport: "Confirm import to SQL database",
-        categoryDining: "Dining & Coffee", categoryTransport: "Transport", categoryShopping: "Shopping",
-        categorySubscriptions: "Subscriptions", categoryOthers: "Others",
-        recurringBadge: "Recurring", highRiskBadge: "High risk", refundBadge: "Refund", transferBadge: "Transfer Out", normalBadge: "Normal transaction",
+        categoryDining: "🍜 Dining", categoryTransport: "🚇 Transport", categoryShopping: "🛍️ Shopping",
+        categoryEntertainment: "🎮 Entertainment", categoryHealth: "🏥 Health",
+        categorySubscriptions: "🔁 Subscriptions", categoryOthers: "📦 Other",
+        recurringBadge: "🔁 Recurring", highRiskBadge: "⚠️ High Risk", refundBadge: "↩️ Refund", transferBadge: "Transfer Out", normalBadge: "Normal transaction",
+        categorySwitchAria: "Change category", categoryUpdatedToast: "Updated category to {category}",
         statusRefunded: "Refunded", statusReview: "Needs review", statusCompleted: "Completed",
         categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "{category} spending share: {percent}%",
         countTransactions: "{count} transactions", countSmallTransactions: "{count} small transactions",
@@ -1314,7 +1327,8 @@
         clearDataConfirm: "確定要永久刪除本機所有個人及商戶交易紀錄嗎？此操作無法復原。",
         backupExported: "SQLite 備份已下載。", backupRestored: "備份已成功還原。", backupInvalid: "所選檔案不是有效的 PocketAudit SQLite 備份。",
         dataCleared: "所有本機交易資料已清空。", persistenceDeleteFailed: "資料已清空，但無法刪除本機儲存副本。",
-        dateColumn: "交易日期", merchantColumn: "商戶／客戶名稱", amountColumn: "金額", statusColumn: "狀態", tagColumn: "風險／分類標記",
+        dateColumn: "交易日期", merchantColumn: "商戶／客戶名稱", amountColumn: "金額", statusColumn: "狀態", tagColumn: "消費分類",
+        tagColumnPersonal: "消費分類", tagColumnMerchant: "風險 / 異常標記",
         emptyTitle: "尚未載入交易紀錄", emptyDescription: "選擇「載入模擬數據」以預覽本地分析結果。",
         footerNote: "PocketAudit MVP · 模擬紀錄僅用於介面示範",
         footerLocal: "本地 SQLite 運算 · 數據僅儲存於本機裝置",
@@ -1326,9 +1340,11 @@
         closePreview: "關閉核對視窗",
         ocrModalInstructions: "請檢查及修正日期、商戶名稱和金額。OCR 可能辨識錯誤；只有確認後才會寫入本機 SQL 資料庫。",
         addTransactionRow: "＋ 新增交易行", cancel: "取消", confirmImport: "確認匯入 SQL 資料庫",
-        categoryDining: "餐飲與咖啡", categoryTransport: "交通", categoryShopping: "購物",
-        categorySubscriptions: "訂閱服務", categoryOthers: "其他",
-        recurringBadge: "重複訂閱", highRiskBadge: "高風險異常", refundBadge: "退款", transferBadge: "轉賬支出", normalBadge: "一般交易",
+        categoryDining: "🍜 餐飲", categoryTransport: "🚇 交通", categoryShopping: "🛍️ 購物",
+        categoryEntertainment: "🎮 娛樂", categoryHealth: "🏥 醫療",
+        categorySubscriptions: "🔁 訂閱", categoryOthers: "📦 其他",
+        recurringBadge: "🔁 重複訂閱", highRiskBadge: "⚠️ 異常", refundBadge: "↩️ 退款", transferBadge: "轉賬支出", normalBadge: "一般交易",
+        categorySwitchAria: "點擊更改消費分類", categoryUpdatedToast: "已將分類更新為 {category}",
         statusRefunded: "已退款", statusReview: "待檢視", statusCompleted: "已完成",
         categoryBreakdownValue: "{amount} · {count} 筆交易", categoryShareLabel: "{category} 支出佔比：{percent}%",
         countTransactions: "{count} 筆交易", countSmallTransactions: "{count} 筆小額交易",
@@ -1434,7 +1450,8 @@
         clearDataConfirm: "Supprimer définitivement toutes les transactions personnelles et commerçant de cet appareil ? Cette action est irréversible.",
         backupExported: "Sauvegarde SQLite téléchargée.", backupRestored: "Sauvegarde restaurée avec succès.", backupInvalid: "Le fichier sélectionné n’est pas une sauvegarde SQLite PocketAudit valide.",
         dataCleared: "Toutes les données locales ont été effacées.", persistenceDeleteFailed: "Les données ont été effacées, mais la copie locale n’a pas pu être supprimée.",
-        dateColumn: "Date", merchantColumn: "Commerçant / Client", amountColumn: "Montant", statusColumn: "Statut", tagColumn: "Risque / catégorie",
+        dateColumn: "Date", merchantColumn: "Commerçant / Client", amountColumn: "Montant", statusColumn: "Statut", tagColumn: "Catégorie",
+        tagColumnPersonal: "Catégorie", tagColumnMerchant: "Risque / Audit",
         emptyTitle: "Aucune transaction enregistrée", emptyDescription: "Choisissez « Charger les exemples » pour prévisualiser l’analyse locale.",
         footerNote: "PocketAudit MVP · Les exemples sont uniquement à des fins de démonstration",
         footerLocal: "Moteur SQLite local · Données stockées exclusivement sur l’appareil",
@@ -1446,9 +1463,11 @@
         closePreview: "Fermer la fenêtre de vérification",
         ocrModalInstructions: "Vérifiez et corrigez la date, le commerçant et le montant. L’OCR peut se tromper ; l’enregistrement local n’a lieu qu’après confirmation.",
         addTransactionRow: "+ Ajouter une transaction", cancel: "Annuler", confirmImport: "Confirmer l’importation dans SQL",
-        categoryDining: "Repas et café", categoryTransport: "Transport", categoryShopping: "Achats",
-        categorySubscriptions: "Abonnements", categoryOthers: "Autres",
-        recurringBadge: "Récurrent", highRiskBadge: "Risque élevé", refundBadge: "Remboursement", transferBadge: "Virement sortant", normalBadge: "Transaction normale",
+        categoryDining: "🍜 Repas", categoryTransport: "🚇 Transport", categoryShopping: "🛍️ Achats",
+        categoryEntertainment: "🎮 Loisirs", categoryHealth: "🏥 Santé",
+        categorySubscriptions: "🔁 Abonnements", categoryOthers: "📦 Autres",
+        recurringBadge: "🔁 Récurrent", highRiskBadge: "⚠️ Risque élevé", refundBadge: "↩️ Remboursement", transferBadge: "Virement sortant", normalBadge: "Transaction normale",
+        categorySwitchAria: "Changer de catégorie", categoryUpdatedToast: "Catégorie mise à jour : {category}",
         statusRefunded: "Remboursé", statusReview: "À vérifier", statusCompleted: "Terminé",
         categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "Part des dépenses {category} : {percent} %",
         countTransactions: "{count} transactions", countSmallTransactions: "{count} petits achats",
@@ -1554,7 +1573,8 @@
         clearDataConfirm: "¿Eliminar permanentemente todas las transacciones personales y de comercio de este dispositivo? Esta acción no se puede deshacer.",
         backupExported: "Copia de seguridad SQLite descargada.", backupRestored: "Copia de seguridad restaurada correctamente.", backupInvalid: "El archivo seleccionado no es una copia SQLite válida de PocketAudit.",
         dataCleared: "Todos los datos locales se han borrado.", persistenceDeleteFailed: "Los datos se borraron, pero no se pudo eliminar la copia local.",
-        dateColumn: "Fecha", merchantColumn: "Comercio / Cliente", amountColumn: "Importe", statusColumn: "Estado", tagColumn: "Riesgo / categoría",
+        dateColumn: "Fecha", merchantColumn: "Comercio / Cliente", amountColumn: "Importe", statusColumn: "Estado", tagColumn: "Categoría",
+        tagColumnPersonal: "Categoría", tagColumnMerchant: "Riesgo / Auditoría",
         emptyTitle: "Aún no hay transacciones registradas", emptyDescription: "Selecciona «Cargar datos de ejemplo» para ver el análisis local.",
         footerNote: "PocketAudit MVP · Los registros de ejemplo son solo demostrativos",
         footerLocal: "Motor SQLite local · Datos almacenados exclusivamente en el dispositivo",
@@ -1566,9 +1586,11 @@
         closePreview: "Cerrar ventana de revisión",
         ocrModalInstructions: "Comprueba y corrige la fecha, el comercio y el importe. El OCR puede equivocarse; los registros solo se guardan en la base SQL local tras confirmar.",
         addTransactionRow: "+ Añadir transacción", cancel: "Cancelar", confirmImport: "Confirmar importación a SQL",
-        categoryDining: "Comida y café", categoryTransport: "Transporte", categoryShopping: "Compras",
-        categorySubscriptions: "Suscripciones", categoryOthers: "Otros",
-        recurringBadge: "Recurrente", highRiskBadge: "Riesgo alto", refundBadge: "Reembolso", transferBadge: "Transferencia saliente", normalBadge: "Transacción normal",
+        categoryDining: "🍜 Comida", categoryTransport: "🚇 Transporte", categoryShopping: "🛍️ Compras",
+        categoryEntertainment: "🎮 Ocio", categoryHealth: "🏥 Salud",
+        categorySubscriptions: "🔁 Suscripciones", categoryOthers: "📦 Otros",
+        recurringBadge: "🔁 Recurrente", highRiskBadge: "⚠️ Riesgo alto", refundBadge: "↩️ Reembolso", transferBadge: "Transferencia saliente", normalBadge: "Transacción normal",
+        categorySwitchAria: "Cambiar categoría", categoryUpdatedToast: "Categoría actualizada a {category}",
         statusRefunded: "Reembolsado", statusReview: "Revisar", statusCompleted: "Completado",
         categoryBreakdownValue: "{amount} · {count} transacciones", categoryShareLabel: "Proporción de gasto en {category}: {percent} %",
         countTransactions: "{count} transacciones", countSmallTransactions: "{count} gastos pequeños",
@@ -1693,13 +1715,38 @@
       "Dining & Coffee": "categoryDining",
       Transport: "categoryTransport",
       Shopping: "categoryShopping",
+      Entertainment: "categoryEntertainment",
+      Health: "categoryHealth",
       Subscriptions: "categorySubscriptions",
       Others: "categoryOthers"
     };
 
+    const categoryPillStyles = {
+      "Dining & Coffee": "border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100",
+      Transport: "border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100",
+      Shopping: "border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100",
+      Entertainment: "border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100",
+      Health: "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100",
+      Subscriptions: "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100",
+      Others: "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
+    };
+
+    const SWITCHABLE_CATEGORIES = [
+      "Dining & Coffee",
+      "Transport",
+      "Shopping",
+      "Entertainment",
+      "Health",
+      "Others"
+    ];
+
     function displayCategory(category) {
       const key = categoryTranslationKeys[category];
-      return key ? t(key) : category;
+      return key ? t(key) : t("categoryOthers");
+    }
+
+    function categoryPillStyle(category) {
+      return categoryPillStyles[category] || categoryPillStyles.Others;
     }
 
     const app = {
@@ -2222,6 +2269,8 @@
         { category: "Dining & Coffee", keywords: ["STARBUCKS", "CAFE", "TAMJAI", "DELIVEROO", "FOODPANDA", "MCDONALD"] },
         { category: "Transport", keywords: ["OCTOPUS", "MTR", "KMB", "UBER", "TAXI"] },
         { category: "Subscriptions", keywords: ["NETFLIX", "SPOTIFY", "ICLOUD", "FITNESS", "GYM"] },
+        { category: "Entertainment", keywords: ["CINEMA", "BROADWAY", "MCL", "STEAM", "PLAYSTATION", "NINTENDO", "DISNEY", "KARAOKE"] },
+        { category: "Health", keywords: ["CLINIC", "HOSPITAL", "PHARMACY", "MANNINGS", "WATSONS", "DENTAL", "MEDICAL"] },
         { category: "Shopping", keywords: ["HKTVMALL", "UNIQLO", "APPLE", "AMAZON"] }
       ];
       const match = categoryRules.find((rule) => rule.keywords.some((keyword) => normalized.includes(keyword)));
@@ -2341,26 +2390,110 @@
       }
     }
 
-    function tagPresentation(tag) {
-      if (tag === "RECURRING") return [t("recurringBadge"), "bg-amber-50 text-amber-700 ring-amber-200"];
-      if (tag === "HIGH_RISK") return [t("highRiskBadge"), "bg-rose-50 text-rose-700 ring-rose-200"];
-      if (tag === "REFUND") return [t("refundBadge"), "bg-violet-50 text-violet-700 ring-violet-200"];
-      return [t("normalBadge"), "bg-slate-100 text-slate-600 ring-slate-200"];
+    function transactionStatusBadge(row) {
+      if (row.transaction_kind === "WALLET_TRANSFER") {
+        return [t("walletTopUpBadge"), "bg-emerald-50 text-emerald-700 ring-emerald-200"];
+      }
+      if (row.risk_tag === "HIGH_RISK") {
+        return [t("highRiskBadge"), "bg-rose-50 text-rose-700 ring-rose-200"];
+      }
+      if (row.tx_type === "REFUND" || row.risk_tag === "REFUND") {
+        return [t("refundBadge"), "bg-emerald-50 text-emerald-700 ring-emerald-200"];
+      }
+      if (app.mode === "PERSONAL" && row.risk_tag === "RECURRING") {
+        return [t("recurringBadge"), "bg-amber-50 text-amber-700 ring-amber-200"];
+      }
+      return null;
     }
 
-    function transactionPresentation(row) {
-      if (row.transaction_kind === "WALLET_TRANSFER") {
-        return [t("walletTopUpBadge"), "bg-slate-100 text-slate-700 ring-slate-200"];
+    let activeCategoryPopoverTxId = null;
+
+    function closeCategorySwitcherPopover() {
+      const popover = document.getElementById("category-switcher-popover");
+      if (!popover) return;
+      activeCategoryPopoverTxId = null;
+      popover.classList.add("hidden");
+      popover.replaceChildren();
+    }
+
+    function updateTransactionCategory(txId, nextCategory) {
+      const numericId = Number(txId);
+      if (!app.db || !Number.isInteger(numericId) || numericId <= 0) return;
+      try {
+        app.db.run("BEGIN TRANSACTION");
+        app.db.run("UPDATE transactions SET category = ? WHERE id = ?", [nextCategory, numericId]);
+        app.db.run("COMMIT");
+        persistDatabase();
+        refreshDashboard();
+        showToastKey("categoryUpdatedToast", { category: displayCategory(nextCategory) });
+      } catch (error) {
+        try {
+          app.db.run("ROLLBACK");
+        } catch (_) {}
+        console.error("更新交易分類失敗：", error);
+        showToastKey("sqliteInitFailed", { message: error.message });
       }
-      return tagPresentation(row.risk_tag);
+    }
+
+    function openCategorySwitcherPopover(anchorButton, txId, currentCategory) {
+      const popover = document.getElementById("category-switcher-popover");
+      if (!popover) return;
+      if (activeCategoryPopoverTxId === Number(txId) && !popover.classList.contains("hidden")) {
+        closeCategorySwitcherPopover();
+        return;
+      }
+      activeCategoryPopoverTxId = Number(txId);
+      popover.replaceChildren();
+
+      SWITCHABLE_CATEGORIES.forEach((category) => {
+        const isActive = category === currentCategory;
+        const item = document.createElement("button");
+        item.type = "button";
+        item.setAttribute("role", "menuitem");
+        item.className = `flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-semibold transition ${
+          isActive
+            ? `${categoryPillStyle(category)} border`
+            : "text-slate-700 hover:bg-slate-100"
+        }`;
+        const label = document.createElement("span");
+        label.textContent = displayCategory(category);
+        item.append(label);
+        if (isActive) {
+          const check = document.createElement("span");
+          check.className = "text-[11px] font-bold";
+          check.textContent = "✓";
+          item.append(check);
+        }
+        item.addEventListener("click", (event) => {
+          event.stopPropagation();
+          closeCategorySwitcherPopover();
+          if (category !== currentCategory) {
+            updateTransactionCategory(txId, category);
+          }
+        });
+        popover.append(item);
+      });
+
+      popover.classList.remove("hidden");
+      const rect = anchorButton.getBoundingClientRect();
+      const popWidth = 176;
+      const popHeight = popover.offsetHeight || 240;
+      const viewportWidth = window.innerWidth || 375;
+      const viewportHeight = window.innerHeight || 667;
+      const left = Math.max(8, Math.min(rect.left, viewportWidth - popWidth - 8));
+      const openAbove = rect.bottom + popHeight + 10 > viewportHeight && rect.top - popHeight - 10 > 8;
+      const top = openAbove ? rect.top - popHeight - 6 : rect.bottom + 6;
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
     }
 
     function renderRows(rows) {
+      closeCategorySwitcherPopover();
       const body = document.getElementById("transaction-rows");
       const emptyState = document.getElementById("empty-state");
       const footer = document.getElementById("table-footer");
       body.innerHTML = rows.map((row) => {
-        const [tagLabel, tagStyle] = transactionPresentation(row);
+        const statusBadge = transactionStatusBadge(row);
         const isRefund = row.tx_type === "REFUND";
         const isTransfer = row.entity_name.startsWith("轉賬收款：");
         const isWalletTransfer = row.transaction_kind === "WALLET_TRANSFER";
@@ -2374,15 +2507,18 @@
         const statusStyle = isRefund ? "text-emerald-700" : (isWalletTransfer ? "text-slate-600" : (isTransfer ? "text-blue-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700")));
         const amountStyle = isRefund ? "text-emerald-700" : (isWalletTransfer ? "text-slate-700" : (isTransfer ? "text-blue-700" : "text-slate-800"));
         const amountPrefix = isRefund ? "−" : "";
-        const categoryBadge = app.mode === "PERSONAL"
-          ? `<span class="mr-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600">${escapeHTML(displayCategory(row.category))}</span>`
+        const categoryPill = app.mode === "PERSONAL"
+          ? `<button type="button" class="category-pill-btn inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${categoryPillStyle(row.category)}" data-tx-id="${Number(row.id)}" data-category="${escapeHTML(row.category)}" aria-label="${escapeHTML(t("categorySwitchAria"))}">${escapeHTML(displayCategory(row.category))}<span class="text-[9px] opacity-60" aria-hidden="true">▾</span></button>`
           : "";
-        return `<tr class="transition hover:bg-slate-50/70">
+        const badgeHtml = statusBadge
+          ? `<span class="${categoryPill ? "ml-1.5 " : ""}inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${statusBadge[1]}">${escapeHTML(statusBadge[0])}</span>`
+          : (app.mode === "MERCHANT" ? `<span class="text-xs text-slate-300">—</span>` : "");
+        return `<tr class="transition hover:bg-slate-50/70" data-tx-id="${Number(row.id)}">
           <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">${escapeHTML(row.tx_date)}</td>
           <td class="px-6 py-4"><span class="block max-w-[270px] truncate text-sm font-semibold text-slate-800">${escapeHTML(row.entity_name)}</span></td>
           <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-semibold ${amountStyle}">${amountPrefix}${currency.format(Math.abs(Number(row.amount)))}</td>
           <td class="whitespace-nowrap px-6 py-4"><span class="text-xs font-medium ${statusStyle}">${status}</span></td>
-          <td class="whitespace-nowrap px-6 py-4">${categoryBadge}<span class="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${tagStyle}">${tagLabel}</span></td>
+          <td class="whitespace-nowrap px-6 py-4">${categoryPill}${badgeHtml}</td>
         </tr>`;
       }).join("");
 
@@ -2418,9 +2554,11 @@
       ));
       const colors = {
         "Dining & Coffee": "bg-orange-500",
-        Transport: "bg-blue-500",
-        Shopping: "bg-violet-500",
-        Subscriptions: "bg-emerald-500",
+        Transport: "bg-sky-500",
+        Shopping: "bg-rose-500",
+        Entertainment: "bg-indigo-500",
+        Health: "bg-teal-500",
+        Subscriptions: "bg-amber-500",
         Others: "bg-slate-400"
       };
       rows.forEach((row) => {
@@ -2633,6 +2771,13 @@
 
     function setMode(mode) {
       app.mode = mode;
+      closeCategorySwitcherPopover();
+      const tagHeader = document.getElementById("tag-column-header");
+      if (tagHeader) {
+        const tagHeaderKey = mode === "PERSONAL" ? "tagColumnPersonal" : "tagColumnMerchant";
+        tagHeader.dataset.i18n = tagHeaderKey;
+        tagHeader.textContent = t(tagHeaderKey);
+      }
       document.querySelectorAll(".mode-button").forEach((button) => {
         const selected = button.dataset.mode.toUpperCase() === mode;
         button.setAttribute("aria-pressed", String(selected));
@@ -3480,6 +3625,25 @@
     });
     document.getElementById("csv-dismiss-button").addEventListener("click", clearCsvBanner);
 
+    document.getElementById("transaction-rows").addEventListener("click", (event) => {
+      const button = event.target.closest(".category-pill-btn");
+      if (!button) return;
+      event.stopPropagation();
+      openCategorySwitcherPopover(button, button.dataset.txId, button.dataset.category);
+    });
+    document.addEventListener("click", (event) => {
+      const popover = document.getElementById("category-switcher-popover");
+      if (!popover || popover.classList.contains("hidden")) return;
+      if (!popover.contains(event.target) && !event.target.closest(".category-pill-btn")) {
+        closeCategorySwitcherPopover();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeCategorySwitcherPopover();
+    });
+    document.querySelector(".table-scroll")?.addEventListener("scroll", closeCategorySwitcherPopover, { passive: true });
+    window.addEventListener("resize", closeCategorySwitcherPopover);
+
     document.getElementById("high-value-threshold").addEventListener("input", (event) => {
       app.highValueThreshold = Number(event.target.value);
       document.getElementById("high-value-output").textContent = `HK$${app.highValueThreshold.toLocaleString(languageLocales[currentLanguage])}`;
@@ -3797,7 +3961,7 @@
       paymentGeneral: "General / E-Wallet",
       paymentOctopus: "Octopus",
       octopusBalanceTitle: "Octopus Card Balance",
-      walletTopUpBadge: "Top-Up / Wallet Transfer",
+      walletTopUpBadge: "💳 Top-Up",
       gardenTitle: "🌳 PocketGarden",
       gardenSubtitle: "Grow a mindful forest one budget day at a time",
       dailyTargetLabel: "Daily Target Budget",
@@ -3819,7 +3983,7 @@
       paymentGeneral: "一般 / 電子錢包",
       paymentOctopus: "八達通 / Octopus",
       octopusBalanceTitle: "八達通餘額",
-      walletTopUpBadge: "儲值轉帳 / Top-Up",
+      walletTopUpBadge: "💳 儲值轉帳",
       gardenTitle: "🌳 PocketGarden / 自律小森林",
       gardenSubtitle: "每日守住預算，養成專屬森林",
       dailyTargetLabel: "每日目標預算",
@@ -3841,7 +4005,7 @@
       paymentGeneral: "Général / Portefeuille",
       paymentOctopus: "Octopus",
       octopusBalanceTitle: "Solde Octopus",
-      walletTopUpBadge: "Recharge / Transfert portefeuille",
+      walletTopUpBadge: "💳 Recharge",
       gardenTitle: "🌳 PocketGarden",
       gardenSubtitle: "Faites grandir une forêt en respectant votre budget",
       dailyTargetLabel: "Budget quotidien",
@@ -3863,7 +4027,7 @@
       paymentGeneral: "General / Billetera",
       paymentOctopus: "Octopus",
       octopusBalanceTitle: "Saldo Octopus",
-      walletTopUpBadge: "Recarga / Transferencia",
+      walletTopUpBadge: "💳 Recarga",
       gardenTitle: "🌳 PocketGarden",
       gardenSubtitle: "Cultiva un bosque respetando tu presupuesto",
       dailyTargetLabel: "Presupuesto diario",
