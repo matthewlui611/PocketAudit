@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="PocketAudit — Privacy-First Financial &amp; Risk Scanner">
+  <title>PocketAudit | Privacy-First Financial &amp; Risk Scanner</title>
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PocketAudit">
+  <!-- iOS/iPadOS 使用內嵌盾牌帳本圖示；Android Chrome 讀取下方 Data-URI Manifest。 -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMjU2M2ViIi8+PHBhdGggZD0iTTk2IDI2IDE0OCA0NXYzOWMwIDM1LTIwIDYyLTUyIDc4LTMyLTE2LTUyLTQzLTUyLTc4VjQ1bDUyLTE5WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik03MCA2Nmg1MnY1M0g3MHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTk2IDY3djUxTTc5IDgwaDEwbS0xMCAxNGgxMG0xNy0xNGg4bS04IDE0aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtODIgMTMzIDkgOSAyMC0yMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22PocketAudit%22%2C%22short_name%22%3A%22PocketAudit%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f4f7fb%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMjU2M2ViIi8%2BPHBhdGggZD0iTTk2IDI2IDE0OCA0NXYzOWMwIDM1LTIwIDYyLTUyIDc4LTMyLTE2LTUyLTQzLTUyLTc4VjQ1bDUyLTE5WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik03MCA2Nmg1MnY1M0g3MHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPHBhdGggZD0iTTk2IDY3djUxTTc5IDgwaDEwbS0xMCAxNGgxMG0xNy0xNGg4bS04IDE0aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtODIgMTMzIDkgOSAyMC0yMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.11.0/sql-wasm.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#14243a",
+            muted: "#718096",
+            brand: "#2563eb",
+            canvas: "#f4f7fb"
+          },
+          boxShadow: {
+            card: "0 2px 12px rgba(20, 36, 58, 0.045)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif; }
+    .soft-grid {
+      background-image: radial-gradient(#dbe4f0 0.7px, transparent 0.7px);
+      background-size: 15px 15px;
+    }
+    .table-scroll { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+    button { min-height: 44px; touch-action: manipulation; }
+    /* 安全區內縮可避免 iPhone/iPad 全螢幕模式的瀏海遮住內容。 */
+    @supports (padding: max(0px)) {
+      body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    }
+    /* 動態視窗高度配合手機虛擬鍵盤，讓 OCR 核對視窗保持可操作。 */
+    @supports (height: 100dvh) {
+      .ocr-modal-panel { max-height: 85dvh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-ink antialiased">
+  <div class="pointer-events-none fixed inset-0 -z-10 soft-grid opacity-35"></div>
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+    <header class="mb-8 flex flex-col gap-6 lg:mb-9 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex min-w-0 items-start gap-4">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-6 w-6">
+            <path d="M4.5 18.5V12m5 6.5V5.5m5 13V9m5 9.5V7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M3 20.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 data-i18n="appName" class="break-words text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">PocketAudit</h1>
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-emerald-700">v1.0</span>
+          </div>
+          <p class="mt-1.5 text-sm text-slate-500"><span data-i18n="privacyTagline">100% 本地瀏覽器運算・零數據上傳</span> <span class="hidden text-slate-400 sm:inline" data-i18n="privacyArchitecture">(Privacy-First Architecture)</span></p>
+        </div>
+      </div>
+
+      <div class="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+        <label class="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-card sm:w-auto">
+          <span class="text-xs font-semibold text-slate-500" data-i18n="languageLabel">Language</span>
+          <select id="language-select" class="min-h-[44px] bg-transparent text-sm font-semibold text-slate-700 outline-none" aria-label="Select language" data-i18n-aria-label="languageLabel">
+            <option value="en">English (EN)</option>
+            <option value="zh" selected>繁體中文 (ZH)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="es">Español (ES)</option>
+          </select>
+        </label>
+        <section aria-label="模式切換" data-i18n-aria-label="modeToggleLabel" class="w-full rounded-2xl border border-slate-200 bg-white p-1.5 shadow-card sm:w-auto">
+          <div class="grid w-full grid-cols-2 gap-1 sm:flex" role="group" aria-label="選擇分析模式" data-i18n-aria-label="modeGroupLabel">
+            <button type="button" class="mode-button min-w-0 rounded-xl px-2 py-2.5 text-left transition sm:px-4" data-mode="personal" aria-pressed="true">
+            <span class="block text-xs font-semibold" data-i18n="personalMode">個人日常消費模式</span>
+            <span class="mt-0.5 block text-[10px] text-slate-400" data-i18n="personalModeEnglish">Personal Spending Mode</span>
+          </button>
+          <button type="button" class="mode-button min-w-0 rounded-xl px-2 py-2.5 text-left transition sm:px-4" data-mode="merchant" aria-pressed="false">
+            <span class="block text-xs font-semibold" data-i18n="merchantMode">商戶交易模式</span>
+            <span class="mt-0.5 block text-[10px] text-slate-400" data-i18n="merchantModeEnglish">Merchant Mode</span>
+          </button>
+        </div>
+        </section>
+      </div>
+    </header>
+
+    <section class="mb-4 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div>
+        <p class="text-sm font-semibold text-slate-800"><span data-i18n="workspaceTitle">交易工作區</span> <span class="ml-1 font-normal text-slate-400" data-i18n="workspaceTitleEnglish">/ Transaction workspace</span></p>
+        <p id="workspace-caption" data-i18n="workspaceCaptionPersonal" class="mt-1 text-xs text-slate-500">載入模擬數據，開始檢視日常消費、類別支出與重複訂閱。</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
+        <button id="sample-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4"><path d="M10 3.25v13.5M3.25 10h13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span data-i18n="loadSample">載入模擬數據</span>
+        </button>
+        <input id="csv-input" type="file" accept=".csv,text/csv" class="hidden">
+        <button id="upload-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4 text-slate-500"><path d="M10 13.25V3.5m0 0L6.5 7m3.5-3.5L13.5 7M4 12.75v2.5c0 .97.78 1.75 1.75 1.75h8.5c.97 0 1.75-.78 1.75-1.75v-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="uploadCsv">上載 CSV 檔案</span>
+        </button>
+        <input id="ocr-input" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" class="hidden">
+        <button id="ocr-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 py-2.5 text-sm font-semibold text-violet-700 transition hover:bg-violet-100 focus:outline-none focus:ring-4 focus:ring-violet-100" aria-label="上載交易截圖並在本地進行 OCR" data-i18n-aria-label="ocrButtonLabel">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4"><rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="8" r="1.5" stroke="currentColor" stroke-width="1.4"/><path d="m4 14 4-3 2.5 2 2-1.5 3.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="uploadScreenshot">上載交易截圖 (OCR)</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="csv-format-banner" class="mb-6 hidden rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 shadow-card" role="alert" aria-live="polite">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p id="csv-format-title" class="text-sm font-bold text-amber-900" data-i18n="csvFormatTitle">CSV format notice</p>
+          <p id="csv-format-message" class="mt-1 text-sm text-amber-800"></p>
+        </div>
+        <div class="flex shrink-0 gap-2">
+          <button id="csv-switch-import-button" type="button" class="hidden rounded-xl bg-amber-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-amber-800" data-i18n="csvSwitchAndImport">Switch mode &amp; import</button>
+          <button id="csv-dismiss-button" type="button" class="rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100" data-i18n="csvDismiss">Dismiss</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="merchant-risk-controls" class="mb-6 hidden rounded-2xl border border-orange-100 bg-white p-5 shadow-card sm:p-6">
+      <div class="mb-4">
+        <h2 class="text-sm font-bold text-slate-800"><span data-i18n="riskThresholds">動態 SQL 風控門檻</span> <span class="ml-1 font-medium text-slate-400" data-i18n="riskThresholdsEnglish">/ Dynamic Risk Thresholds</span></h2>
+        <p class="mt-1 text-xs text-slate-500" data-i18n="riskThresholdDescription">調整門檻時會即時以綁定參數重新執行 SQLite 分析。</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        <label class="block">
+          <span class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-600">
+            <span><span data-i18n="highValueThreshold">大額交易警示門檻</span> <span class="font-normal text-slate-400" data-i18n="highValueThresholdEnglish">/ High-Value Alert Threshold</span></span>
+            <output id="high-value-output" for="high-value-threshold" class="shrink-0 rounded-lg bg-orange-50 px-2.5 py-1 font-bold text-orange-700">HK$3,000</output>
+          </span>
+          <input id="high-value-threshold" type="range" min="1000" max="10000" step="500" value="3000" class="mt-3 min-h-[44px] w-full touch-pan-y accent-orange-600" aria-label="大額交易警示門檻" data-i18n-aria-label="highValueThreshold">
+          <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>HK$1,000</span><span>HK$10,000</span></span>
+        </label>
+        <label class="block">
+          <span class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-600">
+            <span><span data-i18n="minRefundThreshold">最低重複退款次數門檻</span> <span class="font-normal text-slate-400" data-i18n="minRefundThresholdEnglish">/ Min Refund Count</span></span>
+            <output id="refund-count-output" for="refund-count-threshold" class="shrink-0 rounded-lg bg-orange-50 px-2.5 py-1 font-bold text-orange-700">2 次</output>
+          </span>
+          <input id="refund-count-threshold" type="range" min="2" max="5" step="1" value="2" class="mt-3 min-h-[44px] w-full touch-pan-y accent-orange-600" aria-label="最低重複退款次數門檻" data-i18n-aria-label="minRefundThreshold">
+          <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="refundMinimum">2 次</span><span data-i18n="refundMaximum">5 次</span></span>
+        </label>
+      </div>
+    </section>
+
+    <section id="ocr-progress-panel" class="mb-6 hidden rounded-2xl border border-violet-100 bg-white px-5 py-4 shadow-card" aria-live="polite">
+      <div class="mb-2 flex items-center justify-between gap-3">
+        <p id="ocr-progress-label" data-i18n="ocrInitialProgress" class="text-sm font-semibold text-violet-800">正在本地解析截圖文字... 0%</p>
+        <span class="shrink-0 text-[11px] font-medium text-slate-400" data-i18n="imageNotUploaded">圖片不會上傳</span>
+      </div>
+      <div class="h-2 overflow-hidden rounded-full bg-violet-100" role="progressbar" aria-label="本地 OCR 辨識進度" data-i18n-aria-label="ocrProgressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="ocr-progress-fill" class="h-full w-0 rounded-full bg-violet-600 transition-all duration-300"></div>
+      </div>
+    </section>
+
+    <section aria-label="核心指標" data-i18n-aria-label="kpiRegion" class="mb-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-sm font-semibold text-slate-600" data-i18n="totalVolume">總交易金額</p>
+            <p class="mt-1 text-xs text-slate-400" data-i18n="totalVolumeEnglish">Total Volume, HKD</p>
+          </div>
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5v17m4-13.5c-.7-1-2-1.5-4-1.5-2.2 0-3.8 1.1-3.8 2.8 0 4.1 8 1.6 8 5.8 0 1.8-1.7 3.2-4.2 3.2-1.9 0-3.5-.6-4.5-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <p id="volume-value" class="mt-6 text-3xl font-bold tracking-tight text-slate-900">HK$0.00</p>
+        <p id="volume-note" class="mt-2 text-xs text-slate-400" data-i18n="volumeWaiting">等待載入交易數據</p>
+      </article>
+
+      <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-sm font-semibold text-slate-600" data-i18n="anomalyCount">偵測到異常／重複項目數</p>
+            <p class="mt-1 text-xs text-slate-400" data-i18n="anomalyCountEnglish">Detected Anomalies / Subscriptions</p>
+          </div>
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 8v4.5m0 3h.01M10.3 4.9 3.7 16.4A1.8 1.8 0 0 0 5.2 19h13.6a1.8 1.8 0 0 0 1.5-2.6L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="mt-6 flex items-baseline gap-2">
+          <p id="anomaly-value" class="text-3xl font-bold tracking-tight text-slate-900">0</p>
+          <span class="text-sm text-slate-500" data-i18n="items">筆項目</span>
+        </div>
+        <p id="anomaly-note" class="mt-2 text-xs text-slate-400"></p>
+      </article>
+
+      <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:col-span-2 sm:p-6 xl:col-span-1">
+        <div class="flex items-start justify-between">
+          <div>
+            <p id="risk-title" class="text-sm font-semibold text-slate-600"></p>
+            <p id="risk-subtitle" class="mt-1 text-xs text-slate-400"></p>
+          </div>
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5 19 6v5.1c0 4.4-2.8 7.7-7 9.4-4.2-1.7-7-5-7-9.4V6l7-2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.2 12.2 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <p id="risk-value" class="mt-6 text-3xl font-bold tracking-tight text-slate-900">HK$0.00</p>
+        <p id="risk-note" class="mt-2 text-xs text-slate-400"></p>
+      </article>
+    </section>
+
+    <section id="personal-insights" class="mb-6">
+      <div class="mb-4">
+        <h2 class="text-lg font-bold tracking-tight text-slate-900" data-i18n="personalAnalyzer">日常消費與支出行為分析器 / Daily Consumption &amp; Spending Behavior Analyzer</h2>
+        <p class="mt-1 text-xs text-slate-500" data-i18n="personalAnalyzerDescription">以本地 SQLite 查詢掌握消費分佈、高頻小額支出與重複訂閱。</p>
+      </div>
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4">
+            <h2 class="text-sm font-bold text-slate-800" data-i18n="categoryBreakdown">消費類別分佈 / Category Breakdown</h2>
+            <p class="mt-1 text-xs text-slate-500" data-i18n="categoryBreakdownDescription">按本地 SQL 彙總各類別筆數、總支出與佔比。</p>
+          </div>
+          <div id="category-breakdown-list" class="space-y-4"></div>
+        </article>
+        <article class="rounded-2xl border border-amber-100 bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-800" data-i18n="frequentSmallPurchases">高頻小額消費</h2>
+              <p class="mt-1 text-xs text-slate-500"><span data-i18n="frequentSmallPurchasesEnglish">Frequent Small Purchases</span> · <span data-i18n="smallPurchaseThreshold">單筆低於 HK$80 且頻繁出現</span></p>
+            </div>
+            <span class="shrink-0 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700" data-i18n="frequentSmallBadge">FREQUENT SPENDING</span>
+          </div>
+          <div id="micro-spend-list" class="space-y-2"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="subscription-simulator" class="mb-6 hidden overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-card">
+      <div class="border-b border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-white px-5 py-5 sm:px-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900" data-i18n="simulatorTitle">What-If 日常消費與訂閱節省模擬器</h2>
+            <p class="mt-1 text-xs text-slate-500" data-i18n="simulatorDescription">What-If Savings Simulator · 削減餐飲開支、模擬取消訂閱並估算存款滾存</p>
+          </div>
+          <div class="grid w-full gap-4 sm:grid-cols-2 lg:max-w-2xl">
+            <label class="block">
+              <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+                <span data-i18n="diningCutLabel">削減餐飲／咖啡比例 / Cut Dining &amp; Coffee</span>
+                <output id="dining-cut-output" for="dining-cut" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">20%</output>
+              </span>
+              <input id="dining-cut" type="range" min="0" max="50" step="1" value="20" class="mt-3 w-full accent-emerald-600" aria-label="削減日常餐飲及咖啡支出比例" data-i18n-aria-label="diningCutLabel">
+              <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>0%</span><span>50%</span></span>
+            </label>
+            <label class="block">
+              <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+                <span data-i18n="interestRateLabel">高息活期年利率 / Savings Interest Rate</span>
+                <output id="interest-rate-output" for="interest-rate" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">3.5%</output>
+              </span>
+              <input id="interest-rate" type="range" min="0" max="6" step="0.1" value="3.5" class="mt-3 w-full accent-emerald-600" aria-label="高息活期存款年利率" data-i18n-aria-label="interestRateLabel">
+              <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="interestMinimum">0.0%</span><span data-i18n="interestMaximum">6.0%</span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="grid gap-5 p-5 lg:grid-cols-[1.15fr_.85fr] sm:p-6">
+        <div>
+          <p class="mb-3 text-xs font-semibold text-slate-500" data-i18n="subscriptionDecisions">逐項選擇是否模擬取消 / Subscription decisions</p>
+          <div id="subscription-items" class="grid gap-2 sm:grid-cols-2"></div>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <article class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
+            <p class="text-xs font-semibold text-emerald-800" data-i18n="annualSavings">每年預計總節省金額</p>
+            <p class="mt-0.5 text-[10px] text-emerald-700/70" data-i18n="annualSavingsEnglish">Projected Annual Savings, HKD</p>
+            <p id="annual-savings-value" class="mt-3 text-2xl font-bold tracking-tight text-emerald-900">HK$0.00</p>
+          </article>
+          <article class="rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+            <p class="text-xs font-semibold text-blue-800" data-i18n="futureValue">投入高息戶口一年後總價值</p>
+            <p class="mt-0.5 text-[10px] text-blue-700/70" data-i18n="futureValueEnglish">1-Year Future Value with Interest, HKD</p>
+            <p id="future-value" class="mt-3 text-2xl font-bold tracking-tight text-blue-900">HK$0.00</p>
+          </article>
+        </div>
+      </div>
+      <p class="border-t border-slate-100 px-5 py-3 text-[11px] leading-5 text-slate-400 sm:px-6" data-i18n="simulatorDisclaimer">以最近 30 日餐飲／咖啡支出年化後套用削減比例，並加上取消訂閱的平均月費年化；假設每月月底投入、按月複利一年。實際利率及存款條件以銀行為準。</p>
+    </section>
+
+    <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900" data-i18n="transactionDetails">交易明細</h2>
+            <span class="text-sm text-slate-300">/</span>
+            <span class="text-sm font-medium text-slate-500" data-i18n="transactionDetailsEnglish">Transaction Details</span>
+          </div>
+          <p id="table-caption" data-i18n="tableCaptionEmpty" class="mt-1 text-xs text-slate-400">載入模擬數據後，交易紀錄會顯示於此。</p>
+        </div>
+        <div class="flex items-center gap-2 self-start rounded-full bg-slate-50 px-3 py-1.5 sm:self-auto">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span class="text-xs font-medium text-slate-500" data-i18n="localDataBadge">本地數據・不會上傳</span>
+        </div>
+      </div>
+      <!-- 手機使用者可橫向滑動表格；iPad/桌面保留完整欄寬與多欄 KPI 版面。 -->
+      <div class="table-scroll w-full overflow-x-auto">
+        <table class="w-full min-w-[720px] text-left">
+          <thead class="bg-slate-50/80">
+            <tr class="text-[11px] font-semibold uppercase tracking-[.09em] text-slate-400">
+              <th scope="col" class="whitespace-nowrap px-6 py-3.5" data-i18n="dateColumn">交易日期 / Date</th>
+              <th scope="col" class="px-6 py-3.5" data-i18n="merchantColumn">商戶／客戶名稱 / Merchant</th>
+              <th scope="col" class="whitespace-nowrap px-6 py-3.5 text-right" data-i18n="amountColumn">金額 / Amount</th>
+              <th scope="col" class="px-6 py-3.5" data-i18n="statusColumn">狀態 / Status</th>
+              <th scope="col" class="px-6 py-3.5" data-i18n="tagColumn">風險／分類標記 / Tag</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-rows" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="px-6 py-16 text-center">
+        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-6 w-6"><path d="M5 6.5h14M5 11.5h14M5 16.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <p class="mt-4 text-sm font-semibold text-slate-700" data-i18n="emptyTitle">尚未載入交易紀錄</p>
+        <p class="mt-1 text-xs text-slate-400" data-i18n="emptyDescription">選擇「載入模擬數據」以預覽本地分析結果。</p>
+      </div>
+      <div id="table-footer" class="hidden border-t border-slate-100 bg-slate-50/50 px-6 py-3 text-xs text-slate-400"></div>
+    </section>
+
+    <footer class="mt-6 flex flex-col items-center justify-between gap-2 pb-2 text-center text-[11px] text-slate-400 sm:flex-row sm:text-left">
+      <p data-i18n="footerNote">PocketAudit MVP · 所有模擬紀錄僅用於介面示範</p>
+      <p class="inline-flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-3.5 w-3.5"><path d="M8 1.8 13 3.6v3.7c0 3.1-2 5.4-5 6.6-3-1.2-5-3.5-5-6.6V3.6l5-1.8Z" stroke="currentColor" stroke-width="1.2"/><path d="m5.9 7.8 1.4 1.4 2.9-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="privacyByDesign">Privacy-first by design</span></p>
+    </footer>
+
+    <details class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+      <summary class="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-slate-700 marker:hidden">
+        <span class="mr-2 text-base">🔍</span><span data-i18n="sqlInspectorTitle">查看目前執行的 SQL 查詢語法 / Live SQL Query Inspector</span>
+      </summary>
+      <div class="space-y-4 border-t border-slate-100 px-5 py-5">
+        <div>
+          <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="analysisQueryTitle">交易分析查詢 / Analysis Query</p>
+          <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-emerald-300"><code id="analysis-query">資料庫初始化後，這裡會顯示目前模式實際執行的查詢。</code></pre>
+        </div>
+        <div>
+          <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="kpiQueryTitle">KPI 彙總查詢 / KPI Query</p>
+          <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-sky-300"><code id="kpi-query">等待 SQL 查詢執行。</code></pre>
+        </div>
+        <div id="personal-query-inspector" class="hidden space-y-4">
+          <div>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="categoryQueryTitle">A · 類別分佈 / Category Breakdown</p>
+            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-cyan-300"><code id="category-breakdown-query"></code></pre>
+          </div>
+          <div>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="frequentSmallQueryTitle">B · 高頻小額消費 / Frequent Small Purchases</p>
+            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-amber-300"><code id="micro-spend-query"></code></pre>
+          </div>
+          <div>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="recurringQueryTitle">C · 重複訂閱 / Recurring Subscriptions</p>
+            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-emerald-300"><code id="recurring-query"></code></pre>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400" data-i18n="sqlInspectorDisclaimer">所有查詢透過 sql.js 在本機記憶體資料庫執行；商戶風控門檻使用綁定參數，交易資料不會上傳。</p>
+      </div>
+    </details>
+  </main>
+
+  <div id="ocr-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="ocr-modal-title">
+    <section class="ocr-modal-panel flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <header class="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
+        <div>
+          <h2 id="ocr-modal-title" class="text-lg font-bold text-slate-900" data-i18n="ocrModalTitle">OCR 識別結果核對</h2>
+          <p class="mt-1 text-xs text-slate-500" data-i18n="ocrModalSubtitle">Review &amp; edit before importing · 以下資料尚未寫入資料庫</p>
+        </div>
+        <button id="ocr-close-button" type="button" class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-2.5 py-1.5 text-xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="關閉核對視窗" data-i18n-aria-label="closePreview">×</button>
+      </header>
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
+        <p class="mb-4 rounded-xl border border-blue-100 bg-blue-50 px-3.5 py-3 text-xs leading-5 text-blue-800">
+          <span data-i18n="ocrModalInstructions">請檢查及修正日期、商戶名稱和金額。OCR 可能辨識錯誤；只有按「確認匯入」後才會寫入本機 SQL 資料庫。</span>
+        </p>
+        <p id="ocr-preview-summary" class="mb-3 text-xs font-medium text-slate-500"></p>
+        <div class="mb-2 hidden grid-cols-[minmax(130px,1fr)_minmax(160px,1.4fr)_minmax(120px,.8fr)_52px] gap-2 px-1 text-[11px] font-semibold text-slate-400 sm:grid">
+          <span data-i18n="dateColumn">交易日期 / Date</span><span data-i18n="merchantColumn">商戶名稱 / Merchant</span><span data-i18n="amountColumn">金額 HKD / Amount</span><span></span>
+        </div>
+        <div id="ocr-preview-rows" class="space-y-2"></div>
+        <button id="ocr-add-row" type="button" data-i18n="addTransactionRow" class="mt-3 min-h-[44px] rounded-lg px-3 py-2 text-sm font-semibold text-violet-700 hover:bg-violet-50">＋ 新增交易行</button>
+        <p id="ocr-modal-error" class="mt-2 hidden text-sm font-medium text-rose-600" role="alert"></p>
+      </div>
+      <footer class="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
+        <button id="ocr-cancel-button" type="button" data-i18n="cancel" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">取消</button>
+        <button id="ocr-confirm-button" type="button" data-i18n="confirmImport" class="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-violet-700 focus:outline-none focus:ring-4 focus:ring-violet-100">確認匯入 SQL 資料庫</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-20 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl" role="status" aria-live="polite"></div>
+
+  <script type="text/plain" id="replaced-demo-logic">
+    const state = {
+      mode: "personal",
+      loaded: false,
+      datasets: { personal: [], merchant: [] },
+      toastTimer: null
+    };
+
+    const personalTransactions = [
+      { daysAgo: 0, name: "惠康超級市場 Wellcome", amount: 286.40, status: "已完成", tag: "日常消費", type: "normal" },
+      { daysAgo: 1, name: "Netflix.com", amount: 93.00, status: "已完成", tag: "重複訂閱", type: "recurring" },
+      { daysAgo: 2, name: "八達通 Octopus", amount: 200.00, status: "已完成", tag: "交通", type: "normal" },
+      { daysAgo: 3, name: "Apple iCloud+", amount: 8.00, status: "已完成", tag: "重複訂閱", type: "recurring" },
+      { daysAgo: 4, name: "HKTVmall", amount: 648.90, status: "已完成", tag: "網上購物", type: "normal" },
+      { daysAgo: 5, name: "Pure Fitness 月費", amount: 780.00, status: "已完成", tag: "重複訂閱", type: "recurring" },
+      { daysAgo: 6, name: "Pacific Coffee", amount: 48.00, status: "已完成", tag: "餐飲", type: "normal" },
+      { daysAgo: 8, name: "HK Express", amount: 4280.00, status: "待確認", tag: "高風險異常", type: "high-risk" },
+      { daysAgo: 9, name: "Spotify Premium", amount: 68.00, status: "已完成", tag: "重複訂閱", type: "recurring" },
+      { daysAgo: 11, name: "百佳超級市場 PARKnSHOP", amount: 532.60, status: "已完成", tag: "日常消費", type: "normal" },
+      { daysAgo: 13, name: "Deliveroo", amount: 216.00, status: "已完成", tag: "餐飲", type: "normal" },
+      { daysAgo: 15, name: "Adobe Creative Cloud", amount: 158.00, status: "已完成", tag: "重複訂閱", type: "recurring" },
+      { daysAgo: 18, name: "HKJC 網上投注", amount: 3200.00, status: "待確認", tag: "高風險異常", type: "high-risk" },
+      { daysAgo: 22, name: "中電 CLP Power", amount: 896.30, status: "已完成", tag: "公用事業", type: "normal" },
+      { daysAgo: 27, name: "Netflix.com", amount: 93.00, status: "已完成", tag: "重複訂閱", type: "recurring" }
+    ];
+
+    const merchantTransactions = [
+      { daysAgo: 0, name: "陳先生 · Visa 尾號 4821", amount: 1280.00, status: "已完成", tag: "一般交易", type: "normal" },
+      { daysAgo: 0, name: "退款 REFUND · 訂單 #HK-83014", amount: -680.00, status: "已退款", tag: "短時間多次退款", type: "high-risk" },
+      { daysAgo: 0, name: "退款 REFUND · 訂單 #HK-83012", amount: -520.00, status: "已退款", tag: "短時間多次退款", type: "high-risk" },
+      { daysAgo: 1, name: "林小姐 · Mastercard 尾號 1057", amount: 860.00, status: "已完成", tag: "一般交易", type: "normal" },
+      { daysAgo: 1, name: "網上訂單 #HK-82995", amount: 18600.00, status: "待審核", tag: "大額異常交易", type: "high-risk" },
+      { daysAgo: 2, name: "退款 REFUND · 訂單 #HK-82941", amount: -320.00, status: "已退款", tag: "退款", type: "refund" },
+      { daysAgo: 3, name: "黃先生 · Visa 尾號 7390", amount: 2450.00, status: "已完成", tag: "一般交易", type: "normal" },
+      { daysAgo: 4, name: "退款 REFUND · 訂單 #HK-82871", amount: -1280.00, status: "處理中", tag: "退款", type: "refund" },
+      { daysAgo: 5, name: "網上訂單 #HK-82820", amount: 22500.00, status: "待審核", tag: "大額異常交易", type: "high-risk" },
+      { daysAgo: 7, name: "周小姐 · AlipayHK", amount: 438.00, status: "已完成", tag: "一般交易", type: "normal" },
+      { daysAgo: 9, name: "退款 REFUND · 訂單 #HK-82634", amount: -890.00, status: "已退款", tag: "短時間多次退款", type: "high-risk" },
+      { daysAgo: 12, name: "李先生 · Visa 尾號 9932", amount: 1680.00, status: "已完成", tag: "一般交易", type: "normal" },
+      { daysAgo: 16, name: "網上訂單 #HK-82309", amount: 12400.00, status: "已完成", tag: "大額異常交易", type: "high-risk" },
+      { daysAgo: 20, name: "退款 REFUND · 訂單 #HK-82188", amount: -460.00, status: "已退款", tag: "退款", type: "refund" },
+      { daysAgo: 27, name: "王小姐 · Mastercard 尾號 2046", amount: 920.00, status: "已完成", tag: "一般交易", type: "normal" }
+    ];
+
+    const currency = new Intl.NumberFormat("zh-HK", {
+      style: "currency",
+      currency: "HKD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    // 將日期偏移轉為本地日期字串，避免 UTC 時區造成顯示日期偏差。
+    function formatDate(daysAgo) {
+      const date = new Date();
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() - daysAgo);
+      return new Intl.DateTimeFormat("zh-HK", {
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(date);
+    }
+
+    function createDataset(rows) {
+      return rows.map((row) => ({ ...row, date: formatDate(row.daysAgo) }));
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    function getTagStyle(type) {
+      if (type === "recurring") return "bg-amber-50 text-amber-700 ring-amber-200";
+      if (type === "high-risk") return "bg-rose-50 text-rose-700 ring-rose-200";
+      if (type === "refund") return "bg-violet-50 text-violet-700 ring-violet-200";
+      return "bg-slate-100 text-slate-600 ring-slate-200";
+    }
+
+    function getStatusStyle(status) {
+      if (status === "已完成") return "text-emerald-700";
+      if (status === "已退款") return "text-violet-700";
+      if (status === "處理中") return "text-blue-700";
+      return "text-amber-700";
+    }
+
+    function renderTransactions() {
+      const rows = state.datasets[state.mode];
+      const body = document.getElementById("transaction-rows");
+      const emptyState = document.getElementById("empty-state");
+      const footer = document.getElementById("table-footer");
+      const activeLabel = state.mode === "personal" ? "個人月結單" : "商戶交易";
+
+      document.getElementById("workspace-caption").textContent = state.mode === "personal"
+        ? "檢視個人消費、週期性訂閱與可疑扣款。"
+        : "檢視商戶收款、短時間退款與大額異常交易。";
+      document.getElementById("table-caption").textContent = state.loaded
+        ? `目前顯示 ${activeLabel}的模擬紀錄。`
+        : "載入模擬數據後，交易紀錄會顯示於此。";
+
+      if (!state.loaded) {
+        body.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        footer.classList.add("hidden");
+        renderKPIs([]);
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      footer.classList.remove("hidden");
+      footer.textContent = `共 ${rows.length} 筆交易紀錄 · 顯示 ${activeLabel}模式模擬數據`;
+
+      // 範例資料仍經過 HTML escaping，避免日後接入 CSV 時形成注入風險。
+      body.innerHTML = rows.map((transaction) => {
+        const amountClass = transaction.amount < 0 ? "text-violet-700" : "text-slate-800";
+        const amountPrefix = transaction.amount < 0 ? "−" : "";
+        return `<tr class="transition hover:bg-slate-50/70">
+          <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">${escapeHTML(transaction.date)}</td>
+          <td class="px-6 py-4">
+            <span class="block max-w-[270px] truncate text-sm font-semibold text-slate-800">${escapeHTML(transaction.name)}</span>
+          </td>
+          <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-semibold ${amountClass}">${amountPrefix}${currency.format(Math.abs(transaction.amount))}</td>
+          <td class="whitespace-nowrap px-6 py-4"><span class="text-xs font-medium ${getStatusStyle(transaction.status)}">${escapeHTML(transaction.status)}</span></td>
+          <td class="whitespace-nowrap px-6 py-4"><span class="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${getTagStyle(transaction.type)}">${escapeHTML(transaction.tag)}</span></td>
+        </tr>`;
+      }).join("");
+      renderKPIs(rows);
+    }
+
+    // KPI 由目前模式的交易重新計算；重複訂閱和高風險交易會計入風險／節省估算。
+    function renderKPIs(rows) {
+      const volume = rows.reduce((total, transaction) => total + transaction.amount, 0);
+      const flagged = rows.filter((transaction) => transaction.type === "recurring" || transaction.type === "high-risk");
+      const atRisk = rows
+        .filter((transaction) => transaction.type === "recurring" || transaction.type === "high-risk")
+        .reduce((total, transaction) => total + Math.abs(transaction.amount), 0);
+
+      document.getElementById("volume-value").textContent = currency.format(volume);
+      document.getElementById("volume-note").textContent = rows.length ? `根據 ${rows.length} 筆本地模擬交易` : "等待載入交易數據";
+      document.getElementById("anomaly-value").textContent = String(flagged.length);
+      document.getElementById("anomaly-note").textContent = state.mode === "personal"
+        ? "包括重複訂閱及高風險扣款"
+        : "包括退款模式及大額異常交易";
+      document.getElementById("risk-value").textContent = currency.format(atRisk);
+      document.getElementById("risk-note").textContent = state.mode === "personal"
+        ? "重複訂閱與高風險扣款金額估算"
+        : "高風險交易的絕對金額估算";
+      document.getElementById("risk-title").textContent = state.mode === "personal"
+        ? "高風險／預計可節省金額"
+        : "高風險交易金額";
+      document.getElementById("risk-subtitle").textContent = state.mode === "personal"
+        ? "At-Risk / Potential Savings, HKD"
+        : "At-Risk Volume, HKD";
+    }
+
+    document.querySelectorAll(".mode-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.mode = button.dataset.mode;
+        document.querySelectorAll(".mode-button").forEach((modeButton) => {
+          const selected = modeButton === button;
+          modeButton.setAttribute("aria-pressed", String(selected));
+          modeButton.classList.toggle("bg-blue-600", selected);
+          modeButton.classList.toggle("text-white", selected);
+          modeButton.classList.toggle("text-slate-600", !selected);
+          modeButton.querySelectorAll("span")[1].classList.toggle("text-blue-100", selected);
+          modeButton.querySelectorAll("span")[1].classList.toggle("text-slate-400", !selected);
+        });
+        renderTransactions();
+      });
+    });
+
+    document.getElementById("sample-button").addEventListener("click", () => {
+      // 點擊時建立兩種模式的 15 筆示範資料，切換模式即可即時檢視對應紀錄。
+      state.datasets.personal = createDataset(personalTransactions);
+      state.datasets.merchant = createDataset(merchantTransactions);
+      state.loaded = true;
+      renderTransactions();
+      showToast(`${state.mode === "personal" ? "個人月結單" : "商戶交易"}模擬數據已載入（15 筆）`);
+    });
+
+    document.getElementById("upload-button").addEventListener("click", () => {
+      showToast("CSV 上載模組準備就緒（下一階段接入 PapaParse）");
+    });
+
+    document.querySelector('.mode-button[data-mode="personal"]').classList.add("bg-blue-600", "text-white");
+    document.querySelector('.mode-button[data-mode="personal"] span:last-child').classList.replace("text-slate-400", "text-blue-100");
+    document.querySelector('.mode-button[data-mode="merchant"]').classList.add("text-slate-600");
+  </script>
+  <script>
+    // 四語翻譯只更新顯示文字；交易分類、SQL 查詢及資料庫值維持固定語言，避免影響分析。
+    const i18n = {
+      en: {
+        appName: "PocketAudit",
+        privacyTagline: "100% local browser processing · No data uploads", privacyArchitecture: "(Privacy-First Architecture)", privacyByDesign: "Privacy-first by design",
+        languageLabel: "Language", modeToggleLabel: "Mode selector", modeGroupLabel: "Choose analysis mode",
+        personalMode: "Personal spending", personalModeEnglish: "Personal Mode", merchantMode: "Merchant transactions", merchantModeEnglish: "Merchant Mode",
+        workspaceTitle: "Transaction workspace", workspaceTitleEnglish: "/ Analysis workspace",
+        workspaceCaptionPersonal: "Load sample data to review daily spending, categories, and recurring subscriptions.",
+        workspaceCaptionMerchant: "Review local payments, repeated refunds, and high-value anomalies.",
+        loadSample: "Live Demo", uploadCsv: "Upload CSV",
+        ocrButtonLabel: "Upload Screenshot (OCR)", uploadScreenshot: "Upload Screenshot (OCR)",
+        riskThresholds: "Dynamic SQL risk thresholds", riskThresholdsEnglish: "/ Dynamic Risk Thresholds",
+        riskThresholdDescription: "Adjust thresholds to rerun SQLite analysis with bound parameters.",
+        highValueThreshold: "High-value alert threshold", highValueThresholdEnglish: "/ High-Value Alert Threshold",
+        minRefundThreshold: "Minimum repeated refund count", minRefundThresholdEnglish: "/ Min Refund Count",
+        imageNotUploaded: "Images are never uploaded", ocrProgressLabel: "Local OCR recognition progress",
+        kpiRegion: "Key metrics", totalVolume: "Total transaction volume", totalVolumeEnglish: "Total Volume, HKD",
+        volumeWaiting: "Waiting for transaction data", anomalyCount: "Detected anomalies / recurring items",
+        anomalyCountEnglish: "Detected Anomalies / Subscriptions", items: "items",
+        personalAnalyzer: "Daily Consumption & Spending Behavior Analyzer",
+        personalAnalyzerDescription: "Use local SQLite insights to understand spending, frequent small purchases, and recurring subscriptions.",
+        categoryBreakdown: "Category Breakdown", categoryBreakdownDescription: "Local SQL totals by category, transaction count, and spending share.",
+        frequentSmallPurchases: "Frequent Small Purchases", frequentSmallPurchasesEnglish: "Frequent Small Purchases",
+        smallPurchaseThreshold: "Repeated transactions under HK$80 each", frequentSmallBadge: "FREQUENT SPENDING",
+        simulatorTitle: "What-If Spending & Subscription Savings Simulator",
+        simulatorDescription: "What-If Savings Simulator · Reduce dining costs, cancel subscriptions, and estimate savings growth",
+        diningCutLabel: "Cut Dining & Coffee spending", interestRateLabel: "Savings account annual interest rate",
+        subscriptionDecisions: "Choose whether to simulate cancelling each subscription / Subscription decisions",
+        annualSavings: "Projected annual savings", annualSavingsEnglish: "Projected Annual Savings, HKD",
+        futureValue: "Value after one year in savings", futureValueEnglish: "1-Year Future Value with Interest, HKD",
+        simulatorDisclaimer: "Annualizes dining and coffee spending from the last 30 days and cancelled subscription fees. Assumes monthly deposits at month-end with monthly compounding; actual rates and terms depend on your bank.",
+        transactionDetails: "Transaction details", transactionDetailsEnglish: "Transaction Details",
+        tableCaptionEmpty: "Transactions will appear here after loading sample data.", localDataBadge: "Local data · Never uploaded",
+        dateColumn: "Date", merchantColumn: "Merchant / Customer", amountColumn: "Amount", statusColumn: "Status", tagColumn: "Risk / Category tag",
+        emptyTitle: "No transactions loaded", emptyDescription: "Select “Load sample data” to preview local analysis results.",
+        footerNote: "PocketAudit MVP · Sample records are for demonstration only",
+        sqlInspectorTitle: "Live SQL Query Inspector", analysisQueryTitle: "Transaction analysis query",
+        kpiQueryTitle: "KPI summary query", categoryQueryTitle: "A · Category Breakdown",
+        frequentSmallQueryTitle: "B · Frequent Small Purchases", recurringQueryTitle: "C · Recurring Subscriptions",
+        sqlInspectorDisclaimer: "All queries run locally in the sql.js in-memory database. Merchant risk thresholds use bound parameters; transaction data is never uploaded.",
+        ocrModalTitle: "Review OCR results", ocrModalSubtitle: "Review & edit before importing · These records are not yet saved",
+        closePreview: "Close review window",
+        ocrModalInstructions: "Check and correct the date, merchant, and amount. OCR may make mistakes; records are written to the local SQL database only after you confirm.",
+        addTransactionRow: "+ Add transaction row", cancel: "Cancel", confirmImport: "Confirm import to SQL database",
+        categoryDining: "Dining & Coffee", categoryTransport: "Transport", categoryShopping: "Shopping",
+        categorySubscriptions: "Subscriptions", categoryOthers: "Others",
+        recurringBadge: "Recurring", highRiskBadge: "High risk", refundBadge: "Refund", normalBadge: "Normal transaction",
+        statusRefunded: "Refunded", statusReview: "Needs review", statusCompleted: "Completed",
+        categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "{category} spending share: {percent}%",
+        countTransactions: "{count} transactions", countSmallTransactions: "{count} small transactions",
+        countRows: "{count} rows", countRecurringCharges: "{count} recurring charges", perMonth: "/ month",
+        subscriptionAmountDescription: "{amount} {month} · {count} recurring charges",
+        countTimes: "{count} times", refundMinimum: "2 times", refundMaximum: "5 times", interestMinimum: "0.0%", interestMaximum: "6.0%",
+        ocrMerchantPlaceholder: "Merchant / transaction", ocrAmountPlaceholder: "Amount in HKD",
+        delete: "Delete", deleteTransactionRow: "Delete this transaction row", sqljsMissing: "sql.js could not load; check your connection.",
+        sqliteNotInitialized: "The SQLite database is not initialized.",
+        ocrInitialProgress: "Reading screenshot locally... 0%",
+        noCategoryData: "Load personal transactions to see category spending.", noFrequentSmall: "No category currently meets the frequent-purchase alert criteria (at least 5 transactions under HK$80).",
+        noRecurringSubscriptions: "No recurring subscriptions detected; you can still simulate dining-spend cuts.",
+        keepSubscription: "Keep", cancelSubscription: "Cancel", keepSubscriptionAria: "Keep {name} subscription", cancelSubscriptionAria: "Simulate cancelling {name} subscription",
+        personalTableMode: "personal", merchantTableMode: "merchant",
+        tableCaptionPersonal: "Showing personal spending analysis results.", tableCaptionMerchant: "Showing merchant transaction analysis results.",
+        tableFooter: "{count} {mode} transactions · Queried locally with SQLite",
+        volumeNote: "Based on {count} local SQL records", anomalyNotePersonal: "Recurring subscriptions and transactions above HK$3,000",
+        anomalyNoteMerchant: "Refunds at or above {count}, or single transactions above HK${amount}",
+        riskTitlePersonal: "Annual recurring subscription cost", riskTitleMerchant: "At-risk transaction volume",
+        riskSubtitlePersonal: "Recurring Annual Cost, HKD", riskSubtitleMerchant: "At-Risk Volume, HKD",
+        riskNotePersonal: "Annualized recurring subscription fees; spending insights below",
+        riskNoteMerchant: "Value of repeated refunds and high-risk transactions",
+        savingsRateLabel: "{rate}%", cutPercentLabel: "{percent}%",
+        toastSamples: "Loaded 35 personal transactions from the last 30 days and merchant sample data ({count} total).",
+        toastCsvMissing: "PapaParse could not load. Check your connection and refresh the page.",
+        toastCsvEmpty: "No valid transactions found in the CSV file.",
+        toastCsvImported: "Imported {count} transactions to local SQLite{rowWarning}{parseWarning}.",
+        toastCsvWriteError: "CSV database write failed: {message}", toastCsvParseError: "CSV parsing failed: {message}",
+        toastSamplesPersonal: "Loaded {count} personal transactions from the last 30 days.",
+        toastSamplesMerchant: "Loaded {count} merchant transactions, including refund and high-value examples.",
+        csvFormatTitle: "CSV format notice",
+        csvWrongMerchantMode: "This CSV looks like Merchant Mode data (customer_id), but Personal Mode is selected. Switch to Merchant Mode and import it?",
+        csvWrongPersonalMode: "This CSV looks like Personal Mode data (merchant), but Merchant Mode is selected. Switch to Personal Mode and import it?",
+        csvMissingHeaders: "CSV is missing required header(s): {headers}. Required shared columns: tx_date, amount, tx_type.",
+        csvMissingEntityHeader: "The CSV is missing the required {header} column for the selected mode. No rows were imported.",
+        csvSwitchAndImport: "Switch mode & import", csvDismiss: "Dismiss",
+        toastCsvParseWarning: "; {count} CSV format warning(s)", toastCsvRowWarning: "; skipped {count} invalid row(s)",
+        toastOcrImageType: "Choose a PNG, JPEG, WebP, or BMP image.", toastOcrMissing: "Tesseract.js could not load. Check your connection and refresh the page.",
+        ocrPreparing: "Preparing the local OCR engine...", ocrRecognizing: "Reading screenshot locally...", ocrPreparingModels: "Preparing English and Traditional Chinese models locally...",
+        ocrComplete: "Local OCR complete...", ocrFailed: "Local OCR failed; check the image or model connection...",
+        ocrReviewSummary: "Detected {count} transaction row(s). Review each row; you can also add or remove rows.",
+        ocrNoRows: "No transaction rows with amounts detected. You can add transaction details manually.",
+        ocrInvalidType: "Choose a valid PNG, JPEG, WebP, or BMP image.",
+        ocrRowInvalid: "Row {row} is incomplete. Enter a date, merchant, and amount, or remove the row.",
+        ocrNoRowsToImport: "Keep at least one complete transaction row, or cancel the import.",
+        ocrImported: "Confirmed and imported {count} screenshot transaction(s); personal analysis is updated.",
+        ocrRecognitionFailed: "OCR recognition failed: {message}",
+        ocrImportFailed: "Import failed: {message}", ocrWriteFailed: "Could not write OCR transactions to SQLite",
+        invalidCsvRow: "Row {row} has invalid fields (date, name, amount, or transaction type).",
+        sqliteReady: "Local SQLite database is ready; transaction data is never uploaded.",
+        sqliteInitFailed: "SQLite initialization failed: {message}", sampleLoadFailed: "Could not load sample data: {message}",
+        ocrRowsCount: "Detected {count} rows. Review them and add or remove rows as needed.",
+        sqlParameters: "-- sql.js bound parameters: ?1 minimum refunds = {refunds}; ?2 high-value threshold HKD = {amount}"
+      },
+      zh: {
+        appName: "PocketAudit",
+        privacyTagline: "100% 本地瀏覽器運算・零數據上傳", privacyArchitecture: "（私隱優先架構）", privacyByDesign: "私隱優先設計",
+        languageLabel: "語言", modeToggleLabel: "模式切換", modeGroupLabel: "選擇分析模式",
+        personalMode: "個人日常消費模式", personalModeEnglish: "個人模式", merchantMode: "商戶交易模式", merchantModeEnglish: "商戶模式",
+        workspaceTitle: "交易工作區", workspaceTitleEnglish: "/ 分析工作區",
+        workspaceCaptionPersonal: "載入模擬數據，開始檢視日常消費、類別支出與重複訂閱。",
+        workspaceCaptionMerchant: "檢視本地收款、多次退款與大額異常交易。",
+        loadSample: "演示模式", uploadCsv: "上載 CSV 檔案",
+        ocrButtonLabel: "上載交易截圖 (OCR)", uploadScreenshot: "上載交易截圖 (OCR)",
+        riskThresholds: "動態 SQL 風控門檻", riskThresholdsEnglish: "/ 動態風控門檻",
+        riskThresholdDescription: "調整門檻時會即時以綁定參數重新執行 SQLite 分析。",
+        highValueThreshold: "大額交易警示門檻", highValueThresholdEnglish: "/ 大額警示門檻",
+        minRefundThreshold: "最低重複退款次數門檻", minRefundThresholdEnglish: "/ 最低退款次數",
+        imageNotUploaded: "圖片不會上傳", ocrProgressLabel: "本地 OCR 辨識進度",
+        kpiRegion: "核心指標", totalVolume: "總交易金額", totalVolumeEnglish: "交易總額（港元）",
+        volumeWaiting: "等待載入交易數據", anomalyCount: "偵測到異常／重複項目數",
+        anomalyCountEnglish: "異常／訂閱項目", items: "筆項目",
+        personalAnalyzer: "日常消費與支出行為分析器",
+        personalAnalyzerDescription: "透過本地 SQLite 洞察消費分佈、高頻小額消費與重複訂閱。",
+        categoryBreakdown: "消費類別分佈", categoryBreakdownDescription: "以本地 SQL 彙總各類別筆數、總支出與佔比。",
+        frequentSmallPurchases: "高頻小額消費", frequentSmallPurchasesEnglish: "Frequent Small Purchases",
+        smallPurchaseThreshold: "單筆低於 HK$80 且頻繁出現", frequentSmallBadge: "高頻消費",
+        simulatorTitle: "What-If 日常消費與訂閱節省模擬器",
+        simulatorDescription: "What-If 節省模擬 · 削減餐飲開支、模擬取消訂閱並估算存款滾存",
+        diningCutLabel: "削減餐飲／咖啡比例", interestRateLabel: "高息活期年利率",
+        subscriptionDecisions: "逐項選擇是否模擬取消訂閱",
+        annualSavings: "每年預計總節省金額", annualSavingsEnglish: "年度預計節省（港元）",
+        futureValue: "投入高息戶口一年後總價值", futureValueEnglish: "一年後本利和（港元）",
+        simulatorDisclaimer: "以最近 30 日餐飲／咖啡支出年化後套用削減比例，並加上取消訂閱的平均月費年化；假設每月月底投入、按月複利一年。實際利率及存款條件以銀行為準。",
+        transactionDetails: "交易明細", transactionDetailsEnglish: "交易詳情",
+        tableCaptionEmpty: "載入模擬數據後，交易紀錄會顯示於此。", localDataBadge: "本地數據・不會上傳",
+        dateColumn: "交易日期", merchantColumn: "商戶／客戶名稱", amountColumn: "金額", statusColumn: "狀態", tagColumn: "風險／分類標記",
+        emptyTitle: "尚未載入交易紀錄", emptyDescription: "選擇「載入模擬數據」以預覽本地分析結果。",
+        footerNote: "PocketAudit MVP · 模擬紀錄僅用於介面示範",
+        sqlInspectorTitle: "查看目前執行的 SQL 查詢語法 / 即時 SQL 檢視器", analysisQueryTitle: "交易分析查詢",
+        kpiQueryTitle: "KPI 彙總查詢", categoryQueryTitle: "A · 類別分佈",
+        frequentSmallQueryTitle: "B · 高頻小額消費", recurringQueryTitle: "C · 重複訂閱",
+        sqlInspectorDisclaimer: "所有查詢透過 sql.js 在本機記憶體資料庫執行；商戶風控門檻使用綁定參數，交易資料不會上傳。",
+        ocrModalTitle: "OCR 識別結果核對", ocrModalSubtitle: "匯入前請檢查及編輯 · 以下資料尚未儲存",
+        closePreview: "關閉核對視窗",
+        ocrModalInstructions: "請檢查及修正日期、商戶名稱和金額。OCR 可能辨識錯誤；只有確認後才會寫入本機 SQL 資料庫。",
+        addTransactionRow: "＋ 新增交易行", cancel: "取消", confirmImport: "確認匯入 SQL 資料庫",
+        categoryDining: "餐飲與咖啡", categoryTransport: "交通", categoryShopping: "購物",
+        categorySubscriptions: "訂閱服務", categoryOthers: "其他",
+        recurringBadge: "重複訂閱", highRiskBadge: "高風險異常", refundBadge: "退款", normalBadge: "一般交易",
+        statusRefunded: "已退款", statusReview: "待檢視", statusCompleted: "已完成",
+        categoryBreakdownValue: "{amount} · {count} 筆交易", categoryShareLabel: "{category} 支出佔比：{percent}%",
+        countTransactions: "{count} 筆交易", countSmallTransactions: "{count} 筆小額交易",
+        countRows: "{count} 筆", countRecurringCharges: "{count} 筆重複扣款", perMonth: "/ 月",
+        subscriptionAmountDescription: "{amount} {month} · {count} 筆重複扣款",
+        countTimes: "{count} 次", refundMinimum: "2 次", refundMaximum: "5 次", interestMinimum: "0.0%", interestMaximum: "6.0%",
+        ocrMerchantPlaceholder: "商戶／交易對象", ocrAmountPlaceholder: "HKD 金額",
+        delete: "刪除", deleteTransactionRow: "刪除此交易行", sqljsMissing: "sql.js 未能載入，請檢查網絡連線。",
+        sqliteNotInitialized: "SQLite 資料庫尚未初始化。",
+        ocrInitialProgress: "正在本地解析截圖文字... 0%",
+        noCategoryData: "載入個人交易後，這裡會顯示各類別支出。", noFrequentSmall: "目前沒有類別達到「單筆低於 HK$80 且至少 5 筆」的高頻小額消費警示。",
+        noRecurringSubscriptions: "目前沒有偵測到重複訂閱；仍可使用餐飲支出削減模擬。",
+        keepSubscription: "保留", cancelSubscription: "取消", keepSubscriptionAria: "保留 {name} 訂閱", cancelSubscriptionAria: "模擬取消 {name} 訂閱",
+        personalTableMode: "個人", merchantTableMode: "商戶",
+        tableCaptionPersonal: "目前顯示個人日常消費分析結果。", tableCaptionMerchant: "目前顯示商戶交易分析結果。",
+        tableFooter: "共 {count} 筆{mode}交易 · 由本地 SQLite 查詢",
+        volumeNote: "根據 {count} 筆本地 SQL 查詢", anomalyNotePersonal: "重複訂閱及單筆超過 HK$3,000 的交易",
+        anomalyNoteMerchant: "退款達 {count} 次或單筆超過 HK${amount}",
+        riskTitlePersonal: "預計年度訂閱金額", riskTitleMerchant: "高風險交易金額",
+        riskSubtitlePersonal: "重複訂閱年化費用（港元）", riskSubtitleMerchant: "高風險交易金額（港元）",
+        riskNotePersonal: "重複訂閱年化費用；日常支出洞察見下方",
+        riskNoteMerchant: "多次退款及大額異常交易金額",
+        savingsRateLabel: "{rate}%", cutPercentLabel: "{percent}%",
+        toastSamples: "已載入個人模式 35 筆近 30 日交易及商戶示範資料，共 {count} 筆",
+        toastCsvMissing: "PapaParse 未能載入，請檢查網絡連線後重新整理頁面。",
+        toastCsvEmpty: "CSV 沒有可匯入的交易紀錄。",
+        toastCsvImported: "已將 {count} 筆交易匯入本機 SQLite{rowWarning}{parseWarning}。",
+        toastCsvWriteError: "CSV 寫入失敗：{message}", toastCsvParseError: "CSV 解析失敗：{message}",
+        toastSamplesPersonal: "已載入近 30 日個人消費紀錄，共 {count} 筆。",
+        toastSamplesMerchant: "已載入商戶交易紀錄，共 {count} 筆，包含退款及大額交易示例。",
+        csvFormatTitle: "CSV 格式提示",
+        csvWrongMerchantMode: "此 CSV 看起來是商戶模式格式（customer_id），但目前選擇了個人模式。要切換至商戶模式並匯入嗎？",
+        csvWrongPersonalMode: "此 CSV 看起來是個人模式格式（merchant），但目前選擇了商戶模式。要切換至個人模式並匯入嗎？",
+        csvMissingHeaders: "CSV 缺少必要欄位：{headers}。必須包含共同欄位：tx_date、amount、tx_type。",
+        csvMissingEntityHeader: "此 CSV 缺少目前模式所需的 {header} 欄位，未有匯入任何資料。",
+        csvSwitchAndImport: "切換模式並匯入", csvDismiss: "關閉提示",
+        toastCsvParseWarning: "；CSV 格式警告 {count} 項", toastCsvRowWarning: "；略過 {count} 筆無效資料",
+        toastOcrImageType: "請選擇 PNG、JPEG、WebP 或 BMP 圖片檔案。", toastOcrMissing: "Tesseract.js 未能載入，請檢查網絡連線後重新整理頁面。",
+        ocrPreparing: "正在準備本地 OCR 引擎...", ocrRecognizing: "正在本地解析截圖文字...", ocrPreparingModels: "正在本機準備英文及繁體中文模型...",
+        ocrComplete: "本地 OCR 解析完成...", ocrFailed: "本地 OCR 辨識失敗；請確認圖片格式或模型連線...",
+        ocrReviewSummary: "自動辨識到 {count} 行交易。請逐行核對，亦可新增或刪除行。",
+        ocrNoRows: "未能自動找到含金額的交易行；你仍可手動新增交易資料。",
+        ocrInvalidType: "請選擇有效的 PNG、JPEG、WebP 或 BMP 圖片。",
+        ocrRowInvalid: "第 {row} 行資料不完整，請填妥日期、商戶名稱及金額，或刪除此行。",
+        ocrNoRowsToImport: "請至少保留一行完整交易，或取消匯入。",
+        ocrImported: "已確認並匯入 {count} 筆截圖交易；個人分析已更新。",
+        ocrRecognitionFailed: "OCR 辨識失敗：{message}",
+        ocrImportFailed: "匯入失敗：{message}", ocrWriteFailed: "OCR 交易寫入 SQLite 失敗",
+        invalidCsvRow: "第 {row} 行欄位無效（日期、名稱、金額或交易類型）。",
+        sqliteReady: "本地 SQLite 資料庫已就緒；交易資料不會上傳。",
+        sqliteInitFailed: "SQLite 初始化失敗：{message}", sampleLoadFailed: "載入範例資料失敗：{message}",
+        ocrRowsCount: "自動辨識到 {count} 行交易。請逐行核對，亦可新增或刪除行。",
+        sqlParameters: "-- sql.js 綁定參數：?1 最低退款次數 = {refunds}；?2 大額門檻 HKD = {amount}"
+      },
+      fr: {
+        appName: "PocketAudit",
+        privacyTagline: "Traitement 100 % local dans le navigateur · Aucune donnée envoyée", privacyArchitecture: "(Architecture axée sur la confidentialité)", privacyByDesign: "La confidentialité avant tout",
+        languageLabel: "Langue", modeToggleLabel: "Sélecteur de mode", modeGroupLabel: "Choisir le mode d’analyse",
+        personalMode: "Dépenses personnelles", personalModeEnglish: "Mode personnel", merchantMode: "Transactions commerçant", merchantModeEnglish: "Mode commerçant",
+        workspaceTitle: "Espace des transactions", workspaceTitleEnglish: "/ Espace d’analyse",
+        workspaceCaptionPersonal: "Chargez des exemples pour examiner les dépenses, les catégories et les abonnements récurrents.",
+        workspaceCaptionMerchant: "Examinez les paiements locaux, les remboursements répétés et les anomalies de montant élevé.",
+        loadSample: "Démo en direct", uploadCsv: "Importer CSV",
+        ocrButtonLabel: "Importer capture (OCR)", uploadScreenshot: "Importer capture (OCR)",
+        riskThresholds: "Seuils de risque SQL dynamiques", riskThresholdsEnglish: "/ Seuils de risque",
+        riskThresholdDescription: "Chaque réglage relance l’analyse SQLite avec des paramètres liés.",
+        highValueThreshold: "Seuil d’alerte de montant élevé", highValueThresholdEnglish: "/ Seuil montant élevé",
+        minRefundThreshold: "Nombre minimal de remboursements répétés", minRefundThresholdEnglish: "/ Nombre minimal",
+        imageNotUploaded: "Les images ne sont jamais envoyées", ocrProgressLabel: "Progression de l’OCR local",
+        kpiRegion: "Indicateurs clés", totalVolume: "Volume total des transactions", totalVolumeEnglish: "Volume total, HKD",
+        volumeWaiting: "En attente des données de transaction", anomalyCount: "Anomalies / éléments récurrents détectés",
+        anomalyCountEnglish: "Anomalies / abonnements détectés", items: "éléments",
+        personalAnalyzer: "Analyseur des dépenses et habitudes de consommation",
+        personalAnalyzerDescription: "Analysez localement les dépenses par catégorie, les petits achats fréquents et les abonnements récurrents.",
+        categoryBreakdown: "Répartition par catégorie", categoryBreakdownDescription: "Totaux SQL locaux par catégorie, nombre de transactions et part des dépenses.",
+        frequentSmallPurchases: "Petits achats fréquents", frequentSmallPurchasesEnglish: "Petits achats fréquents",
+        smallPurchaseThreshold: "Achats répétés de moins de 80 HK$", frequentSmallBadge: "ACHATS FRÉQUENTS",
+        simulatorTitle: "Simulateur d’économies sur dépenses et abonnements",
+        simulatorDescription: "Simulation What-If · Réduisez les frais de repas, annulez des abonnements et estimez l’épargne",
+        diningCutLabel: "Réduire les dépenses de repas et café", interestRateLabel: "Taux annuel du compte d’épargne",
+        subscriptionDecisions: "Choisissez les abonnements à annuler / Décisions d’abonnement",
+        annualSavings: "Économies annuelles prévues", annualSavingsEnglish: "Économies annuelles prévues, HKD",
+        futureValue: "Valeur après un an sur le compte", futureValueEnglish: "Valeur future à 1 an avec intérêts, HKD",
+        simulatorDisclaimer: "Annualise les dépenses de repas et café des 30 derniers jours ainsi que les abonnements annulés. Hypothèse : versements en fin de mois et capitalisation mensuelle pendant un an. Les conditions réelles dépendent de votre banque.",
+        transactionDetails: "Détails des transactions", transactionDetailsEnglish: "Détails des transactions",
+        tableCaptionEmpty: "Les transactions apparaîtront ici après le chargement des exemples.", localDataBadge: "Données locales · Jamais envoyées",
+        dateColumn: "Date", merchantColumn: "Commerçant / Client", amountColumn: "Montant", statusColumn: "Statut", tagColumn: "Risque / catégorie",
+        emptyTitle: "Aucune transaction chargée", emptyDescription: "Choisissez « Charger les exemples » pour prévisualiser l’analyse locale.",
+        footerNote: "PocketAudit MVP · Les exemples sont uniquement à des fins de démonstration",
+        sqlInspectorTitle: "Inspecteur de requête SQL en direct", analysisQueryTitle: "Requête d’analyse des transactions",
+        kpiQueryTitle: "Requête de synthèse KPI", categoryQueryTitle: "A · Répartition par catégorie",
+        frequentSmallQueryTitle: "B · Petits achats fréquents", recurringQueryTitle: "C · Abonnements récurrents",
+        sqlInspectorDisclaimer: "Toutes les requêtes s’exécutent localement dans la base mémoire sql.js. Les seuils de risque utilisent des paramètres liés ; aucune transaction n’est envoyée.",
+        ocrModalTitle: "Vérifier les résultats OCR", ocrModalSubtitle: "Vérifiez et modifiez avant l’import · Ces données ne sont pas encore enregistrées",
+        closePreview: "Fermer la fenêtre de vérification",
+        ocrModalInstructions: "Vérifiez et corrigez la date, le commerçant et le montant. L’OCR peut se tromper ; l’enregistrement local n’a lieu qu’après confirmation.",
+        addTransactionRow: "+ Ajouter une transaction", cancel: "Annuler", confirmImport: "Confirmer l’importation dans SQL",
+        categoryDining: "Repas et café", categoryTransport: "Transport", categoryShopping: "Achats",
+        categorySubscriptions: "Abonnements", categoryOthers: "Autres",
+        recurringBadge: "Récurrent", highRiskBadge: "Risque élevé", refundBadge: "Remboursement", normalBadge: "Transaction normale",
+        statusRefunded: "Remboursé", statusReview: "À vérifier", statusCompleted: "Terminé",
+        categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "Part des dépenses {category} : {percent} %",
+        countTransactions: "{count} transactions", countSmallTransactions: "{count} petits achats",
+        countRows: "{count} lignes", countRecurringCharges: "{count} prélèvements récurrents", perMonth: "/ mois",
+        subscriptionAmountDescription: "{amount} {month} · {count} prélèvements récurrents",
+        countTimes: "{count} fois", refundMinimum: "2 fois", refundMaximum: "5 fois", interestMinimum: "0,0 %", interestMaximum: "6,0 %",
+        ocrMerchantPlaceholder: "Commerçant / transaction", ocrAmountPlaceholder: "Montant en HKD",
+        delete: "Supprimer", deleteTransactionRow: "Supprimer cette ligne de transaction", sqljsMissing: "sql.js n’a pas pu être chargé ; vérifiez la connexion.",
+        sqliteNotInitialized: "La base SQLite n’est pas initialisée.",
+        ocrInitialProgress: "Lecture locale de la capture... 0 %",
+        noCategoryData: "Chargez des transactions personnelles pour voir les dépenses par catégorie.", noFrequentSmall: "Aucune catégorie ne répond actuellement au critère (au moins 5 achats de moins de 80 HK$).",
+        noRecurringSubscriptions: "Aucun abonnement récurrent détecté ; vous pouvez toujours simuler une réduction des dépenses de repas.",
+        keepSubscription: "Garder", cancelSubscription: "Annuler", keepSubscriptionAria: "Garder l’abonnement {name}", cancelSubscriptionAria: "Simuler l’annulation de l’abonnement {name}",
+        personalTableMode: "personnelles", merchantTableMode: "commerciales",
+        tableCaptionPersonal: "Résultats de l’analyse des dépenses personnelles affichés.", tableCaptionMerchant: "Résultats de l’analyse des transactions commerciales affichés.",
+        tableFooter: "{count} transactions {mode} · Interrogées localement avec SQLite",
+        volumeNote: "Basé sur {count} enregistrements SQL locaux", anomalyNotePersonal: "Abonnements récurrents et transactions supérieures à 3 000 HK$",
+        anomalyNoteMerchant: "Au moins {count} remboursements ou transaction supérieure à {amount} HK$",
+        riskTitlePersonal: "Coût annuel des abonnements récurrents", riskTitleMerchant: "Volume des transactions à risque",
+        riskSubtitlePersonal: "Coût annuel récurrent, HKD", riskSubtitleMerchant: "Volume à risque, HKD",
+        riskNotePersonal: "Frais annuels des abonnements récurrents ; détails des dépenses ci-dessous",
+        riskNoteMerchant: "Valeur des remboursements répétés et transactions à risque",
+        savingsRateLabel: "{rate} %", cutPercentLabel: "{percent} %",
+        toastSamples: "{count} transactions personnelles des 30 derniers jours et exemples commerçant chargés.",
+        toastCsvMissing: "PapaParse n’a pas pu être chargé. Vérifiez la connexion et actualisez la page.",
+        toastCsvEmpty: "Aucune transaction valide trouvée dans le fichier CSV.",
+        toastCsvImported: "{count} transactions importées dans SQLite local{rowWarning}{parseWarning}.",
+        toastCsvWriteError: "Échec de l’écriture CSV dans la base : {message}", toastCsvParseError: "Échec de l’analyse CSV : {message}",
+        toastSamplesPersonal: "{count} transactions personnelles des 30 derniers jours chargées.",
+        toastSamplesMerchant: "{count} transactions commerçantes chargées, avec exemples de remboursements et montants élevés.",
+        csvFormatTitle: "Format du CSV",
+        csvWrongMerchantMode: "Ce CSV semble être au format commerçant (customer_id), mais le mode personnel est sélectionné. Passer au mode commerçant et importer ?",
+        csvWrongPersonalMode: "Ce CSV semble être au format personnel (merchant), mais le mode commerçant est sélectionné. Passer au mode personnel et importer ?",
+        csvMissingHeaders: "En-tête(s) requis manquant(s) : {headers}. Colonnes communes requises : tx_date, amount, tx_type.",
+        csvMissingEntityHeader: "La colonne {header}, requise pour le mode sélectionné, est absente. Aucune ligne n’a été importée.",
+        csvSwitchAndImport: "Changer de mode et importer", csvDismiss: "Fermer",
+        toastCsvParseWarning: " ; {count} avertissement(s) de format CSV", toastCsvRowWarning: " ; {count} ligne(s) invalide(s) ignorée(s)",
+        toastOcrImageType: "Choisissez une image PNG, JPEG, WebP ou BMP.", toastOcrMissing: "Tesseract.js n’a pas pu être chargé. Vérifiez la connexion et actualisez la page.",
+        ocrPreparing: "Préparation du moteur OCR local...", ocrRecognizing: "Lecture locale de la capture...", ocrPreparingModels: "Préparation locale des modèles anglais et chinois traditionnel...",
+        ocrComplete: "OCR local terminé...", ocrFailed: "Échec de l’OCR local ; vérifiez l’image ou la connexion au modèle...",
+        ocrReviewSummary: "{count} ligne(s) de transaction détectée(s). Vérifiez-les et ajoutez ou supprimez des lignes si nécessaire.",
+        ocrNoRows: "Aucune ligne avec montant détectée. Vous pouvez ajouter les détails manuellement.",
+        ocrInvalidType: "Choisissez une image PNG, JPEG, WebP ou BMP valide.",
+        ocrRowInvalid: "La ligne {row} est incomplète. Saisissez une date, un commerçant et un montant, ou supprimez-la.",
+        ocrNoRowsToImport: "Conservez au moins une ligne complète ou annulez l’importation.",
+        ocrImported: "{count} transaction(s) de capture confirmée(s) et importée(s) ; l’analyse personnelle est à jour.",
+        ocrRecognitionFailed: "Échec de la reconnaissance OCR : {message}",
+        ocrImportFailed: "Échec de l’importation : {message}", ocrWriteFailed: "Échec de l’écriture des transactions OCR dans SQLite",
+        invalidCsvRow: "Champs invalides à la ligne {row} (date, nom, montant ou type de transaction).",
+        sqliteReady: "Base SQLite locale prête ; les données de transaction ne sont jamais envoyées.",
+        sqliteInitFailed: "Échec de l’initialisation SQLite : {message}", sampleLoadFailed: "Échec du chargement des exemples : {message}",
+        ocrRowsCount: "{count} ligne(s) détectée(s). Vérifiez-les et ajoutez ou supprimez des lignes.",
+        sqlParameters: "-- Paramètres sql.js : ?1 remboursements minimum = {refunds} ; ?2 seuil montant élevé HKD = {amount}"
+      },
+      es: {
+        appName: "PocketAudit",
+        privacyTagline: "Procesamiento 100 % local en el navegador · Sin enviar datos", privacyArchitecture: "(Arquitectura centrada en la privacidad)", privacyByDesign: "Privacidad ante todo",
+        languageLabel: "Idioma", modeToggleLabel: "Selector de modo", modeGroupLabel: "Elegir modo de análisis",
+        personalMode: "Gastos personales", personalModeEnglish: "Modo personal", merchantMode: "Transacciones de comercio", merchantModeEnglish: "Modo comercio",
+        workspaceTitle: "Espacio de transacciones", workspaceTitleEnglish: "/ Espacio de análisis",
+        workspaceCaptionPersonal: "Carga datos de ejemplo para revisar gastos diarios, categorías y suscripciones recurrentes.",
+        workspaceCaptionMerchant: "Revisa pagos locales, reembolsos repetidos y anomalías de importes elevados.",
+        loadSample: "Demo en vivo", uploadCsv: "Subir CSV",
+        ocrButtonLabel: "Subir captura (OCR)", uploadScreenshot: "Subir captura (OCR)",
+        riskThresholds: "Umbrales dinámicos de riesgo SQL", riskThresholdsEnglish: "/ Umbrales de riesgo",
+        riskThresholdDescription: "Al cambiar los umbrales, se repite el análisis SQLite con parámetros vinculados.",
+        highValueThreshold: "Umbral de alerta por importe alto", highValueThresholdEnglish: "/ Umbral de importe alto",
+        minRefundThreshold: "Mínimo de reembolsos repetidos", minRefundThresholdEnglish: "/ Mínimo de reembolsos",
+        imageNotUploaded: "Las imágenes nunca se suben", ocrProgressLabel: "Progreso del OCR local",
+        kpiRegion: "Indicadores clave", totalVolume: "Volumen total de transacciones", totalVolumeEnglish: "Volumen total, HKD",
+        volumeWaiting: "Esperando datos de transacciones", anomalyCount: "Anomalías / elementos recurrentes detectados",
+        anomalyCountEnglish: "Anomalías / suscripciones detectadas", items: "elementos",
+        personalAnalyzer: "Analizador de consumo diario y hábitos de gasto",
+        personalAnalyzerDescription: "Analiza localmente el gasto por categoría, los gastos pequeños frecuentes y las suscripciones recurrentes.",
+        categoryBreakdown: "Desglose por categoría", categoryBreakdownDescription: "Totales SQL locales por categoría, número de transacciones y proporción del gasto.",
+        frequentSmallPurchases: "Gastos pequeños frecuentes", frequentSmallPurchasesEnglish: "Gastos pequeños frecuentes",
+        smallPurchaseThreshold: "Compras repetidas inferiores a HK$80", frequentSmallBadge: "GASTO FRECUENTE",
+        simulatorTitle: "Simulador What-If de ahorro en gastos y suscripciones",
+        simulatorDescription: "Simulación What-If · Reduce gastos de comida, cancela suscripciones y estima el crecimiento del ahorro",
+        diningCutLabel: "Reducir gastos de comida y café", interestRateLabel: "Interés anual de la cuenta de ahorro",
+        subscriptionDecisions: "Elige si simular la cancelación de cada suscripción / Decisiones de suscripción",
+        annualSavings: "Ahorro anual proyectado", annualSavingsEnglish: "Ahorro anual proyectado, HKD",
+        futureValue: "Valor en la cuenta después de un año", futureValueEnglish: "Valor futuro a 1 año con intereses, HKD",
+        simulatorDisclaimer: "Anualiza los gastos de comida y café de los últimos 30 días y las suscripciones canceladas. Supone aportaciones al final de cada mes y capitalización mensual durante un año. Las condiciones reales dependen de tu banco.",
+        transactionDetails: "Detalles de transacciones", transactionDetailsEnglish: "Detalles de transacciones",
+        tableCaptionEmpty: "Las transacciones aparecerán aquí al cargar los datos de ejemplo.", localDataBadge: "Datos locales · Nunca se suben",
+        dateColumn: "Fecha", merchantColumn: "Comercio / Cliente", amountColumn: "Importe", statusColumn: "Estado", tagColumn: "Riesgo / categoría",
+        emptyTitle: "No hay transacciones cargadas", emptyDescription: "Selecciona «Cargar datos de ejemplo» para ver el análisis local.",
+        footerNote: "PocketAudit MVP · Los registros de ejemplo son solo demostrativos",
+        sqlInspectorTitle: "Inspector de consultas SQL en directo", analysisQueryTitle: "Consulta de análisis de transacciones",
+        kpiQueryTitle: "Consulta de resumen KPI", categoryQueryTitle: "A · Desglose por categoría",
+        frequentSmallQueryTitle: "B · Gastos pequeños frecuentes", recurringQueryTitle: "C · Suscripciones recurrentes",
+        sqlInspectorDisclaimer: "Todas las consultas se ejecutan localmente en la base en memoria de sql.js. Los umbrales de riesgo usan parámetros vinculados; los datos nunca se suben.",
+        ocrModalTitle: "Revisar resultados OCR", ocrModalSubtitle: "Revisa y edita antes de importar · Estos datos aún no se han guardado",
+        closePreview: "Cerrar ventana de revisión",
+        ocrModalInstructions: "Comprueba y corrige la fecha, el comercio y el importe. El OCR puede equivocarse; los registros solo se guardan en la base SQL local tras confirmar.",
+        addTransactionRow: "+ Añadir transacción", cancel: "Cancelar", confirmImport: "Confirmar importación a SQL",
+        categoryDining: "Comida y café", categoryTransport: "Transporte", categoryShopping: "Compras",
+        categorySubscriptions: "Suscripciones", categoryOthers: "Otros",
+        recurringBadge: "Recurrente", highRiskBadge: "Riesgo alto", refundBadge: "Reembolso", normalBadge: "Transacción normal",
+        statusRefunded: "Reembolsado", statusReview: "Revisar", statusCompleted: "Completado",
+        categoryBreakdownValue: "{amount} · {count} transacciones", categoryShareLabel: "Proporción de gasto en {category}: {percent} %",
+        countTransactions: "{count} transacciones", countSmallTransactions: "{count} gastos pequeños",
+        countRows: "{count} filas", countRecurringCharges: "{count} cargos recurrentes", perMonth: "/ mes",
+        subscriptionAmountDescription: "{amount} {month} · {count} cargos recurrentes",
+        countTimes: "{count} veces", refundMinimum: "2 veces", refundMaximum: "5 veces", interestMinimum: "0,0 %", interestMaximum: "6,0 %",
+        ocrMerchantPlaceholder: "Comercio / transacción", ocrAmountPlaceholder: "Importe en HKD",
+        delete: "Eliminar", deleteTransactionRow: "Eliminar esta fila de transacción", sqljsMissing: "No se pudo cargar sql.js; comprueba la conexión.",
+        sqliteNotInitialized: "La base de datos SQLite no está inicializada.",
+        ocrInitialProgress: "Leyendo la captura localmente... 0 %",
+        noCategoryData: "Carga transacciones personales para ver el gasto por categoría.", noFrequentSmall: "Ninguna categoría cumple ahora el criterio (al menos 5 compras inferiores a HK$80).",
+        noRecurringSubscriptions: "No se detectaron suscripciones recurrentes; aún puedes simular recortes en comida.",
+        keepSubscription: "Mantener", cancelSubscription: "Cancelar", keepSubscriptionAria: "Mantener la suscripción {name}", cancelSubscriptionAria: "Simular la cancelación de {name}",
+        personalTableMode: "personales", merchantTableMode: "comerciales",
+        tableCaptionPersonal: "Se muestran los resultados del análisis de gastos personales.", tableCaptionMerchant: "Se muestran los resultados del análisis de transacciones comerciales.",
+        tableFooter: "{count} transacciones {mode} · Consultadas localmente con SQLite",
+        volumeNote: "Basado en {count} registros SQL locales", anomalyNotePersonal: "Suscripciones recurrentes y transacciones superiores a HK$3.000",
+        anomalyNoteMerchant: "Al menos {count} reembolsos o una transacción superior a HK${amount}",
+        riskTitlePersonal: "Coste anual de suscripciones recurrentes", riskTitleMerchant: "Volumen de transacciones en riesgo",
+        riskSubtitlePersonal: "Coste anual recurrente, HKD", riskSubtitleMerchant: "Volumen en riesgo, HKD",
+        riskNotePersonal: "Coste anual de suscripciones recurrentes; consulta los gastos más abajo",
+        riskNoteMerchant: "Valor de reembolsos repetidos y transacciones de alto riesgo",
+        savingsRateLabel: "{rate} %", cutPercentLabel: "{percent} %",
+        toastSamples: "Se cargaron 35 transacciones personales de los últimos 30 días y ejemplos comerciales ({count} en total).",
+        toastCsvMissing: "No se pudo cargar PapaParse. Comprueba la conexión y actualiza la página.",
+        toastCsvEmpty: "No se encontraron transacciones válidas en el archivo CSV.",
+        toastCsvImported: "Se importaron {count} transacciones a SQLite local{rowWarning}{parseWarning}.",
+        toastCsvWriteError: "Error al guardar CSV en la base de datos: {message}", toastCsvParseError: "Error al analizar CSV: {message}",
+        toastSamplesPersonal: "Se cargaron {count} transacciones personales de los últimos 30 días.",
+        toastSamplesMerchant: "Se cargaron {count} transacciones comerciales, con ejemplos de reembolsos y montos altos.",
+        csvFormatTitle: "Aviso sobre el formato CSV",
+        csvWrongMerchantMode: "Este CSV parece tener formato comercial (customer_id), pero está seleccionado el modo personal. ¿Cambiar al modo comercial e importarlo?",
+        csvWrongPersonalMode: "Este CSV parece tener formato personal (merchant), pero está seleccionado el modo comercial. ¿Cambiar al modo personal e importarlo?",
+        csvMissingHeaders: "Faltan encabezados obligatorios: {headers}. Columnas comunes requeridas: tx_date, amount, tx_type.",
+        csvMissingEntityHeader: "Falta la columna {header}, necesaria para el modo seleccionado. No se importó ninguna fila.",
+        csvSwitchAndImport: "Cambiar modo e importar", csvDismiss: "Cerrar",
+        toastCsvParseWarning: "; {count} aviso(s) de formato CSV", toastCsvRowWarning: "; se omitieron {count} fila(s) no válidas",
+        toastOcrImageType: "Elige una imagen PNG, JPEG, WebP o BMP.", toastOcrMissing: "No se pudo cargar Tesseract.js. Comprueba la conexión y actualiza la página.",
+        ocrPreparing: "Preparando el motor OCR local...", ocrRecognizing: "Leyendo la captura localmente...", ocrPreparingModels: "Preparando localmente los modelos de inglés y chino tradicional...",
+        ocrComplete: "OCR local completado...", ocrFailed: "Error en el OCR local; comprueba la imagen o la conexión del modelo...",
+        ocrReviewSummary: "Se detectaron {count} filas de transacciones. Revísalas y añade o elimina filas si es necesario.",
+        ocrNoRows: "No se detectaron filas con importes. Puedes añadir los datos manualmente.",
+        ocrInvalidType: "Elige una imagen PNG, JPEG, WebP o BMP válida.",
+        ocrRowInvalid: "La fila {row} está incompleta. Introduce fecha, comercio e importe, o elimínala.",
+        ocrNoRowsToImport: "Conserva al menos una fila completa o cancela la importación.",
+        ocrImported: "Se confirmaron e importaron {count} transacciones de la captura; el análisis personal está actualizado.",
+        ocrRecognitionFailed: "Error en el reconocimiento OCR: {message}",
+        ocrImportFailed: "Error de importación: {message}", ocrWriteFailed: "No se pudieron guardar las transacciones OCR en SQLite",
+        invalidCsvRow: "La fila {row} tiene campos no válidos (fecha, nombre, importe o tipo de transacción).",
+        sqliteReady: "La base de datos SQLite local está lista; los datos nunca se suben.",
+        sqliteInitFailed: "Error al iniciar SQLite: {message}", sampleLoadFailed: "No se pudieron cargar los datos de ejemplo: {message}",
+        ocrRowsCount: "Se detectaron {count} filas. Revísalas y añade o elimina filas si es necesario.",
+        sqlParameters: "-- Parámetros vinculados sql.js: ?1 mínimo de reembolsos = {refunds}; ?2 umbral alto HKD = {amount}"
+      }
+    };
+
+    let currentLanguage = "zh";
+    const languageLocales = { en: "en-HK", zh: "zh-HK", fr: "fr-FR", es: "es-ES" };
+    const htmlLanguages = { en: "en", zh: "zh-Hant", fr: "fr", es: "es" };
+
+    function t(key, values = {}) {
+      const template = i18n[currentLanguage][key] ?? i18n.en[key] ?? key;
+      return template.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ""));
+    }
+
+    // 切換語言時更新 data-i18n 節點及 aria-label，再以原有資料重新繪製，不清空 SQLite。
+    function applyLanguage(language) {
+      currentLanguage = Object.hasOwn(i18n, language) ? language : "en";
+      document.documentElement.lang = htmlLanguages[currentLanguage];
+      document.getElementById("language-select").value = currentLanguage;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        if (element.dataset.i18nPreserveChildren === "true") {
+          const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+          if (textNode) textNode.nodeValue = t(element.dataset.i18n);
+          else element.prepend(document.createTextNode(t(element.dataset.i18n)));
+        } else {
+          element.textContent = t(element.dataset.i18n);
+        }
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
+      });
+      currency = new Intl.NumberFormat(languageLocales[currentLanguage], {
+        style: "currency", currency: "HKD", minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+      document.getElementById("high-value-output").textContent = `HK$${app.highValueThreshold.toLocaleString(languageLocales[currentLanguage])}`;
+      document.getElementById("refund-count-output").textContent = t("countTimes", { count: app.minRefundCount });
+      document.getElementById("interest-rate-output").textContent = t("savingsRateLabel", { rate: app.interestRate.toFixed(1) });
+      document.getElementById("dining-cut-output").textContent = t("cutPercentLabel", { percent: app.diningCutPercent });
+      if (app.ocrProgressKey && !document.getElementById("ocr-progress-panel").classList.contains("hidden")) {
+        updateOcrProgress(app.ocrProgress, app.ocrProgressKey);
+      }
+      if (!document.getElementById("ocr-modal").classList.contains("hidden")) {
+        const previewCount = document.querySelectorAll(".ocr-preview-row").length;
+        document.getElementById("ocr-preview-summary").textContent = previewCount
+          ? t("ocrReviewSummary", { count: previewCount })
+          : t("ocrNoRows");
+      }
+      if (app.ocrModalErrorKey) {
+        document.getElementById("ocr-modal-error").textContent = t(app.ocrModalErrorKey, app.ocrModalErrorValues);
+      }
+      if (app.csvBannerKey) {
+        document.getElementById("csv-format-message").textContent = t(app.csvBannerKey, app.csvBannerValues);
+      }
+      if (app.toastKey) {
+        document.getElementById("toast").textContent = t(app.toastKey, app.toastValues);
+      }
+      if (app.db) refreshDashboard();
+    }
+
+    const categoryTranslationKeys = {
+      "Dining & Coffee": "categoryDining",
+      Transport: "categoryTransport",
+      Shopping: "categoryShopping",
+      Subscriptions: "categorySubscriptions",
+      Others: "categoryOthers"
+    };
+
+    function displayCategory(category) {
+      const key = categoryTranslationKeys[category];
+      return key ? t(key) : category;
+    }
+
+    const app = {
+      mode: "PERSONAL",
+      db: null,
+      toastTimer: null,
+      toastKey: null,
+      toastValues: {},
+      ocrWorker: null,
+      highValueThreshold: 3000,
+      minRefundCount: 2,
+      interestRate: 3.5,
+      diningCutPercent: 20,
+      diningMonthlySpend: 0,
+      recurringGroups: [],
+      subscriptionChoices: new Map(),
+      pendingCsvImport: null,
+      csvBannerKey: null,
+      csvBannerValues: {},
+      csvBannerError: false,
+      ocrProgress: 0,
+      ocrProgressKey: null,
+      ocrModalErrorKey: null,
+      ocrModalErrorValues: {}
+    };
+
+    const personalSample = [
+      [0, "Starbucks Central", 42, "PAYMENT"],
+      [1, "TamJai SamGor", 68, "PAYMENT"],
+      [2, "Octopus AAVS", 28.5, "PAYMENT"],
+      [3, "Cafe Hopping", 36, "PAYMENT"],
+      [4, "Deliveroo", 128, "PAYMENT"],
+      [5, "HKTVmall", 239, "PAYMENT"],
+      [6, "Netflix", 93, "PAYMENT"],
+      [7, "MTR", 23, "PAYMENT"],
+      [8, "Starbucks Admiralty", 45, "PAYMENT"],
+      [9, "McDonald’s", 56, "PAYMENT"],
+      [10, "foodpanda", 110, "PAYMENT"],
+      [11, "Apple iCloud+", 8, "PAYMENT"],
+      [12, "Starbucks Tsim Sha Tsui", 39, "PAYMENT"],
+      [13, "KMB", 12.6, "PAYMENT"],
+      [14, "Cafe Daily Brew", 38, "PAYMENT"],
+      [15, "Wellcome", 185.4, "PAYMENT"],
+      [16, "24/7 Fitness", 780, "PAYMENT"],
+      [17, "Uber Taxi", 92, "PAYMENT"],
+      [18, "Starbucks Central", 42, "PAYMENT"],
+      [19, "TamJai SamGor", 76, "PAYMENT"],
+      [20, "UNIQLO", 399, "PAYMENT"],
+      [21, "Netflix", 93, "PAYMENT"],
+      [22, "MTR", 27, "PAYMENT"],
+      [23, "Cafe Hopping", 34, "PAYMENT"],
+      [24, "McDonald’s", 62, "PAYMENT"],
+      [25, "Starbucks Admiralty", 46, "PAYMENT"],
+      [26, "Spotify Premium", 68, "PAYMENT"],
+      [27, "KMB", 12.6, "PAYMENT"],
+      [28, "24/7 Fitness", 780, "PAYMENT"],
+      [29, "Spotify Premium", 68, "PAYMENT"],
+      [30, "Deliveroo", 136, "PAYMENT"],
+      [31, "Amazon", 128, "PAYMENT"],
+      [32, "Octopus", 50, "PAYMENT"],
+      [33, "Starbucks Tsim Sha Tsui", 40, "PAYMENT"],
+      [34, "Apple iCloud+", 8, "PAYMENT"]
+    ];
+
+    const merchantSample = [
+      ["2026-12-01 09:10", "CUST_101", 1280, "PAYMENT"],
+      ["2026-12-01 09:25", "CUST_101", -680, "REFUND"],
+      ["2026-12-01 09:31", "CUST_101", -520, "REFUND"],
+      ["2026-11-30 15:20", "CUST_102", 860, "PAYMENT"],
+      ["2026-11-30 14:02", "CUST_103", 18600, "PAYMENT"],
+      ["2026-11-29 10:12", "CUST_104", -320, "REFUND"],
+      ["2026-11-28 17:45", "CUST_105", 2450, "PAYMENT"],
+      ["2026-11-27 12:30", "CUST_106", -1280, "REFUND"],
+      ["2026-11-26 20:15", "CUST_107", 22500, "PAYMENT"],
+      ["2026-11-24 13:55", "CUST_108", 438, "PAYMENT"],
+      ["2026-11-22 11:40", "CUST_109", -890, "REFUND"],
+      ["2026-11-20 16:05", "CUST_110", 1680, "PAYMENT"],
+      ["2026-11-18 08:35", "CUST_111", 12400, "PAYMENT"],
+      ["2026-11-15 19:25", "CUST_112", -460, "REFUND"],
+      ["2026-11-10 10:00", "CUST_113", 920, "PAYMENT"],
+      ["2026-12-02 10:05", "CUST_102", -120, "REFUND"],
+      ["2026-12-02 10:08", "CUST_102", -90, "REFUND"],
+      ["2026-12-03 12:15", "CUST_114", 3600, "PAYMENT"],
+      ["2026-12-03 15:40", "CUST_115", 760, "PAYMENT"],
+      ["2026-12-04 09:20", "CUST_116", -300, "REFUND"],
+      ["2026-12-04 11:35", "CUST_117", 5400, "PAYMENT"],
+      ["2026-12-05 13:10", "CUST_118", 1990, "PAYMENT"],
+      ["2026-12-05 16:25", "CUST_119", -140, "REFUND"],
+      ["2026-12-06 08:50", "CUST_120", -210, "REFUND"],
+      ["2026-12-06 08:54", "CUST_120", -80, "REFUND"],
+      ["2026-12-07 10:30", "CUST_121", 880, "PAYMENT"],
+      ["2026-12-07 14:45", "CUST_122", 12000, "PAYMENT"],
+      ["2026-12-08 09:05", "CUST_123", -460, "REFUND"],
+      ["2026-12-08 12:20", "CUST_124", 2499, "PAYMENT"],
+      ["2026-12-09 16:15", "CUST_125", 4200, "PAYMENT"],
+      ["2026-12-10 10:40", "CUST_126", 680, "PAYMENT"],
+      ["2026-12-10 17:25", "CUST_127", -95, "REFUND"],
+      ["2026-12-11 11:00", "CUST_128", 3400, "PAYMENT"],
+      ["2026-12-12 13:30", "CUST_129", 1500, "PAYMENT"],
+      ["2026-12-12 18:10", "CUST_130", 799, "PAYMENT"]
+    ];
+
+    let currency = new Intl.NumberFormat("zh-HK", {
+      style: "currency",
+      currency: "HKD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    // Schema 將 category 與交易一同儲存；SQLite 與 WASM 均在瀏覽器記憶體內初始化。
+    const CREATE_SCHEMA_SQL = `
+      CREATE TABLE IF NOT EXISTS transactions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tx_date TEXT NOT NULL,
+        entity_name TEXT NOT NULL,
+        category TEXT NOT NULL DEFAULT 'Others',
+        amount REAL NOT NULL,
+        tx_type TEXT NOT NULL CHECK (tx_type IN ('PAYMENT', 'REFUND')),
+        mode TEXT NOT NULL CHECK (mode IN ('PERSONAL', 'MERCHANT'))
+      );
+      CREATE INDEX IF NOT EXISTS idx_transactions_mode_date
+        ON transactions (mode, tx_date);
+      CREATE INDEX IF NOT EXISTS idx_transactions_entity_type
+        ON transactions (mode, entity_name, tx_type);
+    `;
+
+    // 個人模式：以訂閱類別與重複商戶查詢結果標記定期扣款。
+    const PERSONAL_ANALYSIS_SQL = `
+      WITH recurring_subscriptions AS (
+        SELECT entity_name
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND category = 'Subscriptions'
+        GROUP BY entity_name
+        HAVING COUNT(*) >= 2
+      )
+      SELECT t.id, t.tx_date, t.entity_name, t.category, t.amount, t.tx_type, t.mode,
+        CASE
+          WHEN r.entity_name IS NOT NULL THEN 'RECURRING'
+          WHEN ABS(t.amount) > 3000 THEN 'HIGH_RISK'
+          ELSE 'NORMAL'
+        END AS risk_tag
+      FROM transactions AS t
+      LEFT JOIN recurring_subscriptions AS r ON r.entity_name = t.entity_name
+      WHERE t.mode = 'PERSONAL'
+      ORDER BY t.tx_date DESC, t.id DESC;
+    `;
+
+    // 商戶模式用 ? 綁定退款次數與大額交易門檻，滑桿變更時以新參數重新查詢。
+    const MERCHANT_ANALYSIS_SQL = `
+      WITH repeated_refund_customers AS (
+        SELECT entity_name
+        FROM transactions
+        WHERE mode = 'MERCHANT' AND tx_type = 'REFUND'
+        GROUP BY entity_name
+        HAVING COUNT(*) >= ?
+      )
+      SELECT t.id, t.tx_date, t.entity_name, t.category, t.amount, t.tx_type, t.mode,
+        CASE
+          WHEN (t.tx_type = 'REFUND' AND r.entity_name IS NOT NULL)
+            OR ABS(t.amount) > ? THEN 'HIGH_RISK'
+          WHEN t.tx_type = 'REFUND' THEN 'REFUND'
+          ELSE 'NORMAL'
+        END AS risk_tag
+      FROM transactions AS t
+      LEFT JOIN repeated_refund_customers AS r ON r.entity_name = t.entity_name
+      WHERE t.mode = 'MERCHANT'
+      ORDER BY t.tx_date DESC, t.id DESC;
+    `;
+
+    // 個人 KPI 從真實分類及重複訂閱資料計算，訂閱年費以平均月費乘十二。
+    const PERSONAL_KPI_SQL = `
+      WITH recurring_subscriptions AS (
+        SELECT entity_name, AVG(ABS(amount)) AS avg_amount
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND category = 'Subscriptions'
+        GROUP BY entity_name
+        HAVING COUNT(*) >= 2
+      )
+      SELECT
+        COALESCE((SELECT SUM(amount) FROM transactions WHERE mode = 'PERSONAL'), 0) AS total_volume,
+        COALESCE((
+          SELECT COUNT(*) FROM transactions AS t
+          WHERE t.mode = 'PERSONAL'
+            AND (
+              EXISTS (SELECT 1 FROM recurring_subscriptions AS r WHERE r.entity_name = t.entity_name)
+              OR ABS(t.amount) > 3000
+            )
+        ), 0) AS flagged_count,
+        COALESCE((SELECT SUM(avg_amount * 12) FROM recurring_subscriptions), 0) AS risk_amount,
+        (SELECT COUNT(*) FROM transactions WHERE mode = 'PERSONAL') AS transaction_count;
+    `;
+
+    // A：按類別彙總 30 日支出，供個人模式分類分佈圖使用。
+    const CATEGORY_BREAKDOWN_SQL = `
+      SELECT category, COUNT(*) AS tx_count, SUM(amount) AS total_spent
+      FROM transactions
+      WHERE mode = 'PERSONAL'
+      GROUP BY category
+      ORDER BY total_spent DESC;
+    `;
+
+    // B：排除退款後，統計單筆低於 HK$80 且至少五筆的消費類別。
+    const MICRO_SPEND_SQL = `
+      SELECT category, COUNT(*) AS tx_count, SUM(amount) AS total_spent
+      FROM transactions
+      WHERE mode = 'PERSONAL'
+        AND tx_type = 'PAYMENT'
+        AND amount > 0
+        AND amount < 80
+      GROUP BY category
+      HAVING COUNT(*) >= 5
+      ORDER BY total_spent DESC;
+    `;
+
+    // C：限定訂閱分類，避免高頻咖啡或交通消費被誤列為訂閱項目。
+    const RECURRING_SUBSCRIPTIONS_SQL = `
+      SELECT entity_name, COUNT(*) AS sub_count, AVG(amount) AS avg_amt
+      FROM transactions
+      WHERE mode = 'PERSONAL' AND category = 'Subscriptions'
+      GROUP BY entity_name
+      HAVING COUNT(*) >= 2
+      ORDER BY entity_name;
+    `;
+
+    const MERCHANT_KPI_SQL = `
+      WITH repeated_refund_customers AS (
+        SELECT entity_name
+        FROM transactions
+        WHERE mode = 'MERCHANT' AND tx_type = 'REFUND'
+        GROUP BY entity_name
+        HAVING COUNT(*) >= ?
+      ),
+      flagged_transactions AS (
+        SELECT t.id, t.amount
+        FROM transactions AS t
+        LEFT JOIN repeated_refund_customers AS r ON r.entity_name = t.entity_name
+        WHERE t.mode = 'MERCHANT'
+          AND (
+            (t.tx_type = 'REFUND' AND r.entity_name IS NOT NULL)
+            OR ABS(t.amount) > ?
+          )
+      )
+      SELECT
+        COALESCE((SELECT SUM(amount) FROM transactions WHERE mode = 'MERCHANT'), 0) AS total_volume,
+        (SELECT COUNT(*) FROM flagged_transactions) AS flagged_count,
+        COALESCE((SELECT SUM(ABS(amount)) FROM flagged_transactions), 0) AS risk_amount,
+        (SELECT COUNT(*) FROM transactions WHERE mode = 'MERCHANT') AS transaction_count;
+    `;
+
+    function showToast(message, translationKey = null, values = {}) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      app.toastKey = translationKey;
+      app.toastValues = values;
+      toast.classList.remove("hidden");
+      clearTimeout(app.toastTimer);
+      app.toastTimer = setTimeout(() => toast.classList.add("hidden"), 4500);
+    }
+
+    function showToastKey(key, values = {}) {
+      showToast(t(key, values), key, values);
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    function runQuery(sql, parameters = []) {
+      const statement = app.db.prepare(sql);
+      try {
+        if (parameters.length) statement.bind(parameters);
+        const results = [];
+        while (statement.step()) results.push(statement.getAsObject());
+        return results;
+      } finally {
+        statement.free();
+      }
+    }
+
+    // 匯入前統一依商戶關鍵字自動分類；先判斷 iCloud 等訂閱詞，再判斷較寬泛的 APPLE。
+    function categorizeEntity(entityName) {
+      const normalized = String(entityName || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase();
+      const categoryRules = [
+        { category: "Dining & Coffee", keywords: ["STARBUCKS", "CAFE", "TAMJAI", "DELIVEROO", "FOODPANDA", "MCDONALD"] },
+        { category: "Transport", keywords: ["OCTOPUS", "MTR", "KMB", "UBER", "TAXI"] },
+        { category: "Subscriptions", keywords: ["NETFLIX", "SPOTIFY", "ICLOUD", "FITNESS", "GYM"] },
+        { category: "Shopping", keywords: ["HKTVMALL", "UNIQLO", "APPLE", "AMAZON"] }
+      ];
+      const match = categoryRules.find((rule) => rule.keywords.some((keyword) => normalized.includes(keyword)));
+      return match ? match.category : "Others";
+    }
+
+    function insertTransactions(records, replaceAll = false) {
+      if (!app.db) throw new Error(t("sqliteNotInitialized"));
+      const insert = app.db.prepare(`
+        INSERT INTO transactions (tx_date, entity_name, category, amount, tx_type, mode)
+        VALUES (?, ?, ?, ?, ?, ?)
+      `);
+      app.db.run("BEGIN TRANSACTION");
+      try {
+        if (replaceAll) app.db.run("DELETE FROM transactions");
+        records.forEach((record) => {
+          insert.run([
+            record.tx_date,
+            record.entity_name,
+            categorizeEntity(record.entity_name),
+            record.amount,
+            record.tx_type,
+            record.mode
+          ]);
+        });
+        app.db.run("COMMIT");
+      } catch (error) {
+        app.db.run("ROLLBACK");
+        throw error;
+      } finally {
+        insert.free();
+      }
+    }
+
+    function tagPresentation(tag) {
+      if (tag === "RECURRING") return [t("recurringBadge"), "bg-amber-50 text-amber-700 ring-amber-200"];
+      if (tag === "HIGH_RISK") return [t("highRiskBadge"), "bg-rose-50 text-rose-700 ring-rose-200"];
+      if (tag === "REFUND") return [t("refundBadge"), "bg-violet-50 text-violet-700 ring-violet-200"];
+      return [t("normalBadge"), "bg-slate-100 text-slate-600 ring-slate-200"];
+    }
+
+    function renderRows(rows) {
+      const body = document.getElementById("transaction-rows");
+      const emptyState = document.getElementById("empty-state");
+      const footer = document.getElementById("table-footer");
+      body.innerHTML = rows.map((row) => {
+        const [tagLabel, tagStyle] = tagPresentation(row.risk_tag);
+        const isRefund = row.tx_type === "REFUND";
+        const status = isRefund ? t("statusRefunded") : (row.risk_tag === "HIGH_RISK" ? t("statusReview") : t("statusCompleted"));
+        const statusStyle = isRefund ? "text-violet-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700");
+        const amountStyle = isRefund ? "text-violet-700" : "text-slate-800";
+        const amountPrefix = row.amount < 0 ? "−" : "";
+        const categoryBadge = app.mode === "PERSONAL"
+          ? `<span class="mr-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600">${escapeHTML(displayCategory(row.category))}</span>`
+          : "";
+        return `<tr class="transition hover:bg-slate-50/70">
+          <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">${escapeHTML(row.tx_date)}</td>
+          <td class="px-6 py-4"><span class="block max-w-[270px] truncate text-sm font-semibold text-slate-800">${escapeHTML(row.entity_name)}</span></td>
+          <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-semibold ${amountStyle}">${amountPrefix}${currency.format(Math.abs(Number(row.amount)))}</td>
+          <td class="whitespace-nowrap px-6 py-4"><span class="text-xs font-medium ${statusStyle}">${status}</span></td>
+          <td class="whitespace-nowrap px-6 py-4">${categoryBadge}<span class="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${tagStyle}">${tagLabel}</span></td>
+        </tr>`;
+      }).join("");
+
+      const hasRows = rows.length > 0;
+      emptyState.classList.toggle("hidden", hasRows);
+      footer.classList.toggle("hidden", !hasRows);
+      footer.textContent = hasRows
+        ? t("tableFooter", {
+          count: rows.length,
+          mode: app.mode === "PERSONAL" ? t("personalTableMode") : t("merchantTableMode")
+        })
+        : "";
+      document.getElementById("table-caption").textContent = hasRows
+        ? t(app.mode === "PERSONAL" ? "tableCaptionPersonal" : "tableCaptionMerchant")
+        : t("tableCaptionEmpty");
+    }
+
+    function renderCategoryBreakdown(rows) {
+      const container = document.getElementById("category-breakdown-list");
+      container.replaceChildren();
+      const total = rows.reduce((sum, row) => sum + Math.max(0, Number(row.total_spent)), 0);
+      if (!rows.length) {
+        const empty = document.createElement("p");
+        empty.className = "rounded-xl bg-slate-50 px-3 py-4 text-xs text-slate-400";
+        empty.textContent = t("noCategoryData");
+        container.append(empty);
+        app.diningMonthlySpend = 0;
+        return;
+      }
+
+      app.diningMonthlySpend = Math.max(0, Number(
+        rows.find((row) => row.category === "Dining & Coffee")?.total_spent || 0
+      ));
+      const colors = {
+        "Dining & Coffee": "bg-orange-500",
+        Transport: "bg-blue-500",
+        Shopping: "bg-violet-500",
+        Subscriptions: "bg-emerald-500",
+        Others: "bg-slate-400"
+      };
+      rows.forEach((row) => {
+        const line = document.createElement("div");
+        line.className = "space-y-1.5";
+        const heading = document.createElement("div");
+        heading.className = "flex items-center justify-between gap-3 text-xs";
+        const category = document.createElement("span");
+        category.className = "truncate font-semibold text-slate-700";
+        category.textContent = displayCategory(row.category);
+        const value = document.createElement("span");
+        value.className = "shrink-0 font-semibold text-slate-700";
+        value.textContent = t("categoryBreakdownValue", {
+          amount: currency.format(Number(row.total_spent)),
+          count: row.tx_count
+        });
+        heading.append(category, value);
+
+        const track = document.createElement("div");
+        track.className = "h-2 overflow-hidden rounded-full bg-slate-100";
+        const bar = document.createElement("div");
+        const share = total ? Math.max(0, Number(row.total_spent)) / total * 100 : 0;
+        bar.className = `h-full rounded-full ${colors[row.category] || "bg-slate-400"}`;
+        bar.style.width = `${share}%`;
+        bar.setAttribute("aria-label", t("categoryShareLabel", { category: displayCategory(row.category), percent: share.toFixed(1) }));
+        track.append(bar);
+        const percent = document.createElement("p");
+        percent.className = "text-right text-[10px] text-slate-400";
+        percent.textContent = `${share.toFixed(1)}%`;
+        line.append(heading, track, percent);
+        container.append(line);
+      });
+    }
+
+    function renderFrequentSmallPurchases(rows) {
+      const container = document.getElementById("micro-spend-list");
+      container.replaceChildren();
+      if (!rows.length) {
+        const empty = document.createElement("p");
+        empty.className = "rounded-xl bg-slate-50 px-3 py-4 text-xs text-slate-400";
+        empty.textContent = t("noFrequentSmall");
+        container.append(empty);
+        return;
+      }
+      rows.forEach((row) => {
+        const item = document.createElement("div");
+        item.className = "flex items-center justify-between gap-3 rounded-xl border border-amber-100 bg-amber-50/60 px-3.5 py-3";
+        const details = document.createElement("div");
+        const category = document.createElement("p");
+        category.className = "text-sm font-semibold text-slate-800";
+        category.textContent = displayCategory(row.category);
+        const count = document.createElement("p");
+        count.className = "mt-0.5 text-[11px] text-slate-500";
+        count.textContent = t("countSmallTransactions", { count: row.tx_count });
+        details.append(category, count);
+        const amount = document.createElement("p");
+        amount.className = "shrink-0 text-sm font-bold text-amber-800";
+        amount.textContent = currency.format(Number(row.total_spent));
+        item.append(details, amount);
+        container.append(item);
+      });
+    }
+
+    function renderSubscriptionSimulator(subscriptions) {
+      const panel = document.getElementById("subscription-simulator");
+      const container = document.getElementById("subscription-items");
+      if (app.mode !== "PERSONAL") {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      app.recurringGroups = subscriptions.map((subscription) => ({
+        entity_name: subscription.entity_name,
+        sub_count: Number(subscription.sub_count),
+        monthlyAmount: Math.abs(Number(subscription.avg_amt))
+      }));
+
+      panel.classList.toggle("hidden", app.recurringGroups.length === 0 && app.diningMonthlySpend === 0);
+      container.replaceChildren();
+      if (!app.recurringGroups.length) {
+        const empty = document.createElement("p");
+        empty.className = "rounded-xl bg-slate-50 px-3 py-4 text-xs text-slate-400";
+        empty.textContent = t("noRecurringSubscriptions");
+        container.append(empty);
+      }
+      app.recurringGroups.forEach((group) => {
+        const card = document.createElement("article");
+        card.className = "flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3";
+
+        const details = document.createElement("div");
+        details.className = "min-w-0";
+        const name = document.createElement("p");
+        name.className = "truncate text-sm font-semibold text-slate-800";
+        name.textContent = group.entity_name;
+        const amount = document.createElement("p");
+        amount.className = "mt-0.5 text-[11px] text-slate-500";
+        amount.textContent = t("subscriptionAmountDescription", {
+          amount: currency.format(group.monthlyAmount),
+          month: t("perMonth"),
+          count: group.sub_count
+        });
+        details.append(name, amount);
+
+        const control = document.createElement("label");
+        control.className = "flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-lg px-2";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "h-5 w-5 accent-emerald-600";
+        checkbox.checked = app.subscriptionChoices.get(group.entity_name) !== false;
+        checkbox.setAttribute("aria-label", t("keepSubscriptionAria", { name: group.entity_name }));
+        const decision = document.createElement("span");
+        decision.className = "min-w-[94px] text-right text-[11px] font-semibold";
+        const updateDecision = () => {
+          app.subscriptionChoices.set(group.entity_name, checkbox.checked);
+          decision.textContent = checkbox.checked ? t("keepSubscription") : t("cancelSubscription");
+          checkbox.setAttribute("aria-label", t(
+            checkbox.checked ? "keepSubscriptionAria" : "cancelSubscriptionAria",
+            { name: group.entity_name }
+          ));
+          decision.className = checkbox.checked
+            ? "min-w-[94px] text-right text-[11px] font-semibold text-slate-500"
+            : "min-w-[94px] text-right text-[11px] font-semibold text-rose-600";
+          card.classList.toggle("border-rose-200", !checkbox.checked);
+          card.classList.toggle("bg-rose-50/50", !checkbox.checked);
+          updateSubscriptionMetrics();
+        };
+        checkbox.addEventListener("change", updateDecision);
+        control.append(checkbox, decision);
+        card.append(details, control);
+        container.append(card);
+        updateDecision();
+      });
+      updateSubscriptionMetrics();
+    }
+
+    // 把取消訂閱的平均月費視為每月月底投入，按月複利計算一年後的終值。
+    function updateSubscriptionMetrics() {
+      const subscriptionSavings = app.recurringGroups.reduce((total, group) => {
+        return app.subscriptionChoices.get(group.entity_name) === false
+          ? total + group.monthlyAmount * 12
+          : total;
+      }, 0);
+      const diningSavings = app.diningMonthlySpend * 12 * (Number(app.diningCutPercent) / 100);
+      const annualSavings = subscriptionSavings + diningSavings;
+      const monthlyRate = (Number(app.interestRate) / 100) / 12;
+      const monthlyContribution = annualSavings / 12;
+      const futureValue = monthlyRate === 0
+        ? annualSavings
+        : monthlyContribution * ((Math.pow(1 + monthlyRate, 12) - 1) / monthlyRate);
+
+      document.getElementById("annual-savings-value").textContent = currency.format(annualSavings);
+      document.getElementById("future-value").textContent = currency.format(futureValue);
+    }
+
+    function formatSqlWithParameters(sql, parameters) {
+      if (!parameters.length) return sql.trim();
+      return `${sql.trim()}\n\n${t("sqlParameters", { refunds: parameters[0], amount: parameters[1] })}`;
+    }
+
+    // 每次切換模式、匯入、調整風控滑桿或載入資料，都重新執行 SQLite 查詢。
+    function refreshDashboard() {
+      if (!app.db) return;
+      const isPersonal = app.mode === "PERSONAL";
+      const analysisSql = isPersonal ? PERSONAL_ANALYSIS_SQL : MERCHANT_ANALYSIS_SQL;
+      const kpiSql = isPersonal ? PERSONAL_KPI_SQL : MERCHANT_KPI_SQL;
+      const parameters = isPersonal ? [] : [app.minRefundCount, app.highValueThreshold];
+      document.getElementById("analysis-query").textContent = formatSqlWithParameters(analysisSql, parameters);
+      document.getElementById("kpi-query").textContent = formatSqlWithParameters(kpiSql, parameters);
+      document.getElementById("personal-query-inspector").classList.toggle("hidden", !isPersonal);
+
+      const rows = runQuery(analysisSql, parameters);
+      const [kpi] = runQuery(kpiSql, parameters);
+      renderRows(rows);
+      if (isPersonal) {
+        const categoryRows = runQuery(CATEGORY_BREAKDOWN_SQL);
+        const microSpendRows = runQuery(MICRO_SPEND_SQL);
+        const subscriptionRows = runQuery(RECURRING_SUBSCRIPTIONS_SQL);
+        document.getElementById("category-breakdown-query").textContent = CATEGORY_BREAKDOWN_SQL.trim();
+        document.getElementById("micro-spend-query").textContent = MICRO_SPEND_SQL.trim();
+        document.getElementById("recurring-query").textContent = RECURRING_SUBSCRIPTIONS_SQL.trim();
+        renderCategoryBreakdown(categoryRows);
+        renderFrequentSmallPurchases(microSpendRows);
+        renderSubscriptionSimulator(subscriptionRows);
+      } else {
+        renderSubscriptionSimulator([]);
+      }
+      document.getElementById("volume-value").textContent = currency.format(Number(kpi.total_volume));
+      document.getElementById("volume-note").textContent = t("volumeNote", { count: kpi.transaction_count });
+      document.getElementById("anomaly-value").textContent = String(kpi.flagged_count);
+      document.getElementById("anomaly-note").textContent = isPersonal
+        ? t("anomalyNotePersonal")
+        : t("anomalyNoteMerchant", {
+          count: app.minRefundCount,
+          amount: app.highValueThreshold.toLocaleString(languageLocales[currentLanguage])
+        });
+      document.getElementById("risk-value").textContent = currency.format(Number(kpi.risk_amount));
+      document.getElementById("risk-title").textContent = t(isPersonal ? "riskTitlePersonal" : "riskTitleMerchant");
+      document.getElementById("risk-subtitle").textContent = isPersonal
+        ? t("riskSubtitlePersonal")
+        : t("riskSubtitleMerchant");
+      document.getElementById("risk-note").textContent = isPersonal
+        ? t("riskNotePersonal")
+        : t("riskNoteMerchant");
+    }
+
+    function setMode(mode) {
+      app.mode = mode;
+      document.querySelectorAll(".mode-button").forEach((button) => {
+        const selected = button.dataset.mode.toUpperCase() === mode;
+        button.setAttribute("aria-pressed", String(selected));
+        button.classList.toggle("bg-blue-600", selected);
+        button.classList.toggle("text-white", selected);
+        button.classList.toggle("text-slate-600", !selected);
+        button.querySelectorAll("span")[1].classList.toggle("text-blue-100", selected);
+        button.querySelectorAll("span")[1].classList.toggle("text-slate-400", !selected);
+      });
+      document.getElementById("workspace-caption").textContent = t(mode === "PERSONAL"
+        ? "workspaceCaptionPersonal"
+        : "workspaceCaptionMerchant");
+      document.getElementById("ocr-button").classList.toggle("hidden", mode !== "PERSONAL");
+      document.getElementById("personal-insights").classList.toggle("hidden", mode !== "PERSONAL");
+      document.getElementById("subscription-simulator").classList.toggle("hidden", mode !== "PERSONAL");
+      document.getElementById("merchant-risk-controls").classList.toggle("hidden", mode !== "MERCHANT");
+      refreshDashboard();
+    }
+
+    function pad2(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function sampleDate(daysAgo, hour = 10) {
+      const date = new Date();
+      date.setHours(hour, 0, 0, 0);
+      date.setDate(date.getDate() - daysAgo);
+      return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())} ${pad2(date.getHours())}:00`;
+    }
+
+    function loadSamples() {
+      app.subscriptionChoices.clear();
+      const isPersonal = app.mode === "PERSONAL";
+      const records = isPersonal
+        ? personalSample.map(([daysAgo, entity_name, amount, tx_type], index) => ({
+          tx_date: sampleDate((daysAgo % 30) + 1, 8 + index % 12),
+          entity_name, amount, tx_type, mode: "PERSONAL"
+        }))
+        : merchantSample.map(([tx_date, entity_name, amount, tx_type]) => ({
+          tx_date, entity_name, amount, tx_type, mode: "MERCHANT"
+        }));
+      insertTransactions(records, true);
+      refreshDashboard();
+      showToastKey(isPersonal ? "toastSamplesPersonal" : "toastSamplesMerchant", { count: records.length });
+    }
+
+    function normalizeDate(value) {
+      const text = String(value || "").trim();
+      const iso = text.match(/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?(?::\d{2})?$/);
+      if (iso) return `${iso[1]} ${iso[2] || "12:00"}`;
+      const dmy = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?$/);
+      if (dmy) return `${dmy[3]}-${pad2(dmy[2])}-${pad2(dmy[1])} ${pad2(dmy[4] || 12)}:${dmy[5] || "00"}`;
+      return "";
+    }
+
+    function valueFrom(row, ...keys) {
+      for (const key of keys) {
+        const value = row[key];
+        if (value !== undefined && String(value).trim() !== "") return String(value).trim();
+      }
+      return "";
+    }
+
+    function parseCsvRecord(row, rowNumber) {
+      const tx_date = normalizeDate(valueFrom(row, "tx_date", "date", "transaction_date"));
+      const entity_name = valueFrom(row, "entity_name", "merchant", "customer", "customer_id");
+      const rawAmount = valueFrom(row, "amount", "amount_hkd").replace(/[,\s]|HK\$|HKD/gi, "");
+      const amount = Number(rawAmount);
+      const rawType = valueFrom(row, "tx_type", "type").toUpperCase();
+      const tx_type = rawType || (amount < 0 ? "REFUND" : "PAYMENT");
+      const rawMode = valueFrom(row, "mode").toUpperCase();
+      const mode = rawMode === "PERSONAL" || rawMode === "MERCHANT"
+        ? rawMode
+        : (app.mode === "PERSONAL" ? "PERSONAL" : "MERCHANT");
+
+      if (!tx_date || !entity_name || !Number.isFinite(amount) || !["PAYMENT", "REFUND"].includes(tx_type)) {
+        throw new Error(t("invalidCsvRow", { row: rowNumber }));
+      }
+      return { tx_date, entity_name, amount, tx_type, mode };
+    }
+
+    function showCsvBanner(key, values = {}, canSwitch = false, isError = false) {
+      app.csvBannerKey = key;
+      app.csvBannerValues = values;
+      app.csvBannerError = isError;
+      const banner = document.getElementById("csv-format-banner");
+      banner.classList.remove("hidden", "border-amber-200", "bg-amber-50", "border-red-200", "bg-red-50");
+      banner.classList.add(isError ? "border-red-200" : "border-amber-200", isError ? "bg-red-50" : "bg-amber-50");
+      document.getElementById("csv-format-message").classList.toggle("text-red-800", isError);
+      document.getElementById("csv-format-message").classList.toggle("text-amber-800", !isError);
+      document.getElementById("csv-format-title").classList.toggle("text-red-900", isError);
+      document.getElementById("csv-format-title").classList.toggle("text-amber-900", !isError);
+      document.getElementById("csv-format-message").textContent = t(key, values);
+      document.getElementById("csv-switch-import-button").classList.toggle("hidden", !canSwitch);
+    }
+
+    function clearCsvBanner() {
+      app.pendingCsvImport = null;
+      app.csvBannerKey = null;
+      app.csvBannerValues = {};
+      app.csvBannerError = false;
+      document.getElementById("csv-format-banner").classList.add("hidden");
+    }
+
+    function csvHeaders(result) {
+      return new Set((result.meta.fields || []).map((header) => String(header).trim().toLowerCase()));
+    }
+
+    function validateCsvSharedHeaders(headers) {
+      const required = ["tx_date", "amount", "tx_type"];
+      const missing = required.filter((header) => !headers.has(header));
+      if (!missing.length) return true;
+      showCsvBanner("csvMissingHeaders", { headers: missing.join(", ") }, false, true);
+      return false;
+    }
+
+    // CSV 範本以 merchant / customer_id 區分模式；欄位不符時先暫存解析結果，待用戶確認切換後才匯入。
+    function expectedCsvMode(headers) {
+      const hasMerchant = headers.has("merchant");
+      const hasCustomerId = headers.has("customer_id");
+      if (app.mode === "PERSONAL" && (hasCustomerId || !hasMerchant)) return "MERCHANT";
+      if (app.mode === "MERCHANT" && (hasMerchant || !hasCustomerId)) return "PERSONAL";
+      return app.mode;
+    }
+
+    function importCsvResult(result) {
+      const headers = csvHeaders(result);
+      if (!validateCsvSharedHeaders(headers)) return;
+      const entityHeader = app.mode === "PERSONAL" ? "merchant" : "customer_id";
+      if (!headers.has(entityHeader)) {
+        showCsvBanner("csvMissingEntityHeader", { header: entityHeader }, false, true);
+        return;
+      }
+
+      const records = [];
+      const rowErrors = [];
+      result.data.forEach((row, index) => {
+        try {
+          records.push(parseCsvRecord(row, index + 2));
+        } catch (error) {
+          rowErrors.push(error.message);
+        }
+      });
+      if (!records.length) {
+        clearCsvBanner();
+        if (rowErrors.length) showToast(rowErrors[0]);
+        else showToastKey("toastCsvEmpty");
+        return;
+      }
+      try {
+        insertTransactions(records);
+        refreshDashboard();
+        clearCsvBanner();
+        const parseWarning = result.errors.length ? t("toastCsvParseWarning", { count: result.errors.length }) : "";
+        const rowWarning = rowErrors.length ? t("toastCsvRowWarning", { count: rowErrors.length }) : "";
+        showToastKey("toastCsvImported", { count: records.length, rowWarning, parseWarning });
+      } catch (error) {
+        console.error("CSV 匯入資料庫失敗：", error);
+        showToastKey("toastCsvWriteError", { message: error.message });
+      }
+    }
+
+    function handleCsvFile(file) {
+      clearCsvBanner();
+      if (!window.Papa) {
+        showToastKey("toastCsvMissing");
+        return;
+      }
+      window.Papa.parse(file, {
+        header: true,
+        skipEmptyLines: "greedy",
+        transformHeader: (header) => header.trim().toLowerCase().replace(/^\uFEFF/, "").replace(/\s+/g, "_"),
+        complete: (result) => {
+          const headers = csvHeaders(result);
+          if (!validateCsvSharedHeaders(headers)) return;
+          const targetMode = expectedCsvMode(headers);
+          if (targetMode !== app.mode) {
+            app.pendingCsvImport = { result, targetMode };
+            showCsvBanner(targetMode === "MERCHANT" ? "csvWrongMerchantMode" : "csvWrongPersonalMode", {}, true);
+            return;
+          }
+          importCsvResult(result);
+        },
+        error: (error) => {
+          console.error("CSV 解析失敗：", error);
+          showToastKey("toastCsvParseError", { message: error.message });
+        }
+      });
+    }
+
+    function updateOcrProgress(percent, messageKey) {
+      const progress = Math.max(0, Math.min(100, Math.round(percent)));
+      const panel = document.getElementById("ocr-progress-panel");
+      const label = document.getElementById("ocr-progress-label");
+      const fill = document.getElementById("ocr-progress-fill");
+      const bar = panel.querySelector('[role="progressbar"]');
+      app.ocrProgress = progress;
+      app.ocrProgressKey = messageKey;
+      panel.classList.remove("hidden");
+      label.textContent = `${t(messageKey)} ${progress}%`;
+      fill.style.width = `${progress}%`;
+      bar.setAttribute("aria-valuenow", String(progress));
+    }
+
+    function makeOcrDate(year, month, day) {
+      const date = new Date(Date.UTC(year, month - 1, day));
+      if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+        return "";
+      }
+      return `${year}-${pad2(month)}-${pad2(day)}`;
+    }
+
+    // 從 OCR 文字辨認常見中英文日期格式，保留 YYYY-MM-DD 供人工核對與資料庫匯入。
+    function extractOcrDate(text) {
+      const yearFirst = text.match(/\b(20\d{2})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})\s*日?/);
+      if (yearFirst) return makeOcrDate(Number(yearFirst[1]), Number(yearFirst[2]), Number(yearFirst[3]));
+      const dayFirst = text.match(/\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d{2})\b/);
+      if (dayFirst) return makeOcrDate(Number(dayFirst[3]), Number(dayFirst[2]), Number(dayFirst[1]));
+      return "";
+    }
+
+    function stripOcrMetadata(text) {
+      return text
+        .replace(/\b(?:20\d{2})\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}\s*日?/g, " ")
+        .replace(/\b\d{1,2}\s*[./-]\s*\d{1,2}\s*[./-]\s*20\d{2}\b/g, " ")
+        .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, " ")
+        .replace(/(?:HKD|HK\s*\$|HK\$|\$)\s*[-−]?\s*\d[\d,]*(?:\.\d{1,2})?|\b[-−]?\d[\d,]*\.\d{2}\b/gi, " ")
+        .replace(/(?:交易日期|交易時間|交易詳情|商戶名稱|交易金額|日期|時間|金額|餘額|參考編號|交易)/g, " ")
+        .replace(/[|:：#*]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // Regex 以 HKD、HK$、$ 或兩位小數定位金額；日期及商戶欄位仍可在預覽中修正。
+    function parseOcrTransactions(text) {
+      const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      const entries = [];
+      const moneyPattern = /(?:HKD|HK\s*\$|HK\$|\$)\s*[-−]?\s*\d[\d,]*(?:\.\d{1,2})?|[-−]?\d[\d,]*\.\d{2}/i;
+      const today = new Date();
+      const todayString = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
+
+      lines.forEach((line, index) => {
+        const amountMatch = line.match(moneyPattern);
+        if (!amountMatch) return;
+        const amountText = amountMatch[0]
+          .replace(/^(?:HKD|HK\s*\$|HK\$|\$)/i, "")
+          .replace(/[,\s]/g, "")
+          .replace(/−/g, "-");
+        const amount = Number(amountText);
+        if (!Number.isFinite(amount)) return;
+
+        let date = "";
+        for (let cursor = index; cursor >= Math.max(0, index - 2) && !date; cursor -= 1) {
+          date = extractOcrDate(lines[cursor]);
+        }
+
+        let entity_name = stripOcrMetadata(line);
+        if (!entity_name) {
+          for (let cursor = index - 1; cursor >= Math.max(0, index - 3) && !entity_name; cursor -= 1) {
+            entity_name = stripOcrMetadata(lines[cursor]);
+          }
+        }
+
+        entries.push({
+          tx_date: `${date || todayString} 12:00`,
+          entity_name,
+          amount
+        });
+      });
+      return entries;
+    }
+
+    function addOcrPreviewRow(record = {}) {
+      const row = document.createElement("div");
+      row.className = "ocr-preview-row grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:grid-cols-[minmax(130px,1fr)_minmax(160px,1.4fr)_minmax(120px,.8fr)_52px]";
+
+      const dateLabel = document.createElement("label");
+      dateLabel.className = "sr-only";
+      dateLabel.dataset.i18n = "dateColumn";
+      dateLabel.dataset.i18nPreserveChildren = "true";
+      dateLabel.textContent = t("dateColumn");
+      const dateInput = document.createElement("input");
+      dateInput.type = "date";
+      dateInput.dataset.field = "date";
+      dateInput.value = (record.tx_date || "").slice(0, 10);
+      dateInput.className = "min-h-[44px] w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100";
+      dateLabel.append(dateInput);
+
+      const entityLabel = document.createElement("label");
+      entityLabel.className = "sr-only";
+      entityLabel.dataset.i18n = "merchantColumn";
+      entityLabel.dataset.i18nPreserveChildren = "true";
+      entityLabel.textContent = t("merchantColumn");
+      const entityInput = document.createElement("input");
+      entityInput.type = "text";
+      entityInput.dataset.field = "entity";
+      entityInput.dataset.i18nPlaceholder = "ocrMerchantPlaceholder";
+      entityInput.placeholder = t("ocrMerchantPlaceholder");
+      entityInput.value = record.entity_name || "";
+      entityInput.className = "min-h-[44px] w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100";
+      entityLabel.append(entityInput);
+
+      const amountLabel = document.createElement("label");
+      amountLabel.className = "sr-only";
+      amountLabel.dataset.i18n = "amountColumn";
+      amountLabel.dataset.i18nPreserveChildren = "true";
+      amountLabel.textContent = t("amountColumn");
+      const amountInput = document.createElement("input");
+      amountInput.type = "number";
+      amountInput.step = "0.01";
+      amountInput.dataset.field = "amount";
+      amountInput.dataset.i18nPlaceholder = "ocrAmountPlaceholder";
+      amountInput.placeholder = t("ocrAmountPlaceholder");
+      amountInput.value = Number.isFinite(Number(record.amount)) && record.amount !== undefined ? String(record.amount) : "";
+      amountInput.className = "min-h-[44px] w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100";
+      amountLabel.append(amountInput);
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "min-h-[44px] rounded-lg px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50";
+      removeButton.dataset.i18n = "delete";
+      removeButton.dataset.i18nAriaLabel = "deleteTransactionRow";
+      removeButton.textContent = t("delete");
+      removeButton.setAttribute("aria-label", t("deleteTransactionRow"));
+      removeButton.addEventListener("click", () => row.remove());
+
+      row.append(dateLabel, entityLabel, amountLabel, removeButton);
+      document.getElementById("ocr-preview-rows").append(row);
+    }
+
+    function setOcrModalError(key, values = {}) {
+      app.ocrModalErrorKey = key;
+      app.ocrModalErrorValues = values;
+      const errorMessage = document.getElementById("ocr-modal-error");
+      errorMessage.textContent = t(key, values);
+      errorMessage.classList.remove("hidden");
+    }
+
+    function openOcrPreview(records) {
+      // 截圖匯入專屬個人模式；辨識結果僅建立可編輯草稿，不會直接寫入 SQLite。
+      setMode("PERSONAL");
+      const rows = document.getElementById("ocr-preview-rows");
+      rows.replaceChildren();
+      records.forEach((record) => addOcrPreviewRow(record));
+      document.getElementById("ocr-preview-summary").textContent = records.length
+        ? t("ocrReviewSummary", { count: records.length })
+        : t("ocrNoRows");
+      app.ocrModalErrorKey = null;
+      app.ocrModalErrorValues = {};
+      document.getElementById("ocr-modal-error").classList.add("hidden");
+      const modal = document.getElementById("ocr-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("ocr-cancel-button").focus();
+    }
+
+    function closeOcrPreview() {
+      const modal = document.getElementById("ocr-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("ocr-preview-rows").replaceChildren();
+    }
+
+    async function runScreenshotOcr(file) {
+      const button = document.getElementById("ocr-button");
+      if (!["image/png", "image/jpeg", "image/webp", "image/bmp"].includes(file.type)) {
+        showToastKey("toastOcrImageType");
+        return;
+      }
+      if (!window.Tesseract) {
+        showToastKey("toastOcrMissing");
+        return;
+      }
+
+      button.disabled = true;
+      button.classList.add("cursor-wait", "opacity-60");
+      updateOcrProgress(1, "ocrPreparing");
+      try {
+        if (!app.ocrWorker) {
+          app.ocrWorker = await window.Tesseract.createWorker("eng+chi_tra", 1, {
+            workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+            corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.0.0",
+            langPath: "https://tessdata.projectnaptha.com/4.0.0",
+            gzip: true,
+            logger: (event) => {
+              const status = String(event.status || "");
+              if (status === "recognizing text") {
+                const percent = 5 + (Number(event.progress) || 0) * 90;
+                updateOcrProgress(percent, "ocrRecognizing");
+              } else if (status) {
+                updateOcrProgress(5, "ocrPreparingModels");
+              }
+            }
+          });
+        }
+        updateOcrProgress(10, "ocrRecognizing");
+        const result = await app.ocrWorker.recognize(file);
+        updateOcrProgress(100, "ocrComplete");
+        openOcrPreview(parseOcrTransactions(result.data.text || ""));
+      } catch (error) {
+        console.error("本地 OCR 辨識失敗：", error);
+        updateOcrProgress(0, "ocrFailed");
+        showToastKey("ocrRecognitionFailed", { message: error && error.message ? error.message : String(error) });
+      } finally {
+        button.disabled = false;
+        button.classList.remove("cursor-wait", "opacity-60");
+      }
+    }
+
+    function confirmOcrImport() {
+      const records = [];
+      const rows = [...document.querySelectorAll(".ocr-preview-row")];
+      for (const [index, row] of rows.entries()) {
+        const dateValue = row.querySelector('[data-field="date"]').value;
+        const entity_name = row.querySelector('[data-field="entity"]').value.trim();
+        const amount = Number(row.querySelector('[data-field="amount"]').value);
+        const tx_date = normalizeDate(dateValue);
+        if (!tx_date || !entity_name || !Number.isFinite(amount)) {
+          setOcrModalError("ocrRowInvalid", { row: index + 1 });
+          return;
+        }
+        records.push({
+          tx_date,
+          entity_name,
+          amount,
+          tx_type: amount < 0 ? "REFUND" : "PAYMENT",
+          mode: "PERSONAL"
+        });
+      }
+      if (!records.length) {
+        setOcrModalError("ocrNoRowsToImport");
+        return;
+      }
+      try {
+        insertTransactions(records);
+        closeOcrPreview();
+        setMode("PERSONAL");
+        showToastKey("ocrImported", { count: records.length });
+      } catch (error) {
+        console.error("OCR 交易寫入 SQLite 失敗：", error);
+        setOcrModalError("ocrImportFailed", { message: error.message });
+      }
+    }
+
+    document.getElementById("sample-button").addEventListener("click", () => {
+      try {
+        loadSamples();
+      } catch (error) {
+        console.error("載入範例資料失敗：", error);
+        showToastKey("sampleLoadFailed", { message: error.message });
+      }
+    });
+
+    document.getElementById("upload-button").addEventListener("click", () => {
+      document.getElementById("csv-input").click();
+    });
+
+    document.getElementById("csv-input").addEventListener("change", (event) => {
+      const [file] = event.target.files;
+      if (file) handleCsvFile(file);
+      event.target.value = "";
+    });
+
+    document.getElementById("csv-switch-import-button").addEventListener("click", () => {
+      const pending = app.pendingCsvImport;
+      if (!pending) return;
+      app.pendingCsvImport = null;
+      setMode(pending.targetMode);
+      importCsvResult(pending.result);
+    });
+    document.getElementById("csv-dismiss-button").addEventListener("click", clearCsvBanner);
+
+    document.getElementById("high-value-threshold").addEventListener("input", (event) => {
+      app.highValueThreshold = Number(event.target.value);
+      document.getElementById("high-value-output").textContent = `HK$${app.highValueThreshold.toLocaleString(languageLocales[currentLanguage])}`;
+      refreshDashboard();
+    });
+    document.getElementById("refund-count-threshold").addEventListener("input", (event) => {
+      app.minRefundCount = Number(event.target.value);
+      document.getElementById("refund-count-output").textContent = t("countTimes", { count: app.minRefundCount });
+      refreshDashboard();
+    });
+    document.getElementById("interest-rate").addEventListener("input", (event) => {
+      app.interestRate = Number(event.target.value);
+      document.getElementById("interest-rate-output").textContent = t("savingsRateLabel", { rate: app.interestRate.toFixed(1) });
+      updateSubscriptionMetrics();
+    });
+    document.getElementById("dining-cut").addEventListener("input", (event) => {
+      app.diningCutPercent = Number(event.target.value);
+      document.getElementById("dining-cut-output").textContent = t("cutPercentLabel", { percent: app.diningCutPercent });
+      updateSubscriptionMetrics();
+    });
+    document.getElementById("ocr-button").addEventListener("click", () => {
+      if (app.mode !== "PERSONAL") setMode("PERSONAL");
+      document.getElementById("ocr-input").click();
+    });
+    document.getElementById("ocr-input").addEventListener("change", (event) => {
+      const [file] = event.target.files;
+      if (file) runScreenshotOcr(file);
+      event.target.value = "";
+    });
+    document.getElementById("ocr-add-row").addEventListener("click", () => addOcrPreviewRow());
+    document.getElementById("ocr-cancel-button").addEventListener("click", closeOcrPreview);
+    document.getElementById("ocr-close-button").addEventListener("click", closeOcrPreview);
+    document.getElementById("ocr-confirm-button").addEventListener("click", confirmOcrImport);
+    document.getElementById("ocr-modal").addEventListener("click", (event) => {
+      if (event.target.id === "ocr-modal") closeOcrPreview();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !document.getElementById("ocr-modal").classList.contains("hidden")) {
+        closeOcrPreview();
+      }
+    });
+
+    document.querySelectorAll(".mode-button").forEach((button) => {
+      button.addEventListener("click", () => setMode(button.dataset.mode.toUpperCase()));
+    });
+
+    async function initializeDatabase() {
+      try {
+        if (!window.initSqlJs) throw new Error(t("sqljsMissing"));
+        const SQL = await window.initSqlJs({
+          locateFile: (file) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.11.0/${file}`
+        });
+        app.db = new SQL.Database();
+        app.db.run(CREATE_SCHEMA_SQL);
+        const transactionColumns = runQuery("PRAGMA table_info(transactions)");
+        if (!transactionColumns.some((column) => column.name === "category")) {
+          app.db.run("ALTER TABLE transactions ADD COLUMN category TEXT NOT NULL DEFAULT 'Others'");
+        }
+        refreshDashboard();
+        showToastKey("sqliteReady");
+      } catch (error) {
+        console.error("SQLite 初始化失敗：", error);
+        showToastKey("sqliteInitFailed", { message: error.message });
+      }
+    }
+
+    document.getElementById("language-select").addEventListener("change", (event) => {
+      applyLanguage(event.target.value);
+    });
+
+    applyLanguage(currentLanguage);
+    setMode("PERSONAL");
+    initializeDatabase();
+  </script>
+</body>
+</html>
