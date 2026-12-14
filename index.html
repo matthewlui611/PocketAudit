@@ -55,6 +55,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
     }
+    .aa-split-button { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen bg-canvas text-ink antialiased">
@@ -124,6 +125,7 @@
             <span data-i18n="uploadScreenshot">上載交易截圖 (OCR)</span>
           </button>
           <button id="manual-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="manualEntryButton">＋ 手動新增交易</button>
+          <button id="iou-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-100" data-i18n="iouEntryButton">÷ AA 分帳 / IOU</button>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
@@ -247,7 +249,13 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="no-spend-streak" class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700">🔥 連續無消費日：0 天</span>
-          <button id="wrapped-button" type="button" class="rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm" data-i18n="wrappedButton">✨ 生成本月消費總結圖卡</button>
+          <div class="flex flex-col items-end gap-1.5">
+            <button id="wrapped-button" type="button" class="rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm" data-i18n="wrappedButton">✨ 本月消費回顧</button>
+            <div class="w-48">
+              <div class="h-1.5 overflow-hidden rounded-full bg-slate-100"><div id="wrapped-progress-fill" class="h-full rounded-full bg-violet-500 transition-all" style="width:0%"></div></div>
+              <p id="wrapped-progress-label" class="mt-1 text-right text-[10px] text-slate-500"></p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -400,6 +408,11 @@
           <span id="persistence-status" class="text-xs font-medium text-slate-500" data-i18n="persistenceSaved">💾 已自動儲存於本機裝置</span>
         </div>
       </div>
+      <div class="flex gap-2 overflow-x-auto border-b border-slate-100 px-5 py-3 sm:px-6" aria-label="Transaction period filter">
+        <button type="button" class="period-pill rounded-full bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white" data-period="month" data-i18n="periodThisMonth">本月</button>
+        <button type="button" class="period-pill rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600" data-period="last-month" data-i18n="periodLastMonth">上月</button>
+        <button type="button" class="period-pill rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600" data-period="all" data-i18n="periodAllTime">全部</button>
+      </div>
       <!-- 手機使用者可橫向滑動表格；iPad/桌面保留完整欄寬與多欄 KPI 版面。 -->
       <div class="table-scroll w-full overflow-x-auto">
         <table class="w-full min-w-[720px] text-left">
@@ -550,6 +563,158 @@
         <button id="wrapped-download-button" type="button" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" data-i18n="wrappedDownload">下載圖卡 (PNG)</button>
       </footer>
     </section>
+  </div>
+
+  <div id="iou-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="iou-modal-title">
+    <section class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <header class="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
+        <div>
+          <h2 id="iou-modal-title" class="text-lg font-bold text-slate-900" data-i18n="iouModalTitle">AA 分帳 / IOU</h2>
+          <p class="mt-1 text-xs text-slate-500" data-i18n="iouModalSubtitle">管理朋友欠款與還款 · 全部儲存於本機</p>
+        </div>
+        <button id="iou-close-button" type="button" class="min-h-[44px] min-w-[44px] rounded-lg text-xl text-slate-400 hover:bg-slate-100" aria-label="Close" data-i18n-aria-label="closeIou">×</button>
+      </header>
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+        <div class="mb-5 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1" role="tablist">
+          <button id="iou-tab-owed" type="button" class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-emerald-700 shadow-sm" role="tab" aria-selected="true" data-i18n="iouOwedTab">朋友欠我錢</button>
+          <button id="iou-tab-owe" type="button" class="rounded-lg px-3 py-2 text-xs font-semibold text-slate-600" role="tab" aria-selected="false" data-i18n="iouOweTab">我欠朋友錢</button>
+        </div>
+
+        <form id="iou-owed-form" class="space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouBillLabel">帳單描述</span>
+            <input id="iou-bill-description" type="text" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" data-i18n-placeholder="iouBillPlaceholder" placeholder="例如：晚餐">
+          </label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouTotalLabel">帳單總額（HKD）</span>
+              <input id="iou-total" type="number" min="0" step="0.01" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" placeholder="0.00">
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouPeopleLabel">總人數</span>
+              <input id="iou-people" type="number" min="2" step="1" value="2" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900">
+            </label>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600">
+            <input id="iou-log-own-share" type="checkbox" class="h-4 w-4 accent-emerald-600">
+            <span data-i18n="iouLogOwnShare">同時將我的份額記入個人消費</span>
+          </label>
+          <p id="iou-equal-share" class="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700"></p>
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-sm font-semibold text-slate-700" data-i18n="iouFriendsLabel">朋友欠款明細</span>
+              <button id="iou-add-friend-button" type="button" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700" data-i18n="iouAddFriend">+ 新增朋友</button>
+            </div>
+            <div id="iou-friend-rows" class="space-y-2"></div>
+          </div>
+          <p id="iou-owed-error" class="hidden text-sm font-medium text-rose-600" role="alert"></p>
+          <button type="submit" class="min-h-[44px] w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700" data-i18n="iouSaveOwed">儲存朋友欠款</button>
+        </form>
+
+        <form id="iou-owe-form" class="hidden space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouFriendNameLabel">朋友姓名</span>
+            <input id="iou-owe-person" type="text" required class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" data-i18n-placeholder="iouFriendPlaceholder" placeholder="例如：Adrian">
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouAmountOwedLabel">我欠款金額（HKD）</span>
+            <input id="iou-owe-amount" type="number" min="0.01" step="0.01" required class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" placeholder="0.00">
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouNoteLabel">備註</span>
+            <input id="iou-owe-note" type="text" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" data-i18n-placeholder="iouNotePlaceholder" placeholder="例如：晚餐">
+          </label>
+          <p id="iou-owe-error" class="hidden text-sm font-medium text-rose-600" role="alert"></p>
+          <button type="submit" class="min-h-[44px] w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-600" data-i18n="iouSaveOwe">儲存欠款</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div id="wrapped-lock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="wrapped-lock-title">
+    <section class="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-violet-100 text-2xl">✨</div>
+      <h2 id="wrapped-lock-title" class="mt-4 text-lg font-bold text-slate-900" data-i18n="wrappedLockTitle">你的回顧即將解鎖</h2>
+      <p id="wrapped-lock-message" class="mt-2 text-sm leading-6 text-slate-600"></p>
+      <div class="mt-5 grid gap-2">
+        <button id="wrapped-add-now-button" type="button" class="rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white" data-i18n="wrappedAddNow">立即去記帳 (+ Add Now)</button>
+        <button id="wrapped-demo-button" type="button" class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700" data-i18n="wrappedPreviewDemo">先看示範預覽 (Preview Demo)</button>
+      </div>
+      <button id="wrapped-lock-close-button" type="button" class="mt-3 text-xs font-semibold text-slate-400" data-i18n="cancel">取消</button>
+    </section>
+  </div>
+
+  <div id="story-modal" class="fixed inset-0 z-50 hidden bg-slate-950 text-white" role="dialog" aria-modal="true" aria-labelledby="story-title">
+    <div class="mx-auto flex h-full max-w-md flex-col">
+      <div id="story-progress" class="grid grid-cols-5 gap-1 px-3 pt-3" aria-label="Story progress"></div>
+      <div class="flex items-center justify-between px-4 py-2">
+        <div>
+          <p id="story-title" class="text-sm font-bold">PocketAudit Wrapped</p>
+          <p id="story-demo-tag" class="hidden text-[10px] font-semibold text-amber-300" data-i18n="storyDemoTag">Sample Preview / 示範預覽</p>
+        </div>
+        <button id="story-close-button" type="button" class="min-h-[44px] min-w-[44px] rounded-full bg-white/10 text-xl" aria-label="Close">×</button>
+      </div>
+      <div id="story-stage" class="relative min-h-0 flex-1 overflow-hidden">
+        <div id="story-track" class="flex h-full transition-transform duration-300 ease-out">
+          <article class="story-slide min-w-full p-4" data-slide="0">
+            <div class="flex h-full flex-col justify-between rounded-[2rem] bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 p-7 shadow-2xl">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/70" data-i18n="storySlide1Label">Monthly Vibe</p>
+              <div>
+                <p id="story-persona" class="text-3xl font-black leading-tight"></p>
+                <p id="story-net-spend" class="mt-5 text-5xl font-black"></p>
+                <p id="story-transaction-count" class="mt-2 text-sm font-semibold text-white/80"></p>
+              </div>
+              <p class="text-xs text-white/65" data-i18n="storySlide1Hint">Your month, distilled into one vibe.</p>
+            </div>
+          </article>
+          <article class="story-slide min-w-full p-4" data-slide="1">
+            <div class="flex h-full flex-col justify-between rounded-[2rem] bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 p-7 shadow-2xl">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/70" data-i18n="storySlide2Label">Coffee & Tea Counter</p>
+              <div class="text-center">
+                <p id="story-coffee-count" class="text-7xl font-black">0</p>
+                <p class="text-lg font-bold" data-i18n="storyCoffee">Coffees ☕</p>
+                <p id="story-tea-count" class="mt-8 text-7xl font-black">0</p>
+                <p class="text-lg font-bold" data-i18n="storyTea">Bubble teas 🧋</p>
+              </div>
+              <p id="story-drink-summary" class="text-center text-sm font-semibold text-white/80"></p>
+            </div>
+          </article>
+          <article class="story-slide min-w-full p-4" data-slide="2">
+            <div class="flex h-full flex-col justify-between rounded-[2rem] bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 p-7 shadow-2xl">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/70" data-i18n="storySlide3Label">Top Merchant Spotlight</p>
+              <div>
+                <p id="story-top-merchant" class="text-4xl font-black leading-tight"></p>
+                <p id="story-top-merchant-visits" class="mt-4 text-sm font-semibold text-white/80"></p>
+                <p id="story-top-merchant-spend" class="mt-2 text-3xl font-black"></p>
+                <p id="story-top-merchant-share" class="mt-2 text-sm font-semibold text-white/80"></p>
+              </div>
+              <p class="text-xs text-white/65" data-i18n="storySlide3Hint">Your most-loved spot this period.</p>
+            </div>
+          </article>
+          <article class="story-slide min-w-full p-4" data-slide="3">
+            <div class="flex h-full flex-col justify-between rounded-[2rem] bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 p-7 shadow-2xl">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/70" data-i18n="storySlide4Label">Rhythm & Resets</p>
+              <div class="space-y-6">
+                <div><p class="text-sm font-bold" data-i18n="weekday">Weekday</p><p id="story-weekday-share" class="text-5xl font-black"></p></div>
+                <div><p class="text-sm font-bold" data-i18n="weekend">Weekend</p><p id="story-weekend-share" class="text-5xl font-black"></p></div>
+              </div>
+              <p id="story-streak" class="rounded-2xl bg-white/15 px-4 py-3 text-center text-lg font-black"></p>
+            </div>
+          </article>
+          <article class="story-slide min-w-full p-4" data-slide="4">
+            <div class="flex h-full flex-col rounded-[2rem] bg-white p-3 shadow-2xl">
+              <canvas id="story-share-canvas" width="1080" height="1920" class="aspect-[9/16] min-h-0 w-full rounded-[1.5rem] bg-slate-900"></canvas>
+              <button id="story-download-button" type="button" class="mt-3 min-h-[44px] rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white" data-i18n="storySave">📸 Save Story Card (PNG)</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-3 px-4 pb-4">
+        <button id="story-prev-button" type="button" class="min-h-[44px] rounded-xl bg-white/10 px-4 text-sm font-semibold" data-i18n="storyPrev">← Prev</button>
+        <span id="story-page-label" class="text-xs font-semibold text-white/60">1 / 5</span>
+        <button id="story-next-button" type="button" class="min-h-[44px] rounded-xl bg-white/10 px-4 text-sm font-semibold" data-i18n="storyNext">Next →</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-20 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl" role="status" aria-live="polite"></div>
@@ -1333,6 +1498,7 @@
       ocrFilteredRefundCount: 0,
       persistenceStatusKey: "persistenceSaved",
       persistenceQueue: Promise.resolve(),
+      periodFilter: "month",
       ocrModalErrorKey: null,
       ocrModalErrorValues: {}
     };
@@ -3196,6 +3362,236 @@
       wrappedWeekdaySplit: "Semana vs fin de semana",
       wrappedStreak: "Días sin gastos"
     });
+
+    Object.assign(i18n.en, {
+      iouEntryButton: "÷ Split / IOU",
+      closeIou: "Close AA Split / IOU",
+      iouModalTitle: "AA Split / IOU",
+      iouModalSubtitle: "Track friends' balances and repayments · Stored on this device",
+      iouOwedTab: "Friends Owe Me",
+      iouOweTab: "I Owe a Friend",
+      iouBillLabel: "Bill Description",
+      iouBillPlaceholder: "e.g. Dinner",
+      iouTotalLabel: "Total Bill (HKD)",
+      iouPeopleLabel: "Number of People",
+      iouLogOwnShare: "Also log my share as personal spending",
+      iouFriendsLabel: "Friend balances",
+      iouAddFriend: "+ Add Friend",
+      iouSaveOwed: "Save Friend Balances",
+      iouFriendNameLabel: "Friend Name",
+      iouFriendPlaceholder: "e.g. Adrian",
+      iouAmountOwedLabel: "Amount I Owe (HKD)",
+      iouNoteLabel: "Note",
+      iouNotePlaceholder: "e.g. Dinner",
+      iouSaveOwe: "Save IOU",
+      iouLedgerTitle: "AA Split & IOU Ledger",
+      iouOwedTitle: "Owed to Me",
+      iouOweTitle: "I Owe",
+      iouAdd: "+ Add",
+      iouSettle: "✓ Settle / Repay",
+      iouEmpty: "No balances yet.",
+      iouAddPrompt: "Extra amount for {name} (HKD)",
+      iouSettlePrompt: "Amount repaid by {name} (HKD)",
+      iouInvalid: "Enter a valid friend name and amount.",
+      iouSaved: "IOU ledger updated.",
+      iouEqualShare: "Equal share: HK${amount} per person",
+      iouDeleteFriend: "Remove friend row"
+    });
+    Object.assign(i18n.zh, {
+      iouEntryButton: "÷ AA 分帳 / IOU",
+      closeIou: "關閉 AA 分帳 / IOU",
+      iouModalTitle: "AA 分帳 / IOU",
+      iouModalSubtitle: "管理朋友欠款與還款 · 全部儲存於本機",
+      iouOwedTab: "朋友欠我錢",
+      iouOweTab: "我欠朋友錢",
+      iouBillLabel: "帳單描述",
+      iouBillPlaceholder: "例如：晚餐",
+      iouTotalLabel: "帳單總額（HKD）",
+      iouPeopleLabel: "總人數",
+      iouLogOwnShare: "同時將我的份額記入個人消費",
+      iouFriendsLabel: "朋友欠款明細",
+      iouAddFriend: "+ 新增朋友",
+      iouSaveOwed: "儲存朋友欠款",
+      iouFriendNameLabel: "朋友姓名",
+      iouFriendPlaceholder: "例如：Adrian",
+      iouAmountOwedLabel: "我欠款金額（HKD）",
+      iouNoteLabel: "備註",
+      iouNotePlaceholder: "例如：晚餐",
+      iouSaveOwe: "儲存欠款",
+      iouLedgerTitle: "AA 分帳與欠款追蹤",
+      iouOwedTitle: "朋友欠我錢",
+      iouOweTitle: "我欠朋友錢",
+      iouAdd: "+ 加帳",
+      iouSettle: "✓ 還款",
+      iouEmpty: "暫無欠款紀錄。",
+      iouAddPrompt: "為 {name} 加帳金額（HKD）",
+      iouSettlePrompt: "{name} 已還款金額（HKD）",
+      iouInvalid: "請輸入有效的朋友姓名及金額。",
+      iouSaved: "欠款紀錄已更新。",
+      iouEqualShare: "平均每人：HK${amount}",
+      iouDeleteFriend: "移除朋友欄"
+    });
+    Object.assign(i18n.fr, {
+      iouEntryButton: "÷ Partage / IOU",
+      closeIou: "Fermer le partage / IOU",
+      iouModalTitle: "Partage AA / IOU",
+      iouModalSubtitle: "Suivez les soldes et remboursements · Stockage local",
+      iouOwedTab: "Ils me doivent",
+      iouOweTab: "Je dois à un ami",
+      iouBillLabel: "Description",
+      iouBillPlaceholder: "Ex. Dîner",
+      iouTotalLabel: "Total de la facture (HKD)",
+      iouPeopleLabel: "Nombre de personnes",
+      iouLogOwnShare: "Ajouter ma part aux dépenses personnelles",
+      iouFriendsLabel: "Soldes des amis",
+      iouAddFriend: "+ Ajouter un ami",
+      iouSaveOwed: "Enregistrer les soldes",
+      iouFriendNameLabel: "Nom de l’ami",
+      iouFriendPlaceholder: "Ex. Adrian",
+      iouAmountOwedLabel: "Montant dû (HKD)",
+      iouNoteLabel: "Note",
+      iouNotePlaceholder: "Ex. Dîner",
+      iouSaveOwe: "Enregistrer la dette",
+      iouLedgerTitle: "Journal AA et dettes",
+      iouOwedTitle: "On me doit",
+      iouOweTitle: "Je dois",
+      iouAdd: "+ Ajouter",
+      iouSettle: "✓ Rembourser",
+      iouEmpty: "Aucun solde pour le moment.",
+      iouAddPrompt: "Montant supplémentaire pour {name} (HKD)",
+      iouSettlePrompt: "Montant remboursé par {name} (HKD)",
+      iouInvalid: "Saisissez un nom et un montant valides.",
+      iouSaved: "Journal des dettes mis à jour.",
+      iouEqualShare: "Part égale : HK${amount} par personne",
+      iouDeleteFriend: "Supprimer cette ligne"
+    });
+    Object.assign(i18n.es, {
+      iouEntryButton: "÷ Reparto / IOU",
+      closeIou: "Cerrar reparto / IOU",
+      iouModalTitle: "Reparto AA / IOU",
+      iouModalSubtitle: "Controla saldos y pagos · Guardado en este dispositivo",
+      iouOwedTab: "Me deben",
+      iouOweTab: "Le debo a un amigo",
+      iouBillLabel: "Descripción",
+      iouBillPlaceholder: "Ej.: Cena",
+      iouTotalLabel: "Total de la cuenta (HKD)",
+      iouPeopleLabel: "Número de personas",
+      iouLogOwnShare: "Añadir mi parte a gastos personales",
+      iouFriendsLabel: "Saldos de amigos",
+      iouAddFriend: "+ Añadir amigo",
+      iouSaveOwed: "Guardar saldos",
+      iouFriendNameLabel: "Nombre del amigo",
+      iouFriendPlaceholder: "Ej.: Adrian",
+      iouAmountOwedLabel: "Cantidad que debo (HKD)",
+      iouNoteLabel: "Nota",
+      iouNotePlaceholder: "Ej.: Cena",
+      iouSaveOwe: "Guardar deuda",
+      iouLedgerTitle: "Libro AA y deudas",
+      iouOwedTitle: "Me deben",
+      iouOweTitle: "Debo",
+      iouAdd: "+ Añadir",
+      iouSettle: "✓ Saldar",
+      iouEmpty: "Aún no hay saldos.",
+      iouAddPrompt: "Importe adicional para {name} (HKD)",
+      iouSettlePrompt: "Importe pagado por {name} (HKD)",
+      iouInvalid: "Introduce un nombre y un importe válidos.",
+      iouSaved: "Libro de deudas actualizado.",
+      iouEqualShare: "Parte igual: HK${amount} por persona",
+      iouDeleteFriend: "Eliminar fila"
+    });
+
+    Object.assign(i18n.en, {
+      periodThisMonth: "This Month",
+      periodLastMonth: "Last Month",
+      periodAllTime: "All Time",
+      wrappedUnlockProgress: "Unlock Progress: {count} / 3 — Log {remaining} more transaction(s) to unlock your personal Wrapped",
+      wrappedUnlocked: "Wrapped unlocked · {count} transactions",
+      wrappedLockTitle: "Your Wrapped is almost ready",
+      wrappedLockMessage: "You need {remaining} more transaction(s) to create a real recap. You can also preview a demo.",
+      wrappedAddNow: "Add Now",
+      wrappedPreviewDemo: "Preview Demo",
+      storyDemoTag: "Sample Preview",
+      storySlide1Label: "Monthly Vibe",
+      storySlide1Hint: "Your month, distilled into one vibe.",
+      storySlide2Label: "Coffee & Tea Counter",
+      storyCoffee: "Coffees ☕",
+      storyTea: "Bubble teas 🧋",
+      storySlide3Label: "Top Merchant Spotlight",
+      storySlide3Hint: "Your most-loved spot this period.",
+      storySlide4Label: "Rhythm & Resets",
+      storySave: "📸 Save Story Card (PNG)",
+      storyPrev: "← Prev",
+      storyNext: "Next →",
+      storyTransactions: "{count} transactions",
+      storyVisitCount: "{count} visits",
+      storyShare: "{percent}% of total spending",
+      storyDrinkSummary: "You enjoyed {coffee} coffees ☕ & {tea} bubble teas 🧋!",
+      personaCaffeine: "☕ Caffeine Connoisseur",
+      personaBoba: "🧋 Boba Enthusiast",
+      personaBudget: "🛡️ Budget Guardian",
+      personaFoodie: "🍜 Local Foodie"
+    });
+    Object.assign(i18n.zh, {
+      periodThisMonth: "本月",
+      periodLastMonth: "上月",
+      periodAllTime: "全部",
+      wrappedUnlockProgress: "解鎖進度：{count} / 3 — 再記錄多 {remaining} 筆交易即可生成你的專屬消費回顧",
+      wrappedUnlocked: "回顧已解鎖 · {count} 筆交易",
+      wrappedLockTitle: "你的回顧即將解鎖",
+      wrappedLockMessage: "還差 {remaining} 筆交易即可生成真實回顧！你亦可以先體驗示範預覽",
+      wrappedAddNow: "立即去記帳 (+ Add Now)",
+      wrappedPreviewDemo: "先看示範預覽 (Preview Demo)",
+      storyDemoTag: "Sample Preview / 示範預覽",
+      storySlide1Label: "本月氣氛",
+      storySlide1Hint: "把這個月濃縮成一種氣氛。",
+      storySlide2Label: "咖啡與手搖計數",
+      storyCoffee: "杯咖啡 ☕",
+      storyTea: "杯手搖飲品 🧋",
+      storySlide3Label: "最愛商戶",
+      storySlide3Hint: "本期最常光顧的地方。",
+      storySlide4Label: "消費節奏與無消費日",
+      storySave: "📸 儲存圖卡 (PNG)",
+      storyPrev: "← 上一頁",
+      storyNext: "下一頁 →",
+      storyTransactions: "{count} 筆交易",
+      storyVisitCount: "{count} 次光顧",
+      storyShare: "佔總消費 {percent}%",
+      storyDrinkSummary: "你享用了 {coffee} 杯咖啡 ☕ 和 {tea} 杯手搖飲品 🧋！",
+      personaCaffeine: "☕ 咖啡續命大師",
+      personaBoba: "🧋 手搖飲品鑑賞家",
+      personaBudget: "🛡️ 精明慳錢達人",
+      personaFoodie: "🍜 地道美食探索家"
+    });
+    Object.assign(i18n.fr, {
+      periodThisMonth: "Ce mois",
+      periodLastMonth: "Mois dernier",
+      periodAllTime: "Tout",
+      wrappedUnlockProgress: "Déblocage : {count} / 3 — Ajoutez {remaining} transaction(s)",
+      wrappedUnlocked: "Résumé débloqué · {count} transactions",
+      wrappedLockTitle: "Votre résumé est presque prêt",
+      wrappedLockMessage: "Il manque {remaining} transaction(s) pour créer votre résumé réel.",
+      wrappedAddNow: "Ajouter maintenant",
+      wrappedPreviewDemo: "Voir la démo",
+      storyDemoTag: "Aperçu de démonstration",
+      storySave: "📸 Télécharger (PNG)",
+      storyPrev: "← Préc.",
+      storyNext: "Suivant →"
+    });
+    Object.assign(i18n.es, {
+      periodThisMonth: "Este mes",
+      periodLastMonth: "Mes pasado",
+      periodAllTime: "Todo",
+      wrappedUnlockProgress: "Desbloqueo: {count} / 3 — Añade {remaining} transacción(es)",
+      wrappedUnlocked: "Resumen desbloqueado · {count} transacciones",
+      wrappedLockTitle: "Tu resumen casi está listo",
+      wrappedLockMessage: "Faltan {remaining} transacciones para crear tu resumen real.",
+      wrappedAddNow: "Añadir ahora",
+      wrappedPreviewDemo: "Ver demostración",
+      storyDemoTag: "Vista de demostración",
+      storySave: "📸 Descargar (PNG)",
+      storyPrev: "← Anterior",
+      storyNext: "Siguiente →"
+    });
     applyLanguage(currentLanguage);
 
     const QUICK_TEMPLATE_STORAGE_KEY = "pocketaudit.quick-expense.templates";
@@ -3529,6 +3925,399 @@
     });
     bindAaSplitButtons();
 
+    function ensureIouLedgerTable() {
+      if (!app.db) return false;
+      app.db.run(`
+        CREATE TABLE IF NOT EXISTS iou_ledger (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          person_name TEXT NOT NULL,
+          direction TEXT NOT NULL CHECK (direction IN ('owed_to_me', 'i_owe')),
+          amount REAL NOT NULL CHECK (amount >= 0),
+          note TEXT NOT NULL DEFAULT '',
+          updated_at TEXT NOT NULL,
+          is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1)),
+          UNIQUE(person_name, direction)
+        );
+        CREATE INDEX IF NOT EXISTS idx_iou_ledger_person
+          ON iou_ledger(person_name);
+      `);
+      return true;
+    }
+
+    function openIouModal() {
+      if (!ensureIouLedgerTable()) {
+        showToastKey("sqliteNotInitialized");
+        return;
+      }
+      const modal = document.getElementById("iou-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      switchIouTab("owed");
+      document.getElementById("iou-bill-description").focus();
+    }
+
+    function closeIouModal() {
+      const modal = document.getElementById("iou-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchIouTab(tab) {
+      const owed = tab === "owed";
+      document.getElementById("iou-owed-form").classList.toggle("hidden", !owed);
+      document.getElementById("iou-owe-form").classList.toggle("hidden", owed);
+      const owedTab = document.getElementById("iou-tab-owed");
+      const oweTab = document.getElementById("iou-tab-owe");
+      owedTab.setAttribute("aria-selected", String(owed));
+      oweTab.setAttribute("aria-selected", String(!owed));
+      owedTab.className = owed
+        ? "rounded-lg bg-white px-3 py-2 text-xs font-bold text-emerald-700 shadow-sm"
+        : "rounded-lg px-3 py-2 text-xs font-semibold text-slate-600";
+      oweTab.className = !owed
+        ? "rounded-lg bg-white px-3 py-2 text-xs font-bold text-amber-700 shadow-sm"
+        : "rounded-lg px-3 py-2 text-xs font-semibold text-slate-600";
+    }
+
+    function addIouFriendRow(personName = "", amount = "") {
+      const row = document.createElement("div");
+      row.className = "iou-friend-row grid grid-cols-[1fr_110px_44px] gap-2";
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.dataset.field = "person";
+      nameInput.value = personName;
+      nameInput.placeholder = t("iouFriendPlaceholder");
+      nameInput.className = "h-10 min-w-0 rounded-lg border border-slate-300 px-3 text-sm text-slate-900";
+      const amountInput = document.createElement("input");
+      amountInput.type = "number";
+      amountInput.min = "0.01";
+      amountInput.step = "0.01";
+      amountInput.dataset.field = "amount";
+      amountInput.value = amount;
+      amountInput.placeholder = "0.00";
+      amountInput.className = "h-10 min-w-0 rounded-lg border border-slate-300 px-3 text-sm text-slate-900";
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "h-10 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50";
+      removeButton.textContent = "×";
+      removeButton.setAttribute("aria-label", t("iouDeleteFriend"));
+      removeButton.addEventListener("click", () => row.remove());
+      row.append(nameInput, amountInput, removeButton);
+      document.getElementById("iou-friend-rows").append(row);
+      nameInput.focus();
+    }
+
+    function updateIouEqualShare() {
+      const total = Number(document.getElementById("iou-total").value);
+      const people = Number(document.getElementById("iou-people").value);
+      const output = document.getElementById("iou-equal-share");
+      if (Number.isFinite(total) && total > 0 && Number.isInteger(people) && people >= 2) {
+        output.textContent = t("iouEqualShare", { amount: (total / people).toFixed(2) });
+      } else {
+        output.textContent = "";
+      }
+    }
+
+    function upsertIouBalance(personName, direction, amount, note = "") {
+      ensureIouLedgerTable();
+      const updatedAt = new Date().toISOString();
+      app.db.run(`
+        INSERT INTO iou_ledger (person_name, direction, amount, note, updated_at, is_demo)
+        VALUES (?, ?, ?, ?, ?, 0)
+        ON CONFLICT(person_name, direction) DO UPDATE SET
+          amount = iou_ledger.amount + excluded.amount,
+          note = excluded.note,
+          updated_at = excluded.updated_at,
+          is_demo = 0
+      `, [personName, direction, amount, note, updatedAt]);
+    }
+
+    function persistIouChange() {
+      persistDatabase();
+      renderIouLedger();
+      showToastKey("iouSaved");
+    }
+
+    function submitOwedIou(event) {
+      event.preventDefault();
+      const description = sanitizeMerchantName(document.getElementById("iou-bill-description").value);
+      const total = Number(document.getElementById("iou-total").value);
+      const people = Number(document.getElementById("iou-people").value);
+      const equalShare = Number.isFinite(total) && total > 0 && Number.isInteger(people) && people >= 2
+        ? total / people
+        : 0;
+      const friendRows = [...document.querySelectorAll(".iou-friend-row")];
+      const entries = friendRows.map((row) => ({
+        personName: sanitizeMerchantName(row.querySelector('[data-field="person"]').value),
+        amount: Number(row.querySelector('[data-field="amount"]').value) || equalShare
+      })).filter((entry) => entry.personName && Number.isFinite(entry.amount) && entry.amount > 0);
+
+      if (!entries.length) {
+        const error = document.getElementById("iou-owed-error");
+        error.textContent = t("iouInvalid");
+        error.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        if (document.getElementById("iou-log-own-share").checked && equalShare > 0) {
+          insertTransactions([{
+            tx_date: localDateKey(),
+            entity_name: description || t("iouBillLabel"),
+            amount: equalShare,
+            tx_type: "PAYMENT",
+            mode: "PERSONAL",
+            is_demo: 0
+          }], false, false, true);
+        }
+        app.db.run("BEGIN TRANSACTION");
+        entries.forEach((entry) => upsertIouBalance(
+          entry.personName,
+          "owed_to_me",
+          entry.amount,
+          description
+        ));
+        app.db.run("COMMIT");
+        closeIouModal();
+        persistIouChange();
+        refreshDashboard();
+      } catch (error) {
+        try {
+          app.db.run("ROLLBACK");
+        } catch (_) {}
+        console.error("朋友欠款儲存失敗：", error);
+        const errorElement = document.getElementById("iou-owed-error");
+        errorElement.textContent = error.message;
+        errorElement.classList.remove("hidden");
+      }
+    }
+
+    function submitIoweIou(event) {
+      event.preventDefault();
+      const personName = sanitizeMerchantName(document.getElementById("iou-owe-person").value);
+      const amount = Number(document.getElementById("iou-owe-amount").value);
+      const note = document.getElementById("iou-owe-note").value.trim();
+      if (!personName || !Number.isFinite(amount) || amount <= 0) {
+        const error = document.getElementById("iou-owe-error");
+        error.textContent = t("iouInvalid");
+        error.classList.remove("hidden");
+        return;
+      }
+      try {
+        app.db.run("BEGIN TRANSACTION");
+        upsertIouBalance(personName, "i_owe", amount, note);
+        app.db.run("COMMIT");
+        closeIouModal();
+        persistIouChange();
+      } catch (error) {
+        try {
+          app.db.run("ROLLBACK");
+        } catch (_) {}
+        console.error("欠朋友款項儲存失敗：", error);
+        const errorElement = document.getElementById("iou-owe-error");
+        errorElement.textContent = error.message;
+        errorElement.classList.remove("hidden");
+      }
+    }
+
+    function getIouBalances() {
+      if (!ensureIouLedgerTable()) return [];
+      return runQuery(`
+        SELECT person_name,
+          SUM(CASE WHEN direction = 'owed_to_me' THEN amount ELSE -amount END) AS net_amount
+        FROM iou_ledger
+        WHERE is_demo = 0
+        GROUP BY person_name
+        HAVING ABS(net_amount) >= 0.005
+        ORDER BY ABS(net_amount) DESC, person_name
+      `);
+    }
+
+    function updateIouBalance(personName, direction, delta, settle = false) {
+      const amount = Number(delta);
+      if (!Number.isFinite(amount) || amount <= 0) return;
+      try {
+        app.db.run("BEGIN TRANSACTION");
+        if (settle) {
+          app.db.run(`
+            UPDATE iou_ledger
+            SET amount = CASE WHEN amount - ? < 0 THEN 0 ELSE amount - ? END,
+                updated_at = ?
+            WHERE person_name = ? AND direction = ?
+          `, [amount, amount, new Date().toISOString(), personName, direction]);
+          app.db.run("DELETE FROM iou_ledger WHERE amount <= 0");
+        } else {
+          upsertIouBalance(personName, direction, amount);
+        }
+        app.db.run("COMMIT");
+        persistIouChange();
+      } catch (error) {
+        try {
+          app.db.run("ROLLBACK");
+        } catch (_) {}
+        console.error("欠款餘額更新失敗：", error);
+        showToastKey("iouInvalid");
+      }
+    }
+
+    function createIouActionButton(label, style, handler) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold ${style}`;
+      button.textContent = label;
+      button.addEventListener("click", handler);
+      return button;
+    }
+
+    function renderIouLedger() {
+      const card = document.getElementById("iou-ledger-card");
+      if (!card) return;
+      card.classList.toggle("hidden", app.mode !== "PERSONAL");
+      if (!app.db || app.mode !== "PERSONAL") return;
+      ensureIouLedgerTable();
+      const balances = getIouBalances();
+      const owed = balances.filter((item) => Number(item.net_amount) > 0);
+      const owe = balances.filter((item) => Number(item.net_amount) < 0);
+      const owedTotal = owed.reduce((sum, item) => sum + Number(item.net_amount), 0);
+      const oweTotal = owe.reduce((sum, item) => sum + Math.abs(Number(item.net_amount)), 0);
+      document.getElementById("iou-owed-total").textContent = currency.format(owedTotal);
+      document.getElementById("iou-owe-total").textContent = currency.format(oweTotal);
+
+      const renderList = (container, items, direction) => {
+        container.replaceChildren();
+        if (!items.length) {
+          const empty = document.createElement("p");
+          empty.className = "text-xs text-slate-400";
+          empty.textContent = t("iouEmpty");
+          container.append(empty);
+          return;
+        }
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "flex flex-col gap-2 rounded-xl border border-slate-100 bg-white px-3 py-3 sm:flex-row sm:items-center sm:justify-between";
+          const details = document.createElement("div");
+          const name = document.createElement("p");
+          name.className = "text-sm font-semibold text-slate-800";
+          name.textContent = item.person_name;
+          const amount = document.createElement("p");
+          amount.className = `mt-0.5 text-xs font-bold ${direction === "owed_to_me" ? "text-emerald-700" : "text-amber-700"}`;
+          amount.textContent = currency.format(Math.abs(Number(item.net_amount)));
+          details.append(name, amount);
+          const actions = document.createElement("div");
+          actions.className = "flex gap-2";
+          actions.append(
+            createIouActionButton(t("iouAdd"), "border-slate-200 text-slate-700 hover:bg-slate-50", () => {
+              const value = window.prompt(t("iouAddPrompt", { name: item.person_name }));
+              updateIouBalance(item.person_name, direction, value);
+            }),
+            createIouActionButton(t("iouSettle"), direction === "owed_to_me"
+              ? "border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+              : "border-amber-200 text-amber-700 hover:bg-amber-50", () => {
+              const value = window.prompt(
+                t("iouSettlePrompt", { name: item.person_name }),
+                Math.abs(Number(item.net_amount)).toFixed(2)
+              );
+              updateIouBalance(item.person_name, direction, value, true);
+            })
+          );
+          row.append(details, actions);
+          container.append(row);
+        });
+      };
+      renderList(document.getElementById("iou-owed-list"), owed, "owed_to_me");
+      renderList(document.getElementById("iou-owe-list"), owe, "i_owe");
+    }
+
+    function mountIouLedgerCard() {
+      const workspace = document.getElementById("upload-button").closest("section");
+      const card = document.createElement("section");
+      card.id = "iou-ledger-card";
+      card.className = "mb-6 hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card";
+      card.innerHTML = `
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-slate-900" data-i18n="iouLedgerTitle">AA 分帳與欠款追蹤</h2>
+        </div>
+        <div class="grid gap-4 lg:grid-cols-2">
+          <article class="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
+            <div class="mb-3 flex items-center justify-between gap-3">
+              <h3 class="text-sm font-bold text-emerald-900" data-i18n="iouOwedTitle">朋友欠我錢</h3>
+              <span id="iou-owed-total" class="rounded-full bg-emerald-100 px-2.5 py-1 text-sm font-bold text-emerald-800">HK$0.00</span>
+            </div>
+            <div id="iou-owed-list" class="space-y-2"></div>
+          </article>
+          <article class="rounded-2xl border border-amber-100 bg-amber-50/50 p-4">
+            <div class="mb-3 flex items-center justify-between gap-3">
+              <h3 class="text-sm font-bold text-amber-900" data-i18n="iouOweTitle">我欠朋友錢</h3>
+              <span id="iou-owe-total" class="rounded-full bg-amber-100 px-2.5 py-1 text-sm font-bold text-amber-800">HK$0.00</span>
+            </div>
+            <div id="iou-owe-list" class="space-y-2"></div>
+          </article>
+        </div>`;
+      workspace.insertAdjacentElement("afterend", card);
+    }
+
+    document.getElementById("iou-entry-button").addEventListener("click", openIouModal);
+    document.getElementById("iou-close-button").addEventListener("click", closeIouModal);
+    document.getElementById("iou-tab-owed").addEventListener("click", () => switchIouTab("owed"));
+    document.getElementById("iou-tab-owe").addEventListener("click", () => switchIouTab("owe"));
+    document.getElementById("iou-add-friend-button").addEventListener("click", () => addIouFriendRow());
+    document.getElementById("iou-total").addEventListener("input", updateIouEqualShare);
+    document.getElementById("iou-people").addEventListener("input", updateIouEqualShare);
+    document.getElementById("iou-owed-form").addEventListener("submit", submitOwedIou);
+    document.getElementById("iou-owe-form").addEventListener("submit", submitIoweIou);
+    document.getElementById("iou-modal").addEventListener("click", (event) => {
+      if (event.target.id === "iou-modal") closeIouModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !document.getElementById("iou-modal").classList.contains("hidden")) {
+        closeIouModal();
+      }
+    });
+
+    mountIouLedgerCard();
+    addIouFriendRow();
+
+    const originalRefreshDashboardForIou = refreshDashboard;
+    refreshDashboard = function() {
+      originalRefreshDashboardForIou();
+      renderIouLedger();
+    };
+
+    const originalApplyLanguageForIou = applyLanguage;
+    applyLanguage = function(language) {
+      originalApplyLanguageForIou(language);
+      if (app.db) renderIouLedger();
+    };
+
+    const originalSetModeForIou = setMode;
+    setMode = function(mode) {
+      originalSetModeForIou(mode);
+      document.getElementById("iou-entry-button").classList.toggle("hidden", mode !== "PERSONAL");
+      renderIouLedger();
+    };
+
+    const originalClearAllDataForIou = clearAllData;
+    clearAllData = async function() {
+      await originalClearAllDataForIou();
+      if (!app.db) return;
+      try {
+        app.db.run("DELETE FROM iou_ledger");
+        await persistDatabase();
+        renderIouLedger();
+      } catch (error) {
+        console.error("IOU 資料清除失敗：", error);
+      }
+    };
+
+    const iouInitTimer = setInterval(() => {
+      if (!app.db) return;
+      clearInterval(iouInitTimer);
+      ensureIouLedgerTable();
+      renderIouLedger();
+    }, 50);
+
+    applyLanguage(currentLanguage);
+    setMode(app.mode);
+
     function localDateKey(date = new Date()) {
       return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
     }
@@ -3850,7 +4639,7 @@
       if (app.db) renderPersonalAnalytics();
     };
 
-    document.getElementById("wrapped-button").addEventListener("click", openWrappedCard);
+    document.getElementById("wrapped-button").addEventListener("click", openStoryWrapped);
     document.getElementById("wrapped-close-button").addEventListener("click", closeWrappedCard);
     document.getElementById("wrapped-download-button").addEventListener("click", downloadWrappedCard);
     document.getElementById("wrapped-modal").addEventListener("click", (event) => {
@@ -3858,6 +4647,350 @@
     });
 
     if (app.db) renderPersonalAnalytics();
+
+    const MIN_WRAPPED_TX = 3;
+
+    function getPeriodBounds(period = app.periodFilter) {
+      const today = new Date();
+      const thisMonthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+      const lastMonthStart = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+      const lastMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0);
+      if (period === "last-month") {
+        return {
+          start: localDateKey(lastMonthStart),
+          end: localDateKey(lastMonthEnd)
+        };
+      }
+      if (period === "all") return null;
+      return {
+        start: localDateKey(thisMonthStart),
+        end: localDateKey(today)
+      };
+    }
+
+    function filterRowsByPeriod(rows) {
+      const bounds = getPeriodBounds();
+      if (!bounds) return rows;
+      return rows.filter((row) => {
+        const date = String(row.tx_date || "").slice(0, 10);
+        return date >= bounds.start && date <= bounds.end;
+      });
+    }
+
+    function periodSqlPredicate(alias = "t") {
+      const bounds = getPeriodBounds();
+      if (!bounds) return "";
+      return ` AND substr(${alias}.tx_date, 1, 10) BETWEEN '${bounds.start}' AND '${bounds.end}'`;
+    }
+
+    function applyPeriodFilterToDashboard() {
+      if (!app.db) return;
+      const isPersonal = app.mode === "PERSONAL";
+      const analysisSql = isPersonal ? PERSONAL_ANALYSIS_SQL : MERCHANT_ANALYSIS_SQL;
+      const parameters = isPersonal ? [] : [app.minRefundCount, app.highValueThreshold];
+      const rows = filterRowsByPeriod(runQuery(analysisSql, parameters));
+      const totalVolume = rows.reduce((sum, row) => sum + Number(row.amount || 0), 0);
+      const flaggedCount = rows.filter((row) => row.risk_tag && row.risk_tag !== "NORMAL").length;
+      const riskAmount = rows
+        .filter((row) => row.risk_tag && row.risk_tag !== "NORMAL")
+        .reduce((sum, row) => sum + Math.abs(Number(row.amount || 0)), 0);
+      renderRows(rows);
+      document.getElementById("volume-value").textContent = currency.format(totalVolume);
+      document.getElementById("volume-note").textContent = t("volumeNote", { count: rows.length });
+      document.getElementById("anomaly-value").textContent = String(flaggedCount);
+      document.getElementById("risk-value").textContent = currency.format(riskAmount);
+      updateWrappedUnlockProgress();
+    }
+
+    function setPeriodFilter(period) {
+      if (!["month", "last-month", "all"].includes(period)) return;
+      app.periodFilter = period;
+      document.querySelectorAll(".period-pill").forEach((button) => {
+        const selected = button.dataset.period === period;
+        button.classList.toggle("bg-blue-600", selected);
+        button.classList.toggle("text-white", selected);
+        button.classList.toggle("border", !selected);
+        button.classList.toggle("border-slate-200", !selected);
+        button.classList.toggle("bg-white", !selected);
+        button.classList.toggle("text-slate-600", !selected);
+      });
+      applyPeriodFilterToDashboard();
+    }
+
+    function getRealWrappedTransactionCount() {
+      if (!app.db) return 0;
+      const predicate = periodSqlPredicate();
+      const [{ count }] = runQuery(`
+        SELECT COUNT(*) AS count
+        FROM transactions AS t
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0${predicate}
+      `);
+      return Number(count);
+    }
+
+    function updateWrappedUnlockProgress() {
+      const count = getRealWrappedTransactionCount();
+      const remaining = Math.max(0, MIN_WRAPPED_TX - count);
+      const progress = Math.min(100, count / MIN_WRAPPED_TX * 100);
+      document.getElementById("wrapped-progress-fill").style.width = `${progress}%`;
+      document.getElementById("wrapped-progress-label").textContent = remaining
+        ? t("wrappedUnlockProgress", { count, remaining })
+        : t("wrappedUnlocked", { count });
+    }
+
+    function getWrappedStoryData(demo = false) {
+      if (demo) {
+        return {
+          demo: true,
+          netSpend: 1680,
+          transactionCount: 12,
+          persona: "personaFoodie",
+          coffeeCount: 4,
+          teaCount: 3,
+          topMerchant: "TamJai",
+          topMerchantVisits: 3,
+          topMerchantSpend: 165,
+          topMerchantShare: 9.8,
+          weekdayShare: 68,
+          weekendShare: 32,
+          streak: 2,
+          topMerchants: [
+            { entity_name: "TamJai", total_spent: 165 },
+            { entity_name: "Starbucks", total_spent: 142 },
+            { entity_name: "MTR", total_spent: 96 }
+          ]
+        };
+      }
+
+      const predicate = periodSqlPredicate();
+      const transactionRows = runQuery(`
+        SELECT entity_name, category, amount, tx_type, tx_date
+        FROM transactions AS t
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0${predicate}
+      `);
+      const netSpend = transactionRows.reduce((sum, row) => sum + Number(row.amount || 0), 0);
+      const coffeeCount = transactionRows.filter((row) =>
+        /coffee|starbucks|luckin|咖啡/i.test(row.entity_name)
+      ).length;
+      const teaCount = transactionRows.filter((row) =>
+        /bubble tea|chagee|heytea|comebuy|nap tea|手搖|奶茶|可樂/i.test(row.entity_name)
+      ).length;
+      const merchantRows = runQuery(`
+        SELECT entity_name, COUNT(*) AS visits, SUM(amount) AS total_spent
+        FROM transactions AS t
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0 AND t.tx_type = 'PAYMENT' AND t.amount > 0${predicate}
+        GROUP BY entity_name
+        ORDER BY total_spent DESC, visits DESC
+        LIMIT 3
+      `);
+      const topMerchant = merchantRows[0] || null;
+      const weekdayRows = runQuery(`
+        SELECT
+          CASE WHEN CAST(strftime('%w', substr(tx_date, 1, 10)) AS INTEGER) BETWEEN 1 AND 5
+            THEN 'weekday' ELSE 'weekend' END AS period,
+          SUM(amount) AS total
+        FROM transactions AS t
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0 AND t.tx_type = 'PAYMENT' AND t.amount > 0${predicate}
+        GROUP BY period
+      `);
+      const weekday = Number(weekdayRows.find((row) => row.period === "weekday")?.total || 0);
+      const weekend = Number(weekdayRows.find((row) => row.period === "weekend")?.total || 0);
+      const totalWeekday = weekday + weekend;
+      const diningTotal = transactionRows
+        .filter((row) => row.category === "Dining & Coffee" && Number(row.amount) > 0)
+        .reduce((sum, row) => sum + Number(row.amount), 0);
+      const expenseTotal = transactionRows
+        .filter((row) => Number(row.amount) > 0)
+        .reduce((sum, row) => sum + Number(row.amount), 0);
+      const persona = coffeeCount >= 3
+        ? "personaCaffeine"
+        : teaCount >= 3
+          ? "personaBoba"
+          : diningTotal > expenseTotal * 0.45
+            ? "personaFoodie"
+            : "personaBudget";
+      const streak = app.analyticsSnapshot?.streak || 0;
+      return {
+        demo: false,
+        netSpend,
+        transactionCount: transactionRows.length,
+        persona,
+        coffeeCount,
+        teaCount,
+        topMerchant: topMerchant?.entity_name || t("emptyTitle"),
+        topMerchantVisits: Number(topMerchant?.visits || 0),
+        topMerchantSpend: Number(topMerchant?.total_spent || 0),
+        topMerchantShare: expenseTotal ? Number(topMerchant?.total_spent || 0) / expenseTotal * 100 : 0,
+        weekdayShare: totalWeekday ? weekday / totalWeekday * 100 : 0,
+        weekendShare: totalWeekday ? weekend / totalWeekday * 100 : 0,
+        streak,
+        topMerchants: merchantRows
+      };
+    }
+
+    let storySlideIndex = 0;
+    let storyData = null;
+
+    function setStorySlide(index) {
+      storySlideIndex = Math.max(0, Math.min(4, index));
+      document.getElementById("story-track").style.transform = `translateX(-${storySlideIndex * 100}%)`;
+      document.getElementById("story-page-label").textContent = `${storySlideIndex + 1} / 5`;
+      document.querySelectorAll("#story-progress > span").forEach((bar, barIndex) => {
+        bar.className = barIndex <= storySlideIndex
+          ? "h-1 rounded-full bg-white"
+          : "h-1 rounded-full bg-white/25";
+      });
+      document.getElementById("story-prev-button").disabled = storySlideIndex === 0;
+      document.getElementById("story-next-button").disabled = storySlideIndex === 4;
+      if (storySlideIndex === 4) drawStoryCanvas();
+    }
+
+    function renderStorySlides(data) {
+      document.getElementById("story-demo-tag").classList.toggle("hidden", !data.demo);
+      document.getElementById("story-persona").textContent = t(data.persona);
+      document.getElementById("story-net-spend").textContent = currency.format(data.netSpend);
+      document.getElementById("story-transaction-count").textContent = t("storyTransactions", { count: data.transactionCount });
+      document.getElementById("story-coffee-count").textContent = String(data.coffeeCount);
+      document.getElementById("story-tea-count").textContent = String(data.teaCount);
+      document.getElementById("story-drink-summary").textContent =
+        t("storyDrinkSummary", { coffee: data.coffeeCount, tea: data.teaCount });
+      document.getElementById("story-top-merchant").textContent = data.topMerchant;
+      document.getElementById("story-top-merchant-visits").textContent =
+        t("storyVisitCount", { count: data.topMerchantVisits });
+      document.getElementById("story-top-merchant-spend").textContent = currency.format(data.topMerchantSpend);
+      document.getElementById("story-top-merchant-share").textContent =
+        t("storyShare", { percent: data.topMerchantShare.toFixed(0) });
+      document.getElementById("story-weekday-share").textContent = `${data.weekdayShare.toFixed(0)}%`;
+      document.getElementById("story-weekend-share").textContent = `${data.weekendShare.toFixed(0)}%`;
+      document.getElementById("story-streak").textContent = t("noSpendStreak", { count: data.streak });
+      setStorySlide(0);
+    }
+
+    function openStoryWrapped(demo = false) {
+      if (!app.db || app.mode !== "PERSONAL") return;
+      if (!demo && getRealWrappedTransactionCount() < MIN_WRAPPED_TX) {
+        const remaining = MIN_WRAPPED_TX - getRealWrappedTransactionCount();
+        document.getElementById("wrapped-lock-message").textContent =
+          t("wrappedLockMessage", { remaining });
+        const modal = document.getElementById("wrapped-lock-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        return;
+      }
+      storyData = getWrappedStoryData(demo);
+      renderStorySlides(storyData);
+      const modal = document.getElementById("story-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeStoryWrapped() {
+      const modal = document.getElementById("story-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function drawStoryCanvas() {
+      if (!storyData) return;
+      const canvas = document.getElementById("story-share-canvas");
+      const context = canvas.getContext("2d");
+      const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, "#4f46e5");
+      gradient.addColorStop(0.55, "#7c3aed");
+      gradient.addColorStop(1, "#0f172a");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#ffffff";
+      context.font = "700 58px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText("PocketAudit Wrapped", 70, 110);
+      context.font = "800 72px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText(t(storyData.persona), 70, 250);
+      context.font = "700 42px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText(t("wrappedTopMerchants"), 70, 430);
+      context.font = "500 38px -apple-system, BlinkMacSystemFont, sans-serif";
+      storyData.topMerchants.slice(0, 3).forEach((merchant, index) => {
+        context.fillText(`${index + 1}. ${merchant.entity_name} · ${currency.format(Number(merchant.total_spent))}`, 70, 510 + index * 68);
+      });
+      context.font = "700 42px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText(t("storyDrinkSummary", {
+        coffee: storyData.coffeeCount,
+        tea: storyData.teaCount
+      }), 70, 760);
+      context.fillText(t("noSpendStreak", { count: storyData.streak }), 70, 870);
+      if (storyData.demo) {
+        context.fillStyle = "#fde68a";
+        context.font = "700 34px -apple-system, BlinkMacSystemFont, sans-serif";
+        context.fillText(t("storyDemoTag"), 70, 980);
+      }
+      context.fillStyle = "rgba(255,255,255,.7)";
+      context.font = "500 28px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText("100% local · Zero uploads", 70, 1830);
+    }
+
+    function downloadStoryCard() {
+      drawStoryCanvas();
+      const link = document.createElement("a");
+      link.download = `pocketaudit-wrapped-${localDateKey()}.png`;
+      link.href = document.getElementById("story-share-canvas").toDataURL("image/png");
+      link.click();
+    }
+
+    const storyProgress = document.getElementById("story-progress");
+    for (let index = 0; index < 5; index += 1) {
+      const bar = document.createElement("span");
+      bar.className = "h-1 rounded-full bg-white/25";
+      storyProgress.append(bar);
+    }
+
+    document.querySelectorAll(".period-pill").forEach((button) => {
+      button.addEventListener("click", () => setPeriodFilter(button.dataset.period));
+    });
+    document.getElementById("wrapped-add-now-button").addEventListener("click", () => {
+      document.getElementById("wrapped-lock-modal").classList.add("hidden");
+      document.getElementById("wrapped-lock-modal").classList.remove("flex");
+      openManualEntryModal();
+    });
+    document.getElementById("wrapped-demo-button").addEventListener("click", () => {
+      document.getElementById("wrapped-lock-modal").classList.add("hidden");
+      document.getElementById("wrapped-lock-modal").classList.remove("flex");
+      openStoryWrapped(true);
+    });
+    document.getElementById("wrapped-lock-close-button").addEventListener("click", () => {
+      document.getElementById("wrapped-lock-modal").classList.add("hidden");
+      document.getElementById("wrapped-lock-modal").classList.remove("flex");
+    });
+    document.getElementById("story-close-button").addEventListener("click", closeStoryWrapped);
+    document.getElementById("story-prev-button").addEventListener("click", () => setStorySlide(storySlideIndex - 1));
+    document.getElementById("story-next-button").addEventListener("click", () => setStorySlide(storySlideIndex + 1));
+    document.getElementById("story-download-button").addEventListener("click", downloadStoryCard);
+    document.getElementById("story-stage").addEventListener("click", (event) => {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      if (event.clientX < bounds.left + bounds.width / 2) setStorySlide(storySlideIndex - 1);
+      else setStorySlide(storySlideIndex + 1);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (document.getElementById("story-modal").classList.contains("hidden")) return;
+      if (event.key === "ArrowLeft") setStorySlide(storySlideIndex - 1);
+      if (event.key === "ArrowRight") setStorySlide(storySlideIndex + 1);
+      if (event.key === "Escape") closeStoryWrapped();
+    });
+
+    const originalRefreshDashboardForPeriod = refreshDashboard;
+    refreshDashboard = function() {
+      originalRefreshDashboardForPeriod();
+      applyPeriodFilterToDashboard();
+    };
+
+    const originalApplyLanguageForWrapped = applyLanguage;
+    applyLanguage = function(language) {
+      originalApplyLanguageForWrapped(language);
+      updateWrappedUnlockProgress();
+      if (storyData) renderStorySlides(storyData);
+    };
+
+    setPeriodFilter("month");
   </script>
 </body>
 </html>
