@@ -802,7 +802,7 @@
         backupExported: "SQLite backup downloaded.", backupRestored: "Backup restored successfully.", backupInvalid: "The selected file is not a valid PocketAudit SQLite backup.",
         dataCleared: "All local transaction data has been cleared.", persistenceDeleteFailed: "Data was cleared, but the local saved copy could not be deleted.",
         dateColumn: "Date", merchantColumn: "Merchant / Customer", amountColumn: "Amount", statusColumn: "Status", tagColumn: "Risk / Category tag",
-        emptyTitle: "No transactions loaded", emptyDescription: "Select “Load sample data” to preview local analysis results.",
+        emptyTitle: "No transactions recorded yet", emptyDescription: "Select “Load sample data” to preview local analysis results.",
         footerNote: "PocketAudit MVP · Sample records are for demonstration only",
         footerLocal: "Local SQLite Engine · Data Stored Exclusively On-Device",
         sqlInspectorTitle: "Live SQL Query Inspector", analysisQueryTitle: "Transaction analysis query",
@@ -1042,7 +1042,7 @@
         backupExported: "Sauvegarde SQLite téléchargée.", backupRestored: "Sauvegarde restaurée avec succès.", backupInvalid: "Le fichier sélectionné n’est pas une sauvegarde SQLite PocketAudit valide.",
         dataCleared: "Toutes les données locales ont été effacées.", persistenceDeleteFailed: "Les données ont été effacées, mais la copie locale n’a pas pu être supprimée.",
         dateColumn: "Date", merchantColumn: "Commerçant / Client", amountColumn: "Montant", statusColumn: "Statut", tagColumn: "Risque / catégorie",
-        emptyTitle: "Aucune transaction chargée", emptyDescription: "Choisissez « Charger les exemples » pour prévisualiser l’analyse locale.",
+        emptyTitle: "Aucune transaction enregistrée", emptyDescription: "Choisissez « Charger les exemples » pour prévisualiser l’analyse locale.",
         footerNote: "PocketAudit MVP · Les exemples sont uniquement à des fins de démonstration",
         footerLocal: "Moteur SQLite local · Données stockées exclusivement sur l’appareil",
         sqlInspectorTitle: "Inspecteur de requête SQL en direct", analysisQueryTitle: "Requête d’analyse des transactions",
@@ -1162,7 +1162,7 @@
         backupExported: "Copia de seguridad SQLite descargada.", backupRestored: "Copia de seguridad restaurada correctamente.", backupInvalid: "El archivo seleccionado no es una copia SQLite válida de PocketAudit.",
         dataCleared: "Todos los datos locales se han borrado.", persistenceDeleteFailed: "Los datos se borraron, pero no se pudo eliminar la copia local.",
         dateColumn: "Fecha", merchantColumn: "Comercio / Cliente", amountColumn: "Importe", statusColumn: "Estado", tagColumn: "Riesgo / categoría",
-        emptyTitle: "No hay transacciones cargadas", emptyDescription: "Selecciona «Cargar datos de ejemplo» para ver el análisis local.",
+        emptyTitle: "Aún no hay transacciones registradas", emptyDescription: "Selecciona «Cargar datos de ejemplo» para ver el análisis local.",
         footerNote: "PocketAudit MVP · Los registros de ejemplo son solo demostrativos",
         footerLocal: "Motor SQLite local · Datos almacenados exclusivamente en el dispositivo",
         sqlInspectorTitle: "Inspector de consultas SQL en directo", analysisQueryTitle: "Consulta de análisis de transacciones",
@@ -3032,11 +3032,11 @@
     initializeDatabase();
 
     Object.assign(i18n.en, {
-      quickExpenseTitle: "Quick Expense",
+      quickExpenseTitle: "Quick-Log Merchants",
+      quickTemplatesTitle: "Quick-Log Merchants",
       quickExpenseCustom: "+ Custom",
       quickExpenseAdded: "Added {name} · HK${amount}",
       quickExpensePromptName: "Template name",
-      quickExpensePromptAmount: "Amount in HKD",
       shortcutTitle: "📱 iPhone Shortcuts Auto-Entry",
       shortcutHint: "Use this URL in an iPhone Shortcut:",
       currencyLabel: "Currency",
@@ -3046,14 +3046,14 @@
       aaSplitPrompt: "Number of people (2, 3, 4, or custom N)",
       aaSplitInvalid: "Enter a whole number of 2 or more.",
       aaSplitDone: "Expense split equally into 1/{count}.",
-      customTemplateInvalid: "Enter a name and a valid amount."
+      customTemplateInvalid: "Enter a merchant or item name."
     });
     Object.assign(i18n.zh, {
-      quickExpenseTitle: "一鍵快捷記帳",
+      quickExpenseTitle: "快捷商戶記帳",
+      quickTemplatesTitle: "快捷商戶記帳",
       quickExpenseCustom: "+ 自訂",
       quickExpenseAdded: "已新增 {name} · HK${amount}",
       quickExpensePromptName: "快捷模板名稱",
-      quickExpensePromptAmount: "港元金額",
       shortcutTitle: "📱 iPhone 捷徑自動記帳設定",
       shortcutHint: "在 iPhone 捷徑中使用此網址：",
       currencyLabel: "貨幣",
@@ -3063,14 +3063,14 @@
       aaSplitPrompt: "分帳人數（2、3、4 或自訂 N）",
       aaSplitInvalid: "請輸入 2 或以上的整數。",
       aaSplitDone: "已平均分帳為 1/{count}。",
-      customTemplateInvalid: "請輸入名稱及有效金額。"
+      customTemplateInvalid: "請輸入商戶或項目名稱。"
     });
     Object.assign(i18n.fr, {
-      quickExpenseTitle: "Dépense rapide",
+      quickExpenseTitle: "Commerçants à saisie rapide",
+      quickTemplatesTitle: "Commerçants à saisie rapide",
       quickExpenseCustom: "+ Personnaliser",
       quickExpenseAdded: "{name} ajouté · HK${amount}",
       quickExpensePromptName: "Nom du modèle",
-      quickExpensePromptAmount: "Montant en HKD",
       shortcutTitle: "📱 Raccourcis iPhone",
       shortcutHint: "Utilisez cette URL dans un raccourci iPhone :",
       currencyLabel: "Devise",
@@ -3080,14 +3080,14 @@
       aaSplitPrompt: "Nombre de personnes (2, 3, 4 ou N)",
       aaSplitInvalid: "Saisissez un entier supérieur ou égal à 2.",
       aaSplitDone: "Dépense répartie en 1/{count}.",
-      customTemplateInvalid: "Saisissez un nom et un montant valide."
+      customTemplateInvalid: "Saisissez un nom de commerçant ou d’article."
     });
     Object.assign(i18n.es, {
-      quickExpenseTitle: "Gasto rápido",
+      quickExpenseTitle: "Comercios de registro rápido",
+      quickTemplatesTitle: "Comercios de registro rápido",
       quickExpenseCustom: "+ Personalizar",
       quickExpenseAdded: "Añadido {name} · HK${amount}",
       quickExpensePromptName: "Nombre de la plantilla",
-      quickExpensePromptAmount: "Importe en HKD",
       shortcutTitle: "📱 Atajos de iPhone",
       shortcutHint: "Usa esta URL en un atajo de iPhone:",
       currencyLabel: "Moneda",
@@ -3097,27 +3097,27 @@
       aaSplitPrompt: "Número de personas (2, 3, 4 o N)",
       aaSplitInvalid: "Introduce un número entero de 2 o más.",
       aaSplitDone: "Gasto repartido en 1/{count}.",
-      customTemplateInvalid: "Introduce un nombre y un importe válido."
+      customTemplateInvalid: "Introduce un nombre de comercio o artículo."
     });
 
     Object.assign(i18n.en, {
-      analyticsTitle: "Multi-Dimensional Spending Analytics",
-      analyticsSubtitle: "Live local SQLite insights · Never uploaded",
-      weekComparisonTitle: "This Week vs Last Week",
+      analyticsTitle: "Spending Analytics & Insights",
+      analyticsSubtitle: "Live local SQLite behavioral breakdown",
+      weekComparisonTitle: "Week-over-Week Spend",
       weekComparisonSubtitle: "Last 7 days vs prior 7 days",
-      thisWeek: "This week", lastWeek: "Last week", saved: "Saved", increased: "Up",
+      thisWeek: "This Week", lastWeek: "Last Week", saved: "Saved", increased: "Up", deltaChange: "change",
       weekdayWeekendTitle: "Weekday vs Weekend",
-      weekdayWeekendSubtitle: "Mon–Fri / Sat–Sun",
-      weekday: "Weekdays", weekend: "Weekend",
-      merchantLeaderboardTitle: "Top 5 Merchants",
+      weekdayWeekendSubtitle: "Mon–Fri vs Sat–Sun split",
+      weekday: "Weekday", weekend: "Weekend",
+      merchantLeaderboardTitle: "Top Merchants (Top 5)",
       merchantLeaderboardSubtitle: "Ranked by total HKD spend",
-      subscriptionRadarTitle: "📡 Recurring Subscription Radar",
-      subscriptionRadarSubtitle: "Detected recurring merchants and known subscriptions",
-      wrappedButton: "✨ Generate Monthly Wrapped Card",
+      subscriptionRadarTitle: "📡 Subscription Radar",
+      subscriptionRadarSubtitle: "Detected recurring charges",
+      wrappedButton: "✨ Monthly Wrapped",
       wrappedModalTitle: "Monthly Spending Wrapped",
       wrappedDownload: "Download Card (PNG)",
-      noSpendStreak: "🔥 No-spend streak: {count} days",
-      noRecurringDetected: "No recurring charges detected.",
+      noSpendStreak: "🔥 No-Spend Streak: {count} days",
+      noRecurringDetected: "No recurring subscriptions detected.",
       personaSmart: "Smart Budgeter", personaFood: "Food Explorer", personaBalanced: "Balanced Spender",
       wrappedMonth: "{month} Spending Summary",
       wrappedTopMerchants: "Top Merchants",
@@ -3125,23 +3125,23 @@
       wrappedStreak: "No-spend streak"
     });
     Object.assign(i18n.zh, {
-      analyticsTitle: "多維度消費分析",
-      analyticsSubtitle: "由本機 SQLite 即時整理，資料不會上傳。",
-      weekComparisonTitle: "本週 vs 上週消費對比",
-      weekComparisonSubtitle: "最近 7 日與前 7 日",
-      thisWeek: "本週", lastWeek: "上週", saved: "節省", increased: "增加",
-      weekdayWeekendTitle: "平日 vs 週末消費分佈",
-      weekdayWeekendSubtitle: "Mon–Fri / Sat–Sun",
+      analyticsTitle: "消費分析與洞察",
+      analyticsSubtitle: "本地 SQLite 實時消費行為分析",
+      weekComparisonTitle: "本週 vs 上週消費",
+      weekComparisonSubtitle: "過去 7 天與前 7 天對比",
+      thisWeek: "本週", lastWeek: "上週", saved: "節省", increased: "增加", deltaChange: "變動",
+      weekdayWeekendTitle: "平日 vs 週末消費",
+      weekdayWeekendSubtitle: "週一至五與週末佔比",
       weekday: "平日", weekend: "週末",
       merchantLeaderboardTitle: "商戶消費排行榜 Top 5",
-      merchantLeaderboardSubtitle: "按本機交易總額排序",
+      merchantLeaderboardSubtitle: "按累計消費金額排序",
       subscriptionRadarTitle: "📡 重複訂閱雷達",
-      subscriptionRadarSubtitle: "自動偵測重複商戶及訂閱關鍵字",
-      wrappedButton: "✨ 生成本月消費總結圖卡",
+      subscriptionRadarSubtitle: "自動偵測固定扣費項目",
+      wrappedButton: "✨ 生成本月總結圖卡",
       wrappedModalTitle: "本月消費總結圖卡",
       wrappedDownload: "下載圖卡 (PNG)",
       noSpendStreak: "🔥 連續無消費日：{count} 天",
-      noRecurringDetected: "未偵測到重複扣費。",
+      noRecurringDetected: "未偵測到重複訂閱。",
       personaSmart: "精明預算家", personaFood: "美食探索者", personaBalanced: "均衡消費者",
       wrappedMonth: "{month} 消費總結",
       wrappedTopMerchants: "Top 3 商戶",
@@ -3149,18 +3149,18 @@
       wrappedStreak: "無消費連續日"
     });
     Object.assign(i18n.fr, {
-      analyticsTitle: "Analyse multidimensionnelle",
-      analyticsSubtitle: "Insights SQLite locaux · Jamais envoyés",
-      weekComparisonTitle: "Cette semaine vs semaine dernière",
-      weekComparisonSubtitle: "7 derniers jours vs 7 précédents",
-      thisWeek: "Cette semaine", lastWeek: "Semaine dernière", saved: "Économisé", increased: "En hausse",
+      analyticsTitle: "Analyse et insights des dépenses",
+      analyticsSubtitle: "Analyse comportementale SQLite locale",
+      weekComparisonTitle: "Dépenses semaine après semaine",
+      weekComparisonSubtitle: "7 derniers jours vs 7 jours précédents",
+      thisWeek: "Cette semaine", lastWeek: "Semaine dernière", saved: "Économisé", increased: "En hausse", deltaChange: "variation",
       weekdayWeekendTitle: "Semaine vs week-end",
-      weekdayWeekendSubtitle: "Lun–Ven / Sam–Dim",
+      weekdayWeekendSubtitle: "Répartition lun.–ven. vs sam.–dim.",
       weekday: "En semaine", weekend: "Week-end",
-      merchantLeaderboardTitle: "Top 5 commerçants",
-      merchantLeaderboardSubtitle: "Classé par dépenses totales",
+      merchantLeaderboardTitle: "Principaux commerçants (Top 5)",
+      merchantLeaderboardSubtitle: "Classés par dépenses HKD totales",
       subscriptionRadarTitle: "📡 Radar des abonnements",
-      subscriptionRadarSubtitle: "Commerçants récurrents et abonnements connus",
+      subscriptionRadarSubtitle: "Prélèvements récurrents détectés",
       wrappedButton: "✨ Générer le résumé mensuel",
       wrappedModalTitle: "Résumé mensuel",
       wrappedDownload: "Télécharger (PNG)",
@@ -3173,18 +3173,18 @@
       wrappedStreak: "Jours sans dépense"
     });
     Object.assign(i18n.es, {
-      analyticsTitle: "Análisis multidimensional",
-      analyticsSubtitle: "Datos SQLite locales · Nunca se suben",
-      weekComparisonTitle: "Esta semana vs semana pasada",
+      analyticsTitle: "Análisis y tendencias de gastos",
+      analyticsSubtitle: "Análisis de comportamiento SQLite local",
+      weekComparisonTitle: "Gastos semana tras semana",
       weekComparisonSubtitle: "Últimos 7 días vs 7 anteriores",
-      thisWeek: "Esta semana", lastWeek: "Semana pasada", saved: "Ahorrado", increased: "Aumento",
+      thisWeek: "Esta semana", lastWeek: "Semana pasada", saved: "Ahorrado", increased: "Aumento", deltaChange: "cambio",
       weekdayWeekendTitle: "Entre semana vs fin de semana",
-      weekdayWeekendSubtitle: "Lun–Vie / Sáb–Dom",
+      weekdayWeekendSubtitle: "Reparto lun.–vie. vs sáb.–dom.",
       weekday: "Entre semana", weekend: "Fin de semana",
-      merchantLeaderboardTitle: "Top 5 comercios",
-      merchantLeaderboardSubtitle: "Ordenado por gasto total",
+      merchantLeaderboardTitle: "Principales comercios (Top 5)",
+      merchantLeaderboardSubtitle: "Ordenados por gasto total en HKD",
       subscriptionRadarTitle: "📡 Radar de suscripciones",
-      subscriptionRadarSubtitle: "Comercios recurrentes y suscripciones conocidas",
+      subscriptionRadarSubtitle: "Cargos recurrentes detectados",
       wrappedButton: "✨ Generar resumen mensual",
       wrappedModalTitle: "Resumen mensual",
       wrappedDownload: "Descargar (PNG)",
@@ -3196,21 +3196,23 @@
       wrappedWeekdaySplit: "Semana vs fin de semana",
       wrappedStreak: "Días sin gastos"
     });
+    applyLanguage(currentLanguage);
 
     const QUICK_TEMPLATE_STORAGE_KEY = "pocketaudit.quick-expense.templates";
     const defaultQuickTemplates = [
-      { name: "麥當勞", amount: 45 },
-      { name: "譚仔", amount: 55 },
-      { name: "手搖飲品", amount: 32 },
-      { name: "八達通增值", amount: 200 },
-      { name: "咖啡", amount: 38 }
+      { name: "McDonald's" },
+      { name: "TamJai" },
+      { name: "Bubble Tea" },
+      { name: "Octopus Top-up" },
+      { name: "Coffee" }
     ];
 
     function loadCustomQuickTemplates() {
       try {
         const saved = JSON.parse(localStorage.getItem(QUICK_TEMPLATE_STORAGE_KEY) || "[]");
         return Array.isArray(saved)
-          ? saved.filter((item) => item && typeof item.name === "string" && Number.isFinite(Number(item.amount)))
+          ? saved.filter((item) => item && typeof item.name === "string" && item.name.trim())
+            .map((item) => ({ name: item.name.trim() }))
           : [];
       } catch (error) {
         console.error("快捷記帳模板讀取失敗：", error);
@@ -3228,30 +3230,9 @@
     }
 
     function addQuickExpense(template) {
-      if (!app.db) {
-        showToastKey("sqliteNotInitialized");
-        return;
-      }
-      const today = new Date();
-      const tx_date = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
-      try {
-        insertTransactions([{
-          tx_date,
-          entity_name: template.name,
-          amount: Math.abs(Number(template.amount)),
-          tx_type: "PAYMENT",
-          mode: "PERSONAL",
-          is_demo: 0
-        }], false, false, true);
-        refreshDashboard();
-        showToastKey("quickExpenseAdded", {
-          name: template.name,
-          amount: Number(template.amount).toFixed(2)
-        });
-      } catch (error) {
-        console.error("快捷記帳失敗：", error);
-        showToastKey("sqliteInitFailed", { message: error.message });
-      }
+      openManualEntryModal();
+      document.getElementById("manual-merchant").value = template.name;
+      document.getElementById("manual-amount").focus();
     }
 
     function createQuickTemplateUi(template, isCustom, onDelete) {
@@ -3260,7 +3241,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100";
-      button.textContent = `${template.name} HK$${Number(template.amount).toFixed(0)}`;
+      button.textContent = template.name;
       button.addEventListener("click", () => addQuickExpense(template));
       wrapper.append(button);
       if (isCustom) {
@@ -3282,8 +3263,8 @@
       container.className = "border-t border-slate-100 pt-3";
       const heading = document.createElement("p");
       heading.className = "mb-2 text-xs font-semibold text-slate-600";
-      heading.dataset.i18n = "quickExpenseTitle";
-      heading.textContent = t("quickExpenseTitle");
+      heading.dataset.i18n = "quickTemplatesTitle";
+      heading.textContent = t("quickTemplatesTitle");
       const row = document.createElement("div");
       row.className = "flex gap-2 overflow-x-auto pb-1";
       let customTemplates = loadCustomQuickTemplates();
@@ -3306,13 +3287,7 @@
         customButton.addEventListener("click", () => {
           const name = window.prompt(t("quickExpensePromptName"));
           if (!name || !name.trim()) return;
-          const amountText = window.prompt(t("quickExpensePromptAmount"));
-          const amount = Number(amountText);
-          if (!Number.isFinite(amount) || amount <= 0) {
-            showToastKey("customTemplateInvalid");
-            return;
-          }
-          customTemplates.push({ name: name.trim(), amount });
+          customTemplates.push({ name: name.trim() });
           saveCustomQuickTemplates(customTemplates);
           renderTemplates();
         });
@@ -3605,10 +3580,15 @@
         WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
         ORDER BY spend_date DESC
       `).map((row) => row.spend_date);
+      const [{ count: transactionCount }] = runQuery(
+        "SELECT COUNT(*) AS count FROM transactions"
+      );
       let streak = 0;
-      for (let offset = 0; offset < 3660; offset += 1) {
-        if (spendingDates.includes(dateKeyOffset(-offset))) break;
-        streak += 1;
+      if (Number(transactionCount) > 0) {
+        for (let offset = 0; offset < 3660; offset += 1) {
+          if (spendingDates.includes(dateKeyOffset(-offset))) break;
+          streak += 1;
+        }
       }
 
       const recurring = runQuery(`
@@ -3693,7 +3673,9 @@
         ? ((snapshot.currentWeek - snapshot.lastWeek) / snapshot.lastWeek) * 100
         : 0;
       const deltaBadge = document.getElementById("week-delta-badge");
-      deltaBadge.textContent = `${delta <= 0 ? t("saved") : t("increased")} ${Math.abs(delta).toFixed(0)}%`;
+      deltaBadge.textContent = delta === 0
+        ? `0% ${t("deltaChange")}`
+        : `${delta <= 0 ? t("saved") : t("increased")} ${Math.abs(delta).toFixed(0)}%`;
       deltaBadge.className = delta <= 0
         ? "rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700"
         : "rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700";
