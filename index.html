@@ -88,7 +88,6 @@
             <option value="es">Español (ES)</option>
           </select>
           <button id="help-button" type="button" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50" data-i18n="helpButton">? 使用指南</button>
-          <button id="quick-dock-trigger" type="button" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50" data-i18n="quickDockTrigger">⚡ 快捷島</button>
         </label>
         <section aria-label="模式切換" data-i18n-aria-label="modeToggleLabel" class="w-full rounded-2xl border border-slate-200 bg-white p-1.5 shadow-card sm:w-auto">
           <div class="grid w-full grid-cols-2 gap-1 sm:flex" role="group" aria-label="選擇分析模式" data-i18n-aria-label="modeGroupLabel">
@@ -777,11 +776,59 @@
     </section>
   </div>
 
-  <div id="quick-dock" class="fixed left-1/2 z-[80] hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-slate-950/90 px-2 py-2 text-white shadow-2xl backdrop-blur-xl transition-all duration-300" style="top: calc(env(safe-area-inset-top, 0px) + 0.75rem);">
-    <button id="quick-dock-camera" type="button" class="rounded-full px-3 py-2 text-xs font-semibold hover:bg-white/10" data-i18n="quickDockCamera">📷 影相 / 截圖</button>
-    <button id="quick-dock-manual" type="button" class="rounded-full px-3 py-2 text-xs font-semibold hover:bg-white/10" data-i18n="quickDockManual">✍️ 手動記帳</button>
-    <button id="quick-dock-split" type="button" class="rounded-full px-3 py-2 text-xs font-semibold hover:bg-white/10" data-i18n="quickDockSplit">÷ AA 分帳</button>
-    <button id="quick-dock-close" type="button" class="min-h-[36px] min-w-[36px] rounded-full text-sm text-white/70 hover:bg-white/10" aria-label="Close">✕</button>
+  <div id="quick-dock" class="fixed left-1/2 z-[80] hidden w-[calc(100vw-1rem)] max-w-md -translate-x-1/2 flex-col items-center -translate-y-3 opacity-0 transition-all duration-300" style="top: calc(env(safe-area-inset-top, 0px) + 0.75rem);">
+    <div class="inline-flex max-w-full items-center gap-1 rounded-full border border-white/15 bg-slate-950/90 px-2 py-1.5 text-white shadow-2xl backdrop-blur-xl">
+      <button id="quick-dock-camera" type="button" class="whitespace-nowrap rounded-full border border-sky-400/40 bg-sky-500/20 px-2.5 py-2 text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/30 sm:px-3 sm:text-xs" data-i18n="quickDockCamera">📷 影相 / 截圖</button>
+      <button id="quick-dock-manual" type="button" class="whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-2 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/30 sm:px-3 sm:text-xs" data-i18n="quickDockManual">✍️ 手動記帳</button>
+      <button id="quick-dock-split" type="button" class="whitespace-nowrap rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-2 text-[11px] font-semibold text-amber-300 transition hover:bg-amber-500/30 sm:px-3 sm:text-xs" data-i18n="quickDockSplit">÷ AA 分帳</button>
+      <button id="quick-dock-close" type="button" class="flex min-h-[34px] min-w-[34px] shrink-0 items-center justify-center rounded-full text-sm text-white/70 hover:bg-white/10" aria-label="Close">✕</button>
+    </div>
+
+    <div id="quick-mini-card" class="mt-2 hidden w-full max-w-sm rounded-3xl border border-white/15 bg-slate-950/95 p-4 text-white shadow-2xl backdrop-blur-xl transition-all duration-200">
+      <form id="quick-mini-manual-form" class="hidden space-y-3" novalidate>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-300" data-i18n="quickDockManual">✍️ 手動記帳</span>
+          <button id="quick-mini-manual-close" type="button" class="flex h-7 w-7 items-center justify-center rounded-full text-xs text-white/60 hover:bg-white/10" aria-label="Close">✕</button>
+        </div>
+        <div>
+          <label for="quick-mini-merchant" class="mb-1 block text-[11px] font-semibold text-white/70" data-i18n="quickMiniMerchantLabel">商戶 / 項目</label>
+          <input id="quick-mini-merchant" type="text" class="h-10 w-full rounded-xl border border-white/15 bg-white/10 px-3 text-sm font-semibold text-white placeholder-white/40 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30" data-i18n-placeholder="quickMiniMerchantPlaceholder" placeholder="例如：Starbucks / 午飯">
+          <div id="quick-mini-category-chips" class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" class="quick-mini-chip rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20" data-category="Dining & Coffee" data-i18n="quickMiniCatDining">🍜 餐飲</button>
+            <button type="button" class="quick-mini-chip rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20" data-category="Transport" data-i18n="quickMiniCatTransport">🚇 交通</button>
+            <button type="button" class="quick-mini-chip rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20" data-category="Shopping" data-i18n="quickMiniCatShopping">🛍️ 購物</button>
+          </div>
+        </div>
+        <div class="flex items-end gap-2">
+          <div class="min-w-0 flex-1">
+            <label for="quick-mini-amount" class="mb-1 block text-[11px] font-semibold text-white/70" data-i18n="quickMiniAmountLabel">金額 HK$</label>
+            <input id="quick-mini-amount" type="number" inputmode="decimal" min="0.01" step="0.01" class="h-12 w-full rounded-xl border border-white/15 bg-white/10 px-3 text-xl font-bold text-white placeholder-white/35 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30" placeholder="0.00">
+          </div>
+          <button type="submit" class="h-12 shrink-0 rounded-xl bg-emerald-500 px-4 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-emerald-400 active:scale-95" data-i18n="quickMiniSave">✓ 記低</button>
+        </div>
+        <p id="quick-mini-manual-error" class="hidden text-xs font-medium text-rose-300" role="alert"></p>
+      </form>
+
+      <form id="quick-mini-aa-form" class="hidden space-y-3" novalidate>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-amber-300" data-i18n="quickDockSplit">÷ AA 分帳</span>
+          <button id="quick-mini-aa-close" type="button" class="flex h-7 w-7 items-center justify-center rounded-full text-xs text-white/60 hover:bg-white/10" aria-label="Close">✕</button>
+        </div>
+        <div>
+          <label for="quick-mini-aa-person" class="mb-1 block text-[11px] font-semibold text-white/70" data-i18n="quickMiniFriendLabel">朋友名</label>
+          <input id="quick-mini-aa-person" type="text" class="h-10 w-full rounded-xl border border-white/15 bg-white/10 px-3 text-sm font-semibold text-white placeholder-white/40 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30" data-i18n-placeholder="quickMiniFriendPlaceholder" placeholder="例如：Alex">
+          <div id="quick-mini-aa-picks" class="mt-2 flex gap-1.5 overflow-x-auto pb-0.5"></div>
+        </div>
+        <div class="flex items-end gap-2">
+          <div class="min-w-0 flex-1">
+            <label for="quick-mini-aa-amount" class="mb-1 block text-[11px] font-semibold text-white/70" data-i18n="quickMiniOwedLabel">佢爭我 HK$</label>
+            <input id="quick-mini-aa-amount" type="number" inputmode="decimal" min="0.01" step="0.01" class="h-12 w-full rounded-xl border border-white/15 bg-white/10 px-3 text-xl font-bold text-white placeholder-white/35 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30" placeholder="0.00">
+          </div>
+          <button type="submit" class="h-12 shrink-0 rounded-xl bg-amber-400 px-4 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-amber-300 active:scale-95" data-i18n="quickMiniSave">✓ 記低</button>
+        </div>
+        <p id="quick-mini-aa-error" class="hidden text-xs font-medium text-rose-300" role="alert"></p>
+      </form>
+    </div>
   </div>
 
   <div id="wrapped-lock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="wrapped-lock-title">
@@ -2175,7 +2222,7 @@
           insert.run([
             record.tx_date,
             record.entity_name,
-            categorizeEntity(record.entity_name),
+            record.category || categorizeEntity(record.entity_name),
             record.amount,
             record.tx_type,
             record.mode,
@@ -3491,6 +3538,7 @@
           setPersistenceStatus("persistenceEmpty");
         }
         refreshDashboard();
+        if (app.refreshQuickMiniAaPicks) app.refreshQuickMiniAaPicks();
         showToastKey("sqliteReady");
       } catch (error) {
         console.error("SQLite 初始化失敗：", error);
@@ -3807,9 +3855,23 @@
 
     Object.assign(i18n.en, {
       quickDockTrigger: "⚡ Quick Dock",
-      quickDockCamera: "📷 Photo / Screenshot",
-      quickDockManual: "✍️ Manual Entry",
+      quickDockCamera: "📷 Photo / OCR",
+      quickDockManual: "✍️ Manual",
       quickDockSplit: "÷ AA Split",
+      quickMiniMerchantLabel: "Merchant / Item",
+      quickMiniMerchantPlaceholder: "e.g. Starbucks / Lunch",
+      quickMiniCatDining: "🍜 Dining",
+      quickMiniCatTransport: "🚇 Transport",
+      quickMiniCatShopping: "🛍️ Shopping",
+      quickMiniAmountLabel: "Amount HK$",
+      quickMiniSave: "✓ Save",
+      quickMiniFriendLabel: "Friend Name",
+      quickMiniFriendPlaceholder: "e.g. Alex",
+      quickMiniOwedLabel: "Owed to me HK$",
+      quickMiniManualSaved: "✅ Saved: {merchant} HK${amount}",
+      quickMiniAaSaved: "✅ Saved AA Split: {person} owes HK${amount}",
+      quickMiniInvalid: "Enter a name and an amount greater than 0.",
+      quickMiniNoFriends: "No saved friends yet — type a name",
       applePayAutoSaved: "✅ Apple Pay shortcut added: {merchant} HK${amount}",
       helpButton: "? Help",
       onboardingSkip: "Skip",
@@ -3844,6 +3906,20 @@
       quickDockCamera: "📷 影相 / 截圖",
       quickDockManual: "✍️ 手動記帳",
       quickDockSplit: "÷ AA 分帳",
+      quickMiniMerchantLabel: "商戶 / 項目",
+      quickMiniMerchantPlaceholder: "例如：Starbucks / 午飯",
+      quickMiniCatDining: "🍜 餐飲",
+      quickMiniCatTransport: "🚇 交通",
+      quickMiniCatShopping: "🛍️ 購物",
+      quickMiniAmountLabel: "金額 HK$",
+      quickMiniSave: "✓ 記低",
+      quickMiniFriendLabel: "朋友名",
+      quickMiniFriendPlaceholder: "例如：Alex",
+      quickMiniOwedLabel: "佢爭我 HK$",
+      quickMiniManualSaved: "✅ 已記低：{merchant} HK${amount}",
+      quickMiniAaSaved: "✅ 已記低 AA 分帳：{person} 爭你 HK${amount}",
+      quickMiniInvalid: "請輸入名稱及大於 0 的金額。",
+      quickMiniNoFriends: "暫無常用朋友，可直接輸入名字",
       applePayAutoSaved: "✅ 已透過 Apple Pay 捷徑自動入帳：{merchant} HK${amount}",
       helpButton: "? 使用指南",
       onboardingSkip: "跳過",
@@ -3875,9 +3951,23 @@
     });
     Object.assign(i18n.fr, {
       quickDockTrigger: "⚡ Dock rapide",
-      quickDockCamera: "📷 Photo / Capture",
-      quickDockManual: "✍️ Saisie manuelle",
+      quickDockCamera: "📷 Photo / OCR",
+      quickDockManual: "✍️ Manuel",
       quickDockSplit: "÷ Partage AA",
+      quickMiniMerchantLabel: "Commerçant / Article",
+      quickMiniMerchantPlaceholder: "ex. Starbucks / Déjeuner",
+      quickMiniCatDining: "🍜 Repas",
+      quickMiniCatTransport: "🚇 Transport",
+      quickMiniCatShopping: "🛍️ Achats",
+      quickMiniAmountLabel: "Montant HK$",
+      quickMiniSave: "✓ Enreg.",
+      quickMiniFriendLabel: "Nom de l’ami",
+      quickMiniFriendPlaceholder: "ex. Alex",
+      quickMiniOwedLabel: "Il me doit HK$",
+      quickMiniManualSaved: "✅ Enregistré : {merchant} HK${amount}",
+      quickMiniAaSaved: "✅ Partage AA enregistré : {person} doit HK${amount}",
+      quickMiniInvalid: "Saisissez un nom et un montant supérieur à 0.",
+      quickMiniNoFriends: "Aucun contact enregistré — saisissez un nom",
       applePayAutoSaved: "✅ Ajouté via Apple Pay : {merchant} HK${amount}",
       helpButton: "? Aide",
       onboardingSkip: "Ignorer",
@@ -3909,9 +3999,23 @@
     });
     Object.assign(i18n.es, {
       quickDockTrigger: "⚡ Dock rápido",
-      quickDockCamera: "📷 Foto / Captura",
-      quickDockManual: "✍️ Entrada manual",
+      quickDockCamera: "📷 Foto / OCR",
+      quickDockManual: "✍️ Manual",
       quickDockSplit: "÷ Reparto AA",
+      quickMiniMerchantLabel: "Comercio / Artículo",
+      quickMiniMerchantPlaceholder: "ej. Starbucks / Comida",
+      quickMiniCatDining: "🍜 Comida",
+      quickMiniCatTransport: "🚇 Transporte",
+      quickMiniCatShopping: "🛍️ Compras",
+      quickMiniAmountLabel: "Importe HK$",
+      quickMiniSave: "✓ Guardar",
+      quickMiniFriendLabel: "Nombre del amigo",
+      quickMiniFriendPlaceholder: "ej. Alex",
+      quickMiniOwedLabel: "Me debe HK$",
+      quickMiniManualSaved: "✅ Guardado: {merchant} HK${amount}",
+      quickMiniAaSaved: "✅ Reparto AA guardado: {person} debe HK${amount}",
+      quickMiniInvalid: "Introduce un nombre y un importe mayor que 0.",
+      quickMiniNoFriends: "Sin contactos aún — escribe un nombre",
       applePayAutoSaved: "✅ Añadido vía Apple Pay: {merchant} HK${amount}",
       helpButton: "? Ayuda",
       onboardingSkip: "Omitir",
@@ -4642,6 +4746,7 @@
     function mountShortcutHint() {
       const workspace = document.getElementById("upload-button").closest("section");
       const details = document.createElement("details");
+      details.id = "shortcut-hint-details";
       details.className = "border-t border-slate-100 pt-3";
       const summary = document.createElement("summary");
       summary.className = "cursor-pointer list-none text-xs font-semibold text-slate-600";
@@ -4649,44 +4754,102 @@
       summary.textContent = t("shortcutTitle");
       const content = document.createElement("div");
       content.className = "mt-2 flex flex-wrap items-center gap-2";
-      const modeB = document.createElement("div");
-      modeB.className = "w-full rounded-xl border border-blue-100 bg-blue-50 p-3";
-      const modeBTitle = document.createElement("p");
-      modeBTitle.className = "text-xs font-bold text-blue-900";
-      modeBTitle.textContent = currentLanguage === "zh"
-        ? "Mode B — Apple Pay 自動帶入（推薦）"
-        : "Mode B — Apple Pay Auto-Fill (Recommended)";
-      const modeBSteps = document.createElement("ol");
-      modeBSteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-blue-800";
-      modeBSteps.innerHTML = currentLanguage === "zh"
-        ? "<li>開啟 iPhone 捷徑 → 自動化 → + → 交易，選擇 Apple Pay 卡並選「立即執行」。</li><li>新增 URL：<code>https://pocketaudit.vercel.app/?add=</code>，插入商戶變數，再加 <code>&amp;amount=</code> 及金額變數；可加 <code>&amp;auto=1</code>。</li><li>新增「打開 URL」動作。</li>"
-        : "<li>Open Shortcuts → Automation → + → Transaction, select Apple Pay cards, and choose Run Immediately.</li><li>Add URL: <code>https://pocketaudit.vercel.app/?add=</code>, insert Merchant, then <code>&amp;amount=</code> and Amount; optionally append <code>&amp;auto=1</code>.</li><li>Add the Open URLs action.</li>";
-      modeB.append(modeBTitle, modeBSteps);
 
-      const modeA = document.createElement("div");
-      modeA.className = "w-full rounded-xl border border-slate-200 bg-slate-50 p-3";
-      const modeATitle = document.createElement("p");
-      modeATitle.className = "text-xs font-bold text-slate-800";
-      modeATitle.textContent = currentLanguage === "zh"
-        ? "Mode A — 快捷島（現金 / 八達通 / QR）"
-        : "Mode A — Quick Action Island";
-      const modeAUrl = document.createElement("code");
-      modeAUrl.className = "mt-2 block rounded-lg bg-white px-2 py-2 text-[11px] text-slate-700";
-      modeAUrl.textContent = "https://pocketaudit.vercel.app/?quick=1";
-      const copyButton = document.createElement("button");
-      copyButton.type = "button";
-      copyButton.className = "mt-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700";
-      copyButton.textContent = currentLanguage === "zh" ? "複製網址" : "Copy URL";
-      copyButton.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(modeAUrl.textContent);
-          copyButton.textContent = currentLanguage === "zh" ? "已複製" : "Copied";
-        } catch (error) {
-          console.error("快捷網址複製失敗：", error);
-        }
-      });
-      modeA.append(modeATitle, modeAUrl, copyButton);
-      content.append(modeB, modeA);
+      const renderShortcutHintContent = () => {
+        const isZh = currentLanguage === "zh";
+        content.replaceChildren();
+
+        const modeB = document.createElement("div");
+        modeB.className = "w-full rounded-xl border border-blue-100 bg-blue-50 p-3";
+        const modeBTitle = document.createElement("p");
+        modeBTitle.className = "text-xs font-bold text-blue-900";
+        modeBTitle.textContent = isZh
+          ? "Mode B — Apple Pay 自動帶入（推薦）"
+          : "Mode B — Apple Pay Auto-Fill (Recommended)";
+        const modeBSteps = document.createElement("ol");
+        modeBSteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-blue-800";
+        modeBSteps.innerHTML = isZh
+          ? "<li>開啟 iPhone 捷徑 → 自動化 → + → 交易，選擇 Apple Pay 卡並選「立即執行」。</li><li>新增 URL：<code>https://pocketaudit.vercel.app/?add=</code>，插入商戶變數，再加 <code>&amp;amount=</code> 及金額變數；可加 <code>&amp;auto=1</code>。</li><li>新增「打開 URL」動作。</li>"
+          : "<li>Open Shortcuts → Automation → + → Transaction, select Apple Pay cards, and choose Run Immediately.</li><li>Add URL: <code>https://pocketaudit.vercel.app/?add=</code>, insert Merchant, then <code>&amp;amount=</code> and Amount; optionally append <code>&amp;auto=1</code>.</li><li>Add the Open URLs action.</li>";
+        modeB.append(modeBTitle, modeBSteps);
+
+        const modeA = document.createElement("div");
+        modeA.className = "w-full rounded-xl border border-slate-200 bg-slate-50 p-3";
+        const modeATitle = document.createElement("p");
+        modeATitle.className = "text-xs font-bold text-slate-800";
+        modeATitle.textContent = isZh
+          ? "Mode A — iOS 原生選單捷徑「記帳」（現金 / 八達通 / 截圖 / AA）"
+          : "Mode A — Native iOS Menu Shortcut \"記帳\" (Cash / Octopus / OCR / AA)";
+
+        const modeASteps = document.createElement("ol");
+        modeASteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-slate-700";
+        modeASteps.innerHTML = isZh
+          ? "<li>開啟 iPhone「捷徑」App → 按右上角 <strong>+</strong> 建立新捷徑，命名為 <strong>「記帳」</strong>。</li><li>加入動作 <strong>「從選單中選擇 (Choose from Menu)」</strong>，設定 3 個選項：<code>📷 影相 / 截圖</code>、<code>✍️ 手動記帳</code>、<code>÷ AA 分帳</code>。</li><li>在每個選項下方加入 <strong>「URL」</strong> → <strong>「打開 URL」</strong>，分別貼上以下對應網址：</li>"
+          : "<li>Open iPhone <strong>Shortcuts</strong> → tap <strong>+</strong> and name the shortcut <strong>\"記帳\"</strong>.</li><li>Add <strong>Choose from Menu</strong> with 3 items: <code>📷 Photo / OCR</code>, <code>✍️ Manual</code>, <code>÷ AA Split</code>.</li><li>Under each menu item, add <strong>URL</strong> + <strong>Open URLs</strong> with the matching link below:</li>";
+
+        const shortcutUrls = [
+          {
+            label: isZh ? "📷 影相 / 截圖" : "📷 Photo / OCR",
+            badgeClass: "border-sky-200 bg-sky-50 text-sky-800",
+            url: "https://pocketaudit.vercel.app/?shortcut=ocr"
+          },
+          {
+            label: isZh ? "✍️ 手動記帳" : "✍️ Manual",
+            badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+            url: "https://pocketaudit.vercel.app/?shortcut=manual"
+          },
+          {
+            label: isZh ? "÷ AA 分帳" : "÷ AA Split",
+            badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
+            url: "https://pocketaudit.vercel.app/?shortcut=aa"
+          },
+          {
+            label: isZh ? "⚡ 浮動快捷島（單一網址）" : "⚡ Floating Quick Dock (All-in-one)",
+            badgeClass: "border-slate-200 bg-white text-slate-700",
+            url: "https://pocketaudit.vercel.app/?quick=1"
+          }
+        ];
+
+        const urlList = document.createElement("div");
+        urlList.className = "mt-2.5 space-y-2";
+        shortcutUrls.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "flex flex-col gap-1.5 rounded-lg border border-slate-200 bg-white p-2 sm:flex-row sm:items-center sm:justify-between";
+          const left = document.createElement("div");
+          left.className = "min-w-0 flex-1";
+          const pill = document.createElement("span");
+          pill.className = `inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold ${item.badgeClass}`;
+          pill.textContent = item.label;
+          const code = document.createElement("code");
+          code.className = "mt-1 block break-all text-[11px] text-slate-700";
+          code.textContent = item.url;
+          left.append(pill, code);
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "shrink-0 self-start rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 sm:self-center";
+          copyBtn.textContent = isZh ? "複製網址" : "Copy URL";
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(item.url);
+              copyBtn.textContent = isZh ? "✓ 已複製" : "✓ Copied";
+              setTimeout(() => {
+                copyBtn.textContent = isZh ? "複製網址" : "Copy URL";
+              }, 1800);
+            } catch (error) {
+              console.error("快捷網址複製失敗：", error);
+            }
+          });
+          row.append(left, copyBtn);
+          urlList.append(row);
+        });
+
+        modeA.append(modeATitle, modeASteps, urlList);
+        content.append(modeB, modeA);
+      };
+
+      app.renderShortcutHint = renderShortcutHintContent;
+      renderShortcutHintContent();
       details.append(summary, content);
       workspace.append(details);
     }
@@ -4774,22 +4937,220 @@
       return Number.isFinite(amount) && amount >= 0 ? amount : null;
     }
 
-    function showQuickDock() {
+    let activeQuickMiniMode = null;
+    let selectedQuickMiniCategory = "";
+    let selectedQuickMiniAaContact = null;
+
+    function resetQuickMiniCategoryChips() {
+      selectedQuickMiniCategory = "";
+      document.querySelectorAll(".quick-mini-chip").forEach((chip) => {
+        chip.classList.remove("border-emerald-400", "bg-emerald-500/25", "text-emerald-200");
+        chip.classList.add("border-white/15", "bg-white/10", "text-white/90");
+      });
+    }
+
+    function renderQuickMiniAaPicks() {
+      const container = document.getElementById("quick-mini-aa-picks");
+      if (!container) return;
+      container.replaceChildren();
+      const contacts = typeof getIouContacts === "function" ? getIouContacts() : [];
+      if (!contacts.length) {
+        const hint = document.createElement("span");
+        hint.className = "text-[11px] text-white/45";
+        hint.textContent = t("quickMiniNoFriends");
+        container.append(hint);
+        return;
+      }
+      contacts.forEach((contact) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "shrink-0 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-amber-500/25 hover:border-amber-400/50";
+        pill.textContent = formatIouContactName(contact.person_name, contact.tag);
+        pill.addEventListener("click", () => {
+          selectedQuickMiniAaContact = contact;
+          document.getElementById("quick-mini-aa-person").value = contact.person_name;
+          document.getElementById("quick-mini-aa-error").classList.add("hidden");
+          document.getElementById("quick-mini-aa-amount").focus();
+        });
+        container.append(pill);
+      });
+    }
+
+    function closeQuickMiniCard() {
+      activeQuickMiniMode = null;
+      const card = document.getElementById("quick-mini-card");
+      const manualForm = document.getElementById("quick-mini-manual-form");
+      const aaForm = document.getElementById("quick-mini-aa-form");
+      card.classList.add("hidden");
+      manualForm.classList.add("hidden");
+      aaForm.classList.add("hidden");
+      document.getElementById("quick-mini-manual-error").classList.add("hidden");
+      document.getElementById("quick-mini-aa-error").classList.add("hidden");
+    }
+
+    function openQuickMiniCard(mode) {
+      const card = document.getElementById("quick-mini-card");
+      const manualForm = document.getElementById("quick-mini-manual-form");
+      const aaForm = document.getElementById("quick-mini-aa-form");
+      if (activeQuickMiniMode === mode && !card.classList.contains("hidden")) {
+        closeQuickMiniCard();
+        return;
+      }
+      activeQuickMiniMode = mode;
+      card.classList.remove("hidden");
+      document.getElementById("quick-mini-manual-error").classList.add("hidden");
+      document.getElementById("quick-mini-aa-error").classList.add("hidden");
+
+      if (mode === "manual") {
+        aaForm.classList.add("hidden");
+        manualForm.classList.remove("hidden");
+        manualForm.reset();
+        resetQuickMiniCategoryChips();
+        requestAnimationFrame(() => {
+          document.getElementById("quick-mini-amount").focus();
+        });
+      } else if (mode === "aa") {
+        manualForm.classList.add("hidden");
+        aaForm.classList.remove("hidden");
+        aaForm.reset();
+        selectedQuickMiniAaContact = null;
+        renderQuickMiniAaPicks();
+        requestAnimationFrame(() => {
+          document.getElementById("quick-mini-aa-person").focus();
+        });
+      }
+    }
+
+    app.refreshQuickMiniAaPicks = () => {
+      if (activeQuickMiniMode === "aa") renderQuickMiniAaPicks();
+    };
+
+    function showQuickDock(initialMode = null) {
       const dock = document.getElementById("quick-dock");
       dock.classList.remove("hidden");
       dock.classList.add("flex");
       requestAnimationFrame(() => {
         dock.classList.remove("-translate-y-3", "opacity-0");
+        if (initialMode === "manual" || initialMode === "aa") {
+          openQuickMiniCard(initialMode);
+        } else {
+          closeQuickMiniCard();
+        }
       });
     }
 
     function hideQuickDock() {
       const dock = document.getElementById("quick-dock");
+      closeQuickMiniCard();
       dock.classList.add("-translate-y-3", "opacity-0");
       setTimeout(() => {
         dock.classList.add("hidden");
         dock.classList.remove("flex");
       }, 300);
+    }
+
+    function submitQuickMiniManual(event) {
+      event.preventDefault();
+      const errorEl = document.getElementById("quick-mini-manual-error");
+      const merchantRaw = document.getElementById("quick-mini-merchant").value.trim();
+      const amount = Number(document.getElementById("quick-mini-amount").value);
+      const fallbackCategoryLabel = {
+        "Dining & Coffee": t("quickMiniCatDining").replace(/^[^\s]+\s*/, ""),
+        "Transport": t("quickMiniCatTransport").replace(/^[^\s]+\s*/, ""),
+        "Shopping": t("quickMiniCatShopping").replace(/^[^\s]+\s*/, "")
+      }[selectedQuickMiniCategory] || "";
+      const entity_name = sanitizeMerchantName(merchantRaw || fallbackCategoryLabel);
+      if (!entity_name || !Number.isFinite(amount) || amount <= 0) {
+        errorEl.textContent = t("quickMiniInvalid");
+        errorEl.classList.remove("hidden");
+        if (!entity_name) document.getElementById("quick-mini-merchant").focus();
+        else document.getElementById("quick-mini-amount").focus();
+        return;
+      }
+      if (!app.db) {
+        errorEl.textContent = t("sqliteNotInitialized");
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      try {
+        const isTopUp = isOctopusTopUp(entity_name);
+        insertTransactions([{
+          tx_date: localDateKey(),
+          entity_name,
+          category: selectedQuickMiniCategory || undefined,
+          amount: Math.abs(amount),
+          tx_type: "PAYMENT",
+          transaction_kind: isTopUp ? "WALLET_TRANSFER" : "EXPENSE",
+          payment_method: isTopUp ? "OCTOPUS" : "GENERAL",
+          mode: "PERSONAL",
+          is_demo: 0
+        }], false, false, true);
+        setMode("PERSONAL");
+        if (window.location.search.includes("quick") || window.location.search.includes("shortcut")) {
+          history.replaceState({}, document.title, window.location.pathname);
+        }
+        hideQuickDock();
+        showToastKey("quickMiniManualSaved", {
+          merchant: entity_name,
+          amount: Math.abs(amount).toFixed(2)
+        });
+      } catch (error) {
+        console.error("迷你手動記帳失敗：", error);
+        errorEl.textContent = error.message;
+        errorEl.classList.remove("hidden");
+      }
+    }
+
+    function submitQuickMiniAa(event) {
+      event.preventDefault();
+      const errorEl = document.getElementById("quick-mini-aa-error");
+      const personName = sanitizeMerchantName(document.getElementById("quick-mini-aa-person").value);
+      const amount = Number(document.getElementById("quick-mini-aa-amount").value);
+      if (!personName || !Number.isFinite(amount) || amount <= 0) {
+        errorEl.textContent = t("quickMiniInvalid");
+        errorEl.classList.remove("hidden");
+        if (!personName) document.getElementById("quick-mini-aa-person").focus();
+        else document.getElementById("quick-mini-aa-amount").focus();
+        return;
+      }
+      if (!app.db) {
+        errorEl.textContent = t("sqliteNotInitialized");
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      const matchedContact = selectedQuickMiniAaContact && selectedQuickMiniAaContact.person_name === personName
+        ? selectedQuickMiniAaContact
+        : null;
+      const tag = matchedContact ? matchedContact.tag : "";
+      const contactKey = matchedContact
+        ? matchedContact.contact_key
+        : normalizeIouContactKey(personName, "");
+      const entryDate = localDateKey();
+      const cleanAmount = Math.abs(amount);
+      try {
+        ensureIouLedgerTable();
+        app.db.run("BEGIN TRANSACTION");
+        upsertIouBalance(personName, tag, contactKey, "owed_to_me", cleanAmount, cleanAmount, "HKD", 1, "");
+        insertIouEntry(personName, tag, contactKey, "owed_to_me", cleanAmount, cleanAmount, "HKD", 1, "", entryDate);
+        app.db.run("COMMIT");
+        persistIouChange();
+        refreshDashboard();
+        if (window.location.search.includes("quick") || window.location.search.includes("shortcut")) {
+          history.replaceState({}, document.title, window.location.pathname);
+        }
+        hideQuickDock();
+        showToastKey("quickMiniAaSaved", {
+          person: formatIouContactName(personName, tag),
+          amount: cleanAmount.toFixed(2)
+        });
+      } catch (error) {
+        try {
+          app.db.run("ROLLBACK");
+        } catch (_) {}
+        console.error("迷你 AA 分帳失敗：", error);
+        errorEl.textContent = error.message;
+        errorEl.classList.remove("hidden");
+      }
     }
 
     function autoSaveApplePayShortcut(merchant, amount) {
@@ -4822,7 +5183,21 @@
 
     function applyQuickUrlTrigger() {
       const params = new URLSearchParams(window.location.search);
-      if (params.has("quick")) showQuickDock();
+      const shortcut = (params.get("shortcut") || "").trim().toLowerCase();
+      if (params.has("quick") || shortcut) {
+        if (shortcut === "manual") {
+          showQuickDock("manual");
+        } else if (shortcut === "aa") {
+          showQuickDock("aa");
+        } else if (shortcut === "ocr") {
+          showQuickDock();
+          requestAnimationFrame(() => {
+            document.getElementById("ocr-input").click();
+          });
+        } else {
+          showQuickDock();
+        }
+      }
       if (!params.has("add")) return;
       const merchant = sanitizeMerchantName(params.get("add") || "");
       const amount = parseShortcutAmount(params.get("amount"));
@@ -4943,19 +5318,41 @@
     document.getElementById("manual-entry-form").addEventListener("submit", handleManualCurrencyConversion, true);
     applyQuickUrlTrigger();
 
-    document.getElementById("quick-dock-trigger").addEventListener("click", showQuickDock);
     document.getElementById("quick-dock-close").addEventListener("click", hideQuickDock);
     document.getElementById("quick-dock-camera").addEventListener("click", () => {
       hideQuickDock();
       document.getElementById("ocr-input").click();
     });
     document.getElementById("quick-dock-manual").addEventListener("click", () => {
-      hideQuickDock();
-      openManualEntryModal();
+      openQuickMiniCard("manual");
     });
     document.getElementById("quick-dock-split").addEventListener("click", () => {
-      hideQuickDock();
-      openIouModal();
+      openQuickMiniCard("aa");
+    });
+    document.getElementById("quick-mini-manual-close").addEventListener("click", closeQuickMiniCard);
+    document.getElementById("quick-mini-aa-close").addEventListener("click", closeQuickMiniCard);
+    document.getElementById("quick-mini-manual-form").addEventListener("submit", submitQuickMiniManual);
+    document.getElementById("quick-mini-aa-form").addEventListener("submit", submitQuickMiniAa);
+    document.getElementById("quick-mini-aa-person").addEventListener("input", () => {
+      selectedQuickMiniAaContact = null;
+    });
+    document.querySelectorAll(".quick-mini-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const category = chip.dataset.category || "";
+        const labelText = chip.textContent.replace(/^[^\s]+\s*/, "").trim();
+        const merchantInput = document.getElementById("quick-mini-merchant");
+        const existingChipLabels = [...document.querySelectorAll(".quick-mini-chip")]
+          .map((btn) => btn.textContent.replace(/^[^\s]+\s*/, "").trim());
+        if (!merchantInput.value.trim() || existingChipLabels.includes(merchantInput.value.trim())) {
+          merchantInput.value = labelText;
+        }
+        resetQuickMiniCategoryChips();
+        selectedQuickMiniCategory = category;
+        chip.classList.remove("border-white/15", "bg-white/10", "text-white/90");
+        chip.classList.add("border-emerald-400", "bg-emerald-500/25", "text-emerald-200");
+        document.getElementById("quick-mini-manual-error").classList.add("hidden");
+        document.getElementById("quick-mini-amount").focus();
+      });
     });
 
     const transactionRowsObserver = new MutationObserver(() => {
@@ -6262,6 +6659,7 @@
     applyLanguage = function(language) {
       originalApplyLanguageForAnalytics(language);
       if (app.renderQuickTemplates) app.renderQuickTemplates();
+      if (app.renderShortcutHint) app.renderShortcutHint();
       if (app.db) renderPersonalAnalytics();
     };
 
