@@ -3199,13 +3199,12 @@
     applyLanguage(currentLanguage);
 
     const QUICK_TEMPLATE_STORAGE_KEY = "pocketaudit.quick-expense.templates";
-    const defaultQuickTemplates = [
-      { name: "McDonald's" },
-      { name: "TamJai" },
-      { name: "Bubble Tea" },
-      { name: "Octopus Top-up" },
-      { name: "Coffee" }
-    ];
+    const defaultQuickTemplates = {
+      en: ["McDonald's", "TamJai", "Bubble Tea", "Octopus Top-up", "Coffee"],
+      zh: ["麥當勞", "譚仔", "手搖飲品", "八達通增值", "咖啡"],
+      fr: ["McDonald's", "TamJai", "Thé aux perles", "Recharge Octopus", "Café"],
+      es: ["McDonald's", "TamJai", "Té de burbujas", "Recarga Octopus", "Café"]
+    };
 
     function loadCustomQuickTemplates() {
       try {
@@ -3271,7 +3270,9 @@
 
       const renderTemplates = () => {
         row.replaceChildren();
-        defaultQuickTemplates.forEach((template) => row.append(createQuickTemplateUi(template, false)));
+        defaultQuickTemplates[currentLanguage].forEach((name) => {
+          row.append(createQuickTemplateUi({ name }, false));
+        });
         customTemplates.forEach((template, index) => {
           row.append(createQuickTemplateUi(template, true, () => {
             customTemplates.splice(index, 1);
@@ -3294,6 +3295,7 @@
         row.append(customButton);
       };
 
+      app.renderQuickTemplates = renderTemplates;
       renderTemplates();
       container.append(heading, row);
       workspace.append(container);
@@ -3844,6 +3846,7 @@
     const originalApplyLanguageForAnalytics = applyLanguage;
     applyLanguage = function(language) {
       originalApplyLanguageForAnalytics(language);
+      if (app.renderQuickTemplates) app.renderQuickTemplates();
       if (app.db) renderPersonalAnalytics();
     };
 
