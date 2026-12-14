@@ -2351,6 +2351,16 @@
         .trim();
     }
 
+    function cleanOcrMerchantName(value) {
+      return String(value || "")
+        .replace(/^[\s®©™+\-−\[\](){}]+/, "")
+        .replace(/^(?:[A-Za-z]{1,3}[\]\)）】}]|[A-Za-z]{1,3}|[\u3400-\u9fff])\s+/u, "")
+        .replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/gu, "$1")
+        .replace(/(?:[+\-−]\s*)$/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function merchantMatchKey(value) {
       return String(value || "")
         .normalize("NFKC")
@@ -2360,12 +2370,13 @@
     }
 
     function classifyOcrTransaction(rawText, entityName, amount) {
-      const transferMatch = /(?:過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from)/i.test(rawText);
-      const refundMatch = /(?:退款|追\s*款|refund)/i.test(rawText);
-      if (refundMatch) {
-        const merchant = entityName
+      const cleanRawText = cleanOcrMerchantName(rawText);
+      const transferMatch = /(?:過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from)/i.test(cleanRawText);
+      const refundMatch = /^(?:退款|追\s*款|refund)\s*[：:]?/i.test(cleanRawText);
+      if (amount > 0 && refundMatch) {
+        const merchant = cleanOcrMerchantName(entityName
           .replace(/^(?:退款|追\s*款|refund)\s*[：:]?\s*/i, "")
-          .trim();
+          .trim());
         return {
           entity_name: merchant,
           amount: Math.abs(amount),
@@ -2374,20 +2385,21 @@
           refund_candidate: true
         };
       }
-      if (amount > 0 && transferMatch) {
+      if (amount > 0) return null;
+      if (transferMatch) {
         const recipient = entityName.match(/^[\s®©™+\-−]*給\s*(.+?)\s*的(?:過數|過数|貨款|货款|轉賬|轉帳)\s*$/u);
         const merchant = recipient
           ? recipient[1].trim()
           : entityName.replace(/^(?:過數|轉賬|轉帳|來自|收款|transfer\s+from)\s*[：:]?\s*/i, "").trim();
         return {
-          entity_name: `轉賬收款：${merchant}`,
-          amount: Math.abs(amount),
+          entity_name: cleanOcrMerchantName(merchant),
+          amount,
           tx_type: "PAYMENT",
           transaction_kind: "TRANSFER"
         };
       }
       return {
-        entity_name: entityName,
+        entity_name: cleanOcrMerchantName(entityName),
         amount,
         tx_type: "PAYMENT",
         transaction_kind: "PAYMENT"
@@ -2465,6 +2477,7 @@
         }
 
         const classified = classifyOcrTransaction(line, entity_name, amount);
+        if (!classified) return;
         entries.push({
           tx_date: formatTransactionTimestamp(dateDetails.date, time),
           ...classified
@@ -2670,7 +2683,7 @@
         records.push({
           tx_date,
           entity_name,
-          amount: isRefund ? -Math.abs(amount) : (isTransfer ? Math.abs(amount) : amount),
+          amount: isRefund ? -Math.abs(amount) : (isTransfer ? -Math.abs(amount) : amount),
           tx_type: isRefund ? "REFUND" : "PAYMENT",
           mode: "PERSONAL"
         });
