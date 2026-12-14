@@ -2,12 +2,12 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="PocketAudit — Privacy-First Financial &amp; Risk Scanner">
   <title>PocketAudit | Privacy-First Financial &amp; Risk Scanner</title>
   <meta name="theme-color" content="#2563eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PocketAudit">
   <!-- iOS/iPadOS 使用內嵌盾牌帳本圖示；Android Chrome 讀取下方 Data-URI Manifest。 -->
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMjU2M2ViIi8+PHBhdGggZD0iTTk2IDI2IDE0OCA0NXYzOWMwIDM1LTIwIDYyLTUyIDc4LTMyLTE2LTUyLTQzLTUyLTc4VjQ1bDUyLTE5WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik03MCA2Nmg1MnY1M0g3MHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTk2IDY3djUxTTc5IDgwaDEwbS0xMCAxNGgxMG0xNy0xNGg4bS04IDE0aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtODIgMTMzIDkgOSAyMC0yMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
@@ -46,6 +46,9 @@
     @supports (padding: max(0px)) {
       body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     }
+    @media (display-mode: standalone) {
+      .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+    }
     /* 動態視窗高度配合手機虛擬鍵盤，讓 OCR 核對視窗保持可操作。 */
     @supports (height: 100dvh) {
       .ocr-modal-panel { max-height: 85dvh; }
@@ -58,7 +61,7 @@
 <body class="min-h-screen bg-canvas text-ink antialiased">
   <div class="pointer-events-none fixed inset-0 -z-10 soft-grid opacity-35"></div>
   <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-    <header class="mb-8 flex flex-col gap-6 lg:mb-9 lg:flex-row lg:items-center lg:justify-between">
+    <header class="app-header mb-8 flex flex-col gap-6 lg:mb-9 lg:flex-row lg:items-center lg:justify-between">
       <div class="flex min-w-0 items-start gap-4">
         <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-6 w-6">
