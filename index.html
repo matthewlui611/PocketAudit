@@ -47,9 +47,7 @@
     @supports (padding: max(0px)) {
       body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     }
-    @media (display-mode: standalone) {
-      .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
-    }
+    .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 1rem) !important; }
     /* 動態視窗高度配合手機虛擬鍵盤，讓 OCR 核對視窗保持可操作。 */
     @supports (height: 100dvh) {
       .ocr-modal-panel { max-height: 85dvh; }
@@ -62,7 +60,7 @@
 <body class="min-h-screen bg-canvas text-ink antialiased">
   <div class="pointer-events-none fixed inset-0 -z-10 soft-grid opacity-35"></div>
   <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-    <header class="app-header mb-8 flex flex-col gap-6 lg:mb-9 lg:flex-row lg:items-center lg:justify-between">
+    <header class="app-header mb-8 flex flex-col gap-6 lg:mb-9 lg:flex-row lg:items-center lg:justify-between" style="padding-top: calc(env(safe-area-inset-top, 0px) + 1rem) !important;">
       <div class="flex min-w-0 items-start gap-4">
         <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-6 w-6">
@@ -356,7 +354,7 @@
     </section>
 
     <footer class="mt-6 flex flex-col items-center justify-between gap-2 pb-2 text-center text-[11px] text-slate-400 sm:flex-row sm:text-left">
-      <p data-i18n="footerNote">PocketAudit MVP · 所有模擬紀錄僅用於介面示範</p>
+      <p id="footer-note" data-i18n="footerNote">PocketAudit MVP · 所有模擬紀錄僅用於介面示範</p>
       <p class="inline-flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-3.5 w-3.5"><path d="M8 1.8 13 3.6v3.7c0 3.1-2 5.4-5 6.6-3-1.2-5-3.5-5-6.6V3.6l5-1.8Z" stroke="currentColor" stroke-width="1.2"/><path d="m5.9 7.8 1.4 1.4 2.9-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="privacyByDesign">Privacy-first by design</span></p>
     </footer>
 
@@ -719,6 +717,7 @@
         dateColumn: "Date", merchantColumn: "Merchant / Customer", amountColumn: "Amount", statusColumn: "Status", tagColumn: "Risk / Category tag",
         emptyTitle: "No transactions loaded", emptyDescription: "Select “Load sample data” to preview local analysis results.",
         footerNote: "PocketAudit MVP · Sample records are for demonstration only",
+        footerLocal: "Local SQLite Engine · Data Stored Exclusively On-Device",
         sqlInspectorTitle: "Live SQL Query Inspector", analysisQueryTitle: "Transaction analysis query",
         kpiQueryTitle: "KPI summary query", categoryQueryTitle: "A · Category Breakdown",
         frequentSmallQueryTitle: "B · Frequent Small Purchases", recurringQueryTitle: "C · Recurring Subscriptions",
@@ -838,6 +837,7 @@
         dateColumn: "交易日期", merchantColumn: "商戶／客戶名稱", amountColumn: "金額", statusColumn: "狀態", tagColumn: "風險／分類標記",
         emptyTitle: "尚未載入交易紀錄", emptyDescription: "選擇「載入模擬數據」以預覽本地分析結果。",
         footerNote: "PocketAudit MVP · 模擬紀錄僅用於介面示範",
+        footerLocal: "本地 SQLite 運算 · 數據僅儲存於本機裝置",
         sqlInspectorTitle: "查看目前執行的 SQL 查詢語法 / 即時 SQL 檢視器", analysisQueryTitle: "交易分析查詢",
         kpiQueryTitle: "KPI 彙總查詢", categoryQueryTitle: "A · 類別分佈",
         frequentSmallQueryTitle: "B · 高頻小額消費", recurringQueryTitle: "C · 重複訂閱",
@@ -957,6 +957,7 @@
         dateColumn: "Date", merchantColumn: "Commerçant / Client", amountColumn: "Montant", statusColumn: "Statut", tagColumn: "Risque / catégorie",
         emptyTitle: "Aucune transaction chargée", emptyDescription: "Choisissez « Charger les exemples » pour prévisualiser l’analyse locale.",
         footerNote: "PocketAudit MVP · Les exemples sont uniquement à des fins de démonstration",
+        footerLocal: "Moteur SQLite local · Données stockées exclusivement sur l’appareil",
         sqlInspectorTitle: "Inspecteur de requête SQL en direct", analysisQueryTitle: "Requête d’analyse des transactions",
         kpiQueryTitle: "Requête de synthèse KPI", categoryQueryTitle: "A · Répartition par catégorie",
         frequentSmallQueryTitle: "B · Petits achats fréquents", recurringQueryTitle: "C · Abonnements récurrents",
@@ -1076,6 +1077,7 @@
         dateColumn: "Fecha", merchantColumn: "Comercio / Cliente", amountColumn: "Importe", statusColumn: "Estado", tagColumn: "Riesgo / categoría",
         emptyTitle: "No hay transacciones cargadas", emptyDescription: "Selecciona «Cargar datos de ejemplo» para ver el análisis local.",
         footerNote: "PocketAudit MVP · Los registros de ejemplo son solo demostrativos",
+        footerLocal: "Motor SQLite local · Datos almacenados exclusivamente en el dispositivo",
         sqlInspectorTitle: "Inspector de consultas SQL en directo", analysisQueryTitle: "Consulta de análisis de transacciones",
         kpiQueryTitle: "Consulta de resumen KPI", categoryQueryTitle: "A · Desglose por categoría",
         frequentSmallQueryTitle: "B · Gastos pequeños frecuentes", recurringQueryTitle: "C · Suscripciones recurrentes",
@@ -1756,9 +1758,9 @@
           : isTransfer
             ? t("transferBadge")
             : (row.risk_tag === "HIGH_RISK" ? t("statusReview") : t("statusCompleted"));
-        const statusStyle = isRefund ? "text-violet-700" : (isTransfer ? "text-blue-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700"));
-        const amountStyle = isRefund ? "text-violet-700" : (isTransfer ? "text-blue-700" : "text-slate-800");
-        const amountPrefix = row.amount < 0 ? "−" : "";
+        const statusStyle = isRefund ? "text-emerald-700" : (isTransfer ? "text-blue-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700"));
+        const amountStyle = isRefund ? "text-emerald-700" : (isTransfer ? "text-blue-700" : "text-slate-800");
+        const amountPrefix = isRefund ? "+" : (row.amount < 0 ? "−" : "");
         const categoryBadge = app.mode === "PERSONAL"
           ? `<span class="mr-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600">${escapeHTML(displayCategory(row.category))}</span>`
           : "";
@@ -1973,6 +1975,7 @@
       const demoBanner = document.getElementById("demo-mode-banner");
       demoBanner.classList.toggle("hidden", Number(demoCount) === 0);
       demoBanner.classList.toggle("flex", Number(demoCount) > 0);
+      document.getElementById("footer-note").textContent = t(Number(demoCount) > 0 ? "footerNote" : "footerLocal");
       const analysisSql = isPersonal ? PERSONAL_ANALYSIS_SQL : MERCHANT_ANALYSIS_SQL;
       const kpiSql = isPersonal ? PERSONAL_KPI_SQL : MERCHANT_KPI_SQL;
       const parameters = isPersonal ? [] : [app.minRefundCount, app.highValueThreshold];
@@ -2133,7 +2136,13 @@
       if (!tx_date || !entity_name || !Number.isFinite(amount) || !["PAYMENT", "REFUND"].includes(tx_type)) {
         throw new Error(t("invalidCsvRow", { row: rowNumber }));
       }
-      return { tx_date, entity_name, amount, tx_type, mode };
+      return {
+        tx_date,
+        entity_name,
+        amount: tx_type === "REFUND" ? Math.abs(amount) : -Math.abs(amount),
+        tx_type,
+        mode
+      };
     }
 
     function showCsvBanner(key, values = {}, canSwitch = false, isError = false) {
@@ -2712,7 +2721,7 @@
         records.push({
           tx_date,
           entity_name,
-          amount: isRefund ? -Math.abs(amount) : (isTransfer ? -Math.abs(amount) : amount),
+          amount: isRefund ? Math.abs(amount) : (isTransfer ? -Math.abs(amount) : amount),
           tx_type: isRefund ? "REFUND" : "PAYMENT",
           mode: "PERSONAL"
         });
