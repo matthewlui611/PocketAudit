@@ -2342,6 +2342,7 @@
     function normalizeOcrEntity(text) {
       return stripOcrMetadata(text)
         .replace(/^[\s®©™+\-−]+/, "")
+        .replace(/^[\s®©™+\-−]*(?:[A-Za-z]{1,3}[\]\)）】}]|[A-Za-z\u3400-\u9fff])(?=給)/u, "")
         .replace(/^(?:[A-Za-z]{1,3}[\]\)）】}]|[A-Za-z\u3400-\u9fff])\s+/u, "")
         .replace(/追\s*款/g, "退款")
         .replace(/過\s*數/g, "過數")
@@ -2361,25 +2362,28 @@
     function classifyOcrTransaction(rawText, entityName, amount) {
       const transferMatch = /(?:過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from)/i.test(rawText);
       const refundMatch = /(?:退款|追\s*款|refund)/i.test(rawText);
+      if (refundMatch) {
+        const merchant = entityName
+          .replace(/^(?:退款|追\s*款|refund)\s*[：:]?\s*/i, "")
+          .trim();
+        return {
+          entity_name: merchant,
+          amount: Math.abs(amount),
+          tx_type: "REFUND",
+          transaction_kind: "REFUND",
+          refund_candidate: true
+        };
+      }
       if (amount > 0 && transferMatch) {
-        const merchant = entityName.replace(/^(?:過數|轉賬|轉帳|來自|收款|transfer\s+from)\s*[：:]?\s*/i, "")
-          .replace(/^給(.{1,40}?)的過數(?:\s*[：:]?\s*)/u, "$1");
+        const recipient = entityName.match(/^[\s®©™+\-−]*給\s*(.+?)\s*的(?:過數|過数|貨款|货款|轉賬|轉帳)\s*$/u);
+        const merchant = recipient
+          ? recipient[1].trim()
+          : entityName.replace(/^(?:過數|轉賬|轉帳|來自|收款|transfer\s+from)\s*[：:]?\s*/i, "").trim();
         return {
           entity_name: `轉賬收款：${merchant}`,
           amount: Math.abs(amount),
           tx_type: "PAYMENT",
           transaction_kind: "TRANSFER"
-        };
-      }
-      if (refundMatch) {
-        const merchant = entityName.replace(/^退款\s*[：:]?\s*/i, "")
-          .replace(/^追\s*款\s*[：:]?\s*/i, "");
-        return {
-          entity_name: `退款：${merchant}`,
-          amount: -Math.abs(amount),
-          tx_type: "REFUND",
-          transaction_kind: "REFUND",
-          refund_candidate: true
         };
       }
       return {
@@ -2421,23 +2425,21 @@
     }
 
     function isOcrSummaryLine(text) {
-      return /^(?:本月|上月|今日|支出|收入|收支總覽|設置本月預算|設定本月預算|本月預算|優惠|限時|推廣|廣告)/.test(text.replace(/\s+/g, ""));
+      return /(?:本月|支出|收入|設置本月預算|設定本月預算|收支總覽)/.test(text.replace(/\s+/g, ""));
     }
 
     // Regex 以 HKD、HK$、$ 或兩位小數定位金額；日期及商戶欄位仍可在預覽中修正。
     function parseOcrTransactions(text) {
       const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
       const entries = [];
-      const moneyPattern = /([+\-−]?)(?:HKD|HK\s*\$|HK\$|\$)\s*([+\-−]?)\s*(\d[\d,]*(?:\.\d{1,2})?)|([+\-−]?)(\d[\d,]*\.\d{2})/i;
-      const today = new Date();
-      const todayString = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
+      const moneyPattern = /(?:([+\-−])\s*(?:HKD|HK\s*\$|HK\$|\$)\s*|(?:HKD|HK\s*\$|HK\$|\$)\s*([+\-−])\s*|([+\-−])\s*)(\d[\d,]*(?:\.\d{1,2})?)/i;
 
       lines.forEach((line, index) => {
         if (isOcrSummaryLine(line)) return;
         const amountMatch = line.match(moneyPattern);
         if (!amountMatch) return;
-        const sign = amountMatch[1] || amountMatch[2] || amountMatch[4] || "";
-        const amountText = (amountMatch[3] || amountMatch[5]).replace(/,/g, "");
+        const sign = amountMatch[1] || amountMatch[2] || amountMatch[3] || "";
+        const amountText = amountMatch[4].replace(/,/g, "");
         const amount = Number(`${sign === "−" ? "-" : sign}${amountText}`);
         if (!Number.isFinite(amount)) return;
 
@@ -2445,6 +2447,7 @@
         for (let cursor = index; cursor >= Math.max(0, index - 2) && !dateDetails; cursor -= 1) {
           dateDetails = extractOcrDate(lines[cursor]);
         }
+        if (!dateDetails) return;
 
         let time = extractOcrTime(line);
         if (!time && dateDetails) time = dateDetails.time;
@@ -2463,7 +2466,7 @@
 
         const classified = classifyOcrTransaction(line, entity_name, amount);
         entries.push({
-          tx_date: formatTransactionTimestamp(dateDetails ? dateDetails.date : todayString, time),
+          tx_date: formatTransactionTimestamp(dateDetails.date, time),
           ...classified
         });
       });
@@ -2661,12 +2664,13 @@
           setOcrModalError("ocrRowInvalid", { row: index + 1 });
           return;
         }
-        const transfer = /(?:過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from)/i.test(entity_name);
-        const isRefund = !transfer && /(?:退款|追\s*款|refund)/i.test(entity_name);
+        const transactionKind = row.dataset.transactionKind || "PAYMENT";
+        const isRefund = transactionKind === "REFUND";
+        const isTransfer = transactionKind === "TRANSFER";
         records.push({
           tx_date,
           entity_name,
-          amount: isRefund ? -Math.abs(amount) : (transfer ? Math.abs(amount) : amount),
+          amount: isRefund ? -Math.abs(amount) : (isTransfer ? Math.abs(amount) : amount),
           tx_type: isRefund ? "REFUND" : "PAYMENT",
           mode: "PERSONAL"
         });
