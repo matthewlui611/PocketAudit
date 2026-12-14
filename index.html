@@ -776,6 +776,34 @@
     </section>
   </div>
 
+  <div id="shortcut-guide-modal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="shortcut-guide-title">
+    <section class="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <header class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+        <div>
+          <h2 id="shortcut-guide-title" class="text-base font-bold text-slate-900" data-i18n="shortcutGuideModalTitle">📖 iPhone 捷徑圖文教學</h2>
+          <p class="mt-0.5 text-[11px] text-slate-500" data-i18n="shortcutGuideModalSubtitle">跟著畫面點選，1 分鐘完成自動記帳</p>
+        </div>
+        <button id="shortcut-guide-close-button" type="button" class="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-xl text-slate-400 hover:bg-slate-100" aria-label="Close">×</button>
+      </header>
+      <div class="flex shrink-0 gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-2.5">
+        <button id="shortcut-guide-tab-modeb" type="button" class="flex-1 rounded-xl px-3 py-2 text-xs font-bold transition"></button>
+        <button id="shortcut-guide-tab-modea" type="button" class="flex-1 rounded-xl px-3 py-2 text-xs font-bold transition"></button>
+      </div>
+      <div id="shortcut-guide-stage" class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <div id="shortcut-guide-dots" class="mb-3 flex justify-center gap-1.5" aria-label="Tutorial steps"></div>
+        <p id="shortcut-guide-step-badge" class="text-center text-[11px] font-bold uppercase tracking-[.14em] text-blue-600"></p>
+        <h3 id="shortcut-guide-step-title" class="mt-1 text-center text-base font-extrabold text-slate-900"></h3>
+        <p id="shortcut-guide-step-desc" class="mt-1.5 text-center text-xs leading-5 text-slate-600"></p>
+        <div id="shortcut-guide-mockup" class="mt-4"></div>
+      </div>
+      <footer class="flex shrink-0 items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-5 py-3.5">
+        <button id="shortcut-guide-prev" type="button" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100" data-i18n="shortcutGuidePrev">← 上一步</button>
+        <span class="text-[11px] text-slate-400" data-i18n="shortcutGuideSwipeHint">支援左右滑動切換</span>
+        <button id="shortcut-guide-next" type="button" class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700" data-i18n="shortcutGuideNext">下一步 →</button>
+      </footer>
+    </section>
+  </div>
+
   <div id="quick-dock" class="fixed left-1/2 z-[80] hidden w-[calc(100vw-1rem)] max-w-md -translate-x-1/2 flex-col items-center -translate-y-3 opacity-0 transition-all duration-300" style="top: calc(env(safe-area-inset-top, 0px) + 0.75rem);">
     <div class="inline-flex max-w-full items-center gap-1 rounded-full border border-white/15 bg-slate-950/90 px-2 py-1.5 text-white shadow-2xl backdrop-blur-xl">
       <button id="quick-dock-camera" type="button" class="whitespace-nowrap rounded-full border border-sky-400/40 bg-sky-500/20 px-2.5 py-2 text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/30 sm:px-3 sm:text-xs" data-i18n="quickDockCamera">📷 影相 / 截圖</button>
@@ -3872,6 +3900,15 @@
       quickMiniAaSaved: "✅ Saved AA Split: {person} owes HK${amount}",
       quickMiniInvalid: "Enter a name and an amount greater than 0.",
       quickMiniNoFriends: "No saved friends yet — type a name",
+      shortcutGuideButton: "📖 Visual Guide",
+      shortcutGuideModalTitle: "📖 iPhone Shortcuts Visual Guide",
+      shortcutGuideModalSubtitle: "Follow the illustrated screens to set up in 1 minute",
+      shortcutGuideTabB: "🍎 Mode B · Apple Pay",
+      shortcutGuideTabA: "⚡ Mode A · Menu Shortcut",
+      shortcutGuidePrev: "← Back",
+      shortcutGuideNext: "Next →",
+      shortcutGuideDone: "✓ Done",
+      shortcutGuideSwipeHint: "Swipe left or right",
       applePayAutoSaved: "✅ Apple Pay shortcut added: {merchant} HK${amount}",
       helpButton: "? Help",
       onboardingSkip: "Skip",
@@ -3920,6 +3957,15 @@
       quickMiniAaSaved: "✅ 已記低 AA 分帳：{person} 爭你 HK${amount}",
       quickMiniInvalid: "請輸入名稱及大於 0 的金額。",
       quickMiniNoFriends: "暫無常用朋友，可直接輸入名字",
+      shortcutGuideButton: "📖 圖文教學",
+      shortcutGuideModalTitle: "📖 iPhone 捷徑圖文教學",
+      shortcutGuideModalSubtitle: "跟著畫面點選，1 分鐘完成自動記帳",
+      shortcutGuideTabB: "🍎 Mode B · Apple Pay 自動",
+      shortcutGuideTabA: "⚡ Mode A · 選單捷徑",
+      shortcutGuidePrev: "← 上一步",
+      shortcutGuideNext: "下一步 →",
+      shortcutGuideDone: "✓ 完成",
+      shortcutGuideSwipeHint: "支援左右滑動切換",
       applePayAutoSaved: "✅ 已透過 Apple Pay 捷徑自動入帳：{merchant} HK${amount}",
       helpButton: "? 使用指南",
       onboardingSkip: "跳過",
@@ -3968,6 +4014,15 @@
       quickMiniAaSaved: "✅ Partage AA enregistré : {person} doit HK${amount}",
       quickMiniInvalid: "Saisissez un nom et un montant supérieur à 0.",
       quickMiniNoFriends: "Aucun contact enregistré — saisissez un nom",
+      shortcutGuideButton: "📖 Guide visuel",
+      shortcutGuideModalTitle: "📖 Guide visuel Raccourcis iPhone",
+      shortcutGuideModalSubtitle: "Suivez les écrans illustrés en 1 minute",
+      shortcutGuideTabB: "🍎 Mode B · Apple Pay",
+      shortcutGuideTabA: "⚡ Mode A · Menu rapide",
+      shortcutGuidePrev: "← Précédent",
+      shortcutGuideNext: "Suivant →",
+      shortcutGuideDone: "✓ Terminé",
+      shortcutGuideSwipeHint: "Balayez gauche / droite",
       applePayAutoSaved: "✅ Ajouté via Apple Pay : {merchant} HK${amount}",
       helpButton: "? Aide",
       onboardingSkip: "Ignorer",
@@ -4016,6 +4071,15 @@
       quickMiniAaSaved: "✅ Reparto AA guardado: {person} debe HK${amount}",
       quickMiniInvalid: "Introduce un nombre y un importe mayor que 0.",
       quickMiniNoFriends: "Sin contactos aún — escribe un nombre",
+      shortcutGuideButton: "📖 Guía visual",
+      shortcutGuideModalTitle: "📖 Guía visual de Atajos de iPhone",
+      shortcutGuideModalSubtitle: "Sigue las pantallas ilustradas en 1 minuto",
+      shortcutGuideTabB: "🍎 Modo B · Apple Pay",
+      shortcutGuideTabA: "⚡ Modo A · Menú rápido",
+      shortcutGuidePrev: "← Anterior",
+      shortcutGuideNext: "Siguiente →",
+      shortcutGuideDone: "✓ Listo",
+      shortcutGuideSwipeHint: "Desliza izquierda o derecha",
       applePayAutoSaved: "✅ Añadido vía Apple Pay: {merchant} HK${amount}",
       helpButton: "? Ayuda",
       onboardingSkip: "Omitir",
@@ -4743,20 +4807,369 @@
       updateVisibility();
     }
 
+    async function copyShortcutText(text, button, defaultLabel, copiedLabel) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.append(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+        button.textContent = copiedLabel;
+        setTimeout(() => {
+          button.textContent = defaultLabel;
+        }, 1800);
+      } catch (error) {
+        console.error("快捷網址複製失敗：", error);
+      }
+    }
+
+    function createShortcutCopyRow({ badgeText, badgeClass, codeText, copyLabel, copiedLabel, extraChip = null }) {
+      const row = document.createElement("div");
+      row.className = "flex flex-col gap-1.5 rounded-lg border border-slate-200 bg-white p-2 sm:flex-row sm:items-center sm:justify-between";
+      const left = document.createElement("div");
+      left.className = "min-w-0 flex-1";
+      const pill = document.createElement("span");
+      pill.className = `inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold ${badgeClass}`;
+      pill.textContent = badgeText;
+      const code = document.createElement("code");
+      code.className = "mt-1 block break-all text-[11px] font-semibold text-slate-700";
+      code.textContent = codeText;
+      left.append(pill, code);
+
+      if (extraChip) {
+        const extraWrap = document.createElement("div");
+        extraWrap.className = "mt-1.5 flex flex-wrap items-center gap-1.5";
+        const extraLabel = document.createElement("span");
+        extraLabel.className = "text-[10px] text-slate-500";
+        extraLabel.textContent = extraChip.label;
+        const extraBtn = document.createElement("button");
+        extraBtn.type = "button";
+        extraBtn.className = "inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 transition hover:bg-blue-100";
+        extraBtn.textContent = extraChip.buttonLabel;
+        extraBtn.addEventListener("click", () => {
+          copyShortcutText(extraChip.text, extraBtn, extraChip.buttonLabel, copiedLabel);
+        });
+        extraWrap.append(extraLabel, extraBtn);
+        left.append(extraWrap);
+      }
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "shrink-0 self-start rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 sm:self-center";
+      copyBtn.textContent = copyLabel;
+      copyBtn.addEventListener("click", () => {
+        copyShortcutText(codeText, copyBtn, copyLabel, copiedLabel);
+      });
+      row.append(left, copyBtn);
+      return row;
+    }
+
+    let shortcutGuideTab = "modeB";
+    let shortcutGuideStep = 0;
+
+    function getShortcutGuideSlides(tab) {
+      const isZh = currentLanguage === "zh";
+      if (tab === "modeA") {
+        return [
+          {
+            badge: isZh ? "Mode A · 步驟 1 / 3" : "Mode A · Step 1 of 3",
+            title: isZh ? "建立「記帳」選單捷徑" : "Create the \"記帳\" Menu Shortcut",
+            desc: isZh
+              ? "打開 iPhone「捷徑」App → 右上角「+」→ 命名為「記帳」，加入「從選單中選擇」並填入 3 個選項。"
+              : "Open iPhone Shortcuts → tap \"+\" → name it \"記帳\", add \"Choose from Menu\" with 3 options.",
+            mockup: `
+              <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-3 text-white shadow-lg">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2 text-[11px]">
+                  <span class="font-bold text-white/90">‹ ${isZh ? "捷徑" : "Shortcuts"}</span>
+                  <span class="rounded-full bg-white/10 px-2 py-0.5 font-bold">${isZh ? "記帳" : "記帳"}</span>
+                  <span class="font-bold text-sky-400">${isZh ? "完成" : "Done"}</span>
+                </div>
+                <div class="mt-2.5 rounded-xl border border-indigo-400/40 bg-indigo-500/20 p-2.5">
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold text-indigo-200">
+                    <span>☰</span>
+                    <span>${isZh ? "從選單中選擇 (Choose from Menu)" : "Choose from Menu"}</span>
+                  </div>
+                  <div class="mt-2 space-y-1.5 text-[11px]">
+                    <div class="rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1.5 font-semibold text-sky-200">📷 ${isZh ? "影相 / 截圖" : "Photo / OCR"}</div>
+                    <div class="rounded-lg border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-1.5 font-semibold text-emerald-200">✍️ ${isZh ? "手動記帳" : "Manual"}</div>
+                    <div class="rounded-lg border border-amber-400/40 bg-amber-500/20 px-2.5 py-1.5 font-semibold text-amber-200">÷ ${isZh ? "AA 分帳" : "AA Split"}</div>
+                  </div>
+                </div>
+              </div>`
+          },
+          {
+            badge: isZh ? "Mode A · 步驟 2 / 3" : "Mode A · Step 2 of 3",
+            title: isZh ? "為每個選項貼上對應網址" : "Attach Matching URLs Under Each Option",
+            desc: isZh
+              ? "在每個選單分支加入「URL」與「打開 URL」動作，貼上 ?shortcut=ocr、?shortcut=manual、?shortcut=aa。"
+              : "Under each branch add \"URL\" + \"Open URLs\" pointing to ?shortcut=ocr, ?shortcut=manual, and ?shortcut=aa.",
+            mockup: `
+              <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-3 text-white shadow-lg">
+                <div class="space-y-2 text-[11px]">
+                  <div class="rounded-xl border border-sky-400/40 bg-sky-500/15 p-2">
+                    <p class="font-bold text-sky-300">📷 ${isZh ? "影相 / 截圖" : "Photo / OCR"}</p>
+                    <div class="mt-1 rounded-lg bg-slate-950/70 px-2 py-1 font-mono text-[10px] text-white/85">URL → .../?shortcut=ocr</div>
+                    <div class="mt-1 inline-flex items-center gap-1 rounded bg-sky-500/25 px-1.5 py-0.5 text-[10px] text-sky-200">🧭 ${isZh ? "打開 URL" : "Open URLs"}</div>
+                  </div>
+                  <div class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 p-2">
+                    <p class="font-bold text-emerald-300">✍️ ${isZh ? "手動記帳" : "Manual"}</p>
+                    <div class="mt-1 rounded-lg bg-slate-950/70 px-2 py-1 font-mono text-[10px] text-white/85">URL → .../?shortcut=manual</div>
+                  </div>
+                  <div class="rounded-xl border border-amber-400/40 bg-amber-500/15 p-2">
+                    <p class="font-bold text-amber-300">÷ ${isZh ? "AA 分帳" : "AA Split"}</p>
+                    <div class="mt-1 rounded-lg bg-slate-950/70 px-2 py-1 font-mono text-[10px] text-white/85">URL → .../?shortcut=aa</div>
+                  </div>
+                </div>
+              </div>`
+          },
+          {
+            badge: isZh ? "Mode A · 步驟 3 / 3" : "Mode A · Step 3 of 3",
+            title: isZh ? "一按即用迷你快填島" : "1-Tap Floating Quick Dock & Mini Card",
+            desc: isZh
+              ? "將捷徑加到主畫面、動作按鈕或背面輕點，執行時即會彈出專屬迷你快填卡，秒速入帳。"
+              : "Pin the shortcut to Home Screen, Action Button, or Back Tap to launch the compact Mini Quick-Entry Card anytime.",
+            mockup: `
+              <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-800 to-slate-950 p-3 text-white shadow-lg">
+                <div class="mx-auto inline-flex w-full items-center justify-between gap-1 rounded-full border border-white/15 bg-slate-950 px-2 py-1.5 text-[10px]">
+                  <span class="rounded-full border border-sky-400/40 bg-sky-500/20 px-2 py-1 font-semibold text-sky-300">📷 OCR</span>
+                  <span class="rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-1 font-semibold text-emerald-300 ring-2 ring-emerald-400/60">✍️ ${isZh ? "手動" : "Manual"}</span>
+                  <span class="rounded-full border border-amber-400/40 bg-amber-500/20 px-2 py-1 font-semibold text-amber-300">÷ AA</span>
+                </div>
+                <div class="mt-2 rounded-2xl border border-white/15 bg-slate-900/95 p-2.5 text-[11px]">
+                  <div class="flex gap-1.5 text-[10px]">
+                    <span class="rounded-full bg-emerald-500/25 px-2 py-0.5 text-emerald-200">🍜 ${isZh ? "餐飲" : "Dining"}</span>
+                    <span class="rounded-full bg-white/10 px-2 py-0.5 text-white/80">🚇 ${isZh ? "交通" : "Transit"}</span>
+                    <span class="rounded-full bg-white/10 px-2 py-0.5 text-white/80">🛍️ ${isZh ? "購物" : "Shop"}</span>
+                  </div>
+                  <div class="mt-2 flex items-center gap-2">
+                    <div class="flex-1 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 font-bold text-white">HK$ 54.00</div>
+                    <span class="rounded-lg bg-emerald-500 px-2.5 py-1.5 font-bold text-slate-950">✓ ${isZh ? "記低" : "Save"}</span>
+                  </div>
+                </div>
+              </div>`
+          }
+        ];
+      }
+      return [
+        {
+          badge: isZh ? "Mode B · 步驟 1 / 4" : "Mode B · Step 1 of 4",
+          title: isZh ? "打開「自動化」並選「交易」" : "Open Automation & Tap Transaction",
+          desc: isZh
+            ? "打開 iPhone「捷徑」App → 點底部「自動化」→ 按右上角「+」→ 向下滑選擇「💳 交易 (Transaction)」。"
+            : "Open iPhone Shortcuts → tap Automation at the bottom → tap \"+\" → select \"💳 Transaction\".",
+          mockup: `
+            <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-900 shadow-lg">
+              <div class="flex items-center justify-between bg-white px-3 py-2 border-b border-slate-200">
+                <span class="text-xs font-extrabold">${isZh ? "新增自動化" : "New Automation"}</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white ring-4 ring-blue-200">+</span>
+              </div>
+              <div class="space-y-1.5 p-2.5 text-[11px]">
+                <div class="rounded-xl bg-white px-3 py-2 text-slate-400">⏰ ${isZh ? "特定時間" : "Time of Day"}</div>
+                <div class="relative flex items-center justify-between rounded-xl border-2 border-blue-500 bg-blue-50 px-3 py-2.5 font-bold text-blue-900 shadow-sm">
+                  <span class="flex items-center gap-2"><span class="text-base">💳</span> ${isZh ? "交易 (Transaction)" : "Transaction"}</span>
+                  <span class="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] text-white">${isZh ? "點選這裡" : "Tap here"}</span>
+                </div>
+                <div class="rounded-xl bg-white px-3 py-2 text-slate-400">📍 ${isZh ? "抵達" : "Arrive"}</div>
+              </div>
+              <div class="grid grid-cols-3 border-t border-slate-200 bg-white py-1.5 text-center text-[10px]">
+                <span class="text-slate-400">${isZh ? "捷徑" : "Shortcuts"}</span>
+                <span class="font-bold text-blue-600">⚡ ${isZh ? "自動化" : "Automation"}</span>
+                <span class="text-slate-400">${isZh ? "資料庫" : "Gallery"}</span>
+              </div>
+            </div>`
+        },
+        {
+          badge: isZh ? "Mode B · 步驟 2 / 4" : "Mode B · Step 2 of 4",
+          title: isZh ? "揀選 Apple Pay 卡並設為「立即執行」" : "Pick Apple Pay Card & Set Run Immediately",
+          desc: isZh
+            ? "勾選你要追蹤的 Apple Pay 信用卡／八達通，並將執行方式改為綠色的「立即執行 (Run Immediately)」。"
+            : "Select the Apple Pay cards you want to track and switch execution to \"Run Immediately\" (green).",
+          mockup: `
+            <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-3 text-slate-900 shadow-lg">
+              <div class="rounded-xl bg-white p-2.5 text-[11px] shadow-sm">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span class="font-bold text-slate-700">${isZh ? "卡 (Card)" : "Card"}</span>
+                  <span class="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white">Pay Visa / Octopus ✓</span>
+                </div>
+                <div class="mt-2 space-y-1.5">
+                  <div class="flex items-center justify-between rounded-lg px-2 py-1.5 text-slate-400">
+                    <span>${isZh ? "確認後執行" : "Run After Confirmation"}</span>
+                    <span class="h-3.5 w-3.5 rounded-full border border-slate-300"></span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-lg border-2 border-emerald-500 bg-emerald-50 px-2.5 py-2 font-bold text-emerald-900">
+                    <span>⚡ ${isZh ? "立即執行 (Run Immediately)" : "Run Immediately"}</span>
+                    <span class="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[10px] text-white">✓</span>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        },
+        {
+          badge: isZh ? "Mode B · 步驟 3 / 4" : "Mode B · Step 3 of 4",
+          title: isZh ? "在 URL 動作貼上網址並插入「商戶」與「金額」變數" : "Paste URL & Tap Merchant / Amount Variables",
+          desc: isZh
+            ? "加入「URL」動作，先貼上基礎網址，再點選鍵盤上方的「商戶」變數，接著貼上 &amount=，再點「金額」變數。"
+            : "Add the \"URL\" action: paste the Base URL, tap \"Merchant\" on the keyboard bar, paste &amount=, then tap \"Amount\".",
+          mockup: `
+            <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-900 shadow-lg">
+              <div class="p-2.5">
+                <div class="rounded-xl border border-blue-200 bg-white p-2.5 text-[11px] shadow-sm">
+                  <div class="flex items-center gap-1.5 font-bold text-blue-700">
+                    <span>🌐</span>
+                    <span>URL</span>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-2 font-mono text-[10px] leading-5">
+                    <span class="text-slate-700">.../?add=</span>
+                    <span class="rounded bg-blue-600 px-1.5 py-0.5 font-sans font-bold text-white">🏪 ${isZh ? "商戶" : "Merchant"}</span>
+                    <span class="text-slate-700">&amp;amount=</span>
+                    <span class="rounded bg-emerald-600 px-1.5 py-0.5 font-sans font-bold text-white">💵 ${isZh ? "金額" : "Amount"}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="border-t border-slate-300 bg-slate-200 px-2.5 py-2">
+                <div class="mb-1 flex items-center justify-between text-[10px] font-bold text-blue-700">
+                  <span>↑ ${isZh ? "點選鍵盤上方變數條" : "Tap variable bar above keyboard"}</span>
+                </div>
+                <div class="flex gap-1.5 text-[11px]">
+                  <span class="rounded-lg border-2 border-blue-500 bg-white px-2.5 py-1 font-bold text-blue-700 shadow-sm">🏪 ${isZh ? "商戶" : "Merchant"}</span>
+                  <span class="rounded-lg border-2 border-emerald-500 bg-white px-2.5 py-1 font-bold text-emerald-700 shadow-sm">💵 ${isZh ? "金額" : "Amount"}</span>
+                  <span class="rounded-lg bg-white/70 px-2 py-1 text-slate-400">💳 ${isZh ? "卡" : "Card"}</span>
+                </div>
+              </div>
+            </div>`
+        },
+        {
+          badge: isZh ? "Mode B · 步驟 4 / 4" : "Mode B · Step 4 of 4",
+          title: isZh ? "加入「打開 URL」並關閉「運行前詢問」" : "Add Open URLs & Turn OFF Ask Before Running",
+          desc: isZh
+            ? "在下方加入「打開 URL (Open URLs)」，如希望零確認直接入帳，可在網址末尾加 &auto=1 並關閉「運行前詢問」。"
+            : "Add \"Open URLs\" below, optionally append &auto=1 for instant logging, and keep \"Ask Before Running\" OFF.",
+          mockup: `
+            <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-2.5 text-slate-900 shadow-lg">
+              <div class="space-y-2 text-[11px]">
+                <div class="rounded-xl border border-sky-200 bg-white p-2.5 shadow-sm">
+                  <div class="flex items-center gap-1.5 font-bold text-sky-700">
+                    <span>🧭</span>
+                    <span>${isZh ? "打開 URL (Open URLs)" : "Open URLs"}</span>
+                  </div>
+                  <p class="mt-1 text-[10px] text-slate-500">${isZh ? "打開上面建立的 URL（可附加 &auto=1）" : "Opens the URL above (optional &auto=1)"}</p>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border-2 border-emerald-500 bg-white px-3 py-2 shadow-sm">
+                  <div>
+                    <p class="font-bold text-slate-800">${isZh ? "運行前詢問 (Ask Before Running)" : "Ask Before Running"}</p>
+                    <p class="text-[10px] font-semibold text-emerald-600">${isZh ? "維持關閉 (OFF) = 全自動無感記帳" : "Keep OFF = Hands-free auto logging"}</p>
+                  </div>
+                  <div class="relative h-5 w-9 rounded-full bg-slate-300">
+                    <span class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow"></span>
+                  </div>
+                </div>
+              </div>
+            </div>`
+        }
+      ];
+    }
+
+    function renderShortcutGuideModal() {
+      const slides = getShortcutGuideSlides(shortcutGuideTab);
+      if (shortcutGuideStep >= slides.length) shortcutGuideStep = slides.length - 1;
+      if (shortcutGuideStep < 0) shortcutGuideStep = 0;
+      const slide = slides[shortcutGuideStep];
+
+      const tabB = document.getElementById("shortcut-guide-tab-modeb");
+      const tabA = document.getElementById("shortcut-guide-tab-modea");
+      tabB.textContent = t("shortcutGuideTabB");
+      tabA.textContent = t("shortcutGuideTabA");
+      tabB.className = shortcutGuideTab === "modeB"
+        ? "flex-1 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition"
+        : "flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100";
+      tabA.className = shortcutGuideTab === "modeA"
+        ? "flex-1 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white shadow-sm transition"
+        : "flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100";
+
+      const dots = document.getElementById("shortcut-guide-dots");
+      dots.replaceChildren();
+      slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = index === shortcutGuideStep
+          ? "h-2 w-6 rounded-full bg-blue-600 transition-all"
+          : "h-2 w-2 rounded-full bg-slate-300 transition-all hover:bg-slate-400";
+        dot.setAttribute("aria-label", `Step ${index + 1}`);
+        dot.addEventListener("click", () => {
+          shortcutGuideStep = index;
+          renderShortcutGuideModal();
+        });
+        dots.append(dot);
+      });
+
+      document.getElementById("shortcut-guide-step-badge").textContent = slide.badge;
+      document.getElementById("shortcut-guide-step-title").textContent = slide.title;
+      document.getElementById("shortcut-guide-step-desc").textContent = slide.desc;
+      document.getElementById("shortcut-guide-mockup").innerHTML = slide.mockup;
+
+      const prevBtn = document.getElementById("shortcut-guide-prev");
+      const nextBtn = document.getElementById("shortcut-guide-next");
+      prevBtn.disabled = shortcutGuideStep === 0;
+      prevBtn.classList.toggle("opacity-40", shortcutGuideStep === 0);
+      nextBtn.textContent = shortcutGuideStep === slides.length - 1
+        ? t("shortcutGuideDone")
+        : t("shortcutGuideNext");
+    }
+
+    function openShortcutGuideModal(initialTab = "modeB", initialStep = 0) {
+      shortcutGuideTab = initialTab;
+      shortcutGuideStep = initialStep;
+      renderShortcutGuideModal();
+      const modal = document.getElementById("shortcut-guide-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeShortcutGuideModal() {
+      const modal = document.getElementById("shortcut-guide-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
     function mountShortcutHint() {
       const workspace = document.getElementById("upload-button").closest("section");
       const details = document.createElement("details");
       details.id = "shortcut-hint-details";
       details.className = "border-t border-slate-100 pt-3";
       const summary = document.createElement("summary");
-      summary.className = "cursor-pointer list-none text-xs font-semibold text-slate-600";
-      summary.dataset.i18n = "shortcutTitle";
-      summary.textContent = t("shortcutTitle");
+      summary.className = "flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-slate-600";
+      const summaryTitle = document.createElement("span");
+      summaryTitle.dataset.i18n = "shortcutTitle";
+      summaryTitle.textContent = t("shortcutTitle");
+      const guideButton = document.createElement("button");
+      guideButton.type = "button";
+      guideButton.id = "shortcut-guide-button";
+      guideButton.className = "shrink-0 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-100";
+      guideButton.dataset.i18n = "shortcutGuideButton";
+      guideButton.textContent = t("shortcutGuideButton");
+      guideButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        openShortcutGuideModal("modeB", 0);
+      });
+      summary.append(summaryTitle, guideButton);
+
       const content = document.createElement("div");
       content.className = "mt-2 flex flex-wrap items-center gap-2";
 
       const renderShortcutHintContent = () => {
         const isZh = currentLanguage === "zh";
+        const copyUrlLabel = isZh ? "複製網址" : "Copy";
+        const copyParamLabel = isZh ? "複製參數" : "Copy";
+        const copiedLabel = isZh ? "✓ 已複製" : "✓ Copied";
         content.replaceChildren();
 
         const modeB = document.createElement("div");
@@ -4769,9 +5182,72 @@
         const modeBSteps = document.createElement("ol");
         modeBSteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-blue-800";
         modeBSteps.innerHTML = isZh
-          ? "<li>開啟 iPhone 捷徑 → 自動化 → + → 交易，選擇 Apple Pay 卡並選「立即執行」。</li><li>新增 URL：<code>https://pocketaudit.vercel.app/?add=</code>，插入商戶變數，再加 <code>&amp;amount=</code> 及金額變數；可加 <code>&amp;auto=1</code>。</li><li>新增「打開 URL」動作。</li>"
-          : "<li>Open Shortcuts → Automation → + → Transaction, select Apple Pay cards, and choose Run Immediately.</li><li>Add URL: <code>https://pocketaudit.vercel.app/?add=</code>, insert Merchant, then <code>&amp;amount=</code> and Amount; optionally append <code>&amp;auto=1</code>.</li><li>Add the Open URLs action.</li>";
-        modeB.append(modeBTitle, modeBSteps);
+          ? "<li>開啟 iPhone 捷徑 → 自動化 → + → 交易，選擇 Apple Pay 卡並選「立即執行」。</li><li>依序組裝「URL」動作（直接用下方一鍵複製，完全免手打）：</li><li>下方加入「打開 URL (Open URLs)」動作並關閉「運行前詢問」。</li>"
+          : "<li>Open Shortcuts → Automation → + → Transaction, select Apple Pay cards, and choose Run Immediately.</li><li>Assemble the \"URL\" action using the 1-tap copy widgets below (zero manual typing):</li><li>Add the \"Open URLs\" action below and keep \"Ask Before Running\" OFF.</li>";
+
+        const modeBWidgets = document.createElement("div");
+        modeBWidgets.className = "mt-2.5 space-y-2";
+        modeBWidgets.append(
+          createShortcutCopyRow({
+            badgeText: isZh ? "1️⃣ 基礎網址 Base URL" : "1️⃣ Base URL",
+            badgeClass: "border-blue-200 bg-blue-50 text-blue-800",
+            codeText: "https://pocketaudit.vercel.app/?add=",
+            copyLabel: copyUrlLabel,
+            copiedLabel
+          }),
+          createShortcutCopyRow({
+            badgeText: isZh ? "2️⃣ 金額參數 Amount Param" : "2️⃣ Amount Param",
+            badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+            codeText: "&amount=",
+            copyLabel: copyParamLabel,
+            copiedLabel,
+            extraChip: {
+              label: isZh ? "可選免確認自動入帳：" : "Optional auto-save:",
+              buttonLabel: isZh ? "⚡ 複製 &auto=1" : "⚡ Copy &auto=1",
+              text: "&auto=1"
+            }
+          })
+        );
+
+        const formulaStrip = document.createElement("div");
+        formulaStrip.className = "mt-2.5 rounded-lg border border-blue-200 bg-white/90 px-2.5 py-2";
+        const formulaTitle = document.createElement("p");
+        formulaTitle.className = "mb-1.5 text-[10px] font-bold text-blue-900";
+        formulaTitle.textContent = isZh ? "✨ URL 組合公式（依序貼上及點選變數）：" : "✨ URL Assembly Formula (paste & tap variables in order):";
+        const formulaRow = document.createElement("div");
+        formulaRow.className = "flex flex-wrap items-center gap-1 text-[10px] font-bold";
+        const formulaParts = isZh
+          ? [
+              ["基礎網址", "border-blue-200 bg-blue-50 text-blue-800"],
+              ["+", "text-slate-400"],
+              ["商戶變數", "border-indigo-200 bg-indigo-50 text-indigo-800"],
+              ["+", "text-slate-400"],
+              ["&amount=", "border-emerald-200 bg-emerald-50 text-emerald-800"],
+              ["+", "text-slate-400"],
+              ["金額變數", "border-amber-200 bg-amber-50 text-amber-800"],
+              ["(+ &auto=1)", "border-slate-200 bg-slate-50 text-slate-600"]
+            ]
+          : [
+              ["Base URL", "border-blue-200 bg-blue-50 text-blue-800"],
+              ["+", "text-slate-400"],
+              ["Merchant Var", "border-indigo-200 bg-indigo-50 text-indigo-800"],
+              ["+", "text-slate-400"],
+              ["&amount=", "border-emerald-200 bg-emerald-50 text-emerald-800"],
+              ["+", "text-slate-400"],
+              ["Amount Var", "border-amber-200 bg-amber-50 text-amber-800"],
+              ["(+ &auto=1)", "border-slate-200 bg-slate-50 text-slate-600"]
+            ];
+        formulaParts.forEach(([text, cls]) => {
+          const span = document.createElement("span");
+          span.className = text === "+"
+            ? `px-0.5 ${cls}`
+            : `rounded-md border px-1.5 py-0.5 ${cls}`;
+          span.textContent = text;
+          formulaRow.append(span);
+        });
+        formulaStrip.append(formulaTitle, formulaRow);
+
+        modeB.append(modeBTitle, modeBSteps, modeBWidgets, formulaStrip);
 
         const modeA = document.createElement("div");
         modeA.className = "w-full rounded-xl border border-slate-200 bg-slate-50 p-3";
@@ -4813,35 +5289,13 @@
         const urlList = document.createElement("div");
         urlList.className = "mt-2.5 space-y-2";
         shortcutUrls.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "flex flex-col gap-1.5 rounded-lg border border-slate-200 bg-white p-2 sm:flex-row sm:items-center sm:justify-between";
-          const left = document.createElement("div");
-          left.className = "min-w-0 flex-1";
-          const pill = document.createElement("span");
-          pill.className = `inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold ${item.badgeClass}`;
-          pill.textContent = item.label;
-          const code = document.createElement("code");
-          code.className = "mt-1 block break-all text-[11px] text-slate-700";
-          code.textContent = item.url;
-          left.append(pill, code);
-
-          const copyBtn = document.createElement("button");
-          copyBtn.type = "button";
-          copyBtn.className = "shrink-0 self-start rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 sm:self-center";
-          copyBtn.textContent = isZh ? "複製網址" : "Copy URL";
-          copyBtn.addEventListener("click", async () => {
-            try {
-              await navigator.clipboard.writeText(item.url);
-              copyBtn.textContent = isZh ? "✓ 已複製" : "✓ Copied";
-              setTimeout(() => {
-                copyBtn.textContent = isZh ? "複製網址" : "Copy URL";
-              }, 1800);
-            } catch (error) {
-              console.error("快捷網址複製失敗：", error);
-            }
-          });
-          row.append(left, copyBtn);
-          urlList.append(row);
+          urlList.append(createShortcutCopyRow({
+            badgeText: item.label,
+            badgeClass: item.badgeClass,
+            codeText: item.url,
+            copyLabel: isZh ? "複製網址" : "Copy URL",
+            copiedLabel
+          }));
         });
 
         modeA.append(modeATitle, modeASteps, urlList);
@@ -7153,11 +7607,66 @@
         closeOnboarding(true);
       }
     });
+    document.getElementById("shortcut-guide-close-button").addEventListener("click", closeShortcutGuideModal);
+    document.getElementById("shortcut-guide-tab-modeb").addEventListener("click", () => {
+      shortcutGuideTab = "modeB";
+      shortcutGuideStep = 0;
+      renderShortcutGuideModal();
+    });
+    document.getElementById("shortcut-guide-tab-modea").addEventListener("click", () => {
+      shortcutGuideTab = "modeA";
+      shortcutGuideStep = 0;
+      renderShortcutGuideModal();
+    });
+    document.getElementById("shortcut-guide-prev").addEventListener("click", () => {
+      if (shortcutGuideStep > 0) {
+        shortcutGuideStep -= 1;
+        renderShortcutGuideModal();
+      }
+    });
+    document.getElementById("shortcut-guide-next").addEventListener("click", () => {
+      const slides = getShortcutGuideSlides(shortcutGuideTab);
+      if (shortcutGuideStep < slides.length - 1) {
+        shortcutGuideStep += 1;
+        renderShortcutGuideModal();
+      } else {
+        closeShortcutGuideModal();
+      }
+    });
+    document.getElementById("shortcut-guide-modal").addEventListener("click", (event) => {
+      if (event.target.id === "shortcut-guide-modal") closeShortcutGuideModal();
+    });
+    (() => {
+      const stage = document.getElementById("shortcut-guide-stage");
+      let startX = 0;
+      let startY = 0;
+      stage.addEventListener("touchstart", (event) => {
+        if (!event.changedTouches.length) return;
+        startX = event.changedTouches[0].clientX;
+        startY = event.changedTouches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener("touchend", (event) => {
+        if (!event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+        const slides = getShortcutGuideSlides(shortcutGuideTab);
+        if (dx < 0 && shortcutGuideStep < slides.length - 1) {
+          shortcutGuideStep += 1;
+          renderShortcutGuideModal();
+        } else if (dx > 0 && shortcutGuideStep > 0) {
+          shortcutGuideStep -= 1;
+          renderShortcutGuideModal();
+        }
+      }, { passive: true });
+    })();
+
     document.getElementById("help-modal").addEventListener("click", (event) => {
       if (event.target.id === "help-modal") closeHelpModal();
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
+        if (!document.getElementById("shortcut-guide-modal").classList.contains("hidden")) closeShortcutGuideModal();
         if (!document.getElementById("help-modal").classList.contains("hidden")) closeHelpModal();
         if (!document.getElementById("onboarding-modal").classList.contains("hidden")) closeOnboarding(true);
       }
@@ -7168,6 +7677,7 @@
       originalApplyLanguageForOnboarding(language);
       if (!document.getElementById("onboarding-modal").classList.contains("hidden")) renderOnboardingStep();
       if (!document.getElementById("help-modal").classList.contains("hidden")) renderHelpFaq();
+      if (!document.getElementById("shortcut-guide-modal").classList.contains("hidden")) renderShortcutGuideModal();
     };
 
     let onboarded = "true";
