@@ -125,6 +125,7 @@
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4"><rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="8" r="1.5" stroke="currentColor" stroke-width="1.4"/><path d="m4 14 4-3 2.5 2 2-1.5 3.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span data-i18n="uploadScreenshot">上載交易截圖 (OCR)</span>
           </button>
+          <button id="manual-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="manualEntryButton">＋ 手動新增交易</button>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
@@ -186,6 +187,11 @@
       <div class="h-2 overflow-hidden rounded-full bg-violet-100" role="progressbar" aria-label="本地 OCR 辨識進度" data-i18n-aria-label="ocrProgressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div id="ocr-progress-fill" class="h-full w-0 rounded-full bg-violet-600 transition-all duration-300"></div>
       </div>
+    </section>
+
+    <section id="demo-mode-banner" class="mb-6 hidden items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-card">
+      <p data-i18n="demoModeBanner">🧪 目前顯示為演示模擬數據（上傳 CSV 或截圖後將自動替換為真實帳目）</p>
+      <button id="clear-demo-button" type="button" class="shrink-0 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100" data-i18n="clearDemoButton">清除演示</button>
     </section>
 
     <section aria-label="核心指標" data-i18n-aria-label="kpiRegion" class="mb-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
@@ -400,6 +406,7 @@
           <span data-i18n="ocrModalInstructions">請檢查及修正日期、商戶名稱和金額。OCR 可能辨識錯誤；只有按「確認匯入」後才會寫入本機 SQL 資料庫。</span>
         </p>
         <p id="ocr-preview-summary" class="mb-3 text-xs font-medium text-slate-500"></p>
+        <p id="ocr-filtered-refunds-note" class="mb-3 hidden rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800"></p>
         <div class="mb-2 hidden grid-cols-[minmax(130px,1fr)_minmax(160px,1.4fr)_minmax(120px,.8fr)_52px] gap-2 px-1 text-[11px] font-semibold text-slate-400 sm:grid">
           <span data-i18n="dateColumn">交易日期 / Date</span><span data-i18n="merchantColumn">商戶名稱 / Merchant</span><span data-i18n="amountColumn">金額 HKD / Amount</span><span></span>
         </div>
@@ -410,6 +417,52 @@
       <footer class="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
         <button id="ocr-cancel-button" type="button" data-i18n="cancel" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">取消</button>
         <button id="ocr-confirm-button" type="button" data-i18n="confirmImport" class="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-violet-700 focus:outline-none focus:ring-4 focus:ring-violet-100">確認匯入 SQL 資料庫</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="manual-entry-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="manual-entry-title">
+    <section class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <header class="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
+        <div>
+          <h2 id="manual-entry-title" class="text-lg font-bold text-slate-900" data-i18n="manualEntryTitle">手動新增交易</h2>
+          <p class="mt-1 text-xs text-slate-500" data-i18n="manualEntrySubtitle">新增至本機帳目 · 不會上傳</p>
+        </div>
+        <button id="manual-entry-close-button" type="button" class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-xl text-slate-400 hover:bg-slate-100" aria-label="關閉手動新增視窗" data-i18n-aria-label="closeManualEntry">×</button>
+      </header>
+      <form id="manual-entry-form" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+        <div class="space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="manualMerchantLabel">商戶 / 項目名稱</span>
+            <input id="manual-merchant" type="text" required class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" data-i18n-placeholder="manualMerchantPlaceholder" placeholder="例如：Starbucks">
+          </label>
+          <fieldset>
+            <legend class="mb-1.5 text-sm font-semibold text-slate-700" data-i18n="manualTypeLabel">交易類型 &amp; 金額</legend>
+            <div class="grid grid-cols-[1fr_1.35fr] gap-2">
+              <select id="manual-type" class="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100">
+                <option value="PAYMENT" data-i18n="manualExpense">支出 -</option>
+                <option value="REFUND" data-i18n="manualIncomeRefund">收入 / 退款 +</option>
+              </select>
+              <input id="manual-amount" type="number" min="0" step="0.01" required class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" data-i18n-placeholder="manualAmountPlaceholder" placeholder="HKD 金額">
+            </div>
+          </fieldset>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="manualDateLabel">交易日期</span>
+              <input id="manual-date" type="date" required class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100">
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="manualTimeLabel">交易時間（可留空）</span>
+              <input id="manual-time" type="time" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100">
+            </label>
+          </div>
+          <p class="text-xs text-slate-500" data-i18n="manualTimeHint">可留空，如無填寫將只顯示日期。</p>
+          <p id="manual-entry-error" class="hidden text-sm font-medium text-rose-600" role="alert"></p>
+        </div>
+      </form>
+      <footer class="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
+        <button id="manual-entry-cancel-button" type="button" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50" data-i18n="cancel">取消</button>
+        <button type="submit" form="manual-entry-form" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" data-i18n="manualSaveButton">儲存交易</button>
       </footer>
     </section>
   </div>
@@ -622,6 +675,12 @@
         workspaceTitle: "Transaction workspace", workspaceTitleEnglish: "/ Analysis workspace",
         workspaceCaptionPersonal: "Load sample data to review daily spending, categories, and recurring subscriptions.",
         workspaceCaptionMerchant: "Review local payments, repeated refunds, and high-value anomalies.",
+        manualEntryButton: "+ Manual Entry", manualEntryTitle: "Manual Transaction Entry", manualEntrySubtitle: "Add to this device · Never uploaded",
+        manualMerchantLabel: "Merchant / Description", manualMerchantPlaceholder: "e.g. Starbucks",
+        manualTypeLabel: "Transaction type & amount", manualExpense: "Expense -", manualIncomeRefund: "Income / Refund +",
+        manualAmountPlaceholder: "Amount in HKD", manualDateLabel: "Transaction date", manualTimeLabel: "Transaction time (optional)",
+        manualTimeHint: "Optional. If left blank, only the date will be shown.", manualSaveButton: "Save Transaction",
+        closeManualEntry: "Close manual entry", manualEntryRequired: "Enter a merchant, amount, and date.", manualEntrySaved: "Manual transaction saved.",
         loadSample: "Live Demo", uploadCsv: "Upload CSV",
         ocrButtonLabel: "Upload Screenshot (OCR)", uploadScreenshot: "Upload Screenshot (OCR)",
         riskThresholds: "Dynamic SQL risk thresholds", riskThresholdsEnglish: "/ Dynamic Risk Thresholds",
@@ -648,6 +707,11 @@
         tableCaptionEmpty: "Transactions will appear here after loading sample data.", localDataBadge: "Local data · Never uploaded",
         persistenceSaved: "💾 Auto-saved locally", persistenceSaving: "💾 Saving locally...", persistenceFailed: "⚠️ Local save failed",
         persistenceEmpty: "💾 Local database cleared",
+        demoModeBanner: "🧪 Showing demo sample data (CSV or screenshot upload will replace it with real records)",
+        clearDemoButton: "Clear Demo",
+        demoLoadConfirm: "Real transactions are currently saved on this device. Loading demo data will erase them. Continue?",
+        demoClearedAndImported: "Cleared sample data and imported {count} real transactions.",
+        demoCleared: "Demo data cleared.", demoClearFailed: "Could not clear demo data.",
         backupButton: "Export / Restore Backup", exportBackup: "Export SQLite Backup", restoreBackup: "Restore SQLite Backup", clearDataButton: "Clear All Data",
         clearDataConfirm: "Permanently delete all personal and merchant transactions from this device? This cannot be undone.",
         backupExported: "SQLite backup downloaded.", backupRestored: "Backup restored successfully.", backupInvalid: "The selected file is not a valid PocketAudit SQLite backup.",
@@ -665,7 +729,7 @@
         addTransactionRow: "+ Add transaction row", cancel: "Cancel", confirmImport: "Confirm import to SQL database",
         categoryDining: "Dining & Coffee", categoryTransport: "Transport", categoryShopping: "Shopping",
         categorySubscriptions: "Subscriptions", categoryOthers: "Others",
-        recurringBadge: "Recurring", highRiskBadge: "High risk", refundBadge: "Refund", normalBadge: "Normal transaction",
+        recurringBadge: "Recurring", highRiskBadge: "High risk", refundBadge: "Refund", transferBadge: "Transfer / Income", normalBadge: "Normal transaction",
         statusRefunded: "Refunded", statusReview: "Needs review", statusCompleted: "Completed",
         categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "{category} spending share: {percent}%",
         countTransactions: "{count} transactions", countSmallTransactions: "{count} small transactions",
@@ -708,6 +772,7 @@
         ocrBatchProgress: "Processing screenshot {current} of {total} locally...",
         ocrComplete: "✅ Transactions Imported · Added {count} local records", ocrFailed: "Local OCR failed; check the image or model connection...",
         ocrReviewSummary: "Detected {count} transaction row(s). Review each row; you can also add or remove rows.",
+        ocrFilteredRefunds: "Automatically filtered {count} refund recognition(s) without a matching original transaction.",
         ocrNoRows: "No transaction rows with amounts detected. You can add transaction details manually.",
         ocrInvalidType: "Choose a valid PNG, JPEG, WebP, or BMP image.",
         ocrRowInvalid: "Row {row} is incomplete. Enter a date, merchant, and amount, or remove the row.",
@@ -729,6 +794,12 @@
         workspaceTitle: "交易工作區", workspaceTitleEnglish: "/ 分析工作區",
         workspaceCaptionPersonal: "載入模擬數據，開始檢視日常消費、類別支出與重複訂閱。",
         workspaceCaptionMerchant: "檢視本地收款、多次退款與大額異常交易。",
+        manualEntryButton: "＋ 手動新增交易", manualEntryTitle: "手動新增交易", manualEntrySubtitle: "新增至本機帳目 · 不會上傳",
+        manualMerchantLabel: "商戶 / 項目名稱", manualMerchantPlaceholder: "例如：Starbucks",
+        manualTypeLabel: "交易類型 & 金額", manualExpense: "支出 -", manualIncomeRefund: "收入 / 退款 +",
+        manualAmountPlaceholder: "HKD 金額", manualDateLabel: "交易日期", manualTimeLabel: "交易時間（可留空）",
+        manualTimeHint: "可留空，如無填寫將只顯示日期。", manualSaveButton: "儲存交易",
+        closeManualEntry: "關閉手動新增視窗", manualEntryRequired: "請填寫商戶、金額及日期。", manualEntrySaved: "手動交易已儲存。",
         loadSample: "演示模式", uploadCsv: "上載 CSV 檔案",
         ocrButtonLabel: "上載交易截圖 (OCR)", uploadScreenshot: "上載交易截圖 (OCR)",
         riskThresholds: "動態 SQL 風控門檻", riskThresholdsEnglish: "/ 動態風控門檻",
@@ -755,6 +826,11 @@
         tableCaptionEmpty: "載入模擬數據後，交易紀錄會顯示於此。", localDataBadge: "本地數據・不會上傳",
         persistenceSaved: "💾 已自動儲存於本機裝置", persistenceSaving: "💾 正在儲存至本機...", persistenceFailed: "⚠️ 本機儲存失敗",
         persistenceEmpty: "💾 本機資料庫已清空",
+        demoModeBanner: "🧪 目前顯示為演示模擬數據（上傳 CSV 或截圖後將自動替換為真實帳目）",
+        clearDemoButton: "清除演示",
+        demoLoadConfirm: "目前本機已儲存您的真實交易紀錄，載入演示數據將會清除現有紀錄，確定要繼續嗎？",
+        demoClearedAndImported: "已自動清除演示數據，並匯入 {count} 筆真實交易",
+        demoCleared: "演示數據已清除。", demoClearFailed: "無法清除演示數據。",
         backupButton: "匯出 / 還原備份", exportBackup: "匯出 SQLite 備份", restoreBackup: "還原 SQLite 備份", clearDataButton: "清空所有數據",
         clearDataConfirm: "確定要永久刪除本機所有個人及商戶交易紀錄嗎？此操作無法復原。",
         backupExported: "SQLite 備份已下載。", backupRestored: "備份已成功還原。", backupInvalid: "所選檔案不是有效的 PocketAudit SQLite 備份。",
@@ -772,7 +848,7 @@
         addTransactionRow: "＋ 新增交易行", cancel: "取消", confirmImport: "確認匯入 SQL 資料庫",
         categoryDining: "餐飲與咖啡", categoryTransport: "交通", categoryShopping: "購物",
         categorySubscriptions: "訂閱服務", categoryOthers: "其他",
-        recurringBadge: "重複訂閱", highRiskBadge: "高風險異常", refundBadge: "退款", normalBadge: "一般交易",
+        recurringBadge: "重複訂閱", highRiskBadge: "高風險異常", refundBadge: "退款", transferBadge: "轉賬收款", normalBadge: "一般交易",
         statusRefunded: "已退款", statusReview: "待檢視", statusCompleted: "已完成",
         categoryBreakdownValue: "{amount} · {count} 筆交易", categoryShareLabel: "{category} 支出佔比：{percent}%",
         countTransactions: "{count} 筆交易", countSmallTransactions: "{count} 筆小額交易",
@@ -815,6 +891,7 @@
         ocrBatchProgress: "正在本地 OCR 解析第 {current}/{total} 張截圖...",
         ocrComplete: "✅ 交易紀錄匯入成功 · 已新增 {count} 筆本地明細", ocrFailed: "本地 OCR 辨識失敗；請確認圖片格式或模型連線...",
         ocrReviewSummary: "自動辨識到 {count} 行交易。請逐行核對，亦可新增或刪除行。",
+        ocrFilteredRefunds: "已自動過濾 {count} 筆無對應原交易的異常退款識別",
         ocrNoRows: "未能自動找到含金額的交易行；你仍可手動新增交易資料。",
         ocrInvalidType: "請選擇有效的 PNG、JPEG、WebP 或 BMP 圖片。",
         ocrRowInvalid: "第 {row} 行資料不完整，請填妥日期、商戶名稱及金額，或刪除此行。",
@@ -836,6 +913,12 @@
         workspaceTitle: "Espace des transactions", workspaceTitleEnglish: "/ Espace d’analyse",
         workspaceCaptionPersonal: "Chargez des exemples pour examiner les dépenses, les catégories et les abonnements récurrents.",
         workspaceCaptionMerchant: "Examinez les paiements locaux, les remboursements répétés et les anomalies de montant élevé.",
+        manualEntryButton: "+ Saisie manuelle", manualEntryTitle: "Ajouter une transaction", manualEntrySubtitle: "Ajouter sur cet appareil · Jamais envoyée",
+        manualMerchantLabel: "Commerçant / Description", manualMerchantPlaceholder: "Ex. Starbucks",
+        manualTypeLabel: "Type et montant", manualExpense: "Dépense -", manualIncomeRefund: "Revenu / Remboursement +",
+        manualAmountPlaceholder: "Montant en HKD", manualDateLabel: "Date de la transaction", manualTimeLabel: "Heure (facultative)",
+        manualTimeHint: "Facultatif. Si vide, seule la date sera affichée.", manualSaveButton: "Enregistrer",
+        closeManualEntry: "Fermer la saisie manuelle", manualEntryRequired: "Saisissez un commerçant, un montant et une date.", manualEntrySaved: "Transaction manuelle enregistrée.",
         loadSample: "Démo en direct", uploadCsv: "Importer CSV",
         ocrButtonLabel: "Importer capture (OCR)", uploadScreenshot: "Importer capture (OCR)",
         riskThresholds: "Seuils de risque SQL dynamiques", riskThresholdsEnglish: "/ Seuils de risque",
@@ -862,6 +945,11 @@
         tableCaptionEmpty: "Les transactions apparaîtront ici après le chargement des exemples.", localDataBadge: "Données locales · Jamais envoyées",
         persistenceSaved: "💾 Enregistré automatiquement localement", persistenceSaving: "💾 Enregistrement local...", persistenceFailed: "⚠️ Échec de l’enregistrement local",
         persistenceEmpty: "💾 Base locale effacée",
+        demoModeBanner: "🧪 Affichage de données de démonstration (un import CSV ou capture remplacera automatiquement ces données par vos transactions)",
+        clearDemoButton: "Effacer la démo",
+        demoLoadConfirm: "Des transactions réelles sont enregistrées sur cet appareil. Charger les données de démonstration les effacera. Continuer ?",
+        demoClearedAndImported: "Données de démonstration effacées et {count} transaction(s) réelle(s) importée(s).",
+        demoCleared: "Données de démonstration effacées.", demoClearFailed: "Impossible d’effacer les données de démonstration.",
         backupButton: "Exporter / Restaurer", exportBackup: "Exporter la sauvegarde SQLite", restoreBackup: "Restaurer la sauvegarde SQLite", clearDataButton: "Effacer toutes les données",
         clearDataConfirm: "Supprimer définitivement toutes les transactions personnelles et commerçant de cet appareil ? Cette action est irréversible.",
         backupExported: "Sauvegarde SQLite téléchargée.", backupRestored: "Sauvegarde restaurée avec succès.", backupInvalid: "Le fichier sélectionné n’est pas une sauvegarde SQLite PocketAudit valide.",
@@ -879,7 +967,7 @@
         addTransactionRow: "+ Ajouter une transaction", cancel: "Annuler", confirmImport: "Confirmer l’importation dans SQL",
         categoryDining: "Repas et café", categoryTransport: "Transport", categoryShopping: "Achats",
         categorySubscriptions: "Abonnements", categoryOthers: "Autres",
-        recurringBadge: "Récurrent", highRiskBadge: "Risque élevé", refundBadge: "Remboursement", normalBadge: "Transaction normale",
+        recurringBadge: "Récurrent", highRiskBadge: "Risque élevé", refundBadge: "Remboursement", transferBadge: "Virement / Revenu", normalBadge: "Transaction normale",
         statusRefunded: "Remboursé", statusReview: "À vérifier", statusCompleted: "Terminé",
         categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "Part des dépenses {category} : {percent} %",
         countTransactions: "{count} transactions", countSmallTransactions: "{count} petits achats",
@@ -922,6 +1010,7 @@
         ocrBatchProgress: "Analyse locale de la capture {current} sur {total}...",
         ocrComplete: "✅ Transactions importées · {count} enregistrement(s) local(aux) ajouté(s)", ocrFailed: "Échec de l’OCR local ; vérifiez l’image ou la connexion au modèle...",
         ocrReviewSummary: "{count} ligne(s) de transaction détectée(s). Vérifiez-les et ajoutez ou supprimez des lignes si nécessaire.",
+        ocrFilteredRefunds: "{count} remboursement(s) sans transaction d’origine correspondante ont été automatiquement filtré(s).",
         ocrNoRows: "Aucune ligne avec montant détectée. Vous pouvez ajouter les détails manuellement.",
         ocrInvalidType: "Choisissez une image PNG, JPEG, WebP ou BMP valide.",
         ocrRowInvalid: "La ligne {row} est incomplète. Saisissez une date, un commerçant et un montant, ou supprimez-la.",
@@ -943,6 +1032,12 @@
         workspaceTitle: "Espacio de transacciones", workspaceTitleEnglish: "/ Espacio de análisis",
         workspaceCaptionPersonal: "Carga datos de ejemplo para revisar gastos diarios, categorías y suscripciones recurrentes.",
         workspaceCaptionMerchant: "Revisa pagos locales, reembolsos repetidos y anomalías de importes elevados.",
+        manualEntryButton: "+ Entrada manual", manualEntryTitle: "Añadir transacción manual", manualEntrySubtitle: "Añadir en este dispositivo · Nunca se sube",
+        manualMerchantLabel: "Comercio / Descripción", manualMerchantPlaceholder: "Ej.: Starbucks",
+        manualTypeLabel: "Tipo y importe", manualExpense: "Gasto -", manualIncomeRefund: "Ingreso / Reembolso +",
+        manualAmountPlaceholder: "Importe en HKD", manualDateLabel: "Fecha de la transacción", manualTimeLabel: "Hora (opcional)",
+        manualTimeHint: "Opcional. Si se deja vacío, solo se mostrará la fecha.", manualSaveButton: "Guardar transacción",
+        closeManualEntry: "Cerrar entrada manual", manualEntryRequired: "Introduce comercio, importe y fecha.", manualEntrySaved: "Transacción manual guardada.",
         loadSample: "Demo en vivo", uploadCsv: "Subir CSV",
         ocrButtonLabel: "Subir captura (OCR)", uploadScreenshot: "Subir captura (OCR)",
         riskThresholds: "Umbrales dinámicos de riesgo SQL", riskThresholdsEnglish: "/ Umbrales de riesgo",
@@ -969,6 +1064,11 @@
         tableCaptionEmpty: "Las transacciones aparecerán aquí al cargar los datos de ejemplo.", localDataBadge: "Datos locales · Nunca se suben",
         persistenceSaved: "💾 Guardado automáticamente en este dispositivo", persistenceSaving: "💾 Guardando localmente...", persistenceFailed: "⚠️ Error al guardar localmente",
         persistenceEmpty: "💾 Base de datos local borrada",
+        demoModeBanner: "🧪 Mostrando datos de demostración (subir CSV o captura sustituirá automáticamente estos datos por registros reales)",
+        clearDemoButton: "Borrar demostración",
+        demoLoadConfirm: "Hay transacciones reales guardadas en este dispositivo. Cargar datos de demostración las borrará. ¿Continuar?",
+        demoClearedAndImported: "Se borraron los datos de demostración y se importaron {count} transacciones reales.",
+        demoCleared: "Datos de demostración borrados.", demoClearFailed: "No se pudieron borrar los datos de demostración.",
         backupButton: "Exportar / Restaurar copia", exportBackup: "Exportar copia SQLite", restoreBackup: "Restaurar copia SQLite", clearDataButton: "Borrar todos los datos",
         clearDataConfirm: "¿Eliminar permanentemente todas las transacciones personales y de comercio de este dispositivo? Esta acción no se puede deshacer.",
         backupExported: "Copia de seguridad SQLite descargada.", backupRestored: "Copia de seguridad restaurada correctamente.", backupInvalid: "El archivo seleccionado no es una copia SQLite válida de PocketAudit.",
@@ -986,7 +1086,7 @@
         addTransactionRow: "+ Añadir transacción", cancel: "Cancelar", confirmImport: "Confirmar importación a SQL",
         categoryDining: "Comida y café", categoryTransport: "Transporte", categoryShopping: "Compras",
         categorySubscriptions: "Suscripciones", categoryOthers: "Otros",
-        recurringBadge: "Recurrente", highRiskBadge: "Riesgo alto", refundBadge: "Reembolso", normalBadge: "Transacción normal",
+        recurringBadge: "Recurrente", highRiskBadge: "Riesgo alto", refundBadge: "Reembolso", transferBadge: "Transferencia / Ingreso", normalBadge: "Transacción normal",
         statusRefunded: "Reembolsado", statusReview: "Revisar", statusCompleted: "Completado",
         categoryBreakdownValue: "{amount} · {count} transacciones", categoryShareLabel: "Proporción de gasto en {category}: {percent} %",
         countTransactions: "{count} transacciones", countSmallTransactions: "{count} gastos pequeños",
@@ -1029,6 +1129,7 @@
         ocrBatchProgress: "Analizando localmente la captura {current} de {total}...",
         ocrComplete: "✅ Transacciones importadas · Se añadieron {count} registros locales", ocrFailed: "Error en el OCR local; comprueba la imagen o la conexión del modelo...",
         ocrReviewSummary: "Se detectaron {count} filas de transacciones. Revísalas y añade o elimina filas si es necesario.",
+        ocrFilteredRefunds: "Se filtraron automáticamente {count} reembolsos sin una transacción original coincidente.",
         ocrNoRows: "No se detectaron filas con importes. Puedes añadir los datos manualmente.",
         ocrInvalidType: "Elige una imagen PNG, JPEG, WebP o BMP válida.",
         ocrRowInvalid: "La fila {row} está incompleta. Introduce fecha, comercio e importe, o elimínala.",
@@ -1089,6 +1190,10 @@
         document.getElementById("ocr-preview-summary").textContent = previewCount
           ? t("ocrReviewSummary", { count: previewCount })
           : t("ocrNoRows");
+        if (app.ocrFilteredRefundCount) {
+          document.getElementById("ocr-filtered-refunds-note").textContent =
+            t("ocrFilteredRefunds", { count: app.ocrFilteredRefundCount });
+        }
       }
       if (app.ocrModalErrorKey) {
         document.getElementById("ocr-modal-error").textContent = t(app.ocrModalErrorKey, app.ocrModalErrorValues);
@@ -1136,6 +1241,7 @@
       ocrProgress: 0,
       ocrProgressKey: null,
       ocrProgressValues: {},
+      ocrFilteredRefundCount: 0,
       persistenceStatusKey: "persistenceSaved",
       persistenceQueue: Promise.resolve(),
       ocrModalErrorKey: null,
@@ -1234,7 +1340,8 @@
         category TEXT NOT NULL DEFAULT 'Others',
         amount REAL NOT NULL,
         tx_type TEXT NOT NULL CHECK (tx_type IN ('PAYMENT', 'REFUND')),
-        mode TEXT NOT NULL CHECK (mode IN ('PERSONAL', 'MERCHANT'))
+        mode TEXT NOT NULL CHECK (mode IN ('PERSONAL', 'MERCHANT')),
+        is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))
       );
       CREATE INDEX IF NOT EXISTS idx_transactions_mode_date
         ON transactions (mode, tx_date);
@@ -1260,7 +1367,7 @@
       FROM transactions AS t
       LEFT JOIN recurring_subscriptions AS r ON r.entity_name = t.entity_name
       WHERE t.mode = 'PERSONAL'
-      ORDER BY t.tx_date DESC, t.id DESC;
+      ORDER BY substr(t.tx_date, 1, 10) DESC, t.tx_date DESC, t.id DESC;
     `;
 
     // 商戶模式用 ? 綁定退款次數與大額交易門檻，滑桿變更時以新參數重新查詢。
@@ -1282,7 +1389,7 @@
       FROM transactions AS t
       LEFT JOIN repeated_refund_customers AS r ON r.entity_name = t.entity_name
       WHERE t.mode = 'MERCHANT'
-      ORDER BY t.tx_date DESC, t.id DESC;
+      ORDER BY substr(t.tx_date, 1, 10) DESC, t.tx_date DESC, t.id DESC;
     `;
 
     // 個人 KPI 從真實分類及重複訂閱資料計算，訂閱年費以平均月費乘十二。
@@ -1501,6 +1608,9 @@
       if (!columns.some((column) => column.name === "category")) {
         database.run("ALTER TABLE transactions ADD COLUMN category TEXT NOT NULL DEFAULT 'Others'");
       }
+      if (!columns.some((column) => column.name === "is_demo")) {
+        database.run("ALTER TABLE transactions ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))");
+      }
     }
 
     // 匯入前統一依商戶關鍵字自動分類；先判斷 iCloud 等訂閱詞，再判斷較寬泛的 APPLE。
@@ -1519,15 +1629,20 @@
       return match ? match.category : "Others";
     }
 
-    function insertTransactions(records, replaceAll = false) {
+    function insertTransactions(records, replaceAll = false, isDemo = false, purgeDemo = false) {
       if (!app.db) throw new Error(t("sqliteNotInitialized"));
       const insert = app.db.prepare(`
-        INSERT INTO transactions (tx_date, entity_name, category, amount, tx_type, mode)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO transactions (tx_date, entity_name, category, amount, tx_type, mode, is_demo)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
       `);
       app.db.run("BEGIN TRANSACTION");
+      let demoCount = 0;
       try {
         if (replaceAll) app.db.run("DELETE FROM transactions");
+        if (purgeDemo) {
+          demoCount = Number(runQuery("SELECT COUNT(*) AS count FROM transactions WHERE is_demo = 1")[0].count);
+          app.db.run("DELETE FROM transactions WHERE is_demo = 1");
+        }
         records.forEach((record) => {
           insert.run([
             record.tx_date,
@@ -1535,11 +1650,15 @@
             categorizeEntity(record.entity_name),
             record.amount,
             record.tx_type,
-            record.mode
+            record.mode,
+            record.is_demo ?? (isDemo ? 1 : 0)
           ]);
         });
         app.db.run("COMMIT");
         persistDatabase();
+        return {
+          demoCleared: demoCount > 0
+        };
       } catch (error) {
         app.db.run("ROLLBACK");
         throw error;
@@ -1631,9 +1750,14 @@
       body.innerHTML = rows.map((row) => {
         const [tagLabel, tagStyle] = tagPresentation(row.risk_tag);
         const isRefund = row.tx_type === "REFUND";
-        const status = isRefund ? t("statusRefunded") : (row.risk_tag === "HIGH_RISK" ? t("statusReview") : t("statusCompleted"));
-        const statusStyle = isRefund ? "text-violet-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700");
-        const amountStyle = isRefund ? "text-violet-700" : "text-slate-800";
+        const isTransfer = row.entity_name.startsWith("轉賬收款：");
+        const status = isRefund
+          ? t("statusRefunded")
+          : isTransfer
+            ? t("transferBadge")
+            : (row.risk_tag === "HIGH_RISK" ? t("statusReview") : t("statusCompleted"));
+        const statusStyle = isRefund ? "text-violet-700" : (isTransfer ? "text-blue-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700"));
+        const amountStyle = isRefund ? "text-violet-700" : (isTransfer ? "text-blue-700" : "text-slate-800");
         const amountPrefix = row.amount < 0 ? "−" : "";
         const categoryBadge = app.mode === "PERSONAL"
           ? `<span class="mr-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600">${escapeHTML(displayCategory(row.category))}</span>`
@@ -1845,6 +1969,10 @@
     function refreshDashboard() {
       if (!app.db) return;
       const isPersonal = app.mode === "PERSONAL";
+      const [{ count: demoCount }] = runQuery("SELECT COUNT(*) AS count FROM transactions WHERE is_demo = 1");
+      const demoBanner = document.getElementById("demo-mode-banner");
+      demoBanner.classList.toggle("hidden", Number(demoCount) === 0);
+      demoBanner.classList.toggle("flex", Number(demoCount) > 0);
       const analysisSql = isPersonal ? PERSONAL_ANALYSIS_SQL : MERCHANT_ANALYSIS_SQL;
       const kpiSql = isPersonal ? PERSONAL_KPI_SQL : MERCHANT_KPI_SQL;
       const parameters = isPersonal ? [] : [app.minRefundCount, app.highValueThreshold];
@@ -1930,18 +2058,56 @@
         : merchantSample.map(([tx_date, entity_name, amount, tx_type]) => ({
           tx_date, entity_name, amount, tx_type, mode: "MERCHANT"
         }));
-      insertTransactions(records, true);
+      insertTransactions(records, true, true);
       refreshDashboard();
       showToastKey(isPersonal ? "toastSamplesPersonal" : "toastSamplesMerchant", { count: records.length });
+    }
+
+    function hasRealTransactions() {
+      if (!app.db) return false;
+      const [{ count }] = runQuery("SELECT COUNT(*) AS count FROM transactions WHERE is_demo = 0");
+      return Number(count) > 0;
+    }
+
+    async function clearDemoData() {
+      if (!app.db) {
+        showToastKey("sqliteNotInitialized");
+        return;
+      }
+      try {
+        await app.persistenceQueue;
+        app.db.run("BEGIN TRANSACTION");
+        app.db.run("DELETE FROM transactions WHERE is_demo = 1");
+        app.db.run("COMMIT");
+        await persistDatabase();
+        refreshDashboard();
+        showToastKey("demoCleared");
+      } catch (error) {
+        try {
+          app.db.run("ROLLBACK");
+        } catch (_) {}
+        console.error("清除演示數據失敗：", error);
+        showToastKey("demoClearFailed");
+      }
     }
 
     function normalizeDate(value) {
       const text = String(value || "").trim();
       const iso = text.match(/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?(?::\d{2})?$/);
-      if (iso) return `${iso[1]} ${iso[2] || "12:00"}`;
+      if (iso) return iso[2] ? `${iso[1]} ${iso[2]}` : iso[1];
       const dmy = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?$/);
-      if (dmy) return `${dmy[3]}-${pad2(dmy[2])}-${pad2(dmy[1])} ${pad2(dmy[4] || 12)}:${dmy[5] || "00"}`;
+      if (dmy) {
+        const date = `${dmy[3]}-${pad2(dmy[2])}-${pad2(dmy[1])}`;
+        return dmy[4] && dmy[5] ? `${date} ${pad2(dmy[4])}:${dmy[5]}` : date;
+      }
       return "";
+    }
+
+    function formatTransactionTimestamp(date, time = "") {
+      const normalizedDate = normalizeDate(date);
+      if (!normalizedDate) return "";
+      const normalizedTime = String(time || "").match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+      return normalizedTime ? `${normalizedDate.slice(0, 10)} ${normalizedTime[1]}:${normalizedTime[2]}` : normalizedDate.slice(0, 10);
     }
 
     function valueFrom(row, ...keys) {
@@ -2039,12 +2205,16 @@
         return;
       }
       try {
-        insertTransactions(records);
+        const { demoCleared } = insertTransactions(records, false, false, true);
         refreshDashboard();
         clearCsvBanner();
         const parseWarning = result.errors.length ? t("toastCsvParseWarning", { count: result.errors.length }) : "";
         const rowWarning = rowErrors.length ? t("toastCsvRowWarning", { count: rowErrors.length }) : "";
-        showToastKey("toastCsvImported", { count: records.length, rowWarning, parseWarning });
+        if (demoCleared) {
+          showToastKey("demoClearedAndImported", { count: records.length });
+        } else {
+          showToastKey("toastCsvImported", { count: records.length, rowWarning, parseWarning });
+        }
       } catch (error) {
         console.error("CSV 匯入資料庫失敗：", error);
         showToastKey("toastCsvWriteError", { message: error.message });
@@ -2129,12 +2299,12 @@
       const yearFirst = text.match(/\b(20\d{2})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})\s*日?/);
       if (yearFirst) {
         const date = makeOcrDate(Number(yearFirst[1]), Number(yearFirst[2]), Number(yearFirst[3]));
-        if (date) return { date, time: time || "12:00" };
+        if (date) return { date, time };
       }
       const dayFirst = text.match(/\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d{2})\b/);
       if (dayFirst) {
         const date = makeOcrDate(Number(dayFirst[3]), Number(dayFirst[2]), Number(dayFirst[1]));
-        if (date) return { date, time: time || "12:00" };
+        if (date) return { date, time };
       }
 
       const omittedYear = text.match(/\b(\d{1,2})\/(\d{1,2})(?!\/\d)\b/);
@@ -2151,7 +2321,7 @@
           year -= 1;
           date = makeOcrDate(year, month, day);
         }
-        if (date) return { date, time: time || "12:00" };
+        if (date) return { date, time };
       }
       return null;
     }
@@ -2175,12 +2345,79 @@
         .replace(/^(?:[A-Za-z]{1,3}[\]\)）】}]|[A-Za-z\u3400-\u9fff])\s+/u, "")
         .replace(/追\s*款/g, "退款")
         .replace(/過\s*數/g, "過數")
-        .replace(/^退款\s*[：:]?\s*/u, "")
-        .replace(/^過數\s*[：:]?\s*/u, "")
-        .replace(/^給(.{1,40}?)的過數(?:\s*[：:]?\s*)/u, "$1")
         .replace(/(?:[+\-−]\s*)$/, "")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    function merchantMatchKey(value) {
+      return String(value || "")
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/(?:退款|追\s*款|refund|過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from|給|的)/gi, "")
+        .replace(/[\s\-_.()[\]{}:：,+]/g, "");
+    }
+
+    function classifyOcrTransaction(rawText, entityName, amount) {
+      const transferMatch = /(?:過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from)/i.test(rawText);
+      const refundMatch = /(?:退款|追\s*款|refund)/i.test(rawText);
+      if (amount > 0 && transferMatch) {
+        const merchant = entityName.replace(/^(?:過數|轉賬|轉帳|來自|收款|transfer\s+from)\s*[：:]?\s*/i, "")
+          .replace(/^給(.{1,40}?)的過數(?:\s*[：:]?\s*)/u, "$1");
+        return {
+          entity_name: `轉賬收款：${merchant}`,
+          amount: Math.abs(amount),
+          tx_type: "PAYMENT",
+          transaction_kind: "TRANSFER"
+        };
+      }
+      if (refundMatch) {
+        const merchant = entityName.replace(/^退款\s*[：:]?\s*/i, "")
+          .replace(/^追\s*款\s*[：:]?\s*/i, "");
+        return {
+          entity_name: `退款：${merchant}`,
+          amount: -Math.abs(amount),
+          tx_type: "REFUND",
+          transaction_kind: "REFUND",
+          refund_candidate: true
+        };
+      }
+      return {
+        entity_name: entityName,
+        amount,
+        tx_type: "PAYMENT",
+        transaction_kind: "PAYMENT"
+      };
+    }
+
+    function hasMatchingOriginalExpense(candidate, expenseNames) {
+      const candidateKey = merchantMatchKey(candidate.entity_name);
+      if (!candidateKey) return false;
+      return expenseNames.some((name) => {
+        const expenseKey = merchantMatchKey(name);
+        return expenseKey && (expenseKey.includes(candidateKey) || candidateKey.includes(expenseKey));
+      });
+    }
+
+    function verifyOcrRefunds(records) {
+      const expenseNames = records
+        .filter((record) => record.tx_type === "PAYMENT" && record.transaction_kind !== "TRANSFER")
+        .map((record) => record.entity_name);
+      if (app.db) {
+        expenseNames.push(...runQuery(
+          "SELECT entity_name FROM transactions WHERE tx_type = 'PAYMENT' AND is_demo = 0 AND entity_name NOT LIKE '轉賬收款：%'"
+        ).map((row) => row.entity_name));
+      }
+      const verified = [];
+      let filteredCount = 0;
+      records.forEach((record) => {
+        if (record.refund_candidate && !hasMatchingOriginalExpense(record, expenseNames)) {
+          filteredCount += 1;
+          return;
+        }
+        verified.push(record);
+      });
+      return { records: verified, filteredCount };
     }
 
     function isOcrSummaryLine(text) {
@@ -2224,10 +2461,10 @@
           }
         }
 
+        const classified = classifyOcrTransaction(line, entity_name, amount);
         entries.push({
-          tx_date: `${dateDetails ? dateDetails.date : todayString} ${time || "12:00"}`,
-          entity_name,
-          amount
+          tx_date: formatTransactionTimestamp(dateDetails ? dateDetails.date : todayString, time),
+          ...classified
         });
       });
       return entries;
@@ -2236,6 +2473,7 @@
     function addOcrPreviewRow(record = {}) {
       const row = document.createElement("div");
       row.className = "ocr-preview-row flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,.85fr)] sm:items-end";
+      row.dataset.transactionKind = record.transaction_kind || "PAYMENT";
 
       const dateLabel = document.createElement("label");
       dateLabel.className = "flex min-w-0 flex-1 flex-col gap-1 text-xs font-semibold text-slate-600";
@@ -2243,9 +2481,10 @@
       dateLabel.dataset.i18nPreserveChildren = "true";
       dateLabel.textContent = t("dateColumn");
       const dateInput = document.createElement("input");
-      dateInput.type = "datetime-local";
+      dateInput.type = "text";
       dateInput.dataset.field = "date";
-      dateInput.value = (record.tx_date || "").replace(" ", "T");
+      dateInput.value = record.tx_date || "";
+      dateInput.placeholder = "YYYY-MM-DD HH:mm";
       dateInput.className = "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100";
       dateLabel.append(dateInput);
 
@@ -2295,9 +2534,18 @@
       amountRow.className = "flex items-end gap-2";
       const typeBadge = document.createElement("span");
       typeBadge.className = "mb-1 shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600";
-      typeBadge.textContent = Number(record.amount) < 0 ? t("refundBadge") : t("normalBadge");
+      typeBadge.textContent = record.transaction_kind === "REFUND"
+        ? t("refundBadge")
+        : record.transaction_kind === "TRANSFER"
+          ? t("transferBadge")
+          : t("normalBadge");
       amountInput.addEventListener("input", () => {
-        typeBadge.textContent = Number(amountInput.value) < 0 ? t("refundBadge") : t("normalBadge");
+        const kind = row.dataset.transactionKind;
+        typeBadge.textContent = kind === "REFUND"
+          ? t("refundBadge")
+          : kind === "TRANSFER"
+            ? t("transferBadge")
+            : t("normalBadge");
       });
       amountRow.append(amountLabel, typeBadge);
 
@@ -2313,7 +2561,7 @@
       errorMessage.classList.remove("hidden");
     }
 
-    function openOcrPreview(records) {
+    function openOcrPreview(records, filteredRefundCount = 0) {
       // 截圖匯入專屬個人模式；辨識結果僅建立可編輯草稿，不會直接寫入 SQLite。
       setMode("PERSONAL");
       const rows = document.getElementById("ocr-preview-rows");
@@ -2322,6 +2570,12 @@
       document.getElementById("ocr-preview-summary").textContent = records.length
         ? t("ocrReviewSummary", { count: records.length })
         : t("ocrNoRows");
+      app.ocrFilteredRefundCount = filteredRefundCount;
+      const filteredNote = document.getElementById("ocr-filtered-refunds-note");
+      filteredNote.classList.toggle("hidden", filteredRefundCount === 0);
+      filteredNote.textContent = filteredRefundCount
+        ? t("ocrFilteredRefunds", { count: filteredRefundCount })
+        : "";
       app.ocrModalErrorKey = null;
       app.ocrModalErrorValues = {};
       document.getElementById("ocr-modal-error").classList.add("hidden");
@@ -2373,16 +2627,17 @@
             }
           });
         }
-        const records = [];
+        const parsedRecords = [];
         for (const [index, file] of files.entries()) {
           batch.current = index + 1;
           updateOcrProgress((index / batch.total) * 100 + 1 / batch.total, "ocrBatchProgress", batch);
           const result = await app.ocrWorker.recognize(file);
-          records.push(...parseOcrTransactions(result.data.text || ""));
+          parsedRecords.push(...parseOcrTransactions(result.data.text || ""));
           updateOcrProgress(((index + 1) / batch.total) * 100, "ocrBatchProgress", batch);
         }
+        const { records, filteredCount } = verifyOcrRefunds(parsedRecords);
         updateOcrProgress(100, "ocrComplete", { count: records.length });
-        openOcrPreview(records);
+        openOcrPreview(records, filteredCount);
       } catch (error) {
         console.error("本地 OCR 辨識失敗：", error);
         updateOcrProgress(0, "ocrFailed");
@@ -2406,11 +2661,12 @@
           setOcrModalError("ocrRowInvalid", { row: index + 1 });
           return;
         }
-        const isRefund = amount < 0 || /(?:退款|refund)/i.test(entity_name);
+        const transfer = /(?:過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from)/i.test(entity_name);
+        const isRefund = !transfer && /(?:退款|追\s*款|refund)/i.test(entity_name);
         records.push({
           tx_date,
           entity_name,
-          amount: isRefund ? -Math.abs(amount) : Math.abs(amount),
+          amount: isRefund ? -Math.abs(amount) : (transfer ? Math.abs(amount) : amount),
           tx_type: isRefund ? "REFUND" : "PAYMENT",
           mode: "PERSONAL"
         });
@@ -2420,18 +2676,72 @@
         return;
       }
       try {
-        insertTransactions(records);
+        const { demoCleared } = insertTransactions(records, false, false, true);
         closeOcrPreview();
         setMode("PERSONAL");
-        showToastKey("ocrImported", { count: records.length });
+        showToastKey(demoCleared ? "demoClearedAndImported" : "ocrImported", { count: records.length });
       } catch (error) {
         console.error("OCR 交易寫入 SQLite 失敗：", error);
         setOcrModalError("ocrImportFailed", { message: error.message });
       }
     }
 
+    function openManualEntryModal() {
+      const modal = document.getElementById("manual-entry-modal");
+      const today = new Date();
+      document.getElementById("manual-entry-form").reset();
+      document.getElementById("manual-date").value = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
+      document.getElementById("manual-entry-error").classList.add("hidden");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("manual-merchant").focus();
+    }
+
+    function closeManualEntryModal() {
+      const modal = document.getElementById("manual-entry-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("manual-entry-form").reset();
+    }
+
+    function submitManualEntry(event) {
+      event.preventDefault();
+      const entity_name = document.getElementById("manual-merchant").value.trim();
+      const txType = document.getElementById("manual-type").value;
+      const amountValue = Number(document.getElementById("manual-amount").value);
+      const date = document.getElementById("manual-date").value;
+      const time = document.getElementById("manual-time").value;
+      const tx_date = formatTransactionTimestamp(date, time);
+      if (!entity_name || !tx_date || !Number.isFinite(amountValue) || amountValue < 0) {
+        const error = document.getElementById("manual-entry-error");
+        error.textContent = t("manualEntryRequired");
+        error.classList.remove("hidden");
+        return;
+      }
+      const amount = txType === "REFUND" ? Math.abs(amountValue) : -Math.abs(amountValue);
+      try {
+        const { demoCleared } = insertTransactions([{
+          tx_date,
+          entity_name,
+          amount,
+          tx_type: txType,
+          mode: "PERSONAL",
+          is_demo: 0
+        }], false, false, true);
+        closeManualEntryModal();
+        setMode("PERSONAL");
+        showToastKey(demoCleared ? "demoClearedAndImported" : "manualEntrySaved", { count: 1 });
+      } catch (error) {
+        console.error("手動交易儲存失敗：", error);
+        const errorElement = document.getElementById("manual-entry-error");
+        errorElement.textContent = error.message;
+        errorElement.classList.remove("hidden");
+      }
+    }
+
     document.getElementById("sample-button").addEventListener("click", () => {
       try {
+        if (hasRealTransactions() && !window.confirm(t("demoLoadConfirm"))) return;
         loadSamples();
       } catch (error) {
         console.error("載入範例資料失敗：", error);
@@ -2458,6 +2768,7 @@
       document.getElementById("backup-input").click();
     });
     document.getElementById("clear-data-button").addEventListener("click", clearAllData);
+    document.getElementById("clear-demo-button").addEventListener("click", clearDemoData);
     document.getElementById("backup-input").addEventListener("change", (event) => {
       const input = event.currentTarget;
       const [file] = input.files;
@@ -2521,6 +2832,10 @@
     document.getElementById("ocr-cancel-button").addEventListener("click", closeOcrPreview);
     document.getElementById("ocr-close-button").addEventListener("click", closeOcrPreview);
     document.getElementById("ocr-confirm-button").addEventListener("click", confirmOcrImport);
+    document.getElementById("manual-entry-button").addEventListener("click", openManualEntryModal);
+    document.getElementById("manual-entry-close-button").addEventListener("click", closeManualEntryModal);
+    document.getElementById("manual-entry-cancel-button").addEventListener("click", closeManualEntryModal);
+    document.getElementById("manual-entry-form").addEventListener("submit", submitManualEntry);
     document.getElementById("ocr-modal").addEventListener("click", (event) => {
       if (event.target.id === "ocr-modal") closeOcrPreview();
     });
