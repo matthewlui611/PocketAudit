@@ -114,7 +114,7 @@
             <span data-i18n="loadSample">載入模擬數據</span>
           </button>
           <input id="csv-input" type="file" accept=".csv,text/csv" class="hidden">
-          <button id="upload-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100">
+          <button id="upload-button" type="button" class="hidden inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100">
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4 text-slate-500"><path d="M10 13.25V3.5m0 0L6.5 7m3.5-3.5L13.5 7M4 12.75v2.5c0 .97.78 1.75 1.75 1.75h8.5c.97 0 1.75-.78 1.75-1.75v-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span data-i18n="uploadCsv">上載 CSV 檔案</span>
           </button>
@@ -237,6 +237,78 @@
         <p id="risk-value" class="mt-6 text-3xl font-bold tracking-tight text-slate-900">HK$0.00</p>
         <p id="risk-note" class="mt-2 text-xs text-slate-400"></p>
       </article>
+    </section>
+
+    <section id="personal-analytics" class="mb-6 hidden">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight text-slate-900" data-i18n="analyticsTitle">多維度消費分析</h2>
+          <p class="mt-1 text-xs text-slate-500" data-i18n="analyticsSubtitle">由本機 SQLite 即時整理，資料不會上傳。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="no-spend-streak" class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700">🔥 連續無消費日：0 天</span>
+          <button id="wrapped-button" type="button" class="rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm" data-i18n="wrappedButton">✨ 生成本月消費總結圖卡</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800" data-i18n="weekComparisonTitle">本週 vs 上週消費對比</h3>
+              <p class="mt-1 text-xs text-slate-400" data-i18n="weekComparisonSubtitle">最近 7 日與前 7 日</p>
+            </div>
+            <span id="week-delta-badge" class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">0%</span>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-xs text-slate-500" data-i18n="thisWeek">本週</p>
+              <p id="this-week-spending" class="mt-1 text-xl font-bold text-slate-900">HK$0.00</p>
+              <div class="mt-3 h-3 overflow-hidden rounded-full bg-slate-100"><div id="this-week-bar" class="h-full rounded-full bg-blue-500" style="width:0%"></div></div>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500" data-i18n="lastWeek">上週</p>
+              <p id="last-week-spending" class="mt-1 text-xl font-bold text-slate-900">HK$0.00</p>
+              <div class="mt-3 h-3 overflow-hidden rounded-full bg-slate-100"><div id="last-week-bar" class="h-full rounded-full bg-slate-400" style="width:0%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+          <h3 class="text-sm font-bold text-slate-800" data-i18n="weekdayWeekendTitle">平日 vs 週末消費分佈</h3>
+          <p class="mt-1 text-xs text-slate-400" data-i18n="weekdayWeekendSubtitle">Mon–Fri / Sat–Sun</p>
+          <div class="mt-5 space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs"><span class="font-semibold text-slate-600" data-i18n="weekday">平日</span><span id="weekday-value" class="font-bold text-slate-800">0% · HK$0.00</span></div>
+              <div class="mt-2 h-3 overflow-hidden rounded-full bg-slate-100"><div id="weekday-bar" class="h-full rounded-full bg-indigo-500" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs"><span class="font-semibold text-slate-600" data-i18n="weekend">週末</span><span id="weekend-value" class="font-bold text-slate-800">0% · HK$0.00</span></div>
+              <div class="mt-2 h-3 overflow-hidden rounded-full bg-slate-100"><div id="weekend-bar" class="h-full rounded-full bg-amber-400" style="width:0%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+          <h3 class="text-sm font-bold text-slate-800" data-i18n="merchantLeaderboardTitle">商戶消費排行榜 Top 5</h3>
+          <p class="mt-1 text-xs text-slate-400" data-i18n="merchantLeaderboardSubtitle">按本機交易總額排序</p>
+          <div id="merchant-leaderboard" class="mt-4 space-y-3"></div>
+        </article>
+
+        <article class="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-5 shadow-card">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-violet-900" data-i18n="subscriptionRadarTitle">📡 重複訂閱雷達</h3>
+              <p class="mt-1 text-xs text-violet-700/70" data-i18n="subscriptionRadarSubtitle">自動偵測重複商戶及訂閱關鍵字</p>
+            </div>
+            <div class="text-right">
+              <p id="recurring-monthly" class="text-lg font-bold text-violet-900">HK$0.00</p>
+              <p id="recurring-annual" class="text-[10px] font-semibold text-violet-600">× 12</p>
+            </div>
+          </div>
+          <div id="subscription-radar-list" class="mt-4 space-y-2"></div>
+        </article>
+      </div>
     </section>
 
     <section id="personal-insights" class="mb-6">
@@ -461,6 +533,21 @@
       <footer class="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
         <button id="manual-entry-cancel-button" type="button" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50" data-i18n="cancel">取消</button>
         <button type="submit" form="manual-entry-form" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" data-i18n="manualSaveButton">儲存交易</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="wrapped-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="wrapped-title">
+    <section class="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <header class="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
+        <h2 id="wrapped-title" class="text-base font-bold text-slate-900" data-i18n="wrappedModalTitle">本月消費總結圖卡</h2>
+        <button id="wrapped-close-button" type="button" class="min-h-[44px] min-w-[44px] rounded-lg text-xl text-slate-400 hover:bg-slate-100" aria-label="Close">×</button>
+      </header>
+      <div class="min-h-0 flex-1 overflow-y-auto p-5">
+        <canvas id="wrapped-canvas" width="1080" height="1920" class="aspect-[9/16] w-full rounded-2xl bg-slate-900 shadow-lg" aria-label="Monthly spending summary card"></canvas>
+      </div>
+      <footer class="flex shrink-0 justify-end gap-2 border-t border-slate-100 bg-slate-50 px-5 py-4">
+        <button id="wrapped-download-button" type="button" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" data-i18n="wrappedDownload">下載圖卡 (PNG)</button>
       </footer>
     </section>
   </div>
@@ -2041,6 +2128,7 @@
         ? "workspaceCaptionPersonal"
         : "workspaceCaptionMerchant");
       document.getElementById("ocr-button").classList.toggle("hidden", mode !== "PERSONAL");
+      document.getElementById("upload-button").classList.toggle("hidden", mode !== "MERCHANT");
       document.getElementById("personal-insights").classList.toggle("hidden", mode !== "PERSONAL");
       document.getElementById("subscription-simulator").classList.toggle("hidden", mode !== "PERSONAL");
       document.getElementById("merchant-risk-controls").classList.toggle("hidden", mode !== "MERCHANT");
@@ -2942,6 +3030,849 @@
     applyLanguage(currentLanguage);
     setMode("PERSONAL");
     initializeDatabase();
+
+    Object.assign(i18n.en, {
+      quickExpenseTitle: "Quick Expense",
+      quickExpenseCustom: "+ Custom",
+      quickExpenseAdded: "Added {name} · HK${amount}",
+      quickExpensePromptName: "Template name",
+      quickExpensePromptAmount: "Amount in HKD",
+      shortcutTitle: "📱 iPhone Shortcuts Auto-Entry",
+      shortcutHint: "Use this URL in an iPhone Shortcut:",
+      currencyLabel: "Currency",
+      currencyRateLabel: "Editable HKD rate",
+      currencyOriginalHint: "Foreign amount is converted to HKD and retained in the description.",
+      aaSplitButton: "÷ Split",
+      aaSplitPrompt: "Number of people (2, 3, 4, or custom N)",
+      aaSplitInvalid: "Enter a whole number of 2 or more.",
+      aaSplitDone: "Expense split equally into 1/{count}.",
+      customTemplateInvalid: "Enter a name and a valid amount."
+    });
+    Object.assign(i18n.zh, {
+      quickExpenseTitle: "一鍵快捷記帳",
+      quickExpenseCustom: "+ 自訂",
+      quickExpenseAdded: "已新增 {name} · HK${amount}",
+      quickExpensePromptName: "快捷模板名稱",
+      quickExpensePromptAmount: "港元金額",
+      shortcutTitle: "📱 iPhone 捷徑自動記帳設定",
+      shortcutHint: "在 iPhone 捷徑中使用此網址：",
+      currencyLabel: "貨幣",
+      currencyRateLabel: "可編輯港元匯率",
+      currencyOriginalHint: "外幣會換算為港元，並保留原金額於項目名稱。",
+      aaSplitButton: "÷ 分帳",
+      aaSplitPrompt: "分帳人數（2、3、4 或自訂 N）",
+      aaSplitInvalid: "請輸入 2 或以上的整數。",
+      aaSplitDone: "已平均分帳為 1/{count}。",
+      customTemplateInvalid: "請輸入名稱及有效金額。"
+    });
+    Object.assign(i18n.fr, {
+      quickExpenseTitle: "Dépense rapide",
+      quickExpenseCustom: "+ Personnaliser",
+      quickExpenseAdded: "{name} ajouté · HK${amount}",
+      quickExpensePromptName: "Nom du modèle",
+      quickExpensePromptAmount: "Montant en HKD",
+      shortcutTitle: "📱 Raccourcis iPhone",
+      shortcutHint: "Utilisez cette URL dans un raccourci iPhone :",
+      currencyLabel: "Devise",
+      currencyRateLabel: "Taux HKD modifiable",
+      currencyOriginalHint: "Le montant étranger est converti en HKD et conservé dans la description.",
+      aaSplitButton: "÷ Partager",
+      aaSplitPrompt: "Nombre de personnes (2, 3, 4 ou N)",
+      aaSplitInvalid: "Saisissez un entier supérieur ou égal à 2.",
+      aaSplitDone: "Dépense répartie en 1/{count}.",
+      customTemplateInvalid: "Saisissez un nom et un montant valide."
+    });
+    Object.assign(i18n.es, {
+      quickExpenseTitle: "Gasto rápido",
+      quickExpenseCustom: "+ Personalizar",
+      quickExpenseAdded: "Añadido {name} · HK${amount}",
+      quickExpensePromptName: "Nombre de la plantilla",
+      quickExpensePromptAmount: "Importe en HKD",
+      shortcutTitle: "📱 Atajos de iPhone",
+      shortcutHint: "Usa esta URL en un atajo de iPhone:",
+      currencyLabel: "Moneda",
+      currencyRateLabel: "Tipo HKD editable",
+      currencyOriginalHint: "El importe extranjero se convierte a HKD y se conserva en la descripción.",
+      aaSplitButton: "÷ Repartir",
+      aaSplitPrompt: "Número de personas (2, 3, 4 o N)",
+      aaSplitInvalid: "Introduce un número entero de 2 o más.",
+      aaSplitDone: "Gasto repartido en 1/{count}.",
+      customTemplateInvalid: "Introduce un nombre y un importe válido."
+    });
+
+    Object.assign(i18n.en, {
+      analyticsTitle: "Multi-Dimensional Spending Analytics",
+      analyticsSubtitle: "Live local SQLite insights · Never uploaded",
+      weekComparisonTitle: "This Week vs Last Week",
+      weekComparisonSubtitle: "Last 7 days vs prior 7 days",
+      thisWeek: "This week", lastWeek: "Last week", saved: "Saved", increased: "Up",
+      weekdayWeekendTitle: "Weekday vs Weekend",
+      weekdayWeekendSubtitle: "Mon–Fri / Sat–Sun",
+      weekday: "Weekdays", weekend: "Weekend",
+      merchantLeaderboardTitle: "Top 5 Merchants",
+      merchantLeaderboardSubtitle: "Ranked by total HKD spend",
+      subscriptionRadarTitle: "📡 Recurring Subscription Radar",
+      subscriptionRadarSubtitle: "Detected recurring merchants and known subscriptions",
+      wrappedButton: "✨ Generate Monthly Wrapped Card",
+      wrappedModalTitle: "Monthly Spending Wrapped",
+      wrappedDownload: "Download Card (PNG)",
+      noSpendStreak: "🔥 No-spend streak: {count} days",
+      noRecurringDetected: "No recurring charges detected.",
+      personaSmart: "Smart Budgeter", personaFood: "Food Explorer", personaBalanced: "Balanced Spender",
+      wrappedMonth: "{month} Spending Summary",
+      wrappedTopMerchants: "Top Merchants",
+      wrappedWeekdaySplit: "Weekday vs Weekend",
+      wrappedStreak: "No-spend streak"
+    });
+    Object.assign(i18n.zh, {
+      analyticsTitle: "多維度消費分析",
+      analyticsSubtitle: "由本機 SQLite 即時整理，資料不會上傳。",
+      weekComparisonTitle: "本週 vs 上週消費對比",
+      weekComparisonSubtitle: "最近 7 日與前 7 日",
+      thisWeek: "本週", lastWeek: "上週", saved: "節省", increased: "增加",
+      weekdayWeekendTitle: "平日 vs 週末消費分佈",
+      weekdayWeekendSubtitle: "Mon–Fri / Sat–Sun",
+      weekday: "平日", weekend: "週末",
+      merchantLeaderboardTitle: "商戶消費排行榜 Top 5",
+      merchantLeaderboardSubtitle: "按本機交易總額排序",
+      subscriptionRadarTitle: "📡 重複訂閱雷達",
+      subscriptionRadarSubtitle: "自動偵測重複商戶及訂閱關鍵字",
+      wrappedButton: "✨ 生成本月消費總結圖卡",
+      wrappedModalTitle: "本月消費總結圖卡",
+      wrappedDownload: "下載圖卡 (PNG)",
+      noSpendStreak: "🔥 連續無消費日：{count} 天",
+      noRecurringDetected: "未偵測到重複扣費。",
+      personaSmart: "精明預算家", personaFood: "美食探索者", personaBalanced: "均衡消費者",
+      wrappedMonth: "{month} 消費總結",
+      wrappedTopMerchants: "Top 3 商戶",
+      wrappedWeekdaySplit: "平日 vs 週末",
+      wrappedStreak: "無消費連續日"
+    });
+    Object.assign(i18n.fr, {
+      analyticsTitle: "Analyse multidimensionnelle",
+      analyticsSubtitle: "Insights SQLite locaux · Jamais envoyés",
+      weekComparisonTitle: "Cette semaine vs semaine dernière",
+      weekComparisonSubtitle: "7 derniers jours vs 7 précédents",
+      thisWeek: "Cette semaine", lastWeek: "Semaine dernière", saved: "Économisé", increased: "En hausse",
+      weekdayWeekendTitle: "Semaine vs week-end",
+      weekdayWeekendSubtitle: "Lun–Ven / Sam–Dim",
+      weekday: "En semaine", weekend: "Week-end",
+      merchantLeaderboardTitle: "Top 5 commerçants",
+      merchantLeaderboardSubtitle: "Classé par dépenses totales",
+      subscriptionRadarTitle: "📡 Radar des abonnements",
+      subscriptionRadarSubtitle: "Commerçants récurrents et abonnements connus",
+      wrappedButton: "✨ Générer le résumé mensuel",
+      wrappedModalTitle: "Résumé mensuel",
+      wrappedDownload: "Télécharger (PNG)",
+      noSpendStreak: "🔥 Série sans dépense : {count} jours",
+      noRecurringDetected: "Aucun prélèvement récurrent détecté.",
+      personaSmart: "Budgeteur avisé", personaFood: "Explorateur gourmand", personaBalanced: "Dépenseur équilibré",
+      wrappedMonth: "Résumé de {month}",
+      wrappedTopMerchants: "Top 3 commerçants",
+      wrappedWeekdaySplit: "Semaine vs week-end",
+      wrappedStreak: "Jours sans dépense"
+    });
+    Object.assign(i18n.es, {
+      analyticsTitle: "Análisis multidimensional",
+      analyticsSubtitle: "Datos SQLite locales · Nunca se suben",
+      weekComparisonTitle: "Esta semana vs semana pasada",
+      weekComparisonSubtitle: "Últimos 7 días vs 7 anteriores",
+      thisWeek: "Esta semana", lastWeek: "Semana pasada", saved: "Ahorrado", increased: "Aumento",
+      weekdayWeekendTitle: "Entre semana vs fin de semana",
+      weekdayWeekendSubtitle: "Lun–Vie / Sáb–Dom",
+      weekday: "Entre semana", weekend: "Fin de semana",
+      merchantLeaderboardTitle: "Top 5 comercios",
+      merchantLeaderboardSubtitle: "Ordenado por gasto total",
+      subscriptionRadarTitle: "📡 Radar de suscripciones",
+      subscriptionRadarSubtitle: "Comercios recurrentes y suscripciones conocidas",
+      wrappedButton: "✨ Generar resumen mensual",
+      wrappedModalTitle: "Resumen mensual",
+      wrappedDownload: "Descargar (PNG)",
+      noSpendStreak: "🔥 Racha sin gastos: {count} días",
+      noRecurringDetected: "No se detectaron cargos recurrentes.",
+      personaSmart: "Presupuestador experto", personaFood: "Explorador gastronómico", personaBalanced: "Gastador equilibrado",
+      wrappedMonth: "Resumen de {month}",
+      wrappedTopMerchants: "Top 3 comercios",
+      wrappedWeekdaySplit: "Semana vs fin de semana",
+      wrappedStreak: "Días sin gastos"
+    });
+
+    const QUICK_TEMPLATE_STORAGE_KEY = "pocketaudit.quick-expense.templates";
+    const defaultQuickTemplates = [
+      { name: "麥當勞", amount: 45 },
+      { name: "譚仔", amount: 55 },
+      { name: "手搖飲品", amount: 32 },
+      { name: "八達通增值", amount: 200 },
+      { name: "咖啡", amount: 38 }
+    ];
+
+    function loadCustomQuickTemplates() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(QUICK_TEMPLATE_STORAGE_KEY) || "[]");
+        return Array.isArray(saved)
+          ? saved.filter((item) => item && typeof item.name === "string" && Number.isFinite(Number(item.amount)))
+          : [];
+      } catch (error) {
+        console.error("快捷記帳模板讀取失敗：", error);
+        return [];
+      }
+    }
+
+    function saveCustomQuickTemplates(templates) {
+      try {
+        localStorage.setItem(QUICK_TEMPLATE_STORAGE_KEY, JSON.stringify(templates));
+      } catch (error) {
+        console.error("快捷記帳模板儲存失敗：", error);
+        showToastKey("customTemplateInvalid");
+      }
+    }
+
+    function addQuickExpense(template) {
+      if (!app.db) {
+        showToastKey("sqliteNotInitialized");
+        return;
+      }
+      const today = new Date();
+      const tx_date = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}`;
+      try {
+        insertTransactions([{
+          tx_date,
+          entity_name: template.name,
+          amount: Math.abs(Number(template.amount)),
+          tx_type: "PAYMENT",
+          mode: "PERSONAL",
+          is_demo: 0
+        }], false, false, true);
+        refreshDashboard();
+        showToastKey("quickExpenseAdded", {
+          name: template.name,
+          amount: Number(template.amount).toFixed(2)
+        });
+      } catch (error) {
+        console.error("快捷記帳失敗：", error);
+        showToastKey("sqliteInitFailed", { message: error.message });
+      }
+    }
+
+    function createQuickTemplateUi(template, isCustom, onDelete) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "flex shrink-0 items-center overflow-hidden rounded-full border border-blue-200 bg-blue-50";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100";
+      button.textContent = `${template.name} HK$${Number(template.amount).toFixed(0)}`;
+      button.addEventListener("click", () => addQuickExpense(template));
+      wrapper.append(button);
+      if (isCustom) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "border-l border-blue-200 px-2 py-2 text-xs font-bold text-blue-500 hover:bg-blue-100";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", `Delete ${template.name}`);
+        remove.addEventListener("click", onDelete);
+        wrapper.append(remove);
+      }
+      return wrapper;
+    }
+
+    function mountQuickExpenseControls() {
+      const workspace = document.getElementById("upload-button").closest("section");
+      const container = document.createElement("div");
+      container.id = "quick-expense-controls";
+      container.className = "border-t border-slate-100 pt-3";
+      const heading = document.createElement("p");
+      heading.className = "mb-2 text-xs font-semibold text-slate-600";
+      heading.dataset.i18n = "quickExpenseTitle";
+      heading.textContent = t("quickExpenseTitle");
+      const row = document.createElement("div");
+      row.className = "flex gap-2 overflow-x-auto pb-1";
+      let customTemplates = loadCustomQuickTemplates();
+
+      const renderTemplates = () => {
+        row.replaceChildren();
+        defaultQuickTemplates.forEach((template) => row.append(createQuickTemplateUi(template, false)));
+        customTemplates.forEach((template, index) => {
+          row.append(createQuickTemplateUi(template, true, () => {
+            customTemplates.splice(index, 1);
+            saveCustomQuickTemplates(customTemplates);
+            renderTemplates();
+          }));
+        });
+        const customButton = document.createElement("button");
+        customButton.type = "button";
+        customButton.className = "shrink-0 rounded-full border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50";
+        customButton.dataset.i18n = "quickExpenseCustom";
+        customButton.textContent = t("quickExpenseCustom");
+        customButton.addEventListener("click", () => {
+          const name = window.prompt(t("quickExpensePromptName"));
+          if (!name || !name.trim()) return;
+          const amountText = window.prompt(t("quickExpensePromptAmount"));
+          const amount = Number(amountText);
+          if (!Number.isFinite(amount) || amount <= 0) {
+            showToastKey("customTemplateInvalid");
+            return;
+          }
+          customTemplates.push({ name: name.trim(), amount });
+          saveCustomQuickTemplates(customTemplates);
+          renderTemplates();
+        });
+        row.append(customButton);
+      };
+
+      renderTemplates();
+      container.append(heading, row);
+      workspace.append(container);
+
+      const updateVisibility = () => container.classList.toggle("hidden", app.mode !== "PERSONAL");
+      const modeObserver = new MutationObserver(updateVisibility);
+      document.querySelectorAll(".mode-button").forEach((button) => {
+        modeObserver.observe(button, { attributes: true, attributeFilter: ["aria-pressed"] });
+      });
+      updateVisibility();
+    }
+
+    function mountShortcutHint() {
+      const workspace = document.getElementById("upload-button").closest("section");
+      const details = document.createElement("details");
+      details.className = "border-t border-slate-100 pt-3";
+      const summary = document.createElement("summary");
+      summary.className = "cursor-pointer list-none text-xs font-semibold text-slate-600";
+      summary.dataset.i18n = "shortcutTitle";
+      summary.textContent = t("shortcutTitle");
+      const content = document.createElement("div");
+      content.className = "mt-2 flex flex-wrap items-center gap-2";
+      const hint = document.createElement("span");
+      hint.className = "text-[11px] text-slate-500";
+      hint.dataset.i18n = "shortcutHint";
+      hint.textContent = t("shortcutHint");
+      const url = document.createElement("code");
+      url.className = "rounded-lg bg-slate-100 px-2 py-1 text-[11px] text-slate-700";
+      url.textContent = "https://pocketaudit.vercel.app/?quick=1";
+      content.append(hint, url);
+      details.append(summary, content);
+      workspace.append(details);
+    }
+
+    function mountCurrencyControls() {
+      const form = document.getElementById("manual-entry-form");
+      const fieldset = document.createElement("fieldset");
+      fieldset.className = "grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[1fr_1fr]";
+      const currencyLabel = document.createElement("label");
+      currencyLabel.className = "block";
+      const currencyText = document.createElement("span");
+      currencyText.className = "mb-1 block text-xs font-semibold text-slate-600";
+      currencyText.dataset.i18n = "currencyLabel";
+      currencyText.textContent = t("currencyLabel");
+      const currencySelect = document.createElement("select");
+      currencySelect.id = "manual-currency";
+      currencySelect.className = "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900";
+      const currencies = [
+        ["HKD", "1.00"], ["JPY", "0.052"], ["TWD", "0.24"],
+        ["EUR", "8.45"], ["USD", "7.80"], ["CNY", "1.08"]
+      ];
+      currencies.forEach(([code, rate]) => {
+        const option = document.createElement("option");
+        option.value = code;
+        option.dataset.rate = rate;
+        option.textContent = `${code} ${rate}`;
+        currencySelect.append(option);
+      });
+      currencyLabel.append(currencyText, currencySelect);
+
+      const rateLabel = document.createElement("label");
+      rateLabel.className = "block";
+      const rateText = document.createElement("span");
+      rateText.className = "mb-1 block text-xs font-semibold text-slate-600";
+      rateText.dataset.i18n = "currencyRateLabel";
+      rateText.textContent = t("currencyRateLabel");
+      const rateInput = document.createElement("input");
+      rateInput.id = "manual-currency-rate";
+      rateInput.type = "number";
+      rateInput.min = "0.0001";
+      rateInput.step = "0.0001";
+      rateInput.value = "1";
+      rateInput.className = "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900";
+      rateLabel.append(rateText, rateInput);
+
+      const hint = document.createElement("p");
+      hint.className = "text-[11px] text-slate-500 sm:col-span-2";
+      hint.dataset.i18n = "currencyOriginalHint";
+      hint.textContent = t("currencyOriginalHint");
+      fieldset.append(currencyLabel, rateLabel, hint);
+      form.querySelector(".space-y-4").append(fieldset);
+
+      currencySelect.addEventListener("change", () => {
+        const option = currencySelect.selectedOptions[0];
+        rateInput.value = option.dataset.rate;
+        rateInput.disabled = currencySelect.value === "HKD";
+      });
+      rateInput.disabled = true;
+    }
+
+    function handleManualCurrencyConversion(event) {
+      const currency = document.getElementById("manual-currency").value;
+      if (currency === "HKD") return;
+      const sourceAmount = Number(document.getElementById("manual-amount").value);
+      const rate = Number(document.getElementById("manual-currency-rate").value);
+      if (!Number.isFinite(sourceAmount) || sourceAmount <= 0 || !Number.isFinite(rate) || rate <= 0) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        document.getElementById("manual-entry-error").textContent = t("manualEntryRequired");
+        document.getElementById("manual-entry-error").classList.remove("hidden");
+        return;
+      }
+      const symbols = { JPY: "¥", TWD: "NT$", EUR: "€", USD: "$", CNY: "¥" };
+      const merchant = document.getElementById("manual-merchant");
+      merchant.value = `${merchant.value.trim()} (${symbols[currency]}${sourceAmount.toLocaleString()})`;
+      document.getElementById("manual-amount").value = (sourceAmount * rate).toFixed(2);
+    }
+
+    function applyQuickUrlTrigger() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.has("quick") && !params.has("add")) return;
+      openManualEntryModal();
+      if (params.has("add")) {
+        document.getElementById("manual-merchant").value = params.get("add") || "";
+      }
+      if (params.has("amount")) {
+        document.getElementById("manual-amount").value = params.get("amount") || "";
+      }
+    }
+
+    function parseExtendedOcrLines(text) {
+      const entries = [];
+      const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      const supportedPattern = /(?:八達通增值|港鐵|MTR|7-Eleven|Circle K|大家樂|PayMe\s+to|付款給)/i;
+      const moneyPattern = /(?:([+\-−])\s*(?:HKD|HK\s*\$|HK\$|\$)\s*|(?:HKD|HK\s*\$|HK\$|\$)\s*([+\-−])\s*|([+\-−])\s*)(\d[\d,]*(?:\.\d{1,2})?)/i;
+
+      lines.forEach((line, index) => {
+        if (!supportedPattern.test(line)) return;
+        const amountMatch = line.match(moneyPattern);
+        if (!amountMatch) return;
+        const sign = amountMatch[1] || amountMatch[2] || amountMatch[3] || "";
+        if (sign !== "-" && sign !== "−") return;
+        let dateDetails = null;
+        for (let cursor = index; cursor >= Math.max(0, index - 2) && !dateDetails; cursor -= 1) {
+          dateDetails = extractOcrDate(lines[cursor]);
+        }
+        if (!dateDetails) return;
+        const amountText = amountMatch[4].replace(/,/g, "");
+        const amount = Number(amountText);
+        if (!Number.isFinite(amount)) return;
+        let entityName = "";
+        const payMeMatch = line.match(/(?:PayMe\s+to|付款給)\s*(.+?)(?=\s*(?:[-−]?\s*(?:HKD|HK\s*\$|HK\$|\$)|[-−]\s*\d))/i);
+        entityName = payMeMatch ? payMeMatch[1] : normalizeOcrEntity(line);
+        entityName = sanitizeMerchantName(entityName);
+        if (!entityName) return;
+        const time = extractOcrTime(line) || dateDetails.time;
+        entries.push({
+          tx_date: formatTransactionTimestamp(dateDetails.date, time),
+          entity_name: entityName,
+          amount: Math.abs(amount),
+          tx_type: "PAYMENT",
+          transaction_kind: "PAYMENT"
+        });
+      });
+      return entries;
+    }
+
+    function installExtendedOcrParser() {
+      const originalParser = parseOcrTransactions;
+      parseOcrTransactions = (text) => {
+        const supportedPattern = /(?:八達通增值|港鐵|MTR|7-Eleven|Circle K|大家樂|PayMe\s+to|付款給)/i;
+        const originalText = text.split(/\r?\n/)
+          .filter((line) => !supportedPattern.test(line))
+          .join("\n");
+        return [
+          ...originalParser(originalText),
+          ...parseExtendedOcrLines(text)
+        ];
+      };
+    }
+
+    function bindAaSplitButtons() {
+      if (!app.db) return;
+      const transactions = runQuery(
+        "SELECT id, amount, tx_type FROM transactions WHERE mode = ? ORDER BY substr(tx_date, 1, 10) DESC, tx_date DESC, id DESC",
+        [app.mode]
+      );
+      const rows = [...document.querySelectorAll("#transaction-rows tr")];
+      rows.forEach((row, index) => {
+        const transaction = transactions[index];
+        if (!transaction || transaction.tx_type !== "PAYMENT" || Number(transaction.amount) <= 0) return;
+        const cell = row.querySelector("td:last-child");
+        if (!cell || cell.querySelector(".aa-split-button")) return;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "aa-split-button ml-2 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50";
+        button.dataset.i18n = "aaSplitButton";
+        button.textContent = t("aaSplitButton");
+        button.addEventListener("click", () => {
+          const answer = window.prompt(t("aaSplitPrompt"), "2");
+          const people = Number(answer);
+          if (!Number.isInteger(people) || people < 2) {
+            showToastKey("aaSplitInvalid");
+            return;
+          }
+          try {
+            app.db.run("BEGIN TRANSACTION");
+            app.db.run(
+              "UPDATE transactions SET amount = amount / ?, entity_name = entity_name || ? WHERE id = ?",
+              [people, ` (AA 1/${people})`, transaction.id]
+            );
+            app.db.run("COMMIT");
+            persistDatabase();
+            refreshDashboard();
+            showToastKey("aaSplitDone", { count: people });
+          } catch (error) {
+            try {
+              app.db.run("ROLLBACK");
+            } catch (_) {}
+            console.error("分帳更新失敗：", error);
+            showToastKey("sqliteInitFailed", { message: error.message });
+          }
+        });
+        cell.append(button);
+      });
+    }
+
+    mountQuickExpenseControls();
+    mountShortcutHint();
+    mountCurrencyControls();
+    installExtendedOcrParser();
+    document.getElementById("manual-entry-form").addEventListener("submit", handleManualCurrencyConversion, true);
+    applyQuickUrlTrigger();
+
+    const transactionRowsObserver = new MutationObserver(() => {
+      requestAnimationFrame(bindAaSplitButtons);
+    });
+    transactionRowsObserver.observe(document.getElementById("transaction-rows"), {
+      childList: true,
+      subtree: true
+    });
+    bindAaSplitButtons();
+
+    function localDateKey(date = new Date()) {
+      return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+    }
+
+    function dateKeyOffset(days) {
+      const date = new Date();
+      date.setHours(0, 0, 0, 0);
+      date.setDate(date.getDate() + days);
+      return localDateKey(date);
+    }
+
+    function getPersonalAnalyticsSnapshot() {
+      const today = new Date();
+      const currentMonth = `${today.getFullYear()}-${pad2(today.getMonth() + 1)}`;
+      const currentWeek = Number(runQuery(`
+        SELECT COALESCE(SUM(amount), 0) AS total
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+          AND substr(tx_date, 1, 10) BETWEEN ? AND ?
+      `, [dateKeyOffset(-6), dateKeyOffset(0)])[0].total);
+      const lastWeek = Number(runQuery(`
+        SELECT COALESCE(SUM(amount), 0) AS total
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+          AND substr(tx_date, 1, 10) BETWEEN ? AND ?
+      `, [dateKeyOffset(-13), dateKeyOffset(-7)])[0].total);
+
+      const merchants = runQuery(`
+        SELECT entity_name, COUNT(*) AS tx_count, SUM(amount) AS total_spent
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        GROUP BY entity_name
+        ORDER BY total_spent DESC, tx_count DESC
+        LIMIT 5
+      `);
+      const weekdayRows = runQuery(`
+        SELECT
+          CASE WHEN CAST(strftime('%w', substr(tx_date, 1, 10)) AS INTEGER) BETWEEN 1 AND 5
+            THEN 'weekday' ELSE 'weekend' END AS period,
+          SUM(amount) AS total
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        GROUP BY period
+      `);
+      const weekday = Number(weekdayRows.find((row) => row.period === "weekday")?.total || 0);
+      const weekend = Number(weekdayRows.find((row) => row.period === "weekend")?.total || 0);
+
+      const spendingDates = runQuery(`
+        SELECT DISTINCT substr(tx_date, 1, 10) AS spend_date
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        ORDER BY spend_date DESC
+      `).map((row) => row.spend_date);
+      let streak = 0;
+      for (let offset = 0; offset < 3660; offset += 1) {
+        if (spendingDates.includes(dateKeyOffset(-offset))) break;
+        streak += 1;
+      }
+
+      const recurring = runQuery(`
+        SELECT entity_name, COUNT(*) AS tx_count,
+          COUNT(DISTINCT substr(tx_date, 1, 10)) AS distinct_days,
+          COALESCE(SUM(CASE WHEN substr(tx_date, 1, 7) = ? THEN amount ELSE 0 END), 0) AS monthly_total
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        GROUP BY entity_name
+        HAVING COUNT(*) >= 2
+          OR lower(entity_name) LIKE '%icloud%'
+          OR lower(entity_name) LIKE '%spotify%'
+          OR lower(entity_name) LIKE '%netflix%'
+          OR lower(entity_name) LIKE '%24/7 fitness%'
+          OR lower(entity_name) LIKE '%youtube%'
+          OR lower(entity_name) LIKE '%apple.com/bill%'
+          OR lower(entity_name) LIKE '%chatgpt%'
+          OR lower(entity_name) LIKE '%claude%'
+        ORDER BY monthly_total DESC, tx_count DESC
+      `, [currentMonth]);
+
+      const monthlyMerchants = runQuery(`
+        SELECT entity_name, SUM(amount) AS total_spent
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+          AND substr(tx_date, 1, 7) = ?
+        GROUP BY entity_name
+        ORDER BY total_spent DESC
+        LIMIT 3
+      `, [currentMonth]);
+      const diningTotal = Number(runQuery(`
+        SELECT COALESCE(SUM(amount), 0) AS total
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+          AND category = 'Dining & Coffee'
+      `)[0].total);
+      const overallTotal = Number(runQuery(`
+        SELECT COALESCE(SUM(amount), 0) AS total
+        FROM transactions
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+      `)[0].total);
+      const persona = diningTotal > overallTotal * 0.45
+        ? "personaFood"
+        : streak >= 3
+          ? "personaSmart"
+          : "personaBalanced";
+
+      return {
+        currentWeek,
+        lastWeek,
+        merchants,
+        weekday,
+        weekend,
+        streak,
+        recurring,
+        monthlyMerchants,
+        persona,
+        monthLabel: today.toLocaleDateString(languageLocales[currentLanguage], {
+          year: "numeric",
+          month: "long"
+        })
+      };
+    }
+
+    function setAnalyticsBar(element, value, maxValue) {
+      element.style.width = `${maxValue > 0 ? Math.max(4, value / maxValue * 100) : 0}%`;
+    }
+
+    function renderPersonalAnalytics() {
+      const panel = document.getElementById("personal-analytics");
+      panel.classList.toggle("hidden", app.mode !== "PERSONAL");
+      if (!app.db || app.mode !== "PERSONAL") return;
+      const snapshot = getPersonalAnalyticsSnapshot();
+      app.analyticsSnapshot = snapshot;
+
+      document.getElementById("this-week-spending").textContent = currency.format(snapshot.currentWeek);
+      document.getElementById("last-week-spending").textContent = currency.format(snapshot.lastWeek);
+      const maxWeek = Math.max(snapshot.currentWeek, snapshot.lastWeek);
+      setAnalyticsBar(document.getElementById("this-week-bar"), snapshot.currentWeek, maxWeek);
+      setAnalyticsBar(document.getElementById("last-week-bar"), snapshot.lastWeek, maxWeek);
+      const delta = snapshot.lastWeek > 0
+        ? ((snapshot.currentWeek - snapshot.lastWeek) / snapshot.lastWeek) * 100
+        : 0;
+      const deltaBadge = document.getElementById("week-delta-badge");
+      deltaBadge.textContent = `${delta <= 0 ? t("saved") : t("increased")} ${Math.abs(delta).toFixed(0)}%`;
+      deltaBadge.className = delta <= 0
+        ? "rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700"
+        : "rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700";
+
+      const totalWeekday = snapshot.weekday + snapshot.weekend;
+      const weekdayShare = totalWeekday ? snapshot.weekday / totalWeekday * 100 : 0;
+      const weekendShare = totalWeekday ? snapshot.weekend / totalWeekday * 100 : 0;
+      document.getElementById("weekday-value").textContent =
+        `${weekdayShare.toFixed(0)}% · ${currency.format(snapshot.weekday)}`;
+      document.getElementById("weekend-value").textContent =
+        `${weekendShare.toFixed(0)}% · ${currency.format(snapshot.weekend)}`;
+      document.getElementById("weekday-bar").style.width = `${weekdayShare}%`;
+      document.getElementById("weekend-bar").style.width = `${weekendShare}%`;
+
+      document.getElementById("no-spend-streak").textContent = t("noSpendStreak", { count: snapshot.streak });
+
+      const leaderboard = document.getElementById("merchant-leaderboard");
+      leaderboard.replaceChildren();
+      const maxMerchant = snapshot.merchants[0]?.total_spent || 0;
+      snapshot.merchants.forEach((merchant, index) => {
+        const item = document.createElement("div");
+        item.className = "space-y-1";
+        const heading = document.createElement("div");
+        heading.className = "flex items-center justify-between gap-3 text-xs";
+        const name = document.createElement("span");
+        name.className = "truncate font-semibold text-slate-700";
+        name.textContent = `${index + 1}. ${merchant.entity_name}`;
+        const amount = document.createElement("span");
+        amount.className = "shrink-0 font-bold text-slate-800";
+        amount.textContent = currency.format(Number(merchant.total_spent));
+        heading.append(name, amount);
+        const track = document.createElement("div");
+        track.className = "h-2 overflow-hidden rounded-full bg-slate-100";
+        const bar = document.createElement("div");
+        bar.className = "h-full rounded-full bg-blue-500";
+        bar.style.width = `${maxMerchant ? Number(merchant.total_spent) / maxMerchant * 100 : 0}%`;
+        track.append(bar);
+        const count = document.createElement("p");
+        count.className = "text-[10px] text-slate-400";
+        count.textContent = t("countTransactions", { count: merchant.tx_count });
+        item.append(heading, track, count);
+        leaderboard.append(item);
+      });
+      if (!snapshot.merchants.length) {
+        const empty = document.createElement("p");
+        empty.className = "text-xs text-slate-400";
+        empty.textContent = t("emptyTitle");
+        leaderboard.append(empty);
+      }
+
+      const recurringMonthly = snapshot.recurring.reduce((sum, item) => sum + Number(item.monthly_total), 0);
+      document.getElementById("recurring-monthly").textContent = currency.format(recurringMonthly);
+      document.getElementById("recurring-annual").textContent =
+        `${currency.format(recurringMonthly * 12)} × 12`;
+      const radarList = document.getElementById("subscription-radar-list");
+      radarList.replaceChildren();
+      snapshot.recurring.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-3 rounded-xl bg-white/80 px-3 py-2";
+        const name = document.createElement("span");
+        name.className = "truncate text-xs font-semibold text-violet-900";
+        name.textContent = item.entity_name;
+        const amount = document.createElement("span");
+        amount.className = "shrink-0 text-xs font-bold text-violet-700";
+        amount.textContent = currency.format(Number(item.monthly_total));
+        row.append(name, amount);
+        radarList.append(row);
+      });
+      if (!snapshot.recurring.length) {
+        const empty = document.createElement("p");
+        empty.className = "text-xs text-violet-700/70";
+        empty.textContent = t("noRecurringDetected");
+        radarList.append(empty);
+      }
+    }
+
+    function drawWrappedCard() {
+      const snapshot = app.analyticsSnapshot;
+      if (!snapshot) return;
+      const canvas = document.getElementById("wrapped-canvas");
+      const context = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+      const gradient = context.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, "#2563eb");
+      gradient.addColorStop(0.55, "#7c3aed");
+      gradient.addColorStop(1, "#0f172a");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, width, height);
+
+      context.fillStyle = "rgba(255,255,255,.12)";
+      context.beginPath();
+      context.arc(920, 180, 250, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#ffffff";
+      context.font = "700 54px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText("PocketAudit", 70, 105);
+      context.font = "700 84px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText(t("wrappedMonth", { month: snapshot.monthLabel }), 70, 250);
+
+      const persona = t(snapshot.persona);
+      context.font = "700 42px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillStyle = "#fde68a";
+      context.fillText(`✦ ${persona}`, 70, 350);
+
+      const totalWeekday = snapshot.weekday + snapshot.weekend;
+      const weekdayShare = totalWeekday ? snapshot.weekday / totalWeekday * 100 : 0;
+      const weekendShare = totalWeekday ? snapshot.weekend / totalWeekday * 100 : 0;
+      const sections = [
+        [t("wrappedTopMerchants"), snapshot.monthlyMerchants.map((item) =>
+          `${item.entity_name} · ${currency.format(Number(item.total_spent))}`
+        )],
+        [t("wrappedWeekdaySplit"), [
+          `${t("weekday")} ${weekdayShare.toFixed(0)}%`,
+          `${t("weekend")} ${weekendShare.toFixed(0)}%`
+        ]],
+        [t("wrappedStreak"), [`${snapshot.streak} ${t("items")}`]]
+      ];
+
+      let y = 500;
+      sections.forEach(([heading, lines]) => {
+        context.fillStyle = "#ffffff";
+        context.font = "700 38px -apple-system, BlinkMacSystemFont, sans-serif";
+        context.fillText(heading, 70, y);
+        context.font = "500 34px -apple-system, BlinkMacSystemFont, sans-serif";
+        context.fillStyle = "rgba(255,255,255,.88)";
+        lines.forEach((line, index) => context.fillText(line, 70, y + 62 + index * 48));
+        y += 230;
+      });
+
+      context.fillStyle = "rgba(255,255,255,.7)";
+      context.font = "500 26px -apple-system, BlinkMacSystemFont, sans-serif";
+      context.fillText("100% local · Zero uploads", 70, 1830);
+    }
+
+    function openWrappedCard() {
+      if (!app.db || app.mode !== "PERSONAL") return;
+      renderPersonalAnalytics();
+      drawWrappedCard();
+      const modal = document.getElementById("wrapped-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeWrappedCard() {
+      const modal = document.getElementById("wrapped-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function downloadWrappedCard() {
+      drawWrappedCard();
+      const canvas = document.getElementById("wrapped-canvas");
+      const link = document.createElement("a");
+      link.download = `pocketaudit-${localDateKey()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    const originalRefreshDashboardForAnalytics = refreshDashboard;
+    refreshDashboard = function() {
+      originalRefreshDashboardForAnalytics();
+      renderPersonalAnalytics();
+    };
+
+    const originalApplyLanguageForAnalytics = applyLanguage;
+    applyLanguage = function(language) {
+      originalApplyLanguageForAnalytics(language);
+      if (app.db) renderPersonalAnalytics();
+    };
+
+    document.getElementById("wrapped-button").addEventListener("click", openWrappedCard);
+    document.getElementById("wrapped-close-button").addEventListener("click", closeWrappedCard);
+    document.getElementById("wrapped-download-button").addEventListener("click", downloadWrappedCard);
+    document.getElementById("wrapped-modal").addEventListener("click", (event) => {
+      if (event.target.id === "wrapped-modal") closeWrappedCard();
+    });
+
+    if (app.db) renderPersonalAnalytics();
   </script>
 </body>
 </html>
