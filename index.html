@@ -87,6 +87,7 @@
             <option value="fr">Français (FR)</option>
             <option value="es">Español (ES)</option>
           </select>
+          <button id="help-button" type="button" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50" data-i18n="helpButton">? 使用指南</button>
         </label>
         <section aria-label="模式切換" data-i18n-aria-label="modeToggleLabel" class="w-full rounded-2xl border border-slate-200 bg-white p-1.5 shadow-card sm:w-auto">
           <div class="grid w-full grid-cols-2 gap-1 sm:flex" role="group" aria-label="選擇分析模式" data-i18n-aria-label="modeGroupLabel">
@@ -110,7 +111,7 @@
           <p id="workspace-caption" data-i18n="workspaceCaptionPersonal" class="mt-1 text-xs text-slate-500">載入模擬數據，開始檢視日常消費、類別支出與重複訂閱。</p>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
-          <button id="sample-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100">
+          <button id="sample-button" type="button" class="hidden inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100">
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4"><path d="M10 3.25v13.5M3.25 10h13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-i18n="loadSample">載入模擬數據</span>
           </button>
@@ -125,7 +126,7 @@
             <span data-i18n="uploadScreenshot">上載交易截圖 (OCR)</span>
           </button>
           <button id="manual-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="manualEntryButton">＋ 手動新增交易</button>
-          <button id="iou-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-100" data-i18n="iouEntryButton">÷ AA 分帳 / IOU</button>
+          <button id="iou-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-100" data-i18n="iouEntryButton">÷ AA 分帳</button>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
@@ -239,6 +240,55 @@
         <p id="risk-value" class="mt-6 text-3xl font-bold tracking-tight text-slate-900">HK$0.00</p>
         <p id="risk-note" class="mt-2 text-xs text-slate-400"></p>
       </article>
+    </section>
+
+    <section id="octopus-balance-card" class="mb-6 hidden rounded-2xl border border-slate-200/80 bg-gradient-to-r from-slate-50 to-white p-4 shadow-card">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold text-slate-500" data-i18n="octopusBalanceTitle">八達通餘額</p>
+          <p id="octopus-balance-value" class="mt-1 text-2xl font-black text-slate-900">HK$0.00</p>
+        </div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-xl text-white">O</span>
+      </div>
+    </section>
+
+    <section id="pocket-garden-card" class="mb-6 hidden overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-green-50 to-lime-50 p-5 shadow-card">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950" data-i18n="gardenTitle">🌳 PocketGarden / 自律小森林</h2>
+          <p class="mt-1 text-xs text-emerald-700" data-i18n="gardenSubtitle">每日守住預算，養成專屬森林</p>
+        </div>
+        <label class="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-semibold text-emerald-900">
+          <span data-i18n="dailyTargetLabel">每日目標預算</span>
+          <span>HK$</span>
+          <input id="garden-daily-target" type="number" min="1" step="1" value="150" class="h-8 w-20 rounded-lg border border-emerald-200 bg-white px-2 text-sm font-bold text-emerald-950">
+        </label>
+      </div>
+      <div class="mt-5 grid gap-5 md:grid-cols-[1fr_1.2fr] md:items-center">
+        <div class="flex flex-col items-center rounded-2xl bg-white/70 p-5">
+          <div id="garden-plant-stage" class="text-8xl leading-none" aria-live="polite">🌱</div>
+          <p id="garden-stage-label" class="mt-3 text-sm font-bold text-emerald-900" data-i18n="gardenStageSeed">🌱 種子</p>
+          <div class="mt-4 h-3 w-full overflow-hidden rounded-full bg-emerald-100">
+            <div id="garden-progress-fill" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div>
+          </div>
+          <p id="garden-progress-label" class="mt-2 text-xs font-semibold text-emerald-700"></p>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-3 rounded-xl bg-white/80 px-4 py-3">
+            <div>
+              <p class="text-xs text-emerald-700" data-i18n="todaySpend">今日消費</p>
+              <p id="garden-today-spend" class="mt-1 text-xl font-black text-emerald-950">HK$0.00</p>
+            </div>
+            <p id="garden-budget-status" class="text-right text-xs font-bold text-emerald-700"></p>
+          </div>
+          <button id="garden-water-button" type="button" class="mt-3 min-h-[48px] w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" data-i18n="gardenUnderBudget">💧 今日達標 · 幫小樹淋水</button>
+          <div class="mt-4">
+            <p class="text-xs font-semibold text-emerald-800" data-i18n="gardenForest">森林收藏</p>
+            <div id="garden-forest-collection" class="mt-2 flex flex-wrap gap-2 text-2xl"></div>
+            <p id="garden-savings-bonus" class="mt-2 text-[11px] font-semibold text-emerald-700"></p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="personal-analytics" class="mb-6 hidden">
@@ -529,6 +579,13 @@
               <input id="manual-amount" type="number" min="0" step="0.01" required class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" data-i18n-placeholder="manualAmountPlaceholder" placeholder="HKD 金額">
             </div>
           </fieldset>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="paymentMethodLabel">付款方式</span>
+            <select id="manual-payment-method" class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900">
+              <option value="GENERAL" data-i18n="paymentGeneral">一般 / 電子錢包</option>
+              <option value="OCTOPUS" data-i18n="paymentOctopus">八達通 / Octopus</option>
+            </select>
+          </label>
           <div class="grid gap-4 sm:grid-cols-2">
             <label class="block">
               <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="manualDateLabel">交易日期</span>
@@ -569,7 +626,7 @@
     <section class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
       <header class="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
         <div>
-          <h2 id="iou-modal-title" class="text-lg font-bold text-slate-900" data-i18n="iouModalTitle">AA 分帳 / IOU</h2>
+          <h2 id="iou-modal-title" class="text-lg font-bold text-slate-900" data-i18n="iouModalTitle">AA 分帳</h2>
           <p class="mt-1 text-xs text-slate-500" data-i18n="iouModalSubtitle">管理朋友欠款與還款 · 全部儲存於本機</p>
         </div>
         <button id="iou-close-button" type="button" class="min-h-[44px] min-w-[44px] rounded-lg text-xl text-slate-400 hover:bg-slate-100" aria-label="Close" data-i18n-aria-label="closeIou">×</button>
@@ -580,10 +637,38 @@
           <button id="iou-tab-owe" type="button" class="rounded-lg px-3 py-2 text-xs font-semibold text-slate-600" role="tab" aria-selected="false" data-i18n="iouOweTab">我欠朋友錢</button>
         </div>
 
+        <div class="mb-4">
+          <p class="mb-2 text-xs font-semibold text-slate-600" data-i18n="iouQuickPickTitle">現有朋友快捷選擇</p>
+          <div id="iou-quick-picks" class="flex gap-2 overflow-x-auto pb-1"></div>
+          <p id="iou-duplicate-prompt" class="mt-2 hidden rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800"></p>
+        </div>
+
         <form id="iou-owed-form" class="space-y-4">
+          <fieldset class="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[1fr_1fr]">
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouCurrencyLabel">選擇貨幣</span>
+              <select id="iou-currency" class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900">
+                <option value="HKD" data-rate="1">HKD 1.00</option>
+                <option value="JPY" data-rate="0.052">JPY 0.052</option>
+                <option value="TWD" data-rate="0.24">TWD 0.24</option>
+                <option value="EUR" data-rate="8.45">EUR 8.45</option>
+                <option value="USD" data-rate="7.80">USD 7.80</option>
+                <option value="CNY" data-rate="1.08">CNY 1.08</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouRateLabel">可編輯匯率（1 外幣 = HKD）</span>
+              <input id="iou-rate" type="number" min="0.0001" step="0.0001" value="1" disabled class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 disabled:bg-slate-100">
+            </label>
+            <p id="iou-currency-conversion" class="text-[11px] text-slate-500 sm:col-span-2"></p>
+          </fieldset>
           <label class="block">
-            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouBillLabel">帳單描述</span>
-            <input id="iou-bill-description" type="text" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" data-i18n-placeholder="iouBillPlaceholder" placeholder="例如：晚餐">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouBillLabel">事項 / 備註</span>
+            <input id="iou-bill-description" type="text" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" data-i18n-placeholder="iouBillPlaceholder" placeholder="例如：晚餐、買嘢、之前舊欠款">
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouDateLabel">日期</span>
+            <input id="iou-entry-date" type="date" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900">
           </label>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block">
@@ -612,9 +697,34 @@
         </form>
 
         <form id="iou-owe-form" class="hidden space-y-4">
+          <fieldset class="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[1fr_1fr]">
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouCurrencyLabel">選擇貨幣</span>
+              <select id="iou-owe-currency" class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900">
+                <option value="HKD" data-rate="1">HKD 1.00</option>
+                <option value="JPY" data-rate="0.052">JPY 0.052</option>
+                <option value="TWD" data-rate="0.24">TWD 0.24</option>
+                <option value="EUR" data-rate="8.45">EUR 8.45</option>
+                <option value="USD" data-rate="7.80">USD 7.80</option>
+                <option value="CNY" data-rate="1.08">CNY 1.08</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouRateLabel">可編輯匯率（1 外幣 = HKD）</span>
+              <input id="iou-owe-rate" type="number" min="0.0001" step="0.0001" value="1" disabled class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 disabled:bg-slate-100">
+            </label>
+          </fieldset>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouDateLabel">日期</span>
+            <input id="iou-owe-date" type="date" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900">
+          </label>
           <label class="block">
             <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouFriendNameLabel">朋友姓名</span>
             <input id="iou-owe-person" type="text" required class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" data-i18n-placeholder="iouFriendPlaceholder" placeholder="例如：Adrian">
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouTagLabel">標籤 / 識別</span>
+            <input id="iou-owe-tag" type="text" class="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900" data-i18n-placeholder="iouTagPlaceholder" placeholder="如：CityU、中學、電話尾數">
           </label>
           <label class="block">
             <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="iouAmountOwedLabel">我欠款金額（HKD）</span>
@@ -627,6 +737,41 @@
           <p id="iou-owe-error" class="hidden text-sm font-medium text-rose-600" role="alert"></p>
           <button type="submit" class="min-h-[44px] w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-600" data-i18n="iouSaveOwe">儲存欠款</button>
         </form>
+      </div>
+    </section>
+  </div>
+
+  <div id="onboarding-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <section class="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div id="onboarding-dots" class="flex justify-center gap-2 px-5 pt-5" aria-label="Tutorial progress"></div>
+      <div class="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+        <div id="onboarding-icon" class="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-500 to-violet-600 text-4xl shadow-lg">🔐</div>
+        <p id="onboarding-step-label" class="mt-5 text-center text-xs font-bold uppercase tracking-[.16em] text-blue-600"></p>
+        <h2 id="onboarding-title" class="mt-2 text-center text-2xl font-black text-slate-900"></h2>
+        <p id="onboarding-description" class="mt-3 text-center text-sm leading-6 text-slate-600"></p>
+      </div>
+      <footer class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-5 py-4">
+        <button id="onboarding-skip-button" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-500" data-i18n="onboardingSkip">跳過</button>
+        <div class="flex gap-2">
+          <button id="onboarding-back-button" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600" data-i18n="onboardingBack">上一步</button>
+          <button id="onboarding-next-button" type="button" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white" data-i18n="onboardingNext">下一步</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div id="help-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <section class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <header class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+        <div>
+          <h2 id="help-title" class="text-lg font-bold text-slate-900" data-i18n="helpTitle">使用指南與常見問題</h2>
+          <p class="mt-1 text-xs text-slate-500" data-i18n="helpSubtitle">快速了解 PocketAudit 的私隱與記帳功能</p>
+        </div>
+        <button id="help-close-button" type="button" class="min-h-[44px] min-w-[44px] rounded-lg text-xl text-slate-400 hover:bg-slate-100" aria-label="Close">×</button>
+      </header>
+      <div class="min-h-0 flex-1 overflow-y-auto p-5">
+        <button id="help-replay-button" type="button" class="mb-5 min-h-[48px] w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-3 text-sm font-bold text-white" data-i18n="helpReplay">▶ 重新觀看新手教學</button>
+        <div id="help-faq" class="space-y-2"></div>
       </div>
     </section>
   </div>
@@ -1596,6 +1741,8 @@
         amount REAL NOT NULL,
         tx_type TEXT NOT NULL CHECK (tx_type IN ('PAYMENT', 'REFUND')),
         mode TEXT NOT NULL CHECK (mode IN ('PERSONAL', 'MERCHANT')),
+        transaction_kind TEXT NOT NULL DEFAULT 'EXPENSE',
+        payment_method TEXT NOT NULL DEFAULT 'GENERAL',
         is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))
       );
       CREATE INDEX IF NOT EXISTS idx_transactions_mode_date
@@ -1614,6 +1761,7 @@
         HAVING COUNT(*) >= 2
       )
       SELECT t.id, t.tx_date, t.entity_name, t.category, t.amount, t.tx_type, t.mode,
+        t.transaction_kind, t.payment_method,
         CASE
           WHEN r.entity_name IS NOT NULL THEN 'RECURRING'
           WHEN ABS(t.amount) > 3000 THEN 'HIGH_RISK'
@@ -1635,6 +1783,7 @@
         HAVING COUNT(*) >= ?
       )
       SELECT t.id, t.tx_date, t.entity_name, t.category, t.amount, t.tx_type, t.mode,
+        t.transaction_kind, t.payment_method,
         CASE
           WHEN (t.tx_type = 'REFUND' AND r.entity_name IS NOT NULL)
             OR ABS(t.amount) > ? THEN 'HIGH_RISK'
@@ -1653,21 +1802,27 @@
         SELECT entity_name, AVG(ABS(amount)) AS avg_amount
         FROM transactions
         WHERE mode = 'PERSONAL' AND category = 'Subscriptions'
+          AND transaction_kind != 'WALLET_TRANSFER'
         GROUP BY entity_name
         HAVING COUNT(*) >= 2
       )
       SELECT
-        COALESCE((SELECT SUM(amount) FROM transactions WHERE mode = 'PERSONAL'), 0) AS total_volume,
+        COALESCE((
+          SELECT SUM(amount) FROM transactions
+          WHERE mode = 'PERSONAL' AND transaction_kind != 'WALLET_TRANSFER'
+        ), 0) AS total_volume,
         COALESCE((
           SELECT COUNT(*) FROM transactions AS t
           WHERE t.mode = 'PERSONAL'
+            AND transaction_kind != 'WALLET_TRANSFER'
             AND (
               EXISTS (SELECT 1 FROM recurring_subscriptions AS r WHERE r.entity_name = t.entity_name)
               OR ABS(t.amount) > 3000
             )
         ), 0) AS flagged_count,
         COALESCE((SELECT SUM(avg_amount * 12) FROM recurring_subscriptions), 0) AS risk_amount,
-        (SELECT COUNT(*) FROM transactions WHERE mode = 'PERSONAL') AS transaction_count;
+        (SELECT COUNT(*) FROM transactions
+          WHERE mode = 'PERSONAL' AND transaction_kind != 'WALLET_TRANSFER') AS transaction_count;
     `;
 
     // A：按類別彙總 30 日支出，供個人模式分類分佈圖使用。
@@ -1675,6 +1830,7 @@
       SELECT category, COUNT(*) AS tx_count, SUM(amount) AS total_spent
       FROM transactions
       WHERE mode = 'PERSONAL'
+        AND transaction_kind != 'WALLET_TRANSFER'
       GROUP BY category
       ORDER BY total_spent DESC;
     `;
@@ -1685,6 +1841,7 @@
       FROM transactions
       WHERE mode = 'PERSONAL'
         AND tx_type = 'PAYMENT'
+        AND transaction_kind != 'WALLET_TRANSFER'
         AND amount > 0
         AND amount < 80
       GROUP BY category
@@ -1866,6 +2023,21 @@
       if (!columns.some((column) => column.name === "is_demo")) {
         database.run("ALTER TABLE transactions ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))");
       }
+      if (!columns.some((column) => column.name === "transaction_kind")) {
+        database.run("ALTER TABLE transactions ADD COLUMN transaction_kind TEXT NOT NULL DEFAULT 'EXPENSE'");
+      }
+      if (!columns.some((column) => column.name === "payment_method")) {
+        database.run("ALTER TABLE transactions ADD COLUMN payment_method TEXT NOT NULL DEFAULT 'GENERAL'");
+      }
+      database.run(`
+        UPDATE transactions
+        SET transaction_kind = 'WALLET_TRANSFER',
+            payment_method = 'OCTOPUS'
+        WHERE lower(entity_name) LIKE '%octopus%top%up%'
+          OR lower(entity_name) LIKE '%octopus%add%value%'
+          OR entity_name LIKE '%八達通增值%'
+          OR entity_name LIKE '%八達通自動增值%'
+      `);
       database.run(`
         UPDATE transactions
         SET amount = CASE
@@ -1874,6 +2046,10 @@
         END
         WHERE mode = 'PERSONAL'
       `);
+    }
+
+    function isOctopusTopUp(entityName) {
+      return /(?:octopus\s*(?:top[- ]?up|add\s*value)|八達通(?:增值|自動增值|自動增值))/i.test(String(entityName || ""));
     }
 
     // 匯入前統一依商戶關鍵字自動分類；先判斷 iCloud 等訂閱詞，再判斷較寬泛的 APPLE。
@@ -1895,8 +2071,11 @@
     function insertTransactions(records, replaceAll = false, isDemo = false, purgeDemo = false) {
       if (!app.db) throw new Error(t("sqliteNotInitialized"));
       const insert = app.db.prepare(`
-        INSERT INTO transactions (tx_date, entity_name, category, amount, tx_type, mode, is_demo)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO transactions (
+          tx_date, entity_name, category, amount, tx_type, mode,
+          transaction_kind, payment_method, is_demo
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `);
       app.db.run("BEGIN TRANSACTION");
       let demoCount = 0;
@@ -1907,6 +2086,7 @@
           app.db.run("DELETE FROM transactions WHERE is_demo = 1");
         }
         records.forEach((record) => {
+          const isTopUp = isOctopusTopUp(record.entity_name);
           insert.run([
             record.tx_date,
             record.entity_name,
@@ -1914,6 +2094,8 @@
             record.amount,
             record.tx_type,
             record.mode,
+            isTopUp ? "WALLET_TRANSFER" : (record.transaction_kind || "EXPENSE"),
+            isTopUp ? "OCTOPUS" : (record.payment_method || "GENERAL"),
             record.is_demo ?? (isDemo ? 1 : 0)
           ]);
         });
@@ -2006,21 +2188,31 @@
       return [t("normalBadge"), "bg-slate-100 text-slate-600 ring-slate-200"];
     }
 
+    function transactionPresentation(row) {
+      if (row.transaction_kind === "WALLET_TRANSFER") {
+        return [t("walletTopUpBadge"), "bg-slate-100 text-slate-700 ring-slate-200"];
+      }
+      return tagPresentation(row.risk_tag);
+    }
+
     function renderRows(rows) {
       const body = document.getElementById("transaction-rows");
       const emptyState = document.getElementById("empty-state");
       const footer = document.getElementById("table-footer");
       body.innerHTML = rows.map((row) => {
-        const [tagLabel, tagStyle] = tagPresentation(row.risk_tag);
+        const [tagLabel, tagStyle] = transactionPresentation(row);
         const isRefund = row.tx_type === "REFUND";
         const isTransfer = row.entity_name.startsWith("轉賬收款：");
+        const isWalletTransfer = row.transaction_kind === "WALLET_TRANSFER";
         const status = isRefund
           ? t("statusRefunded")
+          : isWalletTransfer
+            ? t("walletTopUpBadge")
           : isTransfer
             ? t("transferBadge")
             : (row.risk_tag === "HIGH_RISK" ? t("statusReview") : t("statusCompleted"));
-        const statusStyle = isRefund ? "text-emerald-700" : (isTransfer ? "text-blue-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700"));
-        const amountStyle = isRefund ? "text-emerald-700" : (isTransfer ? "text-blue-700" : "text-slate-800");
+        const statusStyle = isRefund ? "text-emerald-700" : (isWalletTransfer ? "text-slate-600" : (isTransfer ? "text-blue-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700")));
+        const amountStyle = isRefund ? "text-emerald-700" : (isWalletTransfer ? "text-slate-700" : (isTransfer ? "text-blue-700" : "text-slate-800"));
         const amountPrefix = isRefund ? "−" : "";
         const categoryBadge = app.mode === "PERSONAL"
           ? `<span class="mr-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600">${escapeHTML(displayCategory(row.category))}</span>`
@@ -2294,6 +2486,7 @@
         ? "workspaceCaptionPersonal"
         : "workspaceCaptionMerchant");
       document.getElementById("ocr-button").classList.toggle("hidden", mode !== "PERSONAL");
+      document.getElementById("sample-button").classList.toggle("hidden", mode !== "MERCHANT");
       document.getElementById("upload-button").classList.toggle("hidden", mode !== "MERCHANT");
       document.getElementById("personal-insights").classList.toggle("hidden", mode !== "PERSONAL");
       document.getElementById("subscription-simulator").classList.toggle("hidden", mode !== "PERSONAL");
@@ -2403,6 +2596,8 @@
         entity_name,
         amount: tx_type === "REFUND" ? -Math.abs(amount) : Math.abs(amount),
         tx_type,
+        transaction_kind: isOctopusTopUp(entity_name) ? "WALLET_TRANSFER" : "EXPENSE",
+        payment_method: isOctopusTopUp(entity_name) ? "OCTOPUS" : "GENERAL",
         mode
       };
     }
@@ -2656,6 +2851,15 @@
 
     function classifyOcrTransaction(rawText, entityName, amount) {
       const cleanRawText = cleanOcrMerchantName(rawText);
+      if (isOctopusTopUp(cleanRawText)) {
+        return {
+          entity_name: cleanOcrMerchantName(entityName),
+          amount: Math.abs(amount),
+          tx_type: "PAYMENT",
+          transaction_kind: "WALLET_TRANSFER",
+          payment_method: "OCTOPUS"
+        };
+      }
       const transferMatch = /(?:過\s*數|轉\s*賬|轉\s*帳|來自|收款|transfer\s+from)/i.test(cleanRawText);
       const refundMatch = /^(?:退款|追\s*款|refund)\s*[：:]?/i.test(cleanRawText);
       if (amount > 0 && refundMatch) {
@@ -2980,11 +3184,14 @@
         const transactionKind = row.dataset.transactionKind || "PAYMENT";
         const isRefund = transactionKind === "REFUND";
         const isTransfer = transactionKind === "TRANSFER";
+        const isWalletTransfer = transactionKind === "WALLET_TRANSFER";
         records.push({
           tx_date,
           entity_name,
           amount: isRefund ? -Math.abs(amount) : Math.abs(amount),
           tx_type: isRefund ? "REFUND" : "PAYMENT",
+          transaction_kind: isWalletTransfer ? "WALLET_TRANSFER" : "EXPENSE",
+          payment_method: isWalletTransfer ? "OCTOPUS" : "GENERAL",
           mode: "PERSONAL"
         });
       }
@@ -3025,6 +3232,7 @@
       event.preventDefault();
       const entity_name = document.getElementById("manual-merchant").value.trim();
       const txType = document.getElementById("manual-type").value;
+      const paymentMethod = document.getElementById("manual-payment-method").value;
       const amountValue = Number(document.getElementById("manual-amount").value);
       const date = document.getElementById("manual-date").value;
       const time = document.getElementById("manual-time").value;
@@ -3042,6 +3250,8 @@
           entity_name,
           amount,
           tx_type: txType,
+          transaction_kind: txType === "PAYMENT" ? "EXPENSE" : "REFUND",
+          payment_method: paymentMethod,
           mode: "PERSONAL",
           is_demo: 0
         }], false, false, true);
@@ -3364,14 +3574,226 @@
     });
 
     Object.assign(i18n.en, {
-      iouEntryButton: "÷ Split / IOU",
-      closeIou: "Close AA Split / IOU",
-      iouModalTitle: "AA Split / IOU",
+      paymentMethodLabel: "Payment Method",
+      paymentGeneral: "General / E-Wallet",
+      paymentOctopus: "Octopus",
+      octopusBalanceTitle: "Octopus Card Balance",
+      walletTopUpBadge: "Top-Up / Wallet Transfer",
+      gardenTitle: "🌳 PocketGarden",
+      gardenSubtitle: "Grow a mindful forest one budget day at a time",
+      dailyTargetLabel: "Daily Target Budget",
+      todaySpend: "Today's Spending",
+      gardenUnderBudget: "💧 Under Budget · Water Tree",
+      gardenOverBudget: "🥵 Over Budget · Tree is Thirsty",
+      gardenAlreadyWatered: "✅ Today's watering complete",
+      gardenStageSeed: "🌱 Seed",
+      gardenStageSprout: "🌿 Sprout",
+      gardenStageYoung: "🌲 Young Tree",
+      gardenStageFull: "🌳 Full Tree",
+      gardenStageBloom: "🌸 Blooming Tree",
+      gardenProgress: "{count} / 5 waterings",
+      gardenForest: "Forest Collection",
+      gardenSavingsBonus: "{count} bonus trees unlocked"
+    });
+    Object.assign(i18n.zh, {
+      paymentMethodLabel: "付款方式",
+      paymentGeneral: "一般 / 電子錢包",
+      paymentOctopus: "八達通 / Octopus",
+      octopusBalanceTitle: "八達通餘額",
+      walletTopUpBadge: "儲值轉帳 / Top-Up",
+      gardenTitle: "🌳 PocketGarden / 自律小森林",
+      gardenSubtitle: "每日守住預算，養成專屬森林",
+      dailyTargetLabel: "每日目標預算",
+      todaySpend: "今日消費",
+      gardenUnderBudget: "💧 今日達標 · 幫小樹淋水",
+      gardenOverBudget: "🥵 今日超支 · 小樹口渴中",
+      gardenAlreadyWatered: "✅ 今日已完成淋水",
+      gardenStageSeed: "🌱 種子",
+      gardenStageSprout: "🌿 發芽",
+      gardenStageYoung: "🌲 小樹",
+      gardenStageFull: "🌳 成樹",
+      gardenStageBloom: "🌸 開花樹",
+      gardenProgress: "{count} / 5 次淋水",
+      gardenForest: "森林收藏",
+      gardenSavingsBonus: "已解鎖 {count} 棵獎勵樹"
+    });
+    Object.assign(i18n.fr, {
+      paymentMethodLabel: "Mode de paiement",
+      paymentGeneral: "Général / Portefeuille",
+      paymentOctopus: "Octopus",
+      octopusBalanceTitle: "Solde Octopus",
+      walletTopUpBadge: "Recharge / Transfert portefeuille",
+      gardenTitle: "🌳 PocketGarden",
+      gardenSubtitle: "Faites grandir une forêt en respectant votre budget",
+      dailyTargetLabel: "Budget quotidien",
+      todaySpend: "Dépenses du jour",
+      gardenUnderBudget: "💧 Dans le budget · Arroser",
+      gardenOverBudget: "🥵 Dépassement · L’arbre a soif",
+      gardenAlreadyWatered: "✅ Arrosage du jour terminé",
+      gardenStageSeed: "🌱 Graine",
+      gardenStageSprout: "🌿 Pousse",
+      gardenStageYoung: "🌲 Jeune arbre",
+      gardenStageFull: "🌳 Arbre adulte",
+      gardenStageBloom: "🌸 Arbre en fleurs",
+      gardenProgress: "{count} / 5 arrosages",
+      gardenForest: "Collection forestière",
+      gardenSavingsBonus: "{count} arbres bonus débloqués"
+    });
+    Object.assign(i18n.es, {
+      paymentMethodLabel: "Método de pago",
+      paymentGeneral: "General / Billetera",
+      paymentOctopus: "Octopus",
+      octopusBalanceTitle: "Saldo Octopus",
+      walletTopUpBadge: "Recarga / Transferencia",
+      gardenTitle: "🌳 PocketGarden",
+      gardenSubtitle: "Cultiva un bosque respetando tu presupuesto",
+      dailyTargetLabel: "Presupuesto diario",
+      todaySpend: "Gasto de hoy",
+      gardenUnderBudget: "💧 Dentro del presupuesto · Regar",
+      gardenOverBudget: "🥵 Exceso · El árbol tiene sed",
+      gardenAlreadyWatered: "✅ Riego de hoy completado",
+      gardenStageSeed: "🌱 Semilla",
+      gardenStageSprout: "🌿 Brote",
+      gardenStageYoung: "🌲 Árbol joven",
+      gardenStageFull: "🌳 Árbol adulto",
+      gardenStageBloom: "🌸 Árbol florecido",
+      gardenProgress: "{count} / 5 riegos",
+      gardenForest: "Colección forestal",
+      gardenSavingsBonus: "{count} árboles bonus desbloqueados"
+    });
+
+    Object.assign(i18n.en, {
+      helpButton: "? Help",
+      onboardingSkip: "Skip",
+      onboardingBack: "Back",
+      onboardingNext: "Next",
+      onboardingStart: "Get Started",
+      onboardingStep: "Step {current} of 4",
+      onboarding1Title: "100% Local & Private",
+      onboarding1Description: "All SQLite records stay on your device. PocketAudit uses zero cloud uploads.",
+      onboarding2Title: "Effortless Expense Logging",
+      onboarding2Description: "Use batch screenshot OCR with clean merchant names and refund offsetting, or tap a Quick-Log merchant.",
+      onboarding3Title: "AA Split & Bilateral Netting",
+      onboarding3Description: "Split bills in HKD or travel currencies, net balances automatically, and expand each friend's history.",
+      onboarding4Title: "Octopus & PocketGarden",
+      onboarding4Description: "Top-ups never double-count. Stay under your daily target to water your PocketGarden tree.",
+      helpTitle: "Help & FAQ",
+      helpSubtitle: "Learn about privacy and everyday PocketAudit features",
+      helpReplay: "▶ Replay Interactive Tutorial",
+      faq1Question: "Why doesn't an Octopus Top-Up add to Total Spending?",
+      faq1Answer: "A top-up moves money into your Octopus wallet. It is a Wallet Transfer, not a purchase, so it is excluded to prevent double-counting.",
+      faq2Question: "How are refunds and friend transfers handled?",
+      faq2Answer: "Expenses are positive and refunds negative. Refunds are matched by amount/merchant, while incoming P2P transfers are filtered out.",
+      faq3Question: "How do I track multi-currency travel splits?",
+      faq3Answer: "Choose JPY, TWD, EUR, USD, or CNY in AA Split. PocketAudit stores the native amount and converts it to HKD automatically.",
+      faq4Question: "How do I back up or transfer local SQLite data?",
+      faq4Answer: "Use Export / Restore Backup in the workspace. Your database remains on-device and can be restored after reinstalling.",
+      faq5Question: "How do I water my PocketGarden tree?",
+      faq5Answer: "Keep today's real spending within your daily target, then tap the watering button once per day."
+    });
+    Object.assign(i18n.zh, {
+      helpButton: "? 使用指南",
+      onboardingSkip: "跳過",
+      onboardingBack: "上一步",
+      onboardingNext: "下一步",
+      onboardingStart: "開始使用",
+      onboardingStep: "第 {current} / 4 步",
+      onboarding1Title: "100% 本機私隱",
+      onboarding1Description: "所有 SQLite 資料只儲存於你的裝置，PocketAudit 不會上傳任何雲端。",
+      onboarding2Title: "輕鬆記帳",
+      onboarding2Description: "批量截圖 OCR 可自動整理商戶及抵銷退款，也可一鍵選用快捷商戶。",
+      onboarding3Title: "AA 分帳與雙向淨額",
+      onboarding3Description: "支援旅遊貨幣分帳，自動互相抵銷，並可展開每位朋友的逐筆紀錄。",
+      onboarding4Title: "八達通與 PocketGarden",
+      onboarding4Description: "增值不會重複計算；每日守住預算即可淋水養成你的 PocketGarden。",
+      helpTitle: "使用指南與常見問題",
+      helpSubtitle: "快速了解 PocketAudit 的私隱與記帳功能",
+      helpReplay: "▶ 重新觀看新手教學",
+      faq1Question: "為何八達通增值不計入總消費？",
+      faq1Answer: "增值只是把錢轉入八達通錢包，屬於儲值轉帳而非實際消費，因此不計入以避免重複。",
+      faq2Question: "退款與朋友轉賬如何處理？",
+      faq2Answer: "支出為正、退款為負；退款會按金額／商戶配對，來自朋友的收入轉賬亦會自動過濾。",
+      faq3Question: "如何追蹤旅遊多貨幣分帳？",
+      faq3Answer: "在 AA 分帳選擇 JPY、TWD、EUR、USD 或 CNY，系統會保留原幣並自動換算港元。",
+      faq4Question: "如何備份或轉移本機 SQLite 資料？",
+      faq4Answer: "使用工作區的「匯出 / 還原備份」。資料全在本機，可在重新安裝後還原。",
+      faq5Question: "如何淋水養成 PocketGarden？",
+      faq5Answer: "今日實際消費不超過每日預算，就可每天按一次淋水，累積五次即可完成一棵樹。"
+    });
+    Object.assign(i18n.fr, {
+      helpButton: "? Aide",
+      onboardingSkip: "Ignorer",
+      onboardingBack: "Retour",
+      onboardingNext: "Suivant",
+      onboardingStart: "Commencer",
+      onboardingStep: "Étape {current} sur 4",
+      onboarding1Title: "100 % local et privé",
+      onboarding1Description: "Toutes les données SQLite restent sur votre appareil sans aucun envoi cloud.",
+      onboarding2Title: "Saisie facile",
+      onboarding2Description: "OCR multi-images, nettoyage des commerçants et compensation des remboursements, ou saisie rapide.",
+      onboarding3Title: "Partage AA et compensation",
+      onboarding3Description: "Répartissez les dépenses en devises étrangères avec solde net automatique et historique détaillé.",
+      onboarding4Title: "Octopus et PocketGarden",
+      onboarding4Description: "Les recharges ne doublent pas les dépenses. Respectez votre budget pour arroser votre arbre.",
+      helpTitle: "Aide et FAQ",
+      helpSubtitle: "Découvrez la confidentialité et les fonctions de PocketAudit",
+      helpReplay: "▶ Revoir le tutoriel",
+      faq1Question: "Pourquoi une recharge Octopus n’ajoute-t-elle pas aux dépenses ?",
+      faq1Answer: "Une recharge transfère de l’argent vers votre portefeuille Octopus. C’est un transfert, pas une dépense.",
+      faq2Question: "Comment sont traités remboursements et virements ?",
+      faq2Answer: "Les dépenses sont positives, les remboursements négatifs. Les remboursements sont rapprochés et les virements entrants filtrés.",
+      faq3Question: "Comment suivre les dépenses multidevises ?",
+      faq3Answer: "Choisissez JPY, TWD, EUR, USD ou CNY dans Partage AA ; le montant est conservé et converti en HKD.",
+      faq4Question: "Comment sauvegarder les données locales ?",
+      faq4Answer: "Utilisez Exporter / Restaurer la sauvegarde dans l’espace de travail.",
+      faq5Question: "Comment arroser PocketGarden ?",
+      faq5Answer: "Restez sous votre budget quotidien puis appuyez une fois par jour sur le bouton d’arrosage."
+    });
+    Object.assign(i18n.es, {
+      helpButton: "? Ayuda",
+      onboardingSkip: "Omitir",
+      onboardingBack: "Atrás",
+      onboardingNext: "Siguiente",
+      onboardingStart: "Empezar",
+      onboardingStep: "Paso {current} de 4",
+      onboarding1Title: "100 % local y privado",
+      onboarding1Description: "Todos los datos SQLite permanecen en tu dispositivo sin cargas a la nube.",
+      onboarding2Title: "Registro sencillo",
+      onboarding2Description: "OCR por lote, nombres limpios y compensación de reembolsos, o acceso rápido.",
+      onboarding3Title: "Reparto AA y compensación",
+      onboarding3Description: "Reparte gastos en divisas con neteo automático e historial ampliable.",
+      onboarding4Title: "Octopus y PocketGarden",
+      onboarding4Description: "Las recargas no cuentan dos veces. Respeta tu presupuesto diario para regar tu árbol.",
+      helpTitle: "Ayuda y preguntas frecuentes",
+      helpSubtitle: "Conoce la privacidad y funciones de PocketAudit",
+      helpReplay: "▶ Repetir tutorial",
+      faq1Question: "¿Por qué una recarga Octopus no aumenta los gastos?",
+      faq1Answer: "Una recarga mueve dinero a tu billetera Octopus. Es una transferencia, no una compra.",
+      faq2Question: "¿Cómo se gestionan reembolsos y transferencias?",
+      faq2Answer: "Los gastos son positivos y los reembolsos negativos. Se comparan por importe/comercio y se filtran ingresos P2P.",
+      faq3Question: "¿Cómo registro repartos multimoneda?",
+      faq3Answer: "Elige JPY, TWD, EUR, USD o CNY en Reparto AA; se conserva el importe original y se convierte a HKD.",
+      faq4Question: "¿Cómo hago copia de seguridad local?",
+      faq4Answer: "Usa Exportar / Restaurar copia en el espacio de trabajo.",
+      faq5Question: "¿Cómo riego PocketGarden?",
+      faq5Answer: "Mantén el gasto diario dentro del objetivo y pulsa una vez al día el botón de riego."
+    });
+
+    Object.assign(i18n.en, {
+      iouEntryButton: "÷ AA Split",
+      iouCurrencyLabel: "Select Currency",
+      iouRateLabel: "Editable HKD rate",
+      iouCurrencyConversion: "{amount} {currency} = HK${hkd}",
+      iouCurrencyPrompt: "Currency (HKD, JPY, TWD, EUR, USD, CNY)",
+      iouRatePrompt: "HKD value for 1 {currency}",
+      closeIou: "Close AA Split",
+      iouModalTitle: "AA Split",
       iouModalSubtitle: "Track friends' balances and repayments · Stored on this device",
       iouOwedTab: "Friends Owe Me",
       iouOweTab: "I Owe a Friend",
-      iouBillLabel: "Bill Description",
-      iouBillPlaceholder: "e.g. Dinner",
+      iouBillLabel: "Item / Note",
+      iouBillPlaceholder: "e.g., Dinner, Shopping, Previous debt",
+      iouDateLabel: "Date",
       iouTotalLabel: "Total Bill (HKD)",
       iouPeopleLabel: "Number of People",
       iouLogOwnShare: "Also log my share as personal spending",
@@ -3380,11 +3802,24 @@
       iouSaveOwed: "Save Friend Balances",
       iouFriendNameLabel: "Friend Name",
       iouFriendPlaceholder: "e.g. Adrian",
+      iouTagLabel: "Tag / Group",
+      iouTagPlaceholder: "e.g., Uni, Gym, 1877",
+      iouQuickPickTitle: "Existing Contacts",
+      iouDuplicatePrompt: "Tagged contacts with this name already exist:",
+      iouCreateUntagged: "Create separate untagged contact",
+      iouOwesMe: "Owes Me",
+      iouIOwe: "I Owe",
+      iouSettled: "Settled",
+      iouNetAmount: "Net {amount}",
+      iouLogEntry: "+ Log",
+      iouDirectionPrompt: "Direction: owed_to_me / i_owe",
       iouAmountOwedLabel: "Amount I Owe (HKD)",
       iouNoteLabel: "Note",
       iouNotePlaceholder: "e.g. Dinner",
-      iouSaveOwe: "Save IOU",
-      iouLedgerTitle: "AA Split & IOU Ledger",
+      iouSaveOwe: "Save Debt",
+      iouLedgerTitle: "Friend Split & Debt Tracker",
+      iouTotalOwed: "Total Receivable",
+      iouTotalOwe: "Total Payable",
       iouOwedTitle: "Owed to Me",
       iouOweTitle: "I Owe",
       iouAdd: "+ Add",
@@ -3393,19 +3828,26 @@
       iouAddPrompt: "Extra amount for {name} (HKD)",
       iouSettlePrompt: "Amount repaid by {name} (HKD)",
       iouInvalid: "Enter a valid friend name and amount.",
-      iouSaved: "IOU ledger updated.",
+      iouSaved: "Debt ledger updated.",
       iouEqualShare: "Equal share: HK${amount} per person",
-      iouDeleteFriend: "Remove friend row"
+      iouDeleteFriend: "Remove friend row",
+      iouRepayment: "Repayment"
     });
     Object.assign(i18n.zh, {
-      iouEntryButton: "÷ AA 分帳 / IOU",
-      closeIou: "關閉 AA 分帳 / IOU",
-      iouModalTitle: "AA 分帳 / IOU",
+      iouEntryButton: "÷ AA 分帳",
+      iouCurrencyLabel: "選擇貨幣",
+      iouRateLabel: "可編輯匯率（1 外幣 = HKD）",
+      iouCurrencyConversion: "{amount} {currency} = HK${hkd}",
+      iouCurrencyPrompt: "貨幣（HKD、JPY、TWD、EUR、USD、CNY）",
+      iouRatePrompt: "1 {currency} 等於多少 HKD",
+      closeIou: "關閉 AA 分帳",
+      iouModalTitle: "AA 分帳",
       iouModalSubtitle: "管理朋友欠款與還款 · 全部儲存於本機",
       iouOwedTab: "朋友欠我錢",
       iouOweTab: "我欠朋友錢",
-      iouBillLabel: "帳單描述",
-      iouBillPlaceholder: "例如：晚餐",
+      iouBillLabel: "事項 / 備註",
+      iouBillPlaceholder: "例如：晚餐、買嘢、之前舊欠款",
+      iouDateLabel: "日期",
       iouTotalLabel: "帳單總額（HKD）",
       iouPeopleLabel: "總人數",
       iouLogOwnShare: "同時將我的份額記入個人消費",
@@ -3414,11 +3856,24 @@
       iouSaveOwed: "儲存朋友欠款",
       iouFriendNameLabel: "朋友姓名",
       iouFriendPlaceholder: "例如：Adrian",
+      iouTagLabel: "標籤 / 識別",
+      iouTagPlaceholder: "如：CityU、中學、電話尾數",
+      iouQuickPickTitle: "現有朋友快捷選擇",
+      iouDuplicatePrompt: "已有同名但不同標籤的朋友：",
+      iouCreateUntagged: "另外建立無標籤的 Adrian",
+      iouOwesMe: "爭我",
+      iouIOwe: "我爭佢",
+      iouSettled: "已清帳",
+      iouNetAmount: "淨額 {amount}",
+      iouLogEntry: "+ 記一筆",
+      iouDirectionPrompt: "方向：owed_to_me / i_owe",
       iouAmountOwedLabel: "我欠款金額（HKD）",
       iouNoteLabel: "備註",
       iouNotePlaceholder: "例如：晚餐",
       iouSaveOwe: "儲存欠款",
-      iouLedgerTitle: "AA 分帳與欠款追蹤",
+      iouLedgerTitle: "朋友欠款與分帳追蹤",
+      iouTotalOwed: "總應收",
+      iouTotalOwe: "總應付",
       iouOwedTitle: "朋友欠我錢",
       iouOweTitle: "我欠朋友錢",
       iouAdd: "+ 加帳",
@@ -3429,17 +3884,24 @@
       iouInvalid: "請輸入有效的朋友姓名及金額。",
       iouSaved: "欠款紀錄已更新。",
       iouEqualShare: "平均每人：HK${amount}",
-      iouDeleteFriend: "移除朋友欄"
+      iouDeleteFriend: "移除朋友欄",
+      iouRepayment: "還款"
     });
     Object.assign(i18n.fr, {
-      iouEntryButton: "÷ Partage / IOU",
-      closeIou: "Fermer le partage / IOU",
-      iouModalTitle: "Partage AA / IOU",
+      iouEntryButton: "÷ Partage AA",
+      iouCurrencyLabel: "Choisir la devise",
+      iouRateLabel: "Taux HKD modifiable",
+      iouCurrencyConversion: "{amount} {currency} = HK${hkd}",
+      iouCurrencyPrompt: "Devise (HKD, JPY, TWD, EUR, USD, CNY)",
+      iouRatePrompt: "Valeur HKD pour 1 {currency}",
+      closeIou: "Fermer le partage AA",
+      iouModalTitle: "Partage AA",
       iouModalSubtitle: "Suivez les soldes et remboursements · Stockage local",
       iouOwedTab: "Ils me doivent",
       iouOweTab: "Je dois à un ami",
-      iouBillLabel: "Description",
-      iouBillPlaceholder: "Ex. Dîner",
+      iouBillLabel: "Article / Note",
+      iouBillPlaceholder: "Ex. Dîner, courses, dette précédente",
+      iouDateLabel: "Date",
       iouTotalLabel: "Total de la facture (HKD)",
       iouPeopleLabel: "Nombre de personnes",
       iouLogOwnShare: "Ajouter ma part aux dépenses personnelles",
@@ -3448,11 +3910,24 @@
       iouSaveOwed: "Enregistrer les soldes",
       iouFriendNameLabel: "Nom de l’ami",
       iouFriendPlaceholder: "Ex. Adrian",
+      iouTagLabel: "Étiquette / Groupe",
+      iouTagPlaceholder: "Ex. Université, salle, 1877",
+      iouQuickPickTitle: "Contacts existants",
+      iouDuplicatePrompt: "Des contacts avec ce nom existent déjà :",
+      iouCreateUntagged: "Créer un contact sans étiquette",
+      iouOwesMe: "Me doit",
+      iouIOwe: "Je dois",
+      iouSettled: "Soldé",
+      iouNetAmount: "Solde net {amount}",
+      iouLogEntry: "+ Ajouter",
+      iouDirectionPrompt: "Sens : owed_to_me / i_owe",
       iouAmountOwedLabel: "Montant dû (HKD)",
       iouNoteLabel: "Note",
       iouNotePlaceholder: "Ex. Dîner",
       iouSaveOwe: "Enregistrer la dette",
-      iouLedgerTitle: "Journal AA et dettes",
+      iouLedgerTitle: "Suivi des dépenses et dettes entre amis",
+      iouTotalOwed: "Total à recevoir",
+      iouTotalOwe: "Total à payer",
       iouOwedTitle: "On me doit",
       iouOweTitle: "Je dois",
       iouAdd: "+ Ajouter",
@@ -3463,17 +3938,24 @@
       iouInvalid: "Saisissez un nom et un montant valides.",
       iouSaved: "Journal des dettes mis à jour.",
       iouEqualShare: "Part égale : HK${amount} par personne",
-      iouDeleteFriend: "Supprimer cette ligne"
+      iouDeleteFriend: "Supprimer cette ligne",
+      iouRepayment: "Remboursement"
     });
     Object.assign(i18n.es, {
-      iouEntryButton: "÷ Reparto / IOU",
-      closeIou: "Cerrar reparto / IOU",
-      iouModalTitle: "Reparto AA / IOU",
+      iouEntryButton: "÷ Reparto AA",
+      iouCurrencyLabel: "Seleccionar moneda",
+      iouRateLabel: "Tipo HKD editable",
+      iouCurrencyConversion: "{amount} {currency} = HK${hkd}",
+      iouCurrencyPrompt: "Moneda (HKD, JPY, TWD, EUR, USD, CNY)",
+      iouRatePrompt: "Valor HKD de 1 {currency}",
+      closeIou: "Cerrar reparto AA",
+      iouModalTitle: "Reparto AA",
       iouModalSubtitle: "Controla saldos y pagos · Guardado en este dispositivo",
       iouOwedTab: "Me deben",
       iouOweTab: "Le debo a un amigo",
-      iouBillLabel: "Descripción",
-      iouBillPlaceholder: "Ej.: Cena",
+      iouBillLabel: "Artículo / Nota",
+      iouBillPlaceholder: "Ej.: Cena, compras, deuda anterior",
+      iouDateLabel: "Fecha",
       iouTotalLabel: "Total de la cuenta (HKD)",
       iouPeopleLabel: "Número de personas",
       iouLogOwnShare: "Añadir mi parte a gastos personales",
@@ -3482,11 +3964,24 @@
       iouSaveOwed: "Guardar saldos",
       iouFriendNameLabel: "Nombre del amigo",
       iouFriendPlaceholder: "Ej.: Adrian",
+      iouTagLabel: "Etiqueta / Grupo",
+      iouTagPlaceholder: "Ej.: Universidad, gimnasio, 1877",
+      iouQuickPickTitle: "Contactos existentes",
+      iouDuplicatePrompt: "Ya existen contactos con este nombre:",
+      iouCreateUntagged: "Crear contacto separado sin etiqueta",
+      iouOwesMe: "Me debe",
+      iouIOwe: "Debo",
+      iouSettled: "Saldado",
+      iouNetAmount: "Saldo neto {amount}",
+      iouLogEntry: "+ Registrar",
+      iouDirectionPrompt: "Dirección: owed_to_me / i_owe",
       iouAmountOwedLabel: "Cantidad que debo (HKD)",
       iouNoteLabel: "Nota",
       iouNotePlaceholder: "Ej.: Cena",
       iouSaveOwe: "Guardar deuda",
-      iouLedgerTitle: "Libro AA y deudas",
+      iouLedgerTitle: "Seguimiento de gastos y deudas entre amigos",
+      iouTotalOwed: "Total por cobrar",
+      iouTotalOwe: "Total por pagar",
       iouOwedTitle: "Me deben",
       iouOweTitle: "Debo",
       iouAdd: "+ Añadir",
@@ -3497,7 +3992,8 @@
       iouInvalid: "Introduce un nombre y un importe válidos.",
       iouSaved: "Libro de deudas actualizado.",
       iouEqualShare: "Parte igual: HK${amount} por persona",
-      iouDeleteFriend: "Eliminar fila"
+      iouDeleteFriend: "Eliminar fila",
+      iouRepayment: "Reembolso"
     });
 
     Object.assign(i18n.en, {
@@ -3627,6 +4123,8 @@
     function addQuickExpense(template) {
       openManualEntryModal();
       document.getElementById("manual-merchant").value = template.name;
+      document.getElementById("manual-payment-method").value =
+        isOctopusTopUp(template.name) ? "OCTOPUS" : "GENERAL";
       document.getElementById("manual-amount").focus();
     }
 
@@ -3843,7 +4341,8 @@
           entity_name: entityName,
           amount: Math.abs(amount),
           tx_type: "PAYMENT",
-          transaction_kind: "PAYMENT"
+          transaction_kind: isOctopusTopUp(entityName) ? "WALLET_TRANSFER" : "EXPENSE",
+          payment_method: isOctopusTopUp(entityName) ? "OCTOPUS" : "GENERAL"
         });
       });
       return entries;
@@ -3927,21 +4426,152 @@
 
     function ensureIouLedgerTable() {
       if (!app.db) return false;
-      app.db.run(`
-        CREATE TABLE IF NOT EXISTS iou_ledger (
-          id INTEGER PRIMARY KEY AUTOINCREMENT,
-          person_name TEXT NOT NULL,
-          direction TEXT NOT NULL CHECK (direction IN ('owed_to_me', 'i_owe')),
-          amount REAL NOT NULL CHECK (amount >= 0),
-          note TEXT NOT NULL DEFAULT '',
-          updated_at TEXT NOT NULL,
-          is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1)),
-          UNIQUE(person_name, direction)
-        );
-        CREATE INDEX IF NOT EXISTS idx_iou_ledger_person
-          ON iou_ledger(person_name);
-      `);
+      const columns = runQuery("PRAGMA table_info(iou_ledger)");
+      let migratedIouLedger = false;
+      if (columns.length && !columns.some((column) => column.name === "currency")) {
+        migratedIouLedger = true;
+        app.db.run("ALTER TABLE iou_ledger RENAME TO iou_ledger_legacy");
+        app.db.run(`
+          CREATE TABLE iou_ledger (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            person_name TEXT NOT NULL,
+            direction TEXT NOT NULL CHECK (direction IN ('owed_to_me', 'i_owe')),
+            currency TEXT NOT NULL DEFAULT 'HKD',
+            amount REAL NOT NULL CHECK (amount >= 0),
+            hkd_amount REAL NOT NULL CHECK (hkd_amount >= 0),
+            exchange_rate REAL NOT NULL DEFAULT 1,
+            note TEXT NOT NULL DEFAULT '',
+            updated_at TEXT NOT NULL,
+            is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1)),
+            UNIQUE(person_name, direction, currency)
+          )
+        `);
+        app.db.run(`
+          INSERT INTO iou_ledger (
+            person_name, direction, currency, amount, hkd_amount, exchange_rate,
+            note, updated_at, is_demo
+          )
+          SELECT person_name, direction, 'HKD', amount, amount, 1,
+            note, updated_at, is_demo
+          FROM iou_ledger_legacy
+        `);
+        app.db.run("DROP TABLE iou_ledger_legacy");
+      } else if (!columns.length) {
+        app.db.run(`
+          CREATE TABLE iou_ledger (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            person_name TEXT NOT NULL,
+            direction TEXT NOT NULL CHECK (direction IN ('owed_to_me', 'i_owe')),
+            currency TEXT NOT NULL DEFAULT 'HKD',
+            amount REAL NOT NULL CHECK (amount >= 0),
+            hkd_amount REAL NOT NULL CHECK (hkd_amount >= 0),
+            exchange_rate REAL NOT NULL DEFAULT 1,
+            note TEXT NOT NULL DEFAULT '',
+            updated_at TEXT NOT NULL,
+            is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1)),
+            UNIQUE(person_name, direction, currency)
+          )
+        `);
+      }
+      app.db.run("CREATE INDEX IF NOT EXISTS idx_iou_ledger_person ON iou_ledger(person_name)");
+      const entryColumns = runQuery("PRAGMA table_info(iou_entries)");
+      if (!entryColumns.length) {
+        app.db.run(`
+          CREATE TABLE iou_entries (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            person_name TEXT NOT NULL,
+            direction TEXT NOT NULL CHECK (direction IN ('owed_to_me', 'i_owe')),
+            currency TEXT NOT NULL DEFAULT 'HKD',
+            amount REAL NOT NULL,
+            rate REAL NOT NULL DEFAULT 1,
+            hkd_amount REAL NOT NULL,
+            note TEXT NOT NULL DEFAULT '',
+            entry_date TEXT NOT NULL,
+            is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))
+          );
+          CREATE INDEX IF NOT EXISTS idx_iou_entries_person_date
+            ON iou_entries(person_name, direction, entry_date);
+        `);
+      }
+      const ledgerColumnsAfter = runQuery("PRAGMA table_info(iou_ledger)");
+      if (!ledgerColumnsAfter.some((column) => column.name === "contact_key")) {
+        app.db.run("ALTER TABLE iou_ledger ADD COLUMN contact_key TEXT NOT NULL DEFAULT ''");
+        app.db.run("ALTER TABLE iou_ledger ADD COLUMN contact_tag TEXT NOT NULL DEFAULT ''");
+        app.db.run(`
+          UPDATE iou_ledger
+          SET contact_key = lower(trim(person_name)) || '::' || lower(trim(contact_tag))
+        `);
+      }
+      const entryColumnsAfter = runQuery("PRAGMA table_info(iou_entries)");
+      if (!entryColumnsAfter.some((column) => column.name === "contact_key")) {
+        app.db.run("ALTER TABLE iou_entries ADD COLUMN contact_key TEXT NOT NULL DEFAULT ''");
+        app.db.run("ALTER TABLE iou_entries ADD COLUMN contact_tag TEXT NOT NULL DEFAULT ''");
+        app.db.run(`
+          UPDATE iou_entries
+          SET contact_key = lower(trim(person_name)) || '::' || lower(trim(contact_tag))
+        `);
+      }
+      const ledgerIndexes = runQuery("PRAGMA index_list(iou_ledger)");
+      const hasContactUniqueIndex = ledgerIndexes.some((index) => {
+        if (!index.unique) return false;
+        const indexColumns = runQuery(`PRAGMA index_info('${String(index.name).replace(/'/g, "''")}')`)
+          .map((column) => column.name);
+        return indexColumns.join(",") === "contact_key,direction,currency";
+      });
+      if (!hasContactUniqueIndex) {
+        app.db.run("ALTER TABLE iou_ledger RENAME TO iou_ledger_rekey");
+        app.db.run(`
+          CREATE TABLE iou_ledger (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            person_name TEXT NOT NULL,
+            contact_tag TEXT NOT NULL DEFAULT '',
+            contact_key TEXT NOT NULL,
+            direction TEXT NOT NULL CHECK (direction IN ('owed_to_me', 'i_owe')),
+            currency TEXT NOT NULL DEFAULT 'HKD',
+            amount REAL NOT NULL CHECK (amount >= 0),
+            hkd_amount REAL NOT NULL CHECK (hkd_amount >= 0),
+            exchange_rate REAL NOT NULL DEFAULT 1,
+            note TEXT NOT NULL DEFAULT '',
+            updated_at TEXT NOT NULL,
+            is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1)),
+            UNIQUE(contact_key, direction, currency)
+          )
+        `);
+        app.db.run(`
+          INSERT INTO iou_ledger (
+            person_name, contact_tag, contact_key, direction, currency, amount,
+            hkd_amount, exchange_rate, note, updated_at, is_demo
+          )
+          SELECT person_name, contact_tag, contact_key, direction, currency, amount,
+            hkd_amount, exchange_rate, note, updated_at, is_demo
+          FROM iou_ledger_rekey
+        `);
+        app.db.run("DROP TABLE iou_ledger_rekey");
+      }
+      app.db.run("CREATE INDEX IF NOT EXISTS idx_iou_ledger_contact ON iou_ledger(contact_key, direction, currency)");
+      app.db.run("CREATE INDEX IF NOT EXISTS idx_iou_entries_contact ON iou_entries(contact_key, entry_date)");
+      if (migratedIouLedger) {
+        app.db.run(`
+          INSERT INTO iou_entries (
+            person_name, direction, currency, amount, rate, hkd_amount,
+            note, entry_date, is_demo
+          )
+          SELECT person_name, direction, currency, amount, exchange_rate, hkd_amount,
+            '', date('now'), is_demo
+          FROM iou_ledger
+        `);
+      }
       return true;
+    }
+
+    function normalizeIouContactKey(personName, tag = "") {
+      return `${String(personName || "").trim().toLowerCase()}::${String(tag || "").trim().toLowerCase()}`;
+    }
+
+    function formatIouContactName(personName, tag = "") {
+      const cleanName = sanitizeMerchantName(personName);
+      const cleanTag = sanitizeMerchantName(tag);
+      return cleanTag ? `${cleanName} (${cleanTag})` : cleanName;
     }
 
     function openIouModal() {
@@ -3953,6 +4583,9 @@
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       switchIouTab("owed");
+      renderIouQuickPicks();
+      document.getElementById("iou-entry-date").value = localDateKey();
+      document.getElementById("iou-owe-date").value = localDateKey();
       document.getElementById("iou-bill-description").focus();
     }
 
@@ -3978,15 +4611,21 @@
         : "rounded-lg px-3 py-2 text-xs font-semibold text-slate-600";
     }
 
-    function addIouFriendRow(personName = "", amount = "") {
+    function addIouFriendRow(personName = "", amount = "", tag = "", contactKey = "") {
       const row = document.createElement("div");
-      row.className = "iou-friend-row grid grid-cols-[1fr_110px_44px] gap-2";
+      row.className = "iou-friend-row grid grid-cols-1 gap-2 sm:grid-cols-[1fr_110px_110px_44px]";
       const nameInput = document.createElement("input");
       nameInput.type = "text";
       nameInput.dataset.field = "person";
       nameInput.value = personName;
       nameInput.placeholder = t("iouFriendPlaceholder");
       nameInput.className = "h-10 min-w-0 rounded-lg border border-slate-300 px-3 text-sm text-slate-900";
+      const tagInput = document.createElement("input");
+      tagInput.type = "text";
+      tagInput.dataset.field = "tag";
+      tagInput.value = tag;
+      tagInput.placeholder = t("iouTagPlaceholder");
+      tagInput.className = "h-10 min-w-0 rounded-lg border border-slate-300 px-3 text-sm text-slate-900";
       const amountInput = document.createElement("input");
       amountInput.type = "number";
       amountInput.min = "0.01";
@@ -4001,9 +4640,99 @@
       removeButton.textContent = "×";
       removeButton.setAttribute("aria-label", t("iouDeleteFriend"));
       removeButton.addEventListener("click", () => row.remove());
-      row.append(nameInput, amountInput, removeButton);
+      row.dataset.contactKey = contactKey || normalizeIouContactKey(personName, tag);
+      const updateIdentity = () => {
+        row.dataset.contactKey = normalizeIouContactKey(nameInput.value, tagInput.value);
+        renderIouDuplicatePrompt(row);
+      };
+      nameInput.addEventListener("input", updateIdentity);
+      tagInput.addEventListener("input", updateIdentity);
+      row.append(nameInput, tagInput, amountInput, removeButton);
       document.getElementById("iou-friend-rows").append(row);
       nameInput.focus();
+      renderIouDuplicatePrompt(row);
+      return row;
+    }
+
+    function getIouContacts() {
+      if (!ensureIouLedgerTable()) return [];
+      return getIouBalances().map((row) => ({
+        person_name: row.person_name,
+        tag: row.tag,
+        contact_key: row.contact_key,
+        net_hkd: row.net_hkd
+      }));
+    }
+
+    function renderIouQuickPicks() {
+      const container = document.getElementById("iou-quick-picks");
+      container.replaceChildren();
+      getIouContacts().forEach((contact) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "shrink-0 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50";
+        const status = contact.net_hkd > 0
+          ? t("iouOwesMe")
+          : contact.net_hkd < 0
+            ? t("iouIOwe")
+            : t("iouSettled");
+        button.textContent = `${formatIouContactName(contact.person_name, contact.tag)} · ${status} ${currency.format(Math.abs(contact.net_hkd))}`;
+        button.addEventListener("click", () => {
+          const row = document.querySelector(".iou-friend-row") || addIouFriendRow();
+          row.querySelector('[data-field="person"]').value = contact.person_name;
+          row.querySelector('[data-field="tag"]').value = contact.tag;
+          row.dataset.contactKey = contact.contact_key;
+          renderIouDuplicatePrompt(row);
+          if (!document.getElementById("iou-owed-form").classList.contains("hidden")) {
+            row.querySelector('[data-field="amount"]').focus();
+          } else {
+            document.getElementById("iou-owe-person").value = contact.person_name;
+            document.getElementById("iou-owe-tag").value = contact.tag;
+            document.getElementById("iou-owe-amount").focus();
+          }
+        });
+        container.append(button);
+      });
+    }
+
+    function renderIouDuplicatePrompt(row) {
+      const prompt = document.getElementById("iou-duplicate-prompt");
+      const name = sanitizeMerchantName(row.querySelector('[data-field="person"]').value);
+      const tag = sanitizeMerchantName(row.querySelector('[data-field="tag"]').value);
+      prompt.replaceChildren();
+      prompt.classList.add("hidden");
+      if (!name || tag) return;
+      const matches = getIouContacts().filter((contact) =>
+        contact.person_name.toLowerCase() === name.toLowerCase() && contact.tag
+      );
+      if (!matches.length) return;
+      prompt.classList.remove("hidden");
+      const label = document.createElement("p");
+      label.className = "mb-2 font-semibold";
+      label.textContent = t("iouDuplicatePrompt");
+      prompt.append(label);
+      matches.forEach((contact) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mr-2 mt-1 rounded-full border border-amber-300 bg-white px-2 py-1 text-[11px] font-semibold";
+        button.textContent = formatIouContactName(contact.person_name, contact.tag);
+        button.addEventListener("click", () => {
+          row.querySelector('[data-field="person"]').value = contact.person_name;
+          row.querySelector('[data-field="tag"]').value = contact.tag;
+          row.dataset.contactKey = contact.contact_key;
+          renderIouDuplicatePrompt(row);
+        });
+        prompt.append(button);
+      });
+      const createButton = document.createElement("button");
+      createButton.type = "button";
+      createButton.className = "mt-1 rounded-full border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold";
+      createButton.textContent = t("iouCreateUntagged");
+      createButton.addEventListener("click", () => {
+        row.dataset.contactKey = normalizeIouContactKey(name, "");
+        prompt.classList.add("hidden");
+      });
+      prompt.append(createButton);
     }
 
     function updateIouEqualShare() {
@@ -4015,20 +4744,94 @@
       } else {
         output.textContent = "";
       }
+      const currencyElement = document.getElementById("iou-currency");
+      const rateElement = document.getElementById("iou-rate");
+      const hkd = Number.isFinite(total) && total > 0
+        ? total * Number(rateElement.value)
+        : 0;
+      document.getElementById("iou-currency-conversion").textContent = hkd
+        ? t("iouCurrencyConversion", {
+          amount: total.toLocaleString(),
+          currency: currencyElement.value,
+          hkd: hkd.toFixed(2)
+        })
+        : "";
     }
 
-    function upsertIouBalance(personName, direction, amount, note = "") {
+    function getIouCurrencyDetails(currencyElementId, rateElementId) {
+      const currency = document.getElementById(currencyElementId).value;
+      const rate = Number(document.getElementById(rateElementId).value);
+      return {
+        currency,
+        rate: Number.isFinite(rate) && rate > 0 ? rate : 1
+      };
+    }
+
+    function updateIouCurrencyControls(currencyElementId, rateElementId, conversionElementId = "") {
+      const currencyElement = document.getElementById(currencyElementId);
+      const rateElement = document.getElementById(rateElementId);
+      const option = currencyElement.selectedOptions[0];
+      rateElement.value = option.dataset.rate;
+      rateElement.disabled = currencyElement.value === "HKD";
+      if (conversionElementId) {
+        const amount = Number(document.getElementById("iou-total").value);
+        const hkd = Number.isFinite(amount) && amount > 0
+          ? amount * Number(rateElement.value)
+          : 0;
+        document.getElementById(conversionElementId).textContent = hkd
+          ? t("iouCurrencyConversion", {
+            amount: amount.toLocaleString(),
+            currency: currencyElement.value,
+            hkd: hkd.toFixed(2)
+          })
+          : "";
+      }
+    }
+
+    function insertIouEntry(personName, tag, contactKey, direction, amount, hkdAmount, currency, exchangeRate, note, entryDate) {
+      ensureIouLedgerTable();
+      app.db.run(`
+        INSERT INTO iou_entries (
+          person_name, contact_tag, contact_key, direction, currency, amount, rate, hkd_amount,
+          note, entry_date, is_demo
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+      `, [
+        personName,
+        tag,
+        contactKey,
+        direction,
+        currency,
+        amount,
+        exchangeRate,
+        hkdAmount,
+        note,
+        entryDate
+      ]);
+    }
+
+    function upsertIouBalance(personName, tag, contactKey, direction, amount, hkdAmount, currency, exchangeRate, note = "") {
       ensureIouLedgerTable();
       const updatedAt = new Date().toISOString();
-      app.db.run(`
-        INSERT INTO iou_ledger (person_name, direction, amount, note, updated_at, is_demo)
-        VALUES (?, ?, ?, ?, ?, 0)
-        ON CONFLICT(person_name, direction) DO UPDATE SET
-          amount = iou_ledger.amount + excluded.amount,
-          note = excluded.note,
-          updated_at = excluded.updated_at,
-          is_demo = 0
-      `, [personName, direction, amount, note, updatedAt]);
+      const [existing] = runQuery(`
+        SELECT id FROM iou_ledger
+        WHERE contact_key = ? AND direction = ? AND currency = ?
+        LIMIT 1
+      `, [contactKey, direction, currency]);
+      if (existing) {
+        app.db.run(`
+          UPDATE iou_ledger
+          SET person_name = ?, contact_tag = ?, amount = amount + ?, hkd_amount = hkd_amount + ?,
+              exchange_rate = ?, note = ?, updated_at = ?, is_demo = 0
+          WHERE id = ?
+        `, [personName, tag, amount, hkdAmount, exchangeRate, note, updatedAt, existing.id]);
+      } else {
+        app.db.run(`
+          INSERT INTO iou_ledger (
+            person_name, contact_tag, contact_key, direction, currency, amount, hkd_amount,
+            exchange_rate, note, updated_at, is_demo
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+        `, [personName, tag, contactKey, direction, currency, amount, hkdAmount, exchangeRate, note, updatedAt]);
+      }
     }
 
     function persistIouChange() {
@@ -4040,15 +4843,24 @@
     function submitOwedIou(event) {
       event.preventDefault();
       const description = sanitizeMerchantName(document.getElementById("iou-bill-description").value);
+      const entryDate = document.getElementById("iou-entry-date").value || localDateKey();
       const total = Number(document.getElementById("iou-total").value);
       const people = Number(document.getElementById("iou-people").value);
       const equalShare = Number.isFinite(total) && total > 0 && Number.isInteger(people) && people >= 2
         ? total / people
         : 0;
+      const currencyDetails = getIouCurrencyDetails("iou-currency", "iou-rate");
+      const hkdShare = equalShare * currencyDetails.rate;
       const friendRows = [...document.querySelectorAll(".iou-friend-row")];
       const entries = friendRows.map((row) => ({
         personName: sanitizeMerchantName(row.querySelector('[data-field="person"]').value),
-        amount: Number(row.querySelector('[data-field="amount"]').value) || equalShare
+        tag: sanitizeMerchantName(row.querySelector('[data-field="tag"]').value),
+        contactKey: row.dataset.contactKey || normalizeIouContactKey(
+          row.querySelector('[data-field="person"]').value,
+          row.querySelector('[data-field="tag"]').value
+        ),
+        amount: Number(row.querySelector('[data-field="amount"]').value) || equalShare,
+        hkdAmount: (Number(row.querySelector('[data-field="amount"]').value) || equalShare) * currencyDetails.rate
       })).filter((entry) => entry.personName && Number.isFinite(entry.amount) && entry.amount > 0);
 
       if (!entries.length) {
@@ -4059,11 +4871,11 @@
       }
 
       try {
-        if (document.getElementById("iou-log-own-share").checked && equalShare > 0) {
+        if (document.getElementById("iou-log-own-share").checked && hkdShare > 0) {
           insertTransactions([{
             tx_date: localDateKey(),
             entity_name: description || t("iouBillLabel"),
-            amount: equalShare,
+            amount: hkdShare,
             tx_type: "PAYMENT",
             mode: "PERSONAL",
             is_demo: 0
@@ -4072,9 +4884,26 @@
         app.db.run("BEGIN TRANSACTION");
         entries.forEach((entry) => upsertIouBalance(
           entry.personName,
+          entry.tag,
+          entry.contactKey,
           "owed_to_me",
           entry.amount,
+          entry.hkdAmount,
+          currencyDetails.currency,
+          currencyDetails.rate,
           description
+        ));
+        entries.forEach((entry) => insertIouEntry(
+          entry.personName,
+          entry.tag,
+          entry.contactKey,
+          "owed_to_me",
+          entry.amount,
+          entry.hkdAmount,
+          currencyDetails.currency,
+          currencyDetails.rate,
+          description,
+          entryDate
         ));
         app.db.run("COMMIT");
         closeIouModal();
@@ -4094,8 +4923,12 @@
     function submitIoweIou(event) {
       event.preventDefault();
       const personName = sanitizeMerchantName(document.getElementById("iou-owe-person").value);
+      const tag = sanitizeMerchantName(document.getElementById("iou-owe-tag").value);
+      const contactKey = normalizeIouContactKey(personName, tag);
       const amount = Number(document.getElementById("iou-owe-amount").value);
       const note = document.getElementById("iou-owe-note").value.trim();
+      const entryDate = document.getElementById("iou-owe-date").value || localDateKey();
+      const currencyDetails = getIouCurrencyDetails("iou-owe-currency", "iou-owe-rate");
       if (!personName || !Number.isFinite(amount) || amount <= 0) {
         const error = document.getElementById("iou-owe-error");
         error.textContent = t("iouInvalid");
@@ -4104,7 +4937,29 @@
       }
       try {
         app.db.run("BEGIN TRANSACTION");
-        upsertIouBalance(personName, "i_owe", amount, note);
+        upsertIouBalance(
+          personName,
+          tag,
+          contactKey,
+          "i_owe",
+          amount,
+          amount * currencyDetails.rate,
+          currencyDetails.currency,
+          currencyDetails.rate,
+          note
+        );
+        insertIouEntry(
+          personName,
+          tag,
+          contactKey,
+          "i_owe",
+          amount,
+          amount * currencyDetails.rate,
+          currencyDetails.currency,
+          currencyDetails.rate,
+          note,
+          entryDate
+        );
         app.db.run("COMMIT");
         closeIouModal();
         persistIouChange();
@@ -4121,33 +4976,163 @@
 
     function getIouBalances() {
       if (!ensureIouLedgerTable()) return [];
-      return runQuery(`
-        SELECT person_name,
-          SUM(CASE WHEN direction = 'owed_to_me' THEN amount ELSE -amount END) AS net_amount
-        FROM iou_ledger
+      const rows = runQuery(`
+        SELECT person_name, contact_tag, contact_key, direction, currency,
+          amount, hkd_amount, exchange_rate
+        FROM iou_entries
         WHERE is_demo = 0
-        GROUP BY person_name
-        HAVING ABS(net_amount) >= 0.005
-        ORDER BY ABS(net_amount) DESC, person_name
+        ORDER BY person_name, contact_tag, currency, entry_date, id
       `);
+      const grouped = new Map();
+      rows.forEach((row) => {
+        const key = row.contact_key || normalizeIouContactKey(row.person_name, row.contact_tag);
+        if (!grouped.has(key)) {
+          grouped.set(key, {
+            person_name: row.person_name,
+            tag: row.contact_tag,
+            contact_key: key,
+            net_hkd: 0,
+            currencies: []
+          });
+        }
+        const group = grouped.get(key);
+        const signedHkd = Number(row.hkd_amount) * (row.direction === "owed_to_me" ? 1 : -1);
+        group.net_hkd += signedHkd;
+        const currencyEntry = group.currencies.find((entry) => entry.currency === row.currency);
+        if (currencyEntry) {
+          currencyEntry.amount += Number(row.amount) * (row.direction === "owed_to_me" ? 1 : -1);
+          currencyEntry.hkd_amount += signedHkd;
+        } else {
+          group.currencies.push({
+            currency: row.currency,
+            amount: Number(row.amount) * (row.direction === "owed_to_me" ? 1 : -1),
+            hkd_amount: signedHkd,
+            exchange_rate: Number(row.exchange_rate)
+          });
+        }
+      });
+      return [...grouped.values()]
+        .map((item) => ({
+          ...item,
+          currencies: item.currencies.filter((entry) => Math.abs(entry.amount) >= 0.005)
+        }));
     }
 
-    function updateIouBalance(personName, direction, delta, settle = false) {
-      const amount = Number(delta);
-      if (!Number.isFinite(amount) || amount <= 0) return;
+    function promptIouCurrencyDetails(personName, settle = false) {
+      const currency = window.prompt(t("iouCurrencyPrompt"), "HKD");
+      const normalizedCurrency = String(currency || "").trim().toUpperCase();
+      if (!["HKD", "JPY", "TWD", "EUR", "USD", "CNY"].includes(normalizedCurrency)) {
+        showToastKey("iouInvalid");
+        return null;
+      }
+      let exchangeRate = 1;
+      if (normalizedCurrency !== "HKD") {
+        const rateText = window.prompt(t("iouRatePrompt", { currency: normalizedCurrency }), {
+          JPY: "0.052",
+          TWD: "0.24",
+          EUR: "8.45",
+          USD: "7.80",
+          CNY: "1.08"
+        }[normalizedCurrency]);
+        exchangeRate = Number(rateText);
+      }
+      const amountText = window.prompt(
+        settle
+          ? t("iouSettlePrompt", { name: personName })
+          : t("iouAddPrompt", { name: personName })
+      );
+      const amount = Number(amountText);
+      if (!Number.isFinite(exchangeRate) || exchangeRate <= 0 || !Number.isFinite(amount) || amount <= 0) {
+        showToastKey("iouInvalid");
+        return null;
+      }
+      return {
+        currency: normalizedCurrency,
+        exchangeRate,
+        amount,
+        hkdAmount: amount * exchangeRate
+      };
+    }
+
+    function updateIouBalance(personName, tag, contactKey, direction, details, settle = false, note = "") {
+      if (!details) return;
+      if (settle) {
+        const balanceRows = runQuery(`
+          SELECT currency, amount, hkd_amount
+          FROM iou_ledger
+          WHERE contact_key = ? AND direction = ? AND (? = 'HKD' OR currency = ?)
+        `, [contactKey, direction, details.currency, details.currency]);
+        const availableHkd = balanceRows.reduce((sum, row) => sum + Number(row.hkd_amount), 0);
+        const availableNative = balanceRows.reduce((sum, row) => sum + Number(row.amount), 0);
+        if (details.currency === "HKD") {
+          details.hkdAmount = Math.min(details.hkdAmount, availableHkd);
+          details.amount = details.hkdAmount;
+        } else {
+          details.amount = Math.min(details.amount, availableNative);
+          details.hkdAmount = Math.min(details.hkdAmount, availableHkd);
+        }
+        if (details.amount <= 0 || details.hkdAmount <= 0) return;
+      }
       try {
         app.db.run("BEGIN TRANSACTION");
         if (settle) {
-          app.db.run(`
-            UPDATE iou_ledger
-            SET amount = CASE WHEN amount - ? < 0 THEN 0 ELSE amount - ? END,
-                updated_at = ?
-            WHERE person_name = ? AND direction = ?
-          `, [amount, amount, new Date().toISOString(), personName, direction]);
+          if (details.currency === "HKD") {
+            let remainingHkd = details.hkdAmount;
+            const rows = runQuery(`
+              SELECT id, amount, hkd_amount
+              FROM iou_ledger
+              WHERE contact_key = ? AND direction = ?
+              ORDER BY hkd_amount DESC
+            `, [contactKey, direction]);
+            rows.forEach((row) => {
+              if (remainingHkd <= 0) return;
+              const deduction = Math.min(Number(row.hkd_amount), remainingHkd);
+              const nativeReduction = Number(row.amount) * (deduction / Number(row.hkd_amount));
+              app.db.run(`
+                UPDATE iou_ledger
+                SET amount = amount - ?, hkd_amount = hkd_amount - ?, updated_at = ?
+                WHERE id = ?
+              `, [nativeReduction, deduction, new Date().toISOString(), row.id]);
+              remainingHkd -= deduction;
+            });
+          } else {
+            app.db.run(`
+              UPDATE iou_ledger
+              SET amount = CASE WHEN amount - ? < 0 THEN 0 ELSE amount - ? END,
+                  hkd_amount = CASE WHEN hkd_amount - ? < 0 THEN 0 ELSE hkd_amount - ? END,
+                  updated_at = ?
+              WHERE contact_key = ? AND direction = ? AND currency = ?
+            `, [
+              details.amount, details.amount,
+              details.hkdAmount, details.hkdAmount,
+              new Date().toISOString(), contactKey, direction, details.currency
+            ]);
+          }
           app.db.run("DELETE FROM iou_ledger WHERE amount <= 0");
         } else {
-          upsertIouBalance(personName, direction, amount);
+          upsertIouBalance(
+            personName,
+            tag,
+            contactKey,
+            direction,
+            details.amount,
+            details.hkdAmount,
+            details.currency,
+            details.exchangeRate
+          );
         }
+        insertIouEntry(
+          personName,
+          tag,
+          contactKey,
+          direction,
+          settle ? -details.amount : details.amount,
+          settle ? -details.hkdAmount : details.hkdAmount,
+          details.currency,
+          details.exchangeRate,
+          note || (settle ? t("iouRepayment") : t("iouAdd")),
+          localDateKey()
+        );
         app.db.run("COMMIT");
         persistIouChange();
       } catch (error) {
@@ -4175,14 +5160,12 @@
       if (!app.db || app.mode !== "PERSONAL") return;
       ensureIouLedgerTable();
       const balances = getIouBalances();
-      const owed = balances.filter((item) => Number(item.net_amount) > 0);
-      const owe = balances.filter((item) => Number(item.net_amount) < 0);
-      const owedTotal = owed.reduce((sum, item) => sum + Number(item.net_amount), 0);
-      const oweTotal = owe.reduce((sum, item) => sum + Math.abs(Number(item.net_amount)), 0);
+      const owedTotal = balances.reduce((sum, item) => sum + Math.max(0, Number(item.net_hkd)), 0);
+      const oweTotal = balances.reduce((sum, item) => sum + Math.max(0, -Number(item.net_hkd)), 0);
       document.getElementById("iou-owed-total").textContent = currency.format(owedTotal);
       document.getElementById("iou-owe-total").textContent = currency.format(oweTotal);
 
-      const renderList = (container, items, direction) => {
+      const renderList = (container, items) => {
         container.replaceChildren();
         if (!items.length) {
           const empty = document.createElement("p");
@@ -4195,36 +5178,109 @@
           const row = document.createElement("div");
           row.className = "flex flex-col gap-2 rounded-xl border border-slate-100 bg-white px-3 py-3 sm:flex-row sm:items-center sm:justify-between";
           const details = document.createElement("div");
+          details.className = "min-w-0 flex-1";
           const name = document.createElement("p");
-          name.className = "text-sm font-semibold text-slate-800";
-          name.textContent = item.person_name;
+          name.className = "flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-800";
+          name.textContent = formatIouContactName(item.person_name, item.tag);
+          const chevron = document.createElement("span");
+          chevron.className = "text-xs text-slate-400 transition-transform";
+          chevron.textContent = "▼";
+          name.prepend(chevron);
+          const status = document.createElement("span");
+          status.className = "mt-1 inline-flex rounded-full px-2 py-1 text-[10px] font-bold";
+          if (item.net_hkd > 0) {
+            status.textContent = `${t("iouOwesMe")} · ${t("iouNetAmount", { amount: currency.format(item.net_hkd) })}`;
+            status.classList.add("bg-emerald-100", "text-emerald-700");
+          } else if (item.net_hkd < 0) {
+            status.textContent = `${t("iouIOwe")} · ${t("iouNetAmount", { amount: currency.format(Math.abs(item.net_hkd)) })}`;
+            status.classList.add("bg-amber-100", "text-amber-700");
+          } else {
+            status.textContent = t("iouSettled");
+            status.classList.add("bg-slate-100", "text-slate-500");
+          }
           const amount = document.createElement("p");
-          amount.className = `mt-0.5 text-xs font-bold ${direction === "owed_to_me" ? "text-emerald-700" : "text-amber-700"}`;
-          amount.textContent = currency.format(Math.abs(Number(item.net_amount)));
-          details.append(name, amount);
+          amount.className = "mt-1 text-xs font-bold text-slate-700";
+          const nativeBreakdown = item.currencies.map((entry) => {
+            const symbol = { JPY: "¥", TWD: "NT$", EUR: "€", USD: "$", CNY: "¥" }[entry.currency] || "HK$";
+            return entry.currency === "HKD"
+              ? `HK$${entry.amount.toFixed(2)}`
+              : `${symbol}${entry.amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+          }).join(" + ");
+          amount.textContent = nativeBreakdown
+            ? `${nativeBreakdown} (≈ ${currency.format(item.net_hkd)})`
+            : `— (≈ ${currency.format(item.net_hkd)})`;
+          const history = document.createElement("div");
+          history.className = "mt-3 max-h-0 overflow-hidden space-y-2 border-t border-slate-100 pt-0 opacity-0 transition-all duration-300";
+          const entries = runQuery(`
+            SELECT entry_date, note, currency, amount, hkd_amount
+            FROM iou_entries
+            WHERE contact_key = ? AND is_demo = 0
+            ORDER BY entry_date ASC, id ASC
+          `, [item.contact_key]);
+          entries.forEach((entry) => {
+            const entryRow = document.createElement("div");
+            entryRow.className = "grid grid-cols-[82px_1fr_auto] gap-2 text-[11px]";
+            const date = document.createElement("span");
+            date.className = "text-slate-400";
+            date.textContent = entry.entry_date;
+            const note = document.createElement("span");
+            note.className = "truncate text-slate-600";
+            note.textContent = entry.note || t("iouBillLabel");
+            const entryAmount = document.createElement("span");
+            entryAmount.className = `font-semibold ${Number(entry.amount) < 0 ? "text-amber-700" : "text-emerald-700"}`;
+            const symbol = { JPY: "¥", TWD: "NT$", EUR: "€", USD: "$", CNY: "¥" }[entry.currency] || "HK$";
+            entryAmount.textContent = entry.currency === "HKD"
+              ? `${Number(entry.amount) < 0 ? "−" : ""}HK$${Math.abs(Number(entry.amount)).toFixed(2)}`
+              : `${Number(entry.amount) < 0 ? "−" : ""}${symbol}${Math.abs(Number(entry.amount)).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+            entryRow.append(date, note, entryAmount);
+            history.append(entryRow);
+          });
+          name.addEventListener("click", () => {
+          const expanded = !history.classList.contains("max-h-96");
+          history.classList.toggle("max-h-96", expanded);
+          history.classList.toggle("pt-3", expanded);
+          history.classList.toggle("opacity-100", expanded);
+          chevron.classList.toggle("rotate-180", expanded);
+          });
+          details.append(name, status, amount, history);
           const actions = document.createElement("div");
           actions.className = "flex gap-2";
           actions.append(
             createIouActionButton(t("iouAdd"), "border-slate-200 text-slate-700 hover:bg-slate-50", () => {
-              const value = window.prompt(t("iouAddPrompt", { name: item.person_name }));
-              updateIouBalance(item.person_name, direction, value);
+              const details = promptIouCurrencyDetails(item.person_name, false);
+              if (!details) return;
+              const note = window.prompt(t("iouBillLabel"));
+              const entryDate = window.prompt(t("iouDateLabel"), localDateKey());
+              const direction = window.prompt(t("iouDirectionPrompt"), "owed_to_me");
+              const normalizedDirection = direction === "i_owe" ? "i_owe" : "owed_to_me";
+              updateIouBalance(item.person_name, item.tag, item.contact_key, normalizedDirection, details, false, note || "");
+              if (details && entryDate) {
+                app.db.run(`
+                  UPDATE iou_entries
+                  SET note = ?, entry_date = ?
+                  WHERE id = (
+                    SELECT id FROM iou_entries
+                    WHERE contact_key = ? AND direction = ?
+                    ORDER BY id DESC LIMIT 1
+                  )
+                `, [note || t("iouBillLabel"), entryDate, item.contact_key, normalizedDirection]);
+                persistDatabase();
+                renderIouLedger();
+              }
             }),
-            createIouActionButton(t("iouSettle"), direction === "owed_to_me"
+            createIouActionButton(t("iouSettle"), item.net_hkd >= 0
               ? "border-emerald-200 text-emerald-700 hover:bg-emerald-50"
               : "border-amber-200 text-amber-700 hover:bg-amber-50", () => {
-              const value = window.prompt(
-                t("iouSettlePrompt", { name: item.person_name }),
-                Math.abs(Number(item.net_amount)).toFixed(2)
-              );
-              updateIouBalance(item.person_name, direction, value, true);
+              const details = promptIouCurrencyDetails(item.person_name, true);
+              const direction = item.net_hkd >= 0 ? "owed_to_me" : "i_owe";
+              updateIouBalance(item.person_name, item.tag, item.contact_key, direction, details, true, t("iouRepayment"));
             })
           );
           row.append(details, actions);
           container.append(row);
         });
       };
-      renderList(document.getElementById("iou-owed-list"), owed, "owed_to_me");
-      renderList(document.getElementById("iou-owe-list"), owe, "i_owe");
+      renderList(document.getElementById("iou-unified-list"), balances);
     }
 
     function mountIouLedgerCard() {
@@ -4234,24 +5290,19 @@
       card.className = "mb-6 hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card";
       card.innerHTML = `
         <div class="mb-4">
-          <h2 class="text-lg font-bold text-slate-900" data-i18n="iouLedgerTitle">AA 分帳與欠款追蹤</h2>
+          <h2 class="text-lg font-bold text-slate-900" data-i18n="iouLedgerTitle">朋友欠款與分帳追蹤</h2>
         </div>
-        <div class="grid gap-4 lg:grid-cols-2">
-          <article class="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <h3 class="text-sm font-bold text-emerald-900" data-i18n="iouOwedTitle">朋友欠我錢</h3>
-              <span id="iou-owed-total" class="rounded-full bg-emerald-100 px-2.5 py-1 text-sm font-bold text-emerald-800">HK$0.00</span>
-            </div>
-            <div id="iou-owed-list" class="space-y-2"></div>
-          </article>
-          <article class="rounded-2xl border border-amber-100 bg-amber-50/50 p-4">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <h3 class="text-sm font-bold text-amber-900" data-i18n="iouOweTitle">我欠朋友錢</h3>
-              <span id="iou-owe-total" class="rounded-full bg-amber-100 px-2.5 py-1 text-sm font-bold text-amber-800">HK$0.00</span>
-            </div>
-            <div id="iou-owe-list" class="space-y-2"></div>
-          </article>
+        <div class="mb-4 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
+            <p class="text-xs font-semibold text-emerald-800" data-i18n="iouTotalOwed">總應收</p>
+            <p id="iou-owed-total" class="mt-1 text-xl font-bold text-emerald-800">HK$0.00</p>
+          </div>
+          <div class="rounded-2xl border border-amber-100 bg-amber-50/50 p-4">
+            <p class="text-xs font-semibold text-amber-800" data-i18n="iouTotalOwe">總應付</p>
+            <p id="iou-owe-total" class="mt-1 text-xl font-bold text-amber-800">HK$0.00</p>
+          </div>
         </div>`;
+      card.insertAdjacentHTML("beforeend", '<div id="iou-unified-list" class="space-y-2"></div>');
       workspace.insertAdjacentElement("afterend", card);
     }
 
@@ -4262,8 +5313,28 @@
     document.getElementById("iou-add-friend-button").addEventListener("click", () => addIouFriendRow());
     document.getElementById("iou-total").addEventListener("input", updateIouEqualShare);
     document.getElementById("iou-people").addEventListener("input", updateIouEqualShare);
+    document.getElementById("iou-currency").addEventListener("change", () =>
+      updateIouCurrencyControls("iou-currency", "iou-rate", "iou-currency-conversion")
+    );
+    document.getElementById("iou-rate").addEventListener("input", () =>
+      updateIouCurrencyControls("iou-currency", "iou-rate", "iou-currency-conversion")
+    );
+    document.getElementById("iou-owe-currency").addEventListener("change", () =>
+      updateIouCurrencyControls("iou-owe-currency", "iou-owe-rate")
+    );
     document.getElementById("iou-owed-form").addEventListener("submit", submitOwedIou);
     document.getElementById("iou-owe-form").addEventListener("submit", submitIoweIou);
+    const iouOwePerson = document.getElementById("iou-owe-person");
+    const iouOweTag = document.getElementById("iou-owe-tag");
+    const renderOweDuplicatePrompt = () => {
+      const proxyRow = {
+        dataset: {},
+        querySelector: (selector) => selector === '[data-field="person"]' ? iouOwePerson : iouOweTag
+      };
+      renderIouDuplicatePrompt(proxyRow);
+    };
+    iouOwePerson.addEventListener("input", renderOweDuplicatePrompt);
+    iouOweTag.addEventListener("input", renderOweDuplicatePrompt);
     document.getElementById("iou-modal").addEventListener("click", (event) => {
       if (event.target.id === "iou-modal") closeIouModal();
     });
@@ -4285,6 +5356,7 @@
     const originalApplyLanguageForIou = applyLanguage;
     applyLanguage = function(language) {
       originalApplyLanguageForIou(language);
+      if (!document.getElementById("iou-modal").classList.contains("hidden")) renderIouQuickPicks();
       if (app.db) renderIouLedger();
     };
 
@@ -4300,7 +5372,9 @@
       await originalClearAllDataForIou();
       if (!app.db) return;
       try {
+        ensureIouLedgerTable();
         app.db.run("DELETE FROM iou_ledger");
+        app.db.run("DELETE FROM iou_entries");
         await persistDatabase();
         renderIouLedger();
       } catch (error) {
@@ -4335,20 +5409,23 @@
       const currentWeek = Number(runQuery(`
         SELECT COALESCE(SUM(amount), 0) AS total
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
           AND substr(tx_date, 1, 10) BETWEEN ? AND ?
       `, [dateKeyOffset(-6), dateKeyOffset(0)])[0].total);
       const lastWeek = Number(runQuery(`
         SELECT COALESCE(SUM(amount), 0) AS total
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
           AND substr(tx_date, 1, 10) BETWEEN ? AND ?
       `, [dateKeyOffset(-13), dateKeyOffset(-7)])[0].total);
 
       const merchants = runQuery(`
         SELECT entity_name, COUNT(*) AS tx_count, SUM(amount) AS total_spent
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
         GROUP BY entity_name
         ORDER BY total_spent DESC, tx_count DESC
         LIMIT 5
@@ -4359,7 +5436,8 @@
             THEN 'weekday' ELSE 'weekend' END AS period,
           SUM(amount) AS total
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
         GROUP BY period
       `);
       const weekday = Number(weekdayRows.find((row) => row.period === "weekday")?.total || 0);
@@ -4368,7 +5446,8 @@
       const spendingDates = runQuery(`
         SELECT DISTINCT substr(tx_date, 1, 10) AS spend_date
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
         ORDER BY spend_date DESC
       `).map((row) => row.spend_date);
       const [{ count: transactionCount }] = runQuery(
@@ -4387,7 +5466,8 @@
           COUNT(DISTINCT substr(tx_date, 1, 10)) AS distinct_days,
           COALESCE(SUM(CASE WHEN substr(tx_date, 1, 7) = ? THEN amount ELSE 0 END), 0) AS monthly_total
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
         GROUP BY entity_name
         HAVING COUNT(*) >= 2
           OR lower(entity_name) LIKE '%icloud%'
@@ -4404,7 +5484,8 @@
       const monthlyMerchants = runQuery(`
         SELECT entity_name, SUM(amount) AS total_spent
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
           AND substr(tx_date, 1, 7) = ?
         GROUP BY entity_name
         ORDER BY total_spent DESC
@@ -4413,13 +5494,15 @@
       const diningTotal = Number(runQuery(`
         SELECT COALESCE(SUM(amount), 0) AS total
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
           AND category = 'Dining & Coffee'
       `)[0].total);
       const overallTotal = Number(runQuery(`
         SELECT COALESCE(SUM(amount), 0) AS total
         FROM transactions
-        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT' AND amount > 0
+        WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
       `)[0].total);
       const persona = diningTotal > overallTotal * 0.45
         ? "personaFood"
@@ -4689,9 +5772,10 @@
       const analysisSql = isPersonal ? PERSONAL_ANALYSIS_SQL : MERCHANT_ANALYSIS_SQL;
       const parameters = isPersonal ? [] : [app.minRefundCount, app.highValueThreshold];
       const rows = filterRowsByPeriod(runQuery(analysisSql, parameters));
-      const totalVolume = rows.reduce((sum, row) => sum + Number(row.amount || 0), 0);
-      const flaggedCount = rows.filter((row) => row.risk_tag && row.risk_tag !== "NORMAL").length;
-      const riskAmount = rows
+      const spendingRows = rows.filter((row) => row.transaction_kind !== "WALLET_TRANSFER");
+      const totalVolume = spendingRows.reduce((sum, row) => sum + Number(row.amount || 0), 0);
+      const flaggedCount = spendingRows.filter((row) => row.risk_tag && row.risk_tag !== "NORMAL").length;
+      const riskAmount = spendingRows
         .filter((row) => row.risk_tag && row.risk_tag !== "NORMAL")
         .reduce((sum, row) => sum + Math.abs(Number(row.amount || 0)), 0);
       renderRows(rows);
@@ -4723,7 +5807,8 @@
       const [{ count }] = runQuery(`
         SELECT COUNT(*) AS count
         FROM transactions AS t
-        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0${predicate}
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0
+          AND t.transaction_kind != 'WALLET_TRANSFER'${predicate}
       `);
       return Number(count);
     }
@@ -4766,7 +5851,8 @@
       const transactionRows = runQuery(`
         SELECT entity_name, category, amount, tx_type, tx_date
         FROM transactions AS t
-        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0${predicate}
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0
+          AND t.transaction_kind != 'WALLET_TRANSFER'${predicate}
       `);
       const netSpend = transactionRows.reduce((sum, row) => sum + Number(row.amount || 0), 0);
       const coffeeCount = transactionRows.filter((row) =>
@@ -4778,7 +5864,9 @@
       const merchantRows = runQuery(`
         SELECT entity_name, COUNT(*) AS visits, SUM(amount) AS total_spent
         FROM transactions AS t
-        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0 AND t.tx_type = 'PAYMENT' AND t.amount > 0${predicate}
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0
+          AND t.tx_type = 'PAYMENT' AND t.transaction_kind != 'WALLET_TRANSFER'
+          AND t.amount > 0${predicate}
         GROUP BY entity_name
         ORDER BY total_spent DESC, visits DESC
         LIMIT 3
@@ -4790,7 +5878,9 @@
             THEN 'weekday' ELSE 'weekend' END AS period,
           SUM(amount) AS total
         FROM transactions AS t
-        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0 AND t.tx_type = 'PAYMENT' AND t.amount > 0${predicate}
+        WHERE t.mode = 'PERSONAL' AND t.is_demo = 0
+          AND t.tx_type = 'PAYMENT' AND t.transaction_kind != 'WALLET_TRANSFER'
+          AND t.amount > 0${predicate}
         GROUP BY period
       `);
       const weekday = Number(weekdayRows.find((row) => row.period === "weekday")?.total || 0);
@@ -4991,6 +6081,325 @@
     };
 
     setPeriodFilter("month");
+
+    const ONBOARDING_STORAGE_KEY = "pocketAudit_onboarded";
+    let onboardingStep = 0;
+
+    function getOnboardingSteps() {
+      return [
+        {
+          icon: "🔐",
+          title: t("onboarding1Title"),
+          description: t("onboarding1Description")
+        },
+        {
+          icon: "📸",
+          title: t("onboarding2Title"),
+          description: t("onboarding2Description")
+        },
+        {
+          icon: "🤝",
+          title: t("onboarding3Title"),
+          description: t("onboarding3Description")
+        },
+        {
+          icon: "🌳",
+          title: t("onboarding4Title"),
+          description: t("onboarding4Description")
+        }
+      ];
+    }
+
+    function renderOnboardingStep() {
+      const steps = getOnboardingSteps();
+      const step = steps[onboardingStep];
+      document.getElementById("onboarding-icon").textContent = step.icon;
+      document.getElementById("onboarding-step-label").textContent =
+        t("onboardingStep", { current: onboardingStep + 1 });
+      document.getElementById("onboarding-title").textContent = step.title;
+      document.getElementById("onboarding-description").textContent = step.description;
+      document.getElementById("onboarding-back-button").disabled = onboardingStep === 0;
+      document.getElementById("onboarding-back-button").classList.toggle("opacity-40", onboardingStep === 0);
+      document.getElementById("onboarding-next-button").textContent =
+        onboardingStep === steps.length - 1 ? t("onboardingStart") : t("onboardingNext");
+      const dots = document.getElementById("onboarding-dots");
+      dots.replaceChildren();
+      steps.forEach((_, index) => {
+        const dot = document.createElement("span");
+        dot.className = index === onboardingStep
+          ? "h-2 w-6 rounded-full bg-blue-600"
+          : "h-2 w-2 rounded-full bg-slate-200";
+        dots.append(dot);
+      });
+    }
+
+    function openOnboarding() {
+      onboardingStep = 0;
+      renderOnboardingStep();
+      const modal = document.getElementById("onboarding-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeOnboarding(markComplete = true) {
+      const modal = document.getElementById("onboarding-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (markComplete) {
+        try {
+          localStorage.setItem(ONBOARDING_STORAGE_KEY, "true");
+        } catch (error) {
+          console.error("Onboarding 狀態儲存失敗：", error);
+        }
+      }
+    }
+
+    function renderHelpFaq() {
+      const container = document.getElementById("help-faq");
+      container.replaceChildren();
+      const questions = [
+        ["faq1Question", "faq1Answer"],
+        ["faq2Question", "faq2Answer"],
+        ["faq3Question", "faq3Answer"],
+        ["faq4Question", "faq4Answer"],
+        ["faq5Question", "faq5Answer"]
+      ];
+      questions.forEach(([questionKey, answerKey]) => {
+        const details = document.createElement("details");
+        details.className = "rounded-xl border border-slate-200 bg-white";
+        const summary = document.createElement("summary");
+        summary.className = "cursor-pointer list-none px-4 py-3 text-sm font-semibold text-slate-700";
+        summary.textContent = t(questionKey);
+        const answer = document.createElement("p");
+        answer.className = "border-t border-slate-100 px-4 py-3 text-xs leading-5 text-slate-500";
+        answer.textContent = t(answerKey);
+        details.append(summary, answer);
+        container.append(details);
+      });
+    }
+
+    function openHelpModal() {
+      renderHelpFaq();
+      const modal = document.getElementById("help-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById("help-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("help-button").addEventListener("click", openHelpModal);
+    document.getElementById("help-close-button").addEventListener("click", closeHelpModal);
+    document.getElementById("help-replay-button").addEventListener("click", () => {
+      closeHelpModal();
+      openOnboarding();
+    });
+    document.getElementById("onboarding-skip-button").addEventListener("click", () => closeOnboarding(true));
+    document.getElementById("onboarding-back-button").addEventListener("click", () => {
+      if (onboardingStep > 0) {
+        onboardingStep -= 1;
+        renderOnboardingStep();
+      }
+    });
+    document.getElementById("onboarding-next-button").addEventListener("click", () => {
+      if (onboardingStep < 3) {
+        onboardingStep += 1;
+        renderOnboardingStep();
+      } else {
+        closeOnboarding(true);
+      }
+    });
+    document.getElementById("help-modal").addEventListener("click", (event) => {
+      if (event.target.id === "help-modal") closeHelpModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (!document.getElementById("help-modal").classList.contains("hidden")) closeHelpModal();
+        if (!document.getElementById("onboarding-modal").classList.contains("hidden")) closeOnboarding(true);
+      }
+    });
+
+    const originalApplyLanguageForOnboarding = applyLanguage;
+    applyLanguage = function(language) {
+      originalApplyLanguageForOnboarding(language);
+      if (!document.getElementById("onboarding-modal").classList.contains("hidden")) renderOnboardingStep();
+      if (!document.getElementById("help-modal").classList.contains("hidden")) renderHelpFaq();
+    };
+
+    let onboarded = "true";
+    try {
+      onboarded = localStorage.getItem(ONBOARDING_STORAGE_KEY);
+    } catch (error) {
+      console.error("Onboarding 狀態讀取失敗：", error);
+    }
+    if (onboarded !== "true") openOnboarding();
+
+    const POCKET_GARDEN_STORAGE_KEY = "pocketaudit.pocket-garden";
+    const POCKET_GARDEN_DEFAULT_TARGET = 150;
+
+    function loadPocketGardenState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(POCKET_GARDEN_STORAGE_KEY) || "{}");
+        return {
+          waterings: Number(saved.waterings) || 0,
+          completedTrees: Number(saved.completedTrees) || 0,
+          lastWaterDate: String(saved.lastWaterDate || ""),
+          dailyTarget: Number(saved.dailyTarget) || POCKET_GARDEN_DEFAULT_TARGET,
+          bonusTrees: Array.isArray(saved.bonusTrees) ? saved.bonusTrees : []
+        };
+      } catch (error) {
+        console.error("PocketGarden 狀態讀取失敗：", error);
+        return {
+          waterings: 0,
+          completedTrees: 0,
+          lastWaterDate: "",
+          dailyTarget: POCKET_GARDEN_DEFAULT_TARGET,
+          bonusTrees: []
+        };
+      }
+    }
+
+    function savePocketGardenState(state) {
+      try {
+        localStorage.setItem(POCKET_GARDEN_STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        console.error("PocketGarden 狀態儲存失敗：", error);
+      }
+    }
+
+    function getOctopusBalance() {
+      if (!app.db) return 0;
+      const [{ balance }] = runQuery(`
+        SELECT COALESCE(SUM(
+          CASE
+            WHEN transaction_kind = 'WALLET_TRANSFER' THEN amount
+            WHEN payment_method = 'OCTOPUS' AND tx_type = 'PAYMENT' THEN -amount
+            ELSE 0
+          END
+        ), 0) AS balance
+        FROM transactions
+        WHERE mode = 'PERSONAL'
+      `);
+      return Number(balance);
+    }
+
+    function renderPocketGarden() {
+      const octopusCard = document.getElementById("octopus-balance-card");
+      const gardenCard = document.getElementById("pocket-garden-card");
+      const isPersonal = app.mode === "PERSONAL";
+      octopusCard.classList.toggle("hidden", !isPersonal);
+      gardenCard.classList.toggle("hidden", !isPersonal);
+      if (!app.db || !isPersonal) return;
+
+      document.getElementById("octopus-balance-value").textContent = currency.format(getOctopusBalance());
+      const state = loadPocketGardenState();
+      const targetInput = document.getElementById("garden-daily-target");
+      targetInput.value = String(state.dailyTarget);
+      const today = localDateKey();
+      const [{ todaySpend }] = runQuery(`
+        SELECT COALESCE(SUM(amount), 0) AS todaySpend
+        FROM transactions
+        WHERE mode = 'PERSONAL'
+          AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER'
+          AND substr(tx_date, 1, 10) = ?
+      `, [today]);
+      const spend = Number(todaySpend);
+      const withinBudget = spend <= state.dailyTarget;
+      const alreadyWatered = state.lastWaterDate === today;
+      document.getElementById("garden-today-spend").textContent = currency.format(spend);
+      document.getElementById("garden-budget-status").textContent = withinBudget
+        ? t("gardenUnderBudget")
+        : t("gardenOverBudget");
+      const waterButton = document.getElementById("garden-water-button");
+      waterButton.disabled = !withinBudget || alreadyWatered;
+      waterButton.textContent = alreadyWatered
+        ? t("gardenAlreadyWatered")
+        : withinBudget
+          ? t("gardenUnderBudget")
+          : t("gardenOverBudget");
+
+      const cycle = state.waterings % 5;
+      const stage = cycle === 0 && state.completedTrees > 0
+        ? ["🌸", "gardenStageBloom"]
+        : cycle === 0
+          ? ["🌱", "gardenStageSeed"]
+          : cycle === 1
+            ? ["🌱", "gardenStageSeed"]
+            : cycle === 2
+              ? ["🌿", "gardenStageSprout"]
+              : cycle === 3
+                ? ["🌲", "gardenStageYoung"]
+                : ["🌳", "gardenStageFull"];
+      document.getElementById("garden-plant-stage").textContent = stage[0];
+      document.getElementById("garden-stage-label").textContent = t(stage[1]);
+      document.getElementById("garden-progress-fill").style.width = `${cycle / 5 * 100}%`;
+      document.getElementById("garden-progress-label").textContent =
+        t("gardenProgress", { count: cycle });
+
+      const savings = (app.analyticsSnapshot?.streak || 0) * state.dailyTarget;
+      const bonusCount = Math.floor(savings / 200);
+      const bonusOptions = ["🌸", "🍁", "🍊"];
+      const bonusTrees = [];
+      for (let index = 0; index < bonusCount; index += 1) {
+        bonusTrees.push(bonusOptions[index % bonusOptions.length]);
+      }
+      state.bonusTrees = bonusTrees;
+      savePocketGardenState(state);
+      document.getElementById("garden-forest-collection").textContent =
+        `${"🌳".repeat(state.completedTrees)}${bonusTrees.join("")}`;
+      document.getElementById("garden-savings-bonus").textContent =
+        t("gardenSavingsBonus", { count: bonusTrees.length });
+    }
+
+    document.getElementById("garden-daily-target").addEventListener("change", (event) => {
+      const state = loadPocketGardenState();
+      const target = Number(event.target.value);
+      if (!Number.isFinite(target) || target <= 0) {
+        event.target.value = String(state.dailyTarget);
+        return;
+      }
+      state.dailyTarget = target;
+      savePocketGardenState(state);
+      renderPocketGarden();
+    });
+
+    document.getElementById("garden-water-button").addEventListener("click", () => {
+      const state = loadPocketGardenState();
+      const today = localDateKey();
+      if (state.lastWaterDate === today) return;
+      const [{ todaySpend }] = runQuery(`
+        SELECT COALESCE(SUM(amount), 0) AS todaySpend
+        FROM transactions
+        WHERE mode = 'PERSONAL'
+          AND tx_type = 'PAYMENT'
+          AND transaction_kind != 'WALLET_TRANSFER'
+          AND substr(tx_date, 1, 10) = ?
+      `, [today]);
+      if (Number(todaySpend) > state.dailyTarget) return;
+      state.waterings += 1;
+      state.completedTrees += Math.floor(state.waterings / 5) - Math.floor((state.waterings - 1) / 5);
+      state.lastWaterDate = today;
+      savePocketGardenState(state);
+      renderPocketGarden();
+    });
+
+    const originalRefreshDashboardForGarden = refreshDashboard;
+    refreshDashboard = function() {
+      originalRefreshDashboardForGarden();
+      renderPocketGarden();
+    };
+
+    const originalApplyLanguageForGarden = applyLanguage;
+    applyLanguage = function(language) {
+      originalApplyLanguageForGarden(language);
+      renderPocketGarden();
+    };
+
+    renderPocketGarden();
   </script>
 </body>
 </html>
