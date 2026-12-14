@@ -2048,6 +2048,83 @@
       `);
     }
 
+    function migrateSchema(database) {
+      const tableColumns = (tableName) => {
+        const statement = database.prepare(`PRAGMA table_info("${tableName}")`);
+        const columns = [];
+        try {
+          while (statement.step()) columns.push(statement.getAsObject().name);
+        } finally {
+          statement.free();
+        }
+        return columns;
+      };
+
+      const ensureColumns = (tableName, definitions) => {
+        const columns = tableColumns(tableName);
+        if (!columns.length) return;
+        definitions.forEach(({ name, definition }) => {
+          if (columns.includes(name)) return;
+          try {
+            database.run(`ALTER TABLE "${tableName}" ADD COLUMN "${name}" ${definition}`);
+          } catch (error) {
+            console.warn(`SQLite migration skipped for ${tableName}.${name}:`, error);
+          }
+        });
+      };
+
+      ensureColumns("transactions", [
+        { name: "currency", definition: "TEXT DEFAULT 'HKD'" },
+        { name: "exchange_rate", definition: "REAL DEFAULT 1" },
+        { name: "hkd_amount", definition: "REAL DEFAULT 0" },
+        { name: "payment_method", definition: "TEXT DEFAULT 'general'" },
+        { name: "is_demo", definition: "INTEGER DEFAULT 0" }
+      ]);
+      ensureColumns("iou_entries", [
+        { name: "contact_key", definition: "TEXT DEFAULT ''" },
+        { name: "person_name", definition: "TEXT DEFAULT ''" },
+        { name: "tag", definition: "TEXT DEFAULT ''" },
+        { name: "direction", definition: "TEXT DEFAULT ''" },
+        { name: "currency", definition: "TEXT DEFAULT 'HKD'" },
+        { name: "amount", definition: "REAL DEFAULT 0" },
+        { name: "exchange_rate", definition: "REAL DEFAULT 1" },
+        { name: "rate", definition: "REAL DEFAULT 1" },
+        { name: "hkd_amount", definition: "REAL DEFAULT 0" },
+        { name: "note", definition: "TEXT DEFAULT ''" },
+        { name: "entry_date", definition: "TEXT DEFAULT ''" },
+        { name: "is_demo", definition: "INTEGER DEFAULT 0" }
+      ]);
+      ensureColumns("iou_ledger", [
+        { name: "contact_key", definition: "TEXT DEFAULT ''" },
+        { name: "person_name", definition: "TEXT DEFAULT ''" },
+        { name: "tag", definition: "TEXT DEFAULT ''" },
+        { name: "direction", definition: "TEXT DEFAULT ''" },
+        { name: "currency", definition: "TEXT DEFAULT 'HKD'" },
+        { name: "amount", definition: "REAL DEFAULT 0" },
+        { name: "exchange_rate", definition: "REAL DEFAULT 1" },
+        { name: "rate", definition: "REAL DEFAULT 1" },
+        { name: "hkd_amount", definition: "REAL DEFAULT 0" },
+        { name: "note", definition: "TEXT DEFAULT ''" },
+        { name: "entry_date", definition: "TEXT DEFAULT ''" },
+        { name: "is_demo", definition: "INTEGER DEFAULT 0" }
+      ]);
+
+      try {
+        database.run(`
+          UPDATE transactions
+          SET hkd_amount = CASE
+            WHEN hkd_amount IS NULL OR hkd_amount = 0 THEN ABS(amount)
+            ELSE hkd_amount
+          END,
+          currency = COALESCE(NULLIF(currency, ''), 'HKD'),
+          exchange_rate = COALESCE(exchange_rate, 1)
+          WHERE hkd_amount IS NULL OR hkd_amount = 0 OR currency IS NULL OR exchange_rate IS NULL
+        `);
+      } catch (error) {
+        console.warn("SQLite transaction migration backfill skipped:", error);
+      }
+    }
+
     function isOctopusTopUp(entityName) {
       return /(?:octopus\s*(?:top[- ]?up|add\s*value)|八達通(?:增值|自動增值|自動增值))/i.test(String(entityName || ""));
     }
@@ -3389,8 +3466,22 @@
           console.error("IndexedDB 讀取失敗：", error);
           setPersistenceStatus("persistenceFailed");
         }
-        app.db = savedBytes ? new app.SQL.Database(savedBytes) : new app.SQL.Database();
-        initializeDatabaseSchema(app.db);
+        try {
+          app.db = savedBytes ? new app.SQL.Database(savedBytes) : new app.SQL.Database();
+          migrateSchema(app.db);
+          initializeDatabaseSchema(app.db);
+        } catch (error) {
+          console.error("SQLite 快照載入或遷移失敗，改用全新資料庫：", error);
+          if (app.db) app.db.close();
+          app.db = new app.SQL.Database();
+          initializeDatabaseSchema(app.db);
+          try {
+            await deletePersistedDatabase();
+          } catch (deleteError) {
+            console.warn("無法刪除損壞 SQLite 快照：", deleteError);
+          }
+          setPersistenceStatus("persistenceEmpty");
+        }
         refreshDashboard();
         showToastKey("sqliteReady");
       } catch (error) {
