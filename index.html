@@ -88,6 +88,7 @@
             <option value="es">Español (ES)</option>
           </select>
           <button id="help-button" type="button" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50" data-i18n="helpButton">? 使用指南</button>
+          <button id="quick-dock-trigger" type="button" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50" data-i18n="quickDockTrigger">⚡ 快捷島</button>
         </label>
         <section aria-label="模式切換" data-i18n-aria-label="modeToggleLabel" class="w-full rounded-2xl border border-slate-200 bg-white p-1.5 shadow-card sm:w-auto">
           <div class="grid w-full grid-cols-2 gap-1 sm:flex" role="group" aria-label="選擇分析模式" data-i18n-aria-label="modeGroupLabel">
@@ -774,6 +775,13 @@
         <div id="help-faq" class="space-y-2"></div>
       </div>
     </section>
+  </div>
+
+  <div id="quick-dock" class="fixed left-1/2 z-[80] hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-slate-950/90 px-2 py-2 text-white shadow-2xl backdrop-blur-xl transition-all duration-300" style="top: calc(env(safe-area-inset-top, 0px) + 0.75rem);">
+    <button id="quick-dock-camera" type="button" class="rounded-full px-3 py-2 text-xs font-semibold hover:bg-white/10" data-i18n="quickDockCamera">📷 影相 / 截圖</button>
+    <button id="quick-dock-manual" type="button" class="rounded-full px-3 py-2 text-xs font-semibold hover:bg-white/10" data-i18n="quickDockManual">✍️ 手動記帳</button>
+    <button id="quick-dock-split" type="button" class="rounded-full px-3 py-2 text-xs font-semibold hover:bg-white/10" data-i18n="quickDockSplit">÷ AA 分帳</button>
+    <button id="quick-dock-close" type="button" class="min-h-[36px] min-w-[36px] rounded-full text-sm text-white/70 hover:bg-white/10" aria-label="Close">✕</button>
   </div>
 
   <div id="wrapped-lock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="wrapped-lock-title">
@@ -3754,6 +3762,11 @@
     });
 
     Object.assign(i18n.en, {
+      quickDockTrigger: "⚡ Quick Dock",
+      quickDockCamera: "📷 Photo / Screenshot",
+      quickDockManual: "✍️ Manual Entry",
+      quickDockSplit: "÷ AA Split",
+      applePayAutoSaved: "✅ Apple Pay shortcut added: {merchant} HK${amount}",
       helpButton: "? Help",
       onboardingSkip: "Skip",
       onboardingBack: "Back",
@@ -3783,6 +3796,11 @@
       faq5Answer: "Keep today's real spending within your daily target, then tap the watering button once per day."
     });
     Object.assign(i18n.zh, {
+      quickDockTrigger: "⚡ 快捷島",
+      quickDockCamera: "📷 影相 / 截圖",
+      quickDockManual: "✍️ 手動記帳",
+      quickDockSplit: "÷ AA 分帳",
+      applePayAutoSaved: "✅ 已透過 Apple Pay 捷徑自動入帳：{merchant} HK${amount}",
       helpButton: "? 使用指南",
       onboardingSkip: "跳過",
       onboardingBack: "上一步",
@@ -3812,6 +3830,11 @@
       faq5Answer: "今日實際消費不超過每日預算，就可每天按一次淋水，累積五次即可完成一棵樹。"
     });
     Object.assign(i18n.fr, {
+      quickDockTrigger: "⚡ Dock rapide",
+      quickDockCamera: "📷 Photo / Capture",
+      quickDockManual: "✍️ Saisie manuelle",
+      quickDockSplit: "÷ Partage AA",
+      applePayAutoSaved: "✅ Ajouté via Apple Pay : {merchant} HK${amount}",
       helpButton: "? Aide",
       onboardingSkip: "Ignorer",
       onboardingBack: "Retour",
@@ -3841,6 +3864,11 @@
       faq5Answer: "Restez sous votre budget quotidien puis appuyez une fois par jour sur le bouton d’arrosage."
     });
     Object.assign(i18n.es, {
+      quickDockTrigger: "⚡ Dock rápido",
+      quickDockCamera: "📷 Foto / Captura",
+      quickDockManual: "✍️ Entrada manual",
+      quickDockSplit: "÷ Reparto AA",
+      applePayAutoSaved: "✅ Añadido vía Apple Pay: {merchant} HK${amount}",
       helpButton: "? Ayuda",
       onboardingSkip: "Omitir",
       onboardingBack: "Atrás",
@@ -4303,14 +4331,44 @@
       summary.textContent = t("shortcutTitle");
       const content = document.createElement("div");
       content.className = "mt-2 flex flex-wrap items-center gap-2";
-      const hint = document.createElement("span");
-      hint.className = "text-[11px] text-slate-500";
-      hint.dataset.i18n = "shortcutHint";
-      hint.textContent = t("shortcutHint");
-      const url = document.createElement("code");
-      url.className = "rounded-lg bg-slate-100 px-2 py-1 text-[11px] text-slate-700";
-      url.textContent = "https://pocketaudit.vercel.app/?quick=1";
-      content.append(hint, url);
+      const modeB = document.createElement("div");
+      modeB.className = "w-full rounded-xl border border-blue-100 bg-blue-50 p-3";
+      const modeBTitle = document.createElement("p");
+      modeBTitle.className = "text-xs font-bold text-blue-900";
+      modeBTitle.textContent = currentLanguage === "zh"
+        ? "Mode B — Apple Pay 自動帶入（推薦）"
+        : "Mode B — Apple Pay Auto-Fill (Recommended)";
+      const modeBSteps = document.createElement("ol");
+      modeBSteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-blue-800";
+      modeBSteps.innerHTML = currentLanguage === "zh"
+        ? "<li>開啟 iPhone 捷徑 → 自動化 → + → 交易，選擇 Apple Pay 卡並選「立即執行」。</li><li>新增 URL：<code>https://pocketaudit.vercel.app/?add=</code>，插入商戶變數，再加 <code>&amp;amount=</code> 及金額變數；可加 <code>&amp;auto=1</code>。</li><li>新增「打開 URL」動作。</li>"
+        : "<li>Open Shortcuts → Automation → + → Transaction, select Apple Pay cards, and choose Run Immediately.</li><li>Add URL: <code>https://pocketaudit.vercel.app/?add=</code>, insert Merchant, then <code>&amp;amount=</code> and Amount; optionally append <code>&amp;auto=1</code>.</li><li>Add the Open URLs action.</li>";
+      modeB.append(modeBTitle, modeBSteps);
+
+      const modeA = document.createElement("div");
+      modeA.className = "w-full rounded-xl border border-slate-200 bg-slate-50 p-3";
+      const modeATitle = document.createElement("p");
+      modeATitle.className = "text-xs font-bold text-slate-800";
+      modeATitle.textContent = currentLanguage === "zh"
+        ? "Mode A — 快捷島（現金 / 八達通 / QR）"
+        : "Mode A — Quick Action Island";
+      const modeAUrl = document.createElement("code");
+      modeAUrl.className = "mt-2 block rounded-lg bg-white px-2 py-2 text-[11px] text-slate-700";
+      modeAUrl.textContent = "https://pocketaudit.vercel.app/?quick=1";
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "mt-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700";
+      copyButton.textContent = currentLanguage === "zh" ? "複製網址" : "Copy URL";
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(modeAUrl.textContent);
+          copyButton.textContent = currentLanguage === "zh" ? "已複製" : "Copied";
+        } catch (error) {
+          console.error("快捷網址複製失敗：", error);
+        }
+      });
+      modeA.append(modeATitle, modeAUrl, copyButton);
+      content.append(modeB, modeA);
       details.append(summary, content);
       workspace.append(details);
     }
@@ -4389,16 +4447,77 @@
       document.getElementById("manual-amount").value = (sourceAmount * rate).toFixed(2);
     }
 
+    function parseShortcutAmount(rawValue) {
+      const cleaned = String(rawValue || "")
+        .replace(/(?:HKD|HK\$|HK\s*\$|USD|\$|¥|￥|JP¥|TWD|EUR|CNY|円)/gi, "")
+        .replace(/[,\s]/g, "")
+        .trim();
+      const amount = Number(cleaned);
+      return Number.isFinite(amount) && amount >= 0 ? amount : null;
+    }
+
+    function showQuickDock() {
+      const dock = document.getElementById("quick-dock");
+      dock.classList.remove("hidden");
+      dock.classList.add("flex");
+      requestAnimationFrame(() => {
+        dock.classList.remove("-translate-y-3", "opacity-0");
+      });
+    }
+
+    function hideQuickDock() {
+      const dock = document.getElementById("quick-dock");
+      dock.classList.add("-translate-y-3", "opacity-0");
+      setTimeout(() => {
+        dock.classList.add("hidden");
+        dock.classList.remove("flex");
+      }, 300);
+    }
+
+    function autoSaveApplePayShortcut(merchant, amount) {
+      if (!app.db) {
+        showToastKey("sqliteNotInitialized");
+        return;
+      }
+      try {
+        insertTransactions([{
+          tx_date: localDateKey(),
+          entity_name: merchant,
+          amount: Math.abs(amount),
+          tx_type: "PAYMENT",
+          transaction_kind: "EXPENSE",
+          payment_method: "GENERAL",
+          mode: "PERSONAL",
+          is_demo: 0
+        }], false, false, true);
+        refreshDashboard();
+        history.replaceState({}, document.title, window.location.pathname);
+        showToastKey("applePayAutoSaved", {
+          merchant,
+          amount: amount.toFixed(2)
+        });
+      } catch (error) {
+        console.error("Apple Pay 自動入帳失敗：", error);
+        showToastKey("sqliteInitFailed", { message: error.message });
+      }
+    }
+
     function applyQuickUrlTrigger() {
       const params = new URLSearchParams(window.location.search);
-      if (!params.has("quick") && !params.has("add")) return;
+      if (params.has("quick")) showQuickDock();
+      if (!params.has("add")) return;
+      const merchant = sanitizeMerchantName(params.get("add") || "");
+      const amount = parseShortcutAmount(params.get("amount"));
+      if (!merchant || amount === null) return;
+      if (params.get("auto") === "1") {
+        autoSaveApplePayShortcut(merchant, amount);
+        return;
+      }
       openManualEntryModal();
-      if (params.has("add")) {
-        document.getElementById("manual-merchant").value = params.get("add") || "";
-      }
-      if (params.has("amount")) {
-        document.getElementById("manual-amount").value = params.get("amount") || "";
-      }
+      document.getElementById("manual-merchant").value = merchant;
+      document.getElementById("manual-amount").value = amount.toFixed(2);
+      document.getElementById("manual-date").value = localDateKey();
+      document.getElementById("manual-entry-form").querySelector('[type="submit"]').focus();
     }
 
     function parseExtendedOcrLines(text) {
@@ -4505,6 +4624,21 @@
     installExtendedOcrParser();
     document.getElementById("manual-entry-form").addEventListener("submit", handleManualCurrencyConversion, true);
     applyQuickUrlTrigger();
+
+    document.getElementById("quick-dock-trigger").addEventListener("click", showQuickDock);
+    document.getElementById("quick-dock-close").addEventListener("click", hideQuickDock);
+    document.getElementById("quick-dock-camera").addEventListener("click", () => {
+      hideQuickDock();
+      document.getElementById("ocr-input").click();
+    });
+    document.getElementById("quick-dock-manual").addEventListener("click", () => {
+      hideQuickDock();
+      openManualEntryModal();
+    });
+    document.getElementById("quick-dock-split").addEventListener("click", () => {
+      hideQuickDock();
+      openIouModal();
+    });
 
     const transactionRowsObserver = new MutationObserver(() => {
       requestAnimationFrame(bindAaSplitButtons);
