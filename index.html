@@ -60,6 +60,7 @@
 </head>
 <body class="min-h-screen bg-canvas text-ink antialiased">
   <div class="pointer-events-none fixed inset-0 -z-10 soft-grid opacity-35"></div>
+  <button id="shortcut-ocr-banner" type="button" class="mx-auto mt-3 hidden w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl border-2 border-violet-300 bg-violet-700 px-5 py-4 text-center text-base font-extrabold text-white shadow-xl shadow-violet-900/20 transition hover:bg-violet-800 focus:outline-none focus:ring-4 focus:ring-violet-200" data-i18n="shortcutOcrBanner">📷 立即選取收據截圖 / 影相</button>
   <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
     <header class="app-header mb-8 flex flex-col gap-6 lg:mb-9 lg:flex-row lg:items-center lg:justify-between" style="padding-top: calc(env(safe-area-inset-top, 0px) + 1rem) !important;">
       <div class="flex min-w-0 items-start gap-4">
@@ -3668,6 +3669,10 @@
       if (app.mode !== "PERSONAL") setMode("PERSONAL");
       document.getElementById("ocr-input").click();
     });
+    document.getElementById("shortcut-ocr-banner").addEventListener("click", () => {
+      if (app.mode !== "PERSONAL") setMode("PERSONAL");
+      document.getElementById("ocr-input").click();
+    });
     document.getElementById("ocr-input").addEventListener("change", (event) => {
       const input = event.currentTarget;
       const files = Array.from(input.files);
@@ -3744,7 +3749,7 @@
 
     applyLanguage(currentLanguage);
     setMode("PERSONAL");
-    initializeDatabase();
+    const databaseReady = initializeDatabase();
 
     Object.assign(i18n.en, {
       quickExpenseTitle: "Quick-Log Merchants",
@@ -4047,6 +4052,7 @@
 
     Object.assign(i18n.en, {
       quickDockTrigger: "⚡ Quick Dock",
+      shortcutOcrBanner: "📷 Select receipt screenshot / take a photo now",
       quickDockCamera: "📷 Photo / OCR",
       quickDockManual: "✍️ Manual",
       quickDockSplit: "÷ AA Split",
@@ -4104,6 +4110,7 @@
     });
     Object.assign(i18n.zh, {
       quickDockTrigger: "⚡ 快捷島",
+      shortcutOcrBanner: "📷 立即選取收據截圖 / 影相",
       quickDockCamera: "📷 影相 / 截圖",
       quickDockManual: "✍️ 手動記帳",
       quickDockSplit: "÷ AA 分帳",
@@ -4161,6 +4168,7 @@
     });
     Object.assign(i18n.fr, {
       quickDockTrigger: "⚡ Dock rapide",
+      shortcutOcrBanner: "📷 Choisir une capture ou prendre une photo",
       quickDockCamera: "📷 Photo / OCR",
       quickDockManual: "✍️ Manuel",
       quickDockSplit: "÷ Partage AA",
@@ -4218,6 +4226,7 @@
     });
     Object.assign(i18n.es, {
       quickDockTrigger: "⚡ Dock rápido",
+      shortcutOcrBanner: "📷 Seleccionar captura o tomar una foto",
       quickDockCamera: "📷 Foto / OCR",
       quickDockManual: "✍️ Manual",
       quickDockSplit: "÷ Reparto AA",
@@ -5047,8 +5056,8 @@
             badge: isZh ? "Mode A · 步驟 1 / 3" : "Mode A · Step 1 of 3",
             title: isZh ? "建立「記帳」選單捷徑" : "Create the \"記帳\" Menu Shortcut",
             desc: isZh
-              ? "打開 iPhone「捷徑」App → 右上角「+」→ 命名為「記帳」，加入「從選單中選擇」並填入 3 個選項。"
-              : "Open iPhone Shortcuts → tap \"+\" → name it \"記帳\", add \"Choose from Menu\" with 3 options.",
+              ? "加入「從包含 [提示] 的選單中選擇」後，點藍色「提示」晶片並輸入「想點記帳？」；再設定 📷 影相 / 截圖、✍️ 手動記帳、÷ AA 分帳三個選項。"
+              : "Add \"Choose from Menu\", tap its blue \"Prompt\" chip and type \"想點記帳？\", then add the Photo, Manual, and AA Split options.",
             mockup: `
               <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-3 text-white shadow-lg">
                 <div class="flex items-center justify-between border-b border-white/10 pb-2 text-[11px]">
@@ -5061,6 +5070,12 @@
                     <span>☰</span>
                     <span>${isZh ? "從選單中選擇 (Choose from Menu)" : "Choose from Menu"}</span>
                   </div>
+                  <div class="mt-2 flex items-center gap-1.5 rounded-lg bg-slate-950/70 px-2 py-1.5 text-[10px]">
+                    <span class="text-white/70">${isZh ? "從包含" : "Choose from"}</span>
+                    <span class="rounded-full bg-blue-600 px-2 py-0.5 font-bold text-white">${isZh ? "提示" : "Prompt"}</span>
+                    <span class="text-white/70">${isZh ? "的選單中選擇" : "menu"}</span>
+                  </div>
+                  <div class="mt-1 rounded-lg border border-blue-400/50 bg-blue-500/15 px-2.5 py-1.5 text-[10px] text-blue-100">${isZh ? "點藍色「提示」→ 輸入：想點記帳？" : "Tap blue Prompt → type: Which entry?"}</div>
                   <div class="mt-2 space-y-1.5 text-[11px]">
                     <div class="rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1.5 font-semibold text-sky-200">📷 ${isZh ? "影相 / 截圖" : "Photo / OCR"}</div>
                     <div class="rounded-lg border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-1.5 font-semibold text-emerald-200">✍️ ${isZh ? "手動記帳" : "Manual"}</div>
@@ -5071,51 +5086,58 @@
           },
           {
             badge: isZh ? "Mode A · 步驟 2 / 3" : "Mode A · Step 2 of 3",
-            title: isZh ? "為每個選項貼上對應網址" : "Attach Matching URLs Under Each Option",
+            title: isZh ? "搜尋並拖入「展開 URL」動作" : "Search and Drag in \"Open URLs\"",
             desc: isZh
-              ? "在每個選單分支加入「URL」與「打開 URL」動作，貼上 ?shortcut=ocr、?shortcut=manual、?shortcut=aa。"
-              : "Under each branch add \"URL\" + \"Open URLs\" pointing to ?shortcut=ocr, ?shortcut=manual, and ?shortcut=aa.",
+              ? "在底部搜尋「展開 URL」，長按並拖曳每個動作方塊，縮排放到對應分支內、各自「結束目錄」上方，再把複製的網址貼入方塊。"
+              : "Search \"Open URLs\" at the bottom. Long-press and drag one block directly inside each matching branch, above \"End Menu\", then paste its copied URL into the block.",
             mockup: `
-              <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-3 text-white shadow-lg">
-                <div class="space-y-2 text-[11px]">
-                  <div class="rounded-xl border border-sky-400/40 bg-sky-500/15 p-2">
-                    <p class="font-bold text-sky-300">📷 ${isZh ? "影相 / 截圖" : "Photo / OCR"}</p>
-                    <div class="mt-1 rounded-lg bg-slate-950/70 px-2 py-1 font-mono text-[10px] text-white/85">URL → .../?shortcut=ocr</div>
-                    <div class="mt-1 inline-flex items-center gap-1 rounded bg-sky-500/25 px-1.5 py-0.5 text-[10px] text-sky-200">🧭 ${isZh ? "打開 URL" : "Open URLs"}</div>
-                  </div>
-                  <div class="rounded-xl border border-emerald-400/40 bg-emerald-500/15 p-2">
-                    <p class="font-bold text-emerald-300">✍️ ${isZh ? "手動記帳" : "Manual"}</p>
-                    <div class="mt-1 rounded-lg bg-slate-950/70 px-2 py-1 font-mono text-[10px] text-white/85">URL → .../?shortcut=manual</div>
-                  </div>
-                  <div class="rounded-xl border border-amber-400/40 bg-amber-500/15 p-2">
-                    <p class="font-bold text-amber-300">÷ ${isZh ? "AA 分帳" : "AA Split"}</p>
-                    <div class="mt-1 rounded-lg bg-slate-950/70 px-2 py-1 font-mono text-[10px] text-white/85">URL → .../?shortcut=aa</div>
+              <div class="mx-auto max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-3 text-white shadow-lg">
+                <p class="mb-2 text-center text-[10px] font-bold uppercase tracking-wide text-slate-300">${isZh ? "拖放方塊順序圖 · 每個分支都要放一個" : "Drag-and-Drop Block Order · Repeat for each branch"}</p>
+                <div class="space-y-2 font-mono text-[10px]">
+                  <div class="rounded-lg border border-indigo-400/40 bg-indigo-500/15 px-2.5 py-1.5 font-sans font-bold text-indigo-200">☰ ${isZh ? "從包含 [提示] 的選單中選擇" : "Choose from Menu [Prompt]"}</div>
+                  <div class="space-y-1.5 pl-3">
+                    <div class="rounded-lg border border-sky-400/40 bg-sky-500/10 p-2">
+                      <p class="font-sans font-bold text-sky-300">📷 ${isZh ? "影相 / 截圖" : "Photo / Screenshot"}</p>
+                      <p class="mt-1 pl-3 text-white/60">└ ${isZh ? "展開 URL → 貼上 ?shortcut=ocr" : "Open URLs → paste ?shortcut=ocr"}</p>
+                      <p class="pl-3 text-slate-400">└ ${isZh ? "結束目錄" : "End Menu"}</p>
+                    </div>
+                    <div class="rounded-lg border border-emerald-400/40 bg-emerald-500/10 p-2">
+                      <p class="font-sans font-bold text-emerald-300">✍️ ${isZh ? "手動記帳" : "Manual"}</p>
+                      <p class="mt-1 pl-3 text-white/60">└ ${isZh ? "展開 URL → 貼上 ?shortcut=manual" : "Open URLs → paste ?shortcut=manual"}</p>
+                      <p class="pl-3 text-slate-400">└ ${isZh ? "結束目錄" : "End Menu"}</p>
+                    </div>
+                    <div class="rounded-lg border border-amber-400/40 bg-amber-500/10 p-2">
+                      <p class="font-sans font-bold text-amber-300">÷ ${isZh ? "AA 分帳" : "AA Split"}</p>
+                      <p class="mt-1 pl-3 text-white/60">└ ${isZh ? "展開 URL → 貼上 ?shortcut=aa" : "Open URLs → paste ?shortcut=aa"}</p>
+                      <p class="pl-3 text-slate-400">└ ${isZh ? "結束目錄" : "End Menu"}</p>
+                    </div>
                   </div>
                 </div>
               </div>`
           },
           {
             badge: isZh ? "Mode A · 步驟 3 / 3" : "Mode A · Step 3 of 3",
-            title: isZh ? "一按即用迷你快填島" : "1-Tap Floating Quick Dock & Mini Card",
+            title: isZh ? "完成後測試三個分支" : "Finish and Test All Three Branches",
             desc: isZh
-              ? "將捷徑加到主畫面、動作按鈕或背面輕點，執行時即會彈出專屬迷你快填卡，秒速入帳。"
-              : "Pin the shortcut to Home Screen, Action Button, or Back Tap to launch the compact Mini Quick-Entry Card anytime.",
+              ? "確認三個「展開 URL」方塊都縮排在正確分支、位於「結束目錄」上方，然後逐一執行測試。"
+              : "Check that each Open URLs block is indented in the correct branch above End Menu, then run each branch to test it.",
             mockup: `
-              <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-800 to-slate-950 p-3 text-white shadow-lg">
-                <div class="mx-auto inline-flex w-full items-center justify-between gap-1 rounded-full border border-white/15 bg-slate-950 px-2 py-1.5 text-[10px]">
-                  <span class="rounded-full border border-sky-400/40 bg-sky-500/20 px-2 py-1 font-semibold text-sky-300">📷 OCR</span>
-                  <span class="rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-1 font-semibold text-emerald-300 ring-2 ring-emerald-400/60">✍️ ${isZh ? "手動" : "Manual"}</span>
-                  <span class="rounded-full border border-amber-400/40 bg-amber-500/20 px-2 py-1 font-semibold text-amber-300">÷ AA</span>
-                </div>
-                <div class="mt-2 rounded-2xl border border-white/15 bg-slate-900/95 p-2.5 text-[11px]">
-                  <div class="flex gap-1.5 text-[10px]">
-                    <span class="rounded-full bg-emerald-500/25 px-2 py-0.5 text-emerald-200">🍜 ${isZh ? "餐飲" : "Dining"}</span>
-                    <span class="rounded-full bg-white/10 px-2 py-0.5 text-white/80">🚇 ${isZh ? "交通" : "Transit"}</span>
-                    <span class="rounded-full bg-white/10 px-2 py-0.5 text-white/80">🛍️ ${isZh ? "購物" : "Shop"}</span>
-                  </div>
-                  <div class="mt-2 flex items-center gap-2">
-                    <div class="flex-1 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 font-bold text-white">HK$ 54.00</div>
-                    <span class="rounded-lg bg-emerald-500 px-2.5 py-1.5 font-bold text-slate-950">✓ ${isZh ? "記低" : "Save"}</span>
+              <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-3 text-slate-900 shadow-lg">
+                <div class="rounded-xl bg-white p-3 shadow-sm">
+                  <p class="mb-2 text-center text-xs font-extrabold">${isZh ? "記帳 · 分支測試" : "記帳 · Branch Test"}</p>
+                  <div class="space-y-2 text-[11px]">
+                    <div class="flex items-center justify-between rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-2">
+                      <span class="font-semibold text-sky-800">📷 ${isZh ? "影相 / 截圖" : "Photo / Screenshot"}</span>
+                      <span class="font-bold text-emerald-700">✓ ${isZh ? "網址已展開" : "URL opened"}</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2">
+                      <span class="font-semibold text-emerald-800">✍️ ${isZh ? "手動記帳" : "Manual Entry"}</span>
+                      <span class="font-bold text-emerald-700">✓ ${isZh ? "全頁表單" : "Full form"}</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2">
+                      <span class="font-semibold text-amber-800">÷ ${isZh ? "AA 分帳" : "AA Split"}</span>
+                      <span class="font-bold text-emerald-700">✓ ${isZh ? "全頁表單" : "Full form"}</span>
+                    </div>
                   </div>
                 </div>
               </div>`
@@ -5127,8 +5149,8 @@
           badge: isZh ? "Mode B · 步驟 1 / 4" : "Mode B · Step 1 of 4",
           title: isZh ? "打開「自動化」並選「交易」" : "Open Automation & Tap Transaction",
           desc: isZh
-            ? "打開 iPhone「捷徑」App → 點底部「自動化」→ 按右上角「+」→ 向下滑選擇「💳 交易 (Transaction)」。"
-            : "Open iPhone Shortcuts → tap Automation at the bottom → tap \"+\" → select \"💳 Transaction\".",
+            ? "⚠️ 重要提示：唔好喺「資料庫」搜尋「銀包」或「Apple Pay」！先點捷徑 App 最底部中間「自動化 (Automation)」→ 右上角「+」→ 向下拉（或搜尋）點擊銀包圖示「交易 (Transaction)」→ 選「卡 (Cards)」及「立即執行 (Run Immediately)」→ 新增「展開 URL」動作，再插入「商戶」與「金額」變數。"
+            : "⚠️ Important: Do NOT search \"Wallet\" or \"Apple Pay\" in Gallery. Tap the bottom-center \"Automation\" tab in Shortcuts → top-right \"+\" → scroll or search for the Wallet-icon \"Transaction\" → choose \"Cards\" and \"Run Immediately\" → add \"Open URLs\" and insert the \"Merchant\" and \"Amount\" variables.",
           mockup: `
             <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-900 shadow-lg">
               <div class="flex items-center justify-between bg-white px-3 py-2 border-b border-slate-200">
@@ -5145,7 +5167,7 @@
               </div>
               <div class="grid grid-cols-3 border-t border-slate-200 bg-white py-1.5 text-center text-[10px]">
                 <span class="text-slate-400">${isZh ? "捷徑" : "Shortcuts"}</span>
-                <span class="font-bold text-blue-600">⚡ ${isZh ? "自動化" : "Automation"}</span>
+                <span class="rounded-md font-extrabold text-blue-700 ring-2 ring-blue-500 ring-offset-1">⚡ ${isZh ? "自動化" : "Automation"}</span>
                 <span class="text-slate-400">${isZh ? "資料庫" : "Gallery"}</span>
               </div>
             </div>`
@@ -5212,9 +5234,9 @@
         },
         {
           badge: isZh ? "Mode B · 步驟 4 / 4" : "Mode B · Step 4 of 4",
-          title: isZh ? "加入「打開 URL」並關閉「運行前詢問」" : "Add Open URLs & Turn OFF Ask Before Running",
+          title: isZh ? "加入「展開 URL」並關閉「運行前詢問」" : "Add Open URLs & Turn OFF Ask Before Running",
           desc: isZh
-            ? "在下方加入「打開 URL (Open URLs)」，如希望零確認直接入帳，可在網址末尾加 &auto=1 並關閉「運行前詢問」。"
+            ? "在下方加入「展開 URL (Open URLs)」，如希望零確認直接入帳，可在網址末尾加 &auto=1 並關閉「運行前詢問」。"
             : "Add \"Open URLs\" below, optionally append &auto=1 for instant logging, and keep \"Ask Before Running\" OFF.",
           mockup: `
             <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-2.5 text-slate-900 shadow-lg">
@@ -5222,9 +5244,9 @@
                 <div class="rounded-xl border border-sky-200 bg-white p-2.5 shadow-sm">
                   <div class="flex items-center gap-1.5 font-bold text-sky-700">
                     <span>🧭</span>
-                    <span>${isZh ? "打開 URL (Open URLs)" : "Open URLs"}</span>
+                    <span>${isZh ? "展開 URL (Open URLs)" : "Open URLs"}</span>
                   </div>
-                  <p class="mt-1 text-[10px] text-slate-500">${isZh ? "打開上面建立的 URL（可附加 &auto=1）" : "Opens the URL above (optional &auto=1)"}</p>
+                  <p class="mt-1 text-[10px] text-slate-500">${isZh ? "展開上方建立的 URL（可附加 &auto=1）" : "Opens the URL above (optional &auto=1)"}</p>
                 </div>
                 <div class="flex items-center justify-between rounded-xl border-2 border-emerald-500 bg-white px-3 py-2 shadow-sm">
                   <div>
@@ -5346,8 +5368,8 @@
         const modeBSteps = document.createElement("ol");
         modeBSteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-blue-800";
         modeBSteps.innerHTML = isZh
-          ? "<li>開啟 iPhone 捷徑 → 自動化 → + → 交易，選擇 Apple Pay 卡並選「立即執行」。</li><li>依序組裝「URL」動作（直接用下方一鍵複製，完全免手打）：</li><li>下方加入「打開 URL (Open URLs)」動作並關閉「運行前詢問」。</li>"
-          : "<li>Open Shortcuts → Automation → + → Transaction, select Apple Pay cards, and choose Run Immediately.</li><li>Assemble the \"URL\" action using the 1-tap copy widgets below (zero manual typing):</li><li>Add the \"Open URLs\" action below and keep \"Ask Before Running\" OFF.</li>";
+          ? "<li><strong>⚠️ 重要提示：</strong>唔好喺「資料庫」搜尋「銀包」或「Apple Pay」！請先點擊捷徑 App 最底部中間的「自動化 (Automation)」分頁 → 按右上角 <strong>+</strong> → 向下拉（或搜尋）點擊銀包圖示的<strong>「交易 (Transaction)」</strong> → 選擇<strong>「卡 (Cards)」</strong>與<strong>「立即執行 (Run Immediately)」</strong>。</li><li>新增「URL」動作，依序插入「商戶」與「金額」變數（下方有一鍵複製 widgets）。</li><li>再新增「展開 URL」動作，並關閉「運行前詢問」。</li>"
+          : "<li><strong>⚠️ Important:</strong> Do not search \"Wallet\" or \"Apple Pay\" in Gallery. First tap the bottom-center \"Automation\" tab → top-right <strong>+</strong> → scroll or search for the Wallet-icon <strong>\"Transaction\"</strong> → choose <strong>\"Cards\"</strong> and <strong>\"Run Immediately\"</strong>.</li><li>Add a \"URL\" action and insert the \"Merchant\" and \"Amount\" variables (copy widgets below).</li><li>Add an \"Open URLs\" action and turn off \"Ask Before Running\".</li>";
 
         const modeBWidgets = document.createElement("div");
         modeBWidgets.className = "mt-2.5 space-y-2";
@@ -5424,8 +5446,8 @@
         const modeASteps = document.createElement("ol");
         modeASteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-slate-700";
         modeASteps.innerHTML = isZh
-          ? "<li>開啟 iPhone「捷徑」App → 按右上角 <strong>+</strong> 建立新捷徑，命名為 <strong>「記帳」</strong>。</li><li>加入動作 <strong>「從選單中選擇 (Choose from Menu)」</strong>，設定 3 個選項：<code>📷 影相 / 截圖</code>、<code>✍️ 手動記帳</code>、<code>÷ AA 分帳</code>。</li><li>在每個選項下方加入 <strong>「URL」</strong> → <strong>「打開 URL」</strong>，分別貼上以下對應網址：</li>"
-          : "<li>Open iPhone <strong>Shortcuts</strong> → tap <strong>+</strong> and name the shortcut <strong>\"記帳\"</strong>.</li><li>Add <strong>Choose from Menu</strong> with 3 items: <code>📷 Photo / OCR</code>, <code>✍️ Manual</code>, <code>÷ AA Split</code>.</li><li>Under each menu item, add <strong>URL</strong> + <strong>Open URLs</strong> with the matching link below:</li>";
+          ? "<li>開啟 iPhone「捷徑」App → 右上角 <strong>+</strong> 建立捷徑並命名「記帳」。</li><li>加入「從包含 [提示] 的選單中選擇」，點入藍色 <strong>「提示」</strong> 晶片並輸入 <strong>「想點記帳？」</strong>，再設定 <code>📷 影相 / 截圖</code>、<code>✍️ 手動記帳</code>、<code>÷ AA 分帳</code>。</li><li>在底部搜尋 <strong>「展開 URL」</strong>，長按並拖曳方塊，直接縮排到相應分支內、位於「結束目錄」上方；把下方複製的網址貼進方塊。</li>"
+          : "<li>Open iPhone <strong>Shortcuts</strong> → tap top-right <strong>+</strong> and name the shortcut \"記帳\".</li><li>Add \"Choose from Menu\", tap its blue <strong>Prompt</strong> chip and type <strong>「想點記帳？」</strong>; add the Photo, Manual, and AA Split options.</li><li>Search <strong>\"Open URLs\"</strong> at the bottom, long-press and drag each block directly inside its matching branch above \"End Menu\", then paste the copied URL into the block.</li>";
 
         const shortcutUrls = [
           {
@@ -5443,11 +5465,6 @@
             badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
             url: "https://pocketaudit.vercel.app/?shortcut=aa"
           },
-          {
-            label: isZh ? "⚡ 浮動快捷島（單一網址）" : "⚡ Floating Quick Dock (All-in-one)",
-            badgeClass: "border-slate-200 bg-white text-slate-700",
-            url: "https://pocketaudit.vercel.app/?quick=1"
-          }
         ];
 
         const urlList = document.createElement("div");
@@ -5463,7 +5480,29 @@
         });
 
         modeA.append(modeATitle, modeASteps, urlList);
-        content.append(modeB, modeA);
+
+        const modeC = document.createElement("div");
+        modeC.className = "w-full rounded-xl border border-violet-200 bg-violet-50 p-3";
+        const modeCTitle = document.createElement("p");
+        modeCTitle.className = "text-xs font-bold text-violet-900";
+        modeCTitle.textContent = isZh
+          ? "Mode C — 懶人單一網址版（免設選單，打開即彈浮動快捷島）"
+          : "Mode C — One-Link Quick Setup (No Menu; opens the Floating Quick Dock)";
+        const modeCDescription = document.createElement("p");
+        modeCDescription.className = "mt-1 text-[11px] leading-5 text-violet-800";
+        modeCDescription.textContent = isZh
+          ? "唔使建立選單捷徑；複製並打開此網址，即可用浮動快捷島選擇影相、手動記帳或 AA 分帳。"
+          : "No menu shortcut needed. Copy and open this link to choose Photo, Manual Entry, or AA Split from the Floating Quick Dock.";
+        const modeCUrl = createShortcutCopyRow({
+          badgeText: isZh ? "⚡ 快捷島網址" : "⚡ Quick Dock URL",
+          badgeClass: "border-violet-200 bg-white text-violet-800",
+          codeText: "https://pocketaudit.vercel.app/?quick=1",
+          copyLabel: isZh ? "複製網址" : "Copy URL",
+          copiedLabel
+        });
+        modeCUrl.classList.add("mt-2");
+        modeC.append(modeCTitle, modeCDescription, modeCUrl);
+        content.append(modeB, modeA, modeC);
       };
 
       app.renderShortcutHint = renderShortcutHintContent;
@@ -5799,36 +5838,54 @@
       }
     }
 
+    let shortcutLaunchHandled = false;
+
     function applyQuickUrlTrigger() {
       const params = new URLSearchParams(window.location.search);
       const shortcut = (params.get("shortcut") || "").trim().toLowerCase();
       if (params.has("quick") || shortcut) {
+        shortcutLaunchHandled = true;
         if (shortcut === "manual") {
-          showQuickDock("manual");
+          setMode("PERSONAL");
+          const now = new Date();
+          openManualEntryModal();
+          document.getElementById("manual-date").value = localDateKey(now);
+          document.getElementById("manual-time").value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
         } else if (shortcut === "aa") {
-          showQuickDock("aa");
+          setMode("PERSONAL");
+          databaseReady.then(() => {
+            openIouModal(true);
+            if (document.getElementById("iou-modal").classList.contains("hidden")) return;
+            document.getElementById("iou-entry-date").value = localDateKey();
+            document.querySelector('#iou-friend-rows [data-field="person"]')?.focus();
+          });
         } else if (shortcut === "ocr") {
-          showQuickDock();
+          setMode("PERSONAL");
+          document.getElementById("shortcut-ocr-banner").classList.remove("hidden");
           requestAnimationFrame(() => {
             document.getElementById("ocr-input").click();
           });
         } else {
           showQuickDock();
         }
+        history.replaceState({}, document.title, window.location.pathname + window.location.hash);
       }
       if (!params.has("add")) return;
       const merchant = sanitizeMerchantName(params.get("add") || "");
       const amount = parseShortcutAmount(params.get("amount"));
       if (!merchant || amount === null) return;
+      shortcutLaunchHandled = true;
       if (params.get("auto") === "1") {
-        autoSaveApplePayShortcut(merchant, amount);
+        history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+        databaseReady.then(() => autoSaveApplePayShortcut(merchant, amount));
         return;
       }
+      history.replaceState({}, document.title, window.location.pathname + window.location.hash);
       openManualEntryModal();
       document.getElementById("manual-merchant").value = merchant;
       document.getElementById("manual-amount").value = amount.toFixed(2);
       document.getElementById("manual-date").value = localDateKey();
-      document.getElementById("manual-entry-form").querySelector('[type="submit"]').focus();
+      document.querySelector('#manual-entry-modal button[form="manual-entry-form"][type="submit"]').focus();
     }
 
     function parseExtendedOcrLines(text) {
@@ -6132,7 +6189,7 @@
       return cleanTag ? `${cleanName} (${cleanTag})` : cleanName;
     }
 
-    function openIouModal() {
+    function openIouModal(focusFriend = false) {
       if (!ensureIouLedgerTable()) {
         showToastKey("sqliteNotInitialized");
         return;
@@ -6141,10 +6198,18 @@
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       switchIouTab("owed");
-      renderIouQuickPicks();
       document.getElementById("iou-entry-date").value = localDateKey();
       document.getElementById("iou-owe-date").value = localDateKey();
-      document.getElementById("iou-bill-description").focus();
+      const initialFocus = focusFriend
+        ? document.querySelector('#iou-friend-rows [data-field="person"]')
+        : document.getElementById("iou-bill-description");
+      initialFocus?.focus();
+      try {
+        renderIouQuickPicks();
+      } catch (error) {
+        console.error("AA 分帳快捷朋友載入失敗：", error);
+        showToastKey("sqliteInitFailed", { message: error.message });
+      }
     }
 
     function closeIouModal() {
@@ -7850,7 +7915,7 @@
     } catch (error) {
       console.error("Onboarding 狀態讀取失敗：", error);
     }
-    if (onboarded !== "true") openOnboarding();
+    if (onboarded !== "true" && !shortcutLaunchHandled) openOnboarding();
 
     const POCKET_GARDEN_STORAGE_KEY = "pocketaudit.pocket-garden";
     const POCKET_GARDEN_DEFAULT_TARGET = 150;
