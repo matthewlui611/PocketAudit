@@ -729,7 +729,7 @@
         addTransactionRow: "+ Add transaction row", cancel: "Cancel", confirmImport: "Confirm import to SQL database",
         categoryDining: "Dining & Coffee", categoryTransport: "Transport", categoryShopping: "Shopping",
         categorySubscriptions: "Subscriptions", categoryOthers: "Others",
-        recurringBadge: "Recurring", highRiskBadge: "High risk", refundBadge: "Refund", transferBadge: "Transfer / Income", normalBadge: "Normal transaction",
+        recurringBadge: "Recurring", highRiskBadge: "High risk", refundBadge: "Refund", transferBadge: "Transfer Out", normalBadge: "Normal transaction",
         statusRefunded: "Refunded", statusReview: "Needs review", statusCompleted: "Completed",
         categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "{category} spending share: {percent}%",
         countTransactions: "{count} transactions", countSmallTransactions: "{count} small transactions",
@@ -848,7 +848,7 @@
         addTransactionRow: "＋ 新增交易行", cancel: "取消", confirmImport: "確認匯入 SQL 資料庫",
         categoryDining: "餐飲與咖啡", categoryTransport: "交通", categoryShopping: "購物",
         categorySubscriptions: "訂閱服務", categoryOthers: "其他",
-        recurringBadge: "重複訂閱", highRiskBadge: "高風險異常", refundBadge: "退款", transferBadge: "轉賬收款", normalBadge: "一般交易",
+        recurringBadge: "重複訂閱", highRiskBadge: "高風險異常", refundBadge: "退款", transferBadge: "轉賬支出", normalBadge: "一般交易",
         statusRefunded: "已退款", statusReview: "待檢視", statusCompleted: "已完成",
         categoryBreakdownValue: "{amount} · {count} 筆交易", categoryShareLabel: "{category} 支出佔比：{percent}%",
         countTransactions: "{count} 筆交易", countSmallTransactions: "{count} 筆小額交易",
@@ -967,7 +967,7 @@
         addTransactionRow: "+ Ajouter une transaction", cancel: "Annuler", confirmImport: "Confirmer l’importation dans SQL",
         categoryDining: "Repas et café", categoryTransport: "Transport", categoryShopping: "Achats",
         categorySubscriptions: "Abonnements", categoryOthers: "Autres",
-        recurringBadge: "Récurrent", highRiskBadge: "Risque élevé", refundBadge: "Remboursement", transferBadge: "Virement / Revenu", normalBadge: "Transaction normale",
+        recurringBadge: "Récurrent", highRiskBadge: "Risque élevé", refundBadge: "Remboursement", transferBadge: "Virement sortant", normalBadge: "Transaction normale",
         statusRefunded: "Remboursé", statusReview: "À vérifier", statusCompleted: "Terminé",
         categoryBreakdownValue: "{amount} · {count} transactions", categoryShareLabel: "Part des dépenses {category} : {percent} %",
         countTransactions: "{count} transactions", countSmallTransactions: "{count} petits achats",
@@ -1086,7 +1086,7 @@
         addTransactionRow: "+ Añadir transacción", cancel: "Cancelar", confirmImport: "Confirmar importación a SQL",
         categoryDining: "Comida y café", categoryTransport: "Transporte", categoryShopping: "Compras",
         categorySubscriptions: "Suscripciones", categoryOthers: "Otros",
-        recurringBadge: "Recurrente", highRiskBadge: "Riesgo alto", refundBadge: "Reembolso", transferBadge: "Transferencia / Ingreso", normalBadge: "Transacción normal",
+        recurringBadge: "Recurrente", highRiskBadge: "Riesgo alto", refundBadge: "Reembolso", transferBadge: "Transferencia saliente", normalBadge: "Transacción normal",
         statusRefunded: "Reembolsado", statusReview: "Revisar", statusCompleted: "Completado",
         categoryBreakdownValue: "{amount} · {count} transacciones", categoryShareLabel: "Proporción de gasto en {category}: {percent} %",
         countTransactions: "{count} transacciones", countSmallTransactions: "{count} gastos pequeños",
@@ -2353,10 +2353,13 @@
 
     function cleanOcrMerchantName(value) {
       return String(value || "")
-        .replace(/^[\s®©™+\-−\[\](){}]+/, "")
+        .replace(/^[\s:：\-–—·•.,®©™+\[\](){}]+/, "")
         .replace(/^(?:[A-Za-z]{1,3}[\]\)）】}]|[A-Za-z]{1,3}|[\u3400-\u9fff])\s+/u, "")
+        .replace(/^(?:給|给)\s*/u, "")
+        .replace(/\s*的(?:過數|過数|貨款|货款|轉賬|轉帳|過款).*$/u, "")
         .replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/gu, "$1")
         .replace(/(?:[+\-−]\s*)$/, "")
+        .replace(/^[\s:：\-–—·•.,]+/, "")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -2387,12 +2390,10 @@
       }
       if (amount > 0) return null;
       if (transferMatch) {
-        const recipient = entityName.match(/^[\s®©™+\-−]*給\s*(.+?)\s*的(?:過數|過数|貨款|货款|轉賬|轉帳)\s*$/u);
-        const merchant = recipient
-          ? recipient[1].trim()
-          : entityName.replace(/^(?:過數|轉賬|轉帳|來自|收款|transfer\s+from)\s*[：:]?\s*/i, "").trim();
+        const merchant = cleanOcrMerchantName(entityName
+          .replace(/^(?:過數|轉賬|轉帳|來自|收款|transfer\s+from)\s*[：:]?\s*/i, ""));
         return {
-          entity_name: cleanOcrMerchantName(merchant),
+          entity_name: merchant,
           amount,
           tx_type: "PAYMENT",
           transaction_kind: "TRANSFER"
