@@ -3512,6 +3512,17 @@
       quickExpenseCustom: "+ Custom",
       quickExpenseAdded: "Added {name} · HK${amount}",
       quickExpensePromptName: "Template name",
+      quickEditButton: "✎ Edit",
+      quickDoneButton: "✓ Done",
+      quickResetDefaults: "↺ Reset",
+      quickEditHint: "Tap a pill to rename or set an emoji; tap × to remove.",
+      quickEmojiLabel: "Emoji",
+      quickEmojiPlaceholder: "☕",
+      quickRenamePlaceholder: "Merchant or item name",
+      quickSaveButton: "Save",
+      quickCancelButton: "Cancel",
+      quickResetDone: "Restored default quick-log merchants.",
+      quickSavedDone: "Updated quick-log merchants.",
       shortcutTitle: "📱 iPhone Shortcuts Auto-Entry",
       shortcutHint: "Use this URL in an iPhone Shortcut:",
       currencyLabel: "Currency",
@@ -3529,6 +3540,17 @@
       quickExpenseCustom: "+ 自訂",
       quickExpenseAdded: "已新增 {name} · HK${amount}",
       quickExpensePromptName: "快捷模板名稱",
+      quickEditButton: "✎ 編輯",
+      quickDoneButton: "✓ 完成",
+      quickResetDefaults: "↺ 恢復預設",
+      quickEditHint: "點擊商戶標籤可改名或設定 Emoji，按右上角 × 可移除。",
+      quickEmojiLabel: "Emoji",
+      quickEmojiPlaceholder: "☕",
+      quickRenamePlaceholder: "商戶或項目名稱",
+      quickSaveButton: "儲存",
+      quickCancelButton: "取消",
+      quickResetDone: "已恢復預設快捷商戶。",
+      quickSavedDone: "已更新快捷商戶。",
       shortcutTitle: "📱 iPhone 捷徑自動記帳設定",
       shortcutHint: "在 iPhone 捷徑中使用此網址：",
       currencyLabel: "貨幣",
@@ -3546,6 +3568,17 @@
       quickExpenseCustom: "+ Personnaliser",
       quickExpenseAdded: "{name} ajouté · HK${amount}",
       quickExpensePromptName: "Nom du modèle",
+      quickEditButton: "✎ Modifier",
+      quickDoneButton: "✓ Terminer",
+      quickResetDefaults: "↺ Réinitialiser",
+      quickEditHint: "Touchez un badge pour le renommer ou ajouter un emoji ; × pour supprimer.",
+      quickEmojiLabel: "Emoji",
+      quickEmojiPlaceholder: "☕",
+      quickRenamePlaceholder: "Nom du commerçant ou article",
+      quickSaveButton: "Enregistrer",
+      quickCancelButton: "Annuler",
+      quickResetDone: "Commerçants par défaut restaurés.",
+      quickSavedDone: "Commerçants rapides mis à jour.",
       shortcutTitle: "📱 Raccourcis iPhone",
       shortcutHint: "Utilisez cette URL dans un raccourci iPhone :",
       currencyLabel: "Devise",
@@ -3563,6 +3596,17 @@
       quickExpenseCustom: "+ Personalizar",
       quickExpenseAdded: "Añadido {name} · HK${amount}",
       quickExpensePromptName: "Nombre de la plantilla",
+      quickEditButton: "✎ Editar",
+      quickDoneButton: "✓ Listo",
+      quickResetDefaults: "↺ Restablecer",
+      quickEditHint: "Toca una etiqueta para renombrar o elegir emoji; × para eliminar.",
+      quickEmojiLabel: "Emoji",
+      quickEmojiPlaceholder: "☕",
+      quickRenamePlaceholder: "Nombre del comercio o artículo",
+      quickSaveButton: "Guardar",
+      quickCancelButton: "Cancelar",
+      quickResetDone: "Comercios predeterminados restaurados.",
+      quickSavedDone: "Comercios rápidos actualizados.",
       shortcutTitle: "📱 Atajos de iPhone",
       shortcutHint: "Usa esta URL en un atajo de iPhone:",
       currencyLabel: "Moneda",
@@ -4210,6 +4254,7 @@
     applyLanguage(currentLanguage);
 
     const QUICK_TEMPLATE_STORAGE_KEY = "pocketaudit.quick-expense.templates";
+    const QUICK_TEMPLATE_CUSTOMIZED_KEY = "pocketaudit.quick-expense.customized";
     const defaultQuickTemplates = {
       en: ["McDonald's", "TamJai", "Bubble Tea", "Octopus Top-up", "Coffee"],
       zh: ["麥當勞", "譚仔", "手搖飲品", "八達通增值", "咖啡"],
@@ -4217,54 +4262,139 @@
       es: ["McDonald's", "TamJai", "Té de burbujas", "Recarga Octopus", "Café"]
     };
 
-    function loadCustomQuickTemplates() {
+    function getLocalizedDefaultQuickName(index) {
+      const list = defaultQuickTemplates[currentLanguage] || defaultQuickTemplates.en;
+      return list[index] || defaultQuickTemplates.en[index] || "";
+    }
+
+    function getDefaultQuickTemplates() {
+      const list = defaultQuickTemplates[currentLanguage] || defaultQuickTemplates.en;
+      return list.map((name, index) => ({
+        name,
+        emoji: "",
+        defaultIndex: index,
+        customName: false
+      }));
+    }
+
+    function getEffectiveQuickTemplateName(template) {
+      if (typeof template.defaultIndex === "number" && !template.customName) {
+        return getLocalizedDefaultQuickName(template.defaultIndex) || template.name;
+      }
+      return template.name;
+    }
+
+    function sanitizeQuickTemplates(list) {
+      if (!Array.isArray(list)) return [];
+      return list
+        .filter((item) => item && typeof item.name === "string" && item.name.trim())
+        .map((item) => ({
+          name: item.name.trim(),
+          emoji: typeof item.emoji === "string" ? item.emoji.trim() : "",
+          defaultIndex: Number.isInteger(item.defaultIndex) ? item.defaultIndex : null,
+          customName: item.customName !== false
+        }));
+    }
+
+    function loadQuickTemplates() {
       try {
-        const saved = JSON.parse(localStorage.getItem(QUICK_TEMPLATE_STORAGE_KEY) || "[]");
-        return Array.isArray(saved)
-          ? saved.filter((item) => item && typeof item.name === "string" && item.name.trim())
-            .map((item) => ({ name: item.name.trim() }))
-          : [];
+        const isCustomized = localStorage.getItem(QUICK_TEMPLATE_CUSTOMIZED_KEY) === "1";
+        const saved = sanitizeQuickTemplates(
+          JSON.parse(localStorage.getItem(QUICK_TEMPLATE_STORAGE_KEY) || "[]")
+        );
+        if (isCustomized) return saved;
+        const legacyCustom = saved.map((item) => ({
+          name: item.name,
+          emoji: item.emoji || "",
+          defaultIndex: null,
+          customName: true
+        }));
+        return [...getDefaultQuickTemplates(), ...legacyCustom];
       } catch (error) {
         console.error("快捷記帳模板讀取失敗：", error);
-        return [];
+        return getDefaultQuickTemplates();
       }
     }
 
-    function saveCustomQuickTemplates(templates) {
+    function saveQuickTemplates(templates) {
       try {
         localStorage.setItem(QUICK_TEMPLATE_STORAGE_KEY, JSON.stringify(templates));
+        localStorage.setItem(QUICK_TEMPLATE_CUSTOMIZED_KEY, "1");
       } catch (error) {
         console.error("快捷記帳模板儲存失敗：", error);
         showToastKey("customTemplateInvalid");
       }
     }
 
+    function resetQuickTemplatesToDefaults() {
+      try {
+        localStorage.removeItem(QUICK_TEMPLATE_CUSTOMIZED_KEY);
+        localStorage.removeItem(QUICK_TEMPLATE_STORAGE_KEY);
+      } catch (error) {
+        console.error("快捷記帳模板重設失敗：", error);
+      }
+      return loadQuickTemplates();
+    }
+
     function addQuickExpense(template) {
+      const merchantName = getEffectiveQuickTemplateName(template);
       openManualEntryModal();
-      document.getElementById("manual-merchant").value = template.name;
+      document.getElementById("manual-merchant").value = merchantName;
       document.getElementById("manual-payment-method").value =
-        isOctopusTopUp(template.name) ? "OCTOPUS" : "GENERAL";
+        isOctopusTopUp(merchantName) ? "OCTOPUS" : "GENERAL";
       document.getElementById("manual-amount").focus();
     }
 
-    function createQuickTemplateUi(template, isCustom, onDelete) {
+    function createQuickTemplateUi(template, { isEditMode, isEditingThis, onSelect, onDelete }) {
+      const effectiveName = getEffectiveQuickTemplateName(template);
+      const displayLabel = template.emoji ? `${template.emoji} ${effectiveName}` : effectiveName;
       const wrapper = document.createElement("div");
-      wrapper.className = "flex shrink-0 items-center overflow-hidden rounded-full border border-blue-200 bg-blue-50";
+      wrapper.className = "relative inline-flex shrink-0 items-center";
+
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100";
-      button.textContent = template.name;
-      button.addEventListener("click", () => addQuickExpense(template));
+      button.className = isEditMode
+        ? `inline-flex items-center gap-1 rounded-full border border-dashed px-3 py-2 text-xs font-semibold text-blue-800 transition ${
+          isEditingThis
+            ? "border-blue-600 bg-blue-100 ring-2 ring-blue-200"
+            : "border-blue-400 bg-blue-50 hover:border-blue-500 hover:bg-blue-100"
+        }`
+        : "rounded-full border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800 transition hover:bg-blue-100";
+
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = displayLabel;
+      button.append(labelSpan);
+
+      if (isEditMode) {
+        const editMark = document.createElement("span");
+        editMark.className = "text-[10px] text-blue-500/80";
+        editMark.setAttribute("aria-hidden", "true");
+        editMark.textContent = "✎";
+        button.append(editMark);
+      }
+
+      button.addEventListener("click", () => {
+        if (isEditMode) {
+          onSelect();
+        } else {
+          addQuickExpense(template);
+        }
+      });
       wrapper.append(button);
-      if (isCustom) {
+
+      if (isEditMode) {
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.className = "border-l border-blue-200 px-2 py-2 text-xs font-bold text-blue-500 hover:bg-blue-100";
+        remove.className = "absolute -right-1.5 -top-1.5 z-10 flex h-4 w-4 items-center justify-center rounded-full border border-white bg-rose-500 text-[10px] font-bold leading-none text-white shadow-sm transition hover:bg-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-300";
         remove.textContent = "×";
-        remove.setAttribute("aria-label", `Delete ${template.name}`);
-        remove.addEventListener("click", onDelete);
+        remove.setAttribute("aria-label", `Delete ${effectiveName}`);
+        remove.addEventListener("click", (event) => {
+          event.stopPropagation();
+          onDelete();
+        });
         wrapper.append(remove);
       }
+
       return wrapper;
     }
 
@@ -4273,44 +4403,232 @@
       const container = document.createElement("div");
       container.id = "quick-expense-controls";
       container.className = "border-t border-slate-100 pt-3";
+
+      const header = document.createElement("div");
+      header.className = "mb-2 flex items-center justify-between gap-2";
+
       const heading = document.createElement("p");
-      heading.className = "mb-2 text-xs font-semibold text-slate-600";
+      heading.className = "text-xs font-semibold text-slate-600";
       heading.dataset.i18n = "quickTemplatesTitle";
       heading.textContent = t("quickTemplatesTitle");
+
+      const headerActions = document.createElement("div");
+      headerActions.className = "flex items-center gap-2";
+
+      const resetButton = document.createElement("button");
+      resetButton.type = "button";
+      resetButton.id = "quick-reset-button";
+      resetButton.className = "hidden text-[11px] font-medium text-slate-400 underline-offset-2 transition hover:text-slate-600 hover:underline";
+      resetButton.dataset.i18n = "quickResetDefaults";
+      resetButton.textContent = t("quickResetDefaults");
+
+      const editToggle = document.createElement("button");
+      editToggle.type = "button";
+      editToggle.id = "quick-edit-toggle";
+      editToggle.setAttribute("aria-pressed", "false");
+
+      headerActions.append(resetButton, editToggle);
+      header.append(heading, headerActions);
+
+      const editHint = document.createElement("p");
+      editHint.id = "quick-edit-hint";
+      editHint.className = "mb-2 hidden text-[11px] text-slate-500";
+      editHint.dataset.i18n = "quickEditHint";
+      editHint.textContent = t("quickEditHint");
+
       const row = document.createElement("div");
-      row.className = "flex gap-2 overflow-x-auto pb-1";
-      let customTemplates = loadCustomQuickTemplates();
+
+      const editorForm = document.createElement("form");
+      editorForm.id = "quick-template-editor";
+      editorForm.className = "mt-2.5 hidden flex-wrap items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/60 p-2.5";
+
+      const emojiInput = document.createElement("input");
+      emojiInput.type = "text";
+      emojiInput.id = "quick-editor-emoji";
+      emojiInput.maxLength = 8;
+      emojiInput.className = "h-9 w-14 rounded-lg border border-slate-300 bg-white text-center text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100";
+      emojiInput.dataset.i18nPlaceholder = "quickEmojiPlaceholder";
+      emojiInput.placeholder = t("quickEmojiPlaceholder");
+      emojiInput.dataset.i18nAriaLabel = "quickEmojiLabel";
+      emojiInput.setAttribute("aria-label", t("quickEmojiLabel"));
+
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.id = "quick-editor-name";
+      nameInput.className = "h-9 min-w-[140px] flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100";
+      nameInput.dataset.i18nPlaceholder = "quickRenamePlaceholder";
+      nameInput.placeholder = t("quickRenamePlaceholder");
+      nameInput.dataset.i18nAriaLabel = "quickRenamePlaceholder";
+      nameInput.setAttribute("aria-label", t("quickRenamePlaceholder"));
+
+      const saveEditorBtn = document.createElement("button");
+      saveEditorBtn.type = "submit";
+      saveEditorBtn.className = "h-9 rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white transition hover:bg-blue-700";
+      saveEditorBtn.dataset.i18n = "quickSaveButton";
+      saveEditorBtn.textContent = t("quickSaveButton");
+
+      const cancelEditorBtn = document.createElement("button");
+      cancelEditorBtn.type = "button";
+      cancelEditorBtn.className = "h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50";
+      cancelEditorBtn.dataset.i18n = "quickCancelButton";
+      cancelEditorBtn.textContent = t("quickCancelButton");
+
+      editorForm.append(emojiInput, nameInput, saveEditorBtn, cancelEditorBtn);
+
+      let templates = loadQuickTemplates();
+      let isEditMode = false;
+      let editorState = null;
+
+      const closeEditor = () => {
+        editorState = null;
+        editorForm.classList.add("hidden");
+        editorForm.classList.remove("flex");
+      };
+
+      const openEditor = (nextState, initialEmoji = "", initialName = "") => {
+        editorState = nextState;
+        emojiInput.value = initialEmoji;
+        nameInput.value = initialName;
+        editorForm.classList.remove("hidden");
+        editorForm.classList.add("flex");
+        renderTemplates();
+        requestAnimationFrame(() => {
+          nameInput.focus();
+          nameInput.select();
+        });
+      };
 
       const renderTemplates = () => {
+        heading.textContent = t("quickTemplatesTitle");
+        resetButton.textContent = t("quickResetDefaults");
+        editHint.textContent = t("quickEditHint");
+        emojiInput.placeholder = t("quickEmojiPlaceholder");
+        emojiInput.setAttribute("aria-label", t("quickEmojiLabel"));
+        nameInput.placeholder = t("quickRenamePlaceholder");
+        nameInput.setAttribute("aria-label", t("quickRenamePlaceholder"));
+        saveEditorBtn.textContent = t("quickSaveButton");
+        cancelEditorBtn.textContent = t("quickCancelButton");
+
+        const toggleKey = isEditMode ? "quickDoneButton" : "quickEditButton";
+        editToggle.dataset.i18n = toggleKey;
+        editToggle.textContent = t(toggleKey);
+        editToggle.setAttribute("aria-pressed", String(isEditMode));
+        editToggle.className = isEditMode
+          ? "rounded-full border border-blue-300 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-100"
+          : "rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50";
+
+        resetButton.classList.toggle("hidden", !isEditMode);
+        editHint.classList.toggle("hidden", !isEditMode);
+        row.className = isEditMode
+          ? "flex flex-wrap items-center gap-2.5 pt-2 pb-1"
+          : "flex gap-2 overflow-x-auto pb-1";
+
         row.replaceChildren();
-        defaultQuickTemplates[currentLanguage].forEach((name) => {
-          row.append(createQuickTemplateUi({ name }, false));
-        });
-        customTemplates.forEach((template, index) => {
-          row.append(createQuickTemplateUi(template, true, () => {
-            customTemplates.splice(index, 1);
-            saveCustomQuickTemplates(customTemplates);
-            renderTemplates();
+        templates.forEach((template, index) => {
+          const isEditingThis = Boolean(editorState && editorState.mode === "edit" && editorState.index === index);
+          row.append(createQuickTemplateUi(template, {
+            isEditMode,
+            isEditingThis,
+            onSelect: () => {
+              openEditor(
+                { mode: "edit", index },
+                template.emoji || "",
+                getEffectiveQuickTemplateName(template)
+              );
+            },
+            onDelete: () => {
+              templates.splice(index, 1);
+              if (editorState && editorState.mode === "edit") {
+                if (editorState.index === index) {
+                  closeEditor();
+                } else if (editorState.index > index) {
+                  editorState.index -= 1;
+                }
+              }
+              saveQuickTemplates(templates);
+              renderTemplates();
+            }
           }));
         });
+
         const customButton = document.createElement("button");
         customButton.type = "button";
-        customButton.className = "shrink-0 rounded-full border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50";
+        customButton.className = "shrink-0 rounded-full border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50";
         customButton.dataset.i18n = "quickExpenseCustom";
         customButton.textContent = t("quickExpenseCustom");
         customButton.addEventListener("click", () => {
-          const name = window.prompt(t("quickExpensePromptName"));
-          if (!name || !name.trim()) return;
-          customTemplates.push({ name: name.trim() });
-          saveCustomQuickTemplates(customTemplates);
-          renderTemplates();
+          openEditor({ mode: "add" }, "", "");
         });
         row.append(customButton);
       };
 
+      editToggle.addEventListener("click", () => {
+        isEditMode = !isEditMode;
+        if (!isEditMode) closeEditor();
+        renderTemplates();
+      });
+
+      resetButton.addEventListener("click", () => {
+        templates = resetQuickTemplatesToDefaults();
+        closeEditor();
+        renderTemplates();
+        showToastKey("quickResetDone");
+      });
+
+      cancelEditorBtn.addEventListener("click", () => {
+        closeEditor();
+        renderTemplates();
+      });
+
+      [emojiInput, nameInput].forEach((input) => {
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeEditor();
+            renderTemplates();
+          }
+        });
+      });
+
+      editorForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!editorState) return;
+        const nextName = nameInput.value.trim();
+        const nextEmoji = emojiInput.value.trim();
+        if (!nextName) {
+          showToastKey("customTemplateInvalid");
+          nameInput.focus();
+          return;
+        }
+        if (editorState.mode === "edit") {
+          const target = templates[editorState.index];
+          if (target) {
+            const currentEffectiveName = getEffectiveQuickTemplateName(target);
+            const renamed = nextName !== currentEffectiveName;
+            templates[editorState.index] = {
+              name: nextName,
+              emoji: nextEmoji,
+              defaultIndex: target.defaultIndex ?? null,
+              customName: target.customName || renamed
+            };
+          }
+        } else {
+          templates.push({
+            name: nextName,
+            emoji: nextEmoji,
+            defaultIndex: null,
+            customName: true
+          });
+        }
+        saveQuickTemplates(templates);
+        closeEditor();
+        renderTemplates();
+        showToastKey("quickSavedDone");
+      });
+
       app.renderQuickTemplates = renderTemplates;
       renderTemplates();
-      container.append(heading, row);
+      container.append(header, editHint, row, editorForm);
       workspace.append(container);
 
       const updateVisibility = () => container.classList.toggle("hidden", app.mode !== "PERSONAL");
