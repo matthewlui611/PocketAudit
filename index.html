@@ -2797,6 +2797,8 @@
       document.getElementById("personal-insights").classList.toggle("hidden", mode !== "PERSONAL");
       document.getElementById("subscription-simulator").classList.toggle("hidden", mode !== "PERSONAL");
       document.getElementById("merchant-risk-controls").classList.toggle("hidden", mode !== "MERCHANT");
+      const shortcutHint = document.getElementById("shortcut-hint-details");
+      if (shortcutHint) shortcutHint.classList.toggle("hidden", mode !== "PERSONAL");
       refreshDashboard();
     }
 
@@ -5330,6 +5332,7 @@
       const details = document.createElement("details");
       details.id = "shortcut-hint-details";
       details.className = "border-t border-slate-100 pt-3";
+      details.classList.toggle("hidden", app.mode !== "PERSONAL");
       const summary = document.createElement("summary");
       summary.className = "flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-slate-600";
       const summaryTitle = document.createElement("span");
