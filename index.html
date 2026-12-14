@@ -1613,6 +1613,14 @@
       if (!columns.some((column) => column.name === "is_demo")) {
         database.run("ALTER TABLE transactions ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1))");
       }
+      database.run(`
+        UPDATE transactions
+        SET amount = CASE
+          WHEN tx_type = 'REFUND' THEN -ABS(amount)
+          ELSE ABS(amount)
+        END
+        WHERE mode = 'PERSONAL'
+      `);
     }
 
     // 匯入前統一依商戶關鍵字自動分類；先判斷 iCloud 等訂閱詞，再判斷較寬泛的 APPLE。
@@ -1760,7 +1768,7 @@
             : (row.risk_tag === "HIGH_RISK" ? t("statusReview") : t("statusCompleted"));
         const statusStyle = isRefund ? "text-emerald-700" : (isTransfer ? "text-blue-700" : (row.risk_tag === "HIGH_RISK" ? "text-rose-700" : "text-emerald-700"));
         const amountStyle = isRefund ? "text-emerald-700" : (isTransfer ? "text-blue-700" : "text-slate-800");
-        const amountPrefix = isRefund ? "+" : (row.amount < 0 ? "−" : "");
+        const amountPrefix = isRefund ? "−" : "";
         const categoryBadge = app.mode === "PERSONAL"
           ? `<span class="mr-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600">${escapeHTML(displayCategory(row.category))}</span>`
           : "";
@@ -2127,7 +2135,7 @@
       const rawAmount = valueFrom(row, "amount", "amount_hkd").replace(/[,\s]|HK\$|HKD/gi, "");
       const amount = Number(rawAmount);
       const rawType = valueFrom(row, "tx_type", "type").toUpperCase();
-      const tx_type = rawType || (amount < 0 ? "REFUND" : "PAYMENT");
+      const tx_type = rawType || (amount < 0 ? "PAYMENT" : "REFUND");
       const rawMode = valueFrom(row, "mode").toUpperCase();
       const mode = rawMode === "PERSONAL" || rawMode === "MERCHANT"
         ? rawMode
@@ -2139,7 +2147,7 @@
       return {
         tx_date,
         entity_name,
-        amount: tx_type === "REFUND" ? Math.abs(amount) : -Math.abs(amount),
+        amount: tx_type === "REFUND" ? -Math.abs(amount) : Math.abs(amount),
         tx_type,
         mode
       };
@@ -2414,14 +2422,14 @@
           .replace(/^(?:過數|轉賬|轉帳|來自|收款|transfer\s+from)\s*[：:]?\s*/i, ""));
         return {
           entity_name: merchant,
-          amount,
+          amount: Math.abs(amount),
           tx_type: "PAYMENT",
           transaction_kind: "TRANSFER"
         };
       }
       return {
         entity_name: cleanOcrMerchantName(entityName),
-        amount,
+        amount: Math.abs(amount),
         tx_type: "PAYMENT",
         transaction_kind: "PAYMENT"
       };
@@ -2721,7 +2729,7 @@
         records.push({
           tx_date,
           entity_name,
-          amount: isRefund ? Math.abs(amount) : (isTransfer ? -Math.abs(amount) : amount),
+          amount: isRefund ? -Math.abs(amount) : Math.abs(amount),
           tx_type: isRefund ? "REFUND" : "PAYMENT",
           mode: "PERSONAL"
         });
@@ -2773,7 +2781,7 @@
         error.classList.remove("hidden");
         return;
       }
-      const amount = txType === "REFUND" ? Math.abs(amountValue) : -Math.abs(amountValue);
+      const amount = txType === "REFUND" ? -Math.abs(amountValue) : Math.abs(amountValue);
       try {
         const { demoCleared } = insertTransactions([{
           tx_date,
