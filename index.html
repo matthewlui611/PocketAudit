@@ -2351,8 +2351,19 @@
         .trim();
     }
 
+    function sanitizeMerchantName(rawName) {
+      return String(rawName || "")
+        .replace(/\s*的\s*(?:過|过)\s*(?:數|数|款)|\s*的\s*(?:貨|货)\s*款|\s*的\s*(?:轉|转)\s*(?:賬|账)|\s*的\s*收\s*款.*$/gi, "")
+        .replace(/^(?:給|给|來自|来自)\s*/g, "")
+        .replace(/^[\s,:;：；\-–—·•.。、®©™\[\]()]+/g, "")
+        .replace(/[\s,:;：；\-–—·•.。、+\-]+$/g, "")
+        .replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/gu, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function cleanOcrMerchantName(value) {
-      return String(value || "")
+      return sanitizeMerchantName(value)
         .replace(/^[\s:：\-–—·•.,®©™+\[\](){}]+/, "")
         .replace(/^(?:[A-Za-z]{1,3}[\]\)）】}]|[A-Za-z]{1,3}|[\u3400-\u9fff])\s+/u, "")
         .replace(/^(?:給|给)\s*/u, "")
@@ -2407,31 +2418,48 @@
       };
     }
 
-    function hasMatchingOriginalExpense(candidate, expenseNames) {
+    function findMatchingOriginalExpense(candidate, expenses) {
+      const refundAmount = Math.abs(Number(candidate.amount));
+      const exactMatch = expenses.find((expense) =>
+        Math.abs(Math.abs(Number(expense.amount)) - refundAmount) < 0.01
+      );
+      if (exactMatch) return exactMatch;
+
       const candidateKey = merchantMatchKey(candidate.entity_name);
       if (!candidateKey) return false;
-      return expenseNames.some((name) => {
-        const expenseKey = merchantMatchKey(name);
+      return expenses.find((expense) => {
+        const expenseKey = merchantMatchKey(expense.entity_name);
         return expenseKey && (expenseKey.includes(candidateKey) || candidateKey.includes(expenseKey));
       });
     }
 
     function verifyOcrRefunds(records) {
-      const expenseNames = records
+      const expenses = records
         .filter((record) => record.tx_type === "PAYMENT" && record.transaction_kind !== "TRANSFER")
-        .map((record) => record.entity_name);
+        .map((record) => ({
+          entity_name: record.entity_name,
+          amount: record.amount
+        }));
       if (app.db) {
-        expenseNames.push(...runQuery(
-          "SELECT entity_name FROM transactions WHERE tx_type = 'PAYMENT' AND is_demo = 0 AND entity_name NOT LIKE '轉賬收款：%'"
-        ).map((row) => row.entity_name));
+        expenses.push(...runQuery(
+          "SELECT entity_name, amount FROM transactions WHERE tx_type = 'PAYMENT' AND is_demo = 0 AND entity_name NOT LIKE '轉賬收款：%'"
+        ).map((row) => ({
+          entity_name: row.entity_name,
+          amount: row.amount
+        })));
       }
       const verified = [];
       let filteredCount = 0;
       records.forEach((record) => {
-        if (record.refund_candidate && !hasMatchingOriginalExpense(record, expenseNames)) {
-          filteredCount += 1;
-          return;
+        if (record.refund_candidate) {
+          const match = findMatchingOriginalExpense(record, expenses);
+          if (!match) {
+            filteredCount += 1;
+            return;
+          }
+          record.entity_name = sanitizeMerchantName(match.entity_name);
         }
+        record.entity_name = sanitizeMerchantName(record.entity_name);
         verified.push(record);
       });
       return { records: verified, filteredCount };
@@ -2671,7 +2699,7 @@
       const rows = [...document.querySelectorAll(".ocr-preview-row")];
       for (const [index, row] of rows.entries()) {
         const dateValue = row.querySelector('[data-field="date"]').value;
-        const entity_name = row.querySelector('[data-field="entity"]').value.trim();
+        const entity_name = sanitizeMerchantName(row.querySelector('[data-field="entity"]').value);
         const amount = Number(row.querySelector('[data-field="amount"]').value);
         const tx_date = normalizeDate(dateValue);
         if (!tx_date || !entity_name || !Number.isFinite(amount)) {
