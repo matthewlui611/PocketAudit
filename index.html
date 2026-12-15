@@ -47,7 +47,16 @@
     @supports (padding: max(0px)) {
       body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     }
-    .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 1rem) !important; }
+    .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem) !important; }
+    .app-main { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem); }
+    .bottom-nav-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-animate-up { animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     /* 動態視窗高度配合手機虛擬鍵盤，讓 OCR 核對視窗保持可操作。 */
     @supports (height: 100dvh) {
       .ocr-modal-panel { max-height: 85dvh; }
@@ -61,89 +70,50 @@
 <body class="min-h-screen bg-canvas text-ink antialiased">
   <div class="pointer-events-none fixed inset-0 -z-10 soft-grid opacity-35"></div>
   <button id="shortcut-ocr-banner" type="button" class="mx-auto mt-3 hidden w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl border-2 border-violet-300 bg-violet-700 px-5 py-4 text-center text-base font-extrabold text-white shadow-xl shadow-violet-900/20 transition hover:bg-violet-800 focus:outline-none focus:ring-4 focus:ring-violet-200" data-i18n="shortcutOcrBanner">📷 立即選取收據截圖 / 影相</button>
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-    <header class="app-header mb-8 flex flex-col gap-6 lg:mb-9 lg:flex-row lg:items-center lg:justify-between" style="padding-top: calc(env(safe-area-inset-top, 0px) + 1rem) !important;">
-      <div class="flex min-w-0 items-start gap-4">
-        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-6 w-6">
+  <main class="app-main mx-auto max-w-5xl px-4 pt-3 sm:px-6 lg:px-8">
+    <header class="app-header mb-5 flex items-center justify-between gap-3" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem) !important;">
+      <div class="flex min-w-0 items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-600/20">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5">
             <path d="M4.5 18.5V12m5 6.5V5.5m5 13V9m5 9.5V7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
             <path d="M3 20.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
           </svg>
         </div>
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 data-i18n="appName" class="break-words text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">PocketAudit</h1>
-            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.13em] text-emerald-700">v1.0</span>
+          <div class="flex items-center gap-1.5">
+            <h1 data-i18n="appName" class="truncate text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">PocketAudit</h1>
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.12em] text-emerald-700">v1.0</span>
           </div>
-          <p class="mt-1.5 text-sm text-slate-500"><span data-i18n="privacyTagline">100% 本地瀏覽器運算・零數據上傳</span> <span class="hidden text-slate-400 sm:inline" data-i18n="privacyArchitecture">(Privacy-First Architecture)</span></p>
+          <p class="truncate text-[11px] text-slate-500"><span data-i18n="privacyTagline">100% 本地瀏覽器運算・零數據上傳</span></p>
         </div>
       </div>
 
-      <div class="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-        <label class="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-card sm:w-auto">
-          <span class="text-xs font-semibold text-slate-500" data-i18n="languageLabel">Language</span>
-          <select id="language-select" class="min-h-[44px] bg-transparent text-sm font-semibold text-slate-700 outline-none" aria-label="Select language" data-i18n-aria-label="languageLabel">
-            <option value="en">English (EN)</option>
-            <option value="zh" selected>繁體中文 (ZH)</option>
-            <option value="fr">Français (FR)</option>
-            <option value="es">Español (ES)</option>
+      <div class="flex shrink-0 items-center gap-2">
+        <label class="flex min-h-[40px] items-center rounded-full border border-slate-200 bg-white px-2.5 shadow-card">
+          <span class="sr-only" data-i18n="languageLabel">Language</span>
+          <select id="language-select" class="min-h-[40px] bg-transparent text-xs font-semibold text-slate-700 outline-none" aria-label="Select language" data-i18n-aria-label="languageLabel">
+            <option value="en">EN</option>
+            <option value="zh" selected>中文</option>
+            <option value="fr">FR</option>
+            <option value="es">ES</option>
           </select>
-          <button id="help-button" type="button" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50" data-i18n="helpButton">? 使用指南</button>
         </label>
-        <section aria-label="模式切換" data-i18n-aria-label="modeToggleLabel" class="w-full rounded-2xl border border-slate-200 bg-white p-1.5 shadow-card sm:w-auto">
-          <div class="grid w-full grid-cols-2 gap-1 sm:flex" role="group" aria-label="選擇分析模式" data-i18n-aria-label="modeGroupLabel">
-            <button type="button" class="mode-button min-w-0 rounded-xl px-2 py-2.5 text-left transition sm:px-4" data-mode="personal" aria-pressed="true">
-            <span class="block text-xs font-semibold" data-i18n="personalMode">個人日常消費模式</span>
-            <span class="mt-0.5 block text-[10px] text-slate-400" data-i18n="personalModeEnglish">Personal Spending Mode</span>
-          </button>
-          <button type="button" class="mode-button min-w-0 rounded-xl px-2 py-2.5 text-left transition sm:px-4" data-mode="merchant" aria-pressed="false">
-            <span class="block text-xs font-semibold" data-i18n="merchantMode">商戶交易模式</span>
-            <span class="mt-0.5 block text-[10px] text-slate-400" data-i18n="merchantModeEnglish">Merchant Mode</span>
-          </button>
-        </div>
-        </section>
+        <button id="help-button" type="button" class="min-h-[40px] whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-card transition hover:bg-slate-50" data-i18n="helpButton">? 使用指南</button>
       </div>
     </header>
 
-    <section class="mb-4 flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:px-5">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p class="text-sm font-semibold text-slate-800"><span data-i18n="workspaceTitle">交易工作區</span> <span class="ml-1 font-normal text-slate-400" data-i18n="workspaceTitleEnglish">/ Transaction workspace</span></p>
-          <p id="workspace-caption" data-i18n="workspaceCaptionPersonal" class="mt-1 text-xs text-slate-500">載入模擬數據，開始檢視日常消費、類別支出與重複訂閱。</p>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
-          <button id="sample-button" type="button" class="hidden inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100">
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4"><path d="M10 3.25v13.5M3.25 10h13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span data-i18n="loadSample">載入模擬數據</span>
-          </button>
-          <input id="csv-input" type="file" accept=".csv,text/csv" class="hidden">
-          <button id="upload-button" type="button" class="hidden inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100">
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4 text-slate-500"><path d="M10 13.25V3.5m0 0L6.5 7m3.5-3.5L13.5 7M4 12.75v2.5c0 .97.78 1.75 1.75 1.75h8.5c.97 0 1.75-.78 1.75-1.75v-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-i18n="uploadCsv">上載 CSV 檔案</span>
-          </button>
-          <input id="ocr-input" type="file" accept="image/*" multiple class="hidden">
-          <button id="ocr-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 py-2.5 text-sm font-semibold text-violet-700 transition hover:bg-violet-100 focus:outline-none focus:ring-4 focus:ring-violet-100" aria-label="上載交易截圖並在本地進行 OCR" data-i18n-aria-label="ocrButtonLabel">
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4"><rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="8" r="1.5" stroke="currentColor" stroke-width="1.4"/><path d="m4 14 4-3 2.5 2 2-1.5 3.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-i18n="uploadScreenshot">上載交易截圖 (OCR)</span>
-          </button>
-          <button id="manual-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="manualEntryButton">＋ 手動新增交易</button>
-          <button id="iou-entry-button" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-100" data-i18n="iouEntryButton">÷ AA 分帳</button>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-        <input id="backup-input" type="file" accept=".sqlite,application/vnd.sqlite3,application/x-sqlite3" class="hidden">
-        <div class="relative">
-          <button id="backup-button" type="button" aria-expanded="false" aria-controls="backup-menu" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50" data-i18n="backupButton">匯出 / 還原備份</button>
-          <div id="backup-menu" class="absolute left-0 top-full z-10 mt-1 hidden min-w-44 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
-            <button id="export-backup-button" type="button" class="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50" data-i18n="exportBackup">匯出 SQLite 備份</button>
-            <button id="restore-backup-button" type="button" class="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50" data-i18n="restoreBackup">還原 SQLite 備份</button>
-          </div>
-        </div>
-        <button id="clear-data-button" type="button" class="rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50" data-i18n="clearDataButton">清空所有數據</button>
-      </div>
-    </section>
+    <!-- Hidden inputs & compatibility trigger anchors -->
+    <div class="hidden" aria-hidden="true">
+      <input id="csv-input" type="file" accept=".csv,text/csv">
+      <input id="ocr-input" type="file" accept="image/*" multiple>
+      <input id="backup-input" type="file" accept=".sqlite,application/vnd.sqlite3,application/x-sqlite3">
+      <button id="ocr-button" type="button"></button>
+      <button id="manual-entry-button" type="button"></button>
+      <p id="workspace-caption" data-i18n="workspaceCaptionPersonal"></p>
+    </div>
 
-    <section id="csv-format-banner" class="mb-6 hidden rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 shadow-card" role="alert" aria-live="polite">
+    <!-- Global Status & Progress Banners -->
+    <section id="csv-format-banner" class="mb-4 hidden rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 shadow-card" role="alert" aria-live="polite">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p id="csv-format-title" class="text-sm font-bold text-amber-900" data-i18n="csvFormatTitle">CSV format notice</p>
@@ -156,32 +126,7 @@
       </div>
     </section>
 
-    <section id="merchant-risk-controls" class="mb-6 hidden rounded-2xl border border-orange-100 bg-white p-5 shadow-card sm:p-6">
-      <div class="mb-4">
-        <h2 class="text-sm font-bold text-slate-800"><span data-i18n="riskThresholds">動態 SQL 風控門檻</span> <span class="ml-1 font-medium text-slate-400" data-i18n="riskThresholdsEnglish">/ Dynamic Risk Thresholds</span></h2>
-        <p class="mt-1 text-xs text-slate-500" data-i18n="riskThresholdDescription">調整門檻時會即時以綁定參數重新執行 SQLite 分析。</p>
-      </div>
-      <div class="grid gap-5 md:grid-cols-2">
-        <label class="block">
-          <span class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-600">
-            <span><span data-i18n="highValueThreshold">大額交易警示門檻</span> <span class="font-normal text-slate-400" data-i18n="highValueThresholdEnglish">/ High-Value Alert Threshold</span></span>
-            <output id="high-value-output" for="high-value-threshold" class="shrink-0 rounded-lg bg-orange-50 px-2.5 py-1 font-bold text-orange-700">HK$3,000</output>
-          </span>
-          <input id="high-value-threshold" type="range" min="1000" max="10000" step="500" value="3000" class="mt-3 min-h-[44px] w-full touch-pan-y accent-orange-600" aria-label="大額交易警示門檻" data-i18n-aria-label="highValueThreshold">
-          <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>HK$1,000</span><span>HK$10,000</span></span>
-        </label>
-        <label class="block">
-          <span class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-600">
-            <span><span data-i18n="minRefundThreshold">最低重複退款次數門檻</span> <span class="font-normal text-slate-400" data-i18n="minRefundThresholdEnglish">/ Min Refund Count</span></span>
-            <output id="refund-count-output" for="refund-count-threshold" class="shrink-0 rounded-lg bg-orange-50 px-2.5 py-1 font-bold text-orange-700">2 次</output>
-          </span>
-          <input id="refund-count-threshold" type="range" min="2" max="5" step="1" value="2" class="mt-3 min-h-[44px] w-full touch-pan-y accent-orange-600" aria-label="最低重複退款次數門檻" data-i18n-aria-label="minRefundThreshold">
-          <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="refundMinimum">2 次</span><span data-i18n="refundMaximum">5 次</span></span>
-        </label>
-      </div>
-    </section>
-
-    <section id="ocr-progress-panel" class="mb-6 hidden rounded-2xl border border-violet-100 bg-white px-5 py-4 shadow-card" aria-live="polite">
+    <section id="ocr-progress-panel" class="mb-4 hidden rounded-2xl border border-violet-100 bg-white px-5 py-4 shadow-card" aria-live="polite">
       <div class="mb-2 flex items-center justify-between gap-3">
         <p id="ocr-progress-label" data-i18n="ocrInitialProgress" class="text-sm font-semibold text-violet-800">正在本地解析截圖文字... 0%</p>
         <span class="shrink-0 text-[11px] font-medium text-slate-400" data-i18n="imageNotUploaded">圖片不會上傳</span>
@@ -191,340 +136,535 @@
       </div>
     </section>
 
-    <section id="demo-mode-banner" class="mb-6 hidden items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-card">
+    <section id="demo-mode-banner" class="mb-4 hidden items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-card">
       <p data-i18n="demoModeBanner">🧪 目前顯示為演示模擬數據（上傳 CSV 或截圖後將自動替換為真實帳目）</p>
       <button id="clear-demo-button" type="button" class="shrink-0 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100" data-i18n="clearDemoButton">清除演示</button>
     </section>
 
-    <section aria-label="核心指標" data-i18n-aria-label="kpiRegion" class="mb-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-      <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
-        <div class="flex items-start justify-between">
-          <div>
-            <p class="text-sm font-semibold text-slate-600" data-i18n="totalVolume">總交易金額</p>
-            <p class="mt-1 text-xs text-slate-400" data-i18n="totalVolumeEnglish">Total Volume, HKD</p>
-          </div>
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5v17m4-13.5c-.7-1-2-1.5-4-1.5-2.2 0-3.8 1.1-3.8 2.8 0 4.1 8 1.6 8 5.8 0 1.8-1.7 3.2-4.2 3.2-1.9 0-3.5-.6-4.5-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          </span>
-        </div>
-        <p id="volume-value" class="mt-6 text-3xl font-bold tracking-tight text-slate-900">HK$0.00</p>
-        <p id="volume-note" class="mt-2 text-xs text-slate-400" data-i18n="volumeWaiting">等待載入交易數據</p>
-      </article>
-
-      <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
-        <div class="flex items-start justify-between">
-          <div>
-            <p class="text-sm font-semibold text-slate-600" data-i18n="anomalyCount">偵測到異常／重複項目數</p>
-            <p class="mt-1 text-xs text-slate-400" data-i18n="anomalyCountEnglish">Detected Anomalies / Subscriptions</p>
-          </div>
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 8v4.5m0 3h.01M10.3 4.9 3.7 16.4A1.8 1.8 0 0 0 5.2 19h13.6a1.8 1.8 0 0 0 1.5-2.6L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </div>
-        <div class="mt-6 flex items-baseline gap-2">
-          <p id="anomaly-value" class="text-3xl font-bold tracking-tight text-slate-900">0</p>
-          <span class="text-sm text-slate-500" data-i18n="items">筆項目</span>
-        </div>
-        <p id="anomaly-note" class="mt-2 text-xs text-slate-400"></p>
-      </article>
-
-      <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:col-span-2 sm:p-6 xl:col-span-1">
-        <div class="flex items-start justify-between">
-          <div>
-            <p id="risk-title" class="text-sm font-semibold text-slate-600"></p>
-            <p id="risk-subtitle" class="mt-1 text-xs text-slate-400"></p>
-          </div>
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5 19 6v5.1c0 4.4-2.8 7.7-7 9.4-4.2-1.7-7-5-7-9.4V6l7-2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.2 12.2 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </div>
-        <p id="risk-value" class="mt-6 text-3xl font-bold tracking-tight text-slate-900">HK$0.00</p>
-        <p id="risk-note" class="mt-2 text-xs text-slate-400"></p>
-      </article>
-    </section>
-
-    <section id="octopus-balance-card" class="mb-6 hidden rounded-2xl border border-slate-200/80 bg-gradient-to-r from-slate-50 to-white p-4 shadow-card">
-      <div class="flex items-center justify-between gap-4">
-        <div>
-          <p class="text-xs font-semibold text-slate-500" data-i18n="octopusBalanceTitle">八達通餘額</p>
-          <p id="octopus-balance-value" class="mt-1 text-2xl font-black text-slate-900">HK$0.00</p>
-        </div>
-        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-xl text-white">O</span>
-      </div>
-    </section>
-
-    <section id="pocket-garden-card" class="mb-6 hidden overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-green-50 to-lime-50 p-5 shadow-card">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h2 class="text-lg font-black text-emerald-950" data-i18n="gardenTitle">🌳 PocketGarden / 自律小森林</h2>
-          <p class="mt-1 text-xs text-emerald-700" data-i18n="gardenSubtitle">每日守住預算，養成專屬森林</p>
-        </div>
-        <label class="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-semibold text-emerald-900">
-          <span data-i18n="dailyTargetLabel">每日目標預算</span>
-          <span>HK$</span>
-          <input id="garden-daily-target" type="number" min="1" step="1" value="150" class="h-8 w-20 rounded-lg border border-emerald-200 bg-white px-2 text-sm font-bold text-emerald-950">
-        </label>
-      </div>
-      <div class="mt-5 grid gap-5 md:grid-cols-[1fr_1.2fr] md:items-center">
-        <div class="flex flex-col items-center rounded-2xl bg-white/70 p-5">
-          <div id="garden-plant-stage" class="text-8xl leading-none" aria-live="polite">🌱</div>
-          <p id="garden-stage-label" class="mt-3 text-sm font-bold text-emerald-900" data-i18n="gardenStageSeed">🌱 種子</p>
-          <div class="mt-4 h-3 w-full overflow-hidden rounded-full bg-emerald-100">
-            <div id="garden-progress-fill" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div>
-          </div>
-          <p id="garden-progress-label" class="mt-2 text-xs font-semibold text-emerald-700"></p>
-        </div>
-        <div>
-          <div class="flex items-center justify-between gap-3 rounded-xl bg-white/80 px-4 py-3">
+    <!-- TAB 1: OVERVIEW (📊 總覽) -->
+    <div id="tab-overview" data-tab-panel="overview" class="app-tab-panel space-y-5">
+      <section aria-label="核心指標" data-i18n-aria-label="kpiRegion" class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
+          <div class="flex items-start justify-between">
             <div>
-              <p class="text-xs text-emerald-700" data-i18n="todaySpend">今日消費</p>
-              <p id="garden-today-spend" class="mt-1 text-xl font-black text-emerald-950">HK$0.00</p>
+              <p class="text-xs font-semibold text-slate-600 sm:text-sm" data-i18n="totalVolume">總交易金額</p>
+              <p class="mt-0.5 text-[11px] text-slate-400" data-i18n="totalVolumeEnglish">Total Volume, HKD</p>
             </div>
-            <p id="garden-budget-status" class="text-right text-xs font-bold text-emerald-700"></p>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5v17m4-13.5c-.7-1-2-1.5-4-1.5-2.2 0-3.8 1.1-3.8 2.8 0 4.1 8 1.6 8 5.8 0 1.8-1.7 3.2-4.2 3.2-1.9 0-3.5-.6-4.5-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
           </div>
-          <button id="garden-water-button" type="button" class="mt-3 min-h-[48px] w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" data-i18n="gardenUnderBudget">💧 今日達標 · 幫小樹淋水</button>
-          <div class="mt-4">
-            <p class="text-xs font-semibold text-emerald-800" data-i18n="gardenForest">森林收藏</p>
-            <div id="garden-forest-collection" class="mt-2 flex flex-wrap gap-2 text-2xl"></div>
-            <p id="garden-savings-bonus" class="mt-2 text-[11px] font-semibold text-emerald-700"></p>
-          </div>
-        </div>
-      </div>
-    </section>
+          <p id="volume-value" class="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">HK$0.00</p>
+          <p id="volume-note" class="mt-1.5 text-xs text-slate-400" data-i18n="volumeWaiting">等待載入交易數據</p>
+        </article>
 
-    <section id="personal-analytics" class="mb-6 hidden">
-      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 class="text-lg font-bold tracking-tight text-slate-900" data-i18n="analyticsTitle">多維度消費分析</h2>
-          <p class="mt-1 text-xs text-slate-500" data-i18n="analyticsSubtitle">由本機 SQLite 即時整理，資料不會上傳。</p>
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-600 sm:text-sm" data-i18n="anomalyCount">偵測到異常／重複項目數</p>
+              <p class="mt-0.5 text-[11px] text-slate-400" data-i18n="anomalyCountEnglish">Detected Anomalies / Subscriptions</p>
+            </div>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 8v4.5m0 3h.01M10.3 4.9 3.7 16.4A1.8 1.8 0 0 0 5.2 19h13.6a1.8 1.8 0 0 0 1.5-2.6L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline gap-2">
+            <p id="anomaly-value" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">0</p>
+            <span class="text-xs text-slate-500 sm:text-sm" data-i18n="items">筆項目</span>
+          </div>
+          <p id="anomaly-note" class="mt-1.5 text-xs text-slate-400"></p>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:col-span-2 sm:p-5 md:col-span-1">
+          <div class="flex items-start justify-between">
+            <div>
+              <p id="risk-title" class="text-xs font-semibold text-slate-600 sm:text-sm"></p>
+              <p id="risk-subtitle" class="mt-0.5 text-[11px] text-slate-400"></p>
+            </div>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5 19 6v5.1c0 4.4-2.8 7.7-7 9.4-4.2-1.7-7-5-7-9.4V6l7-2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.2 12.2 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p id="risk-value" class="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">HK$0.00</p>
+          <p id="risk-note" class="mt-1.5 text-xs text-slate-400"></p>
+        </article>
+      </section>
+
+      <!-- Octopus Balance Card with Opening Balance Setup -->
+      <section id="octopus-balance-card" class="hidden rounded-2xl border border-slate-200/80 bg-gradient-to-r from-slate-50 via-white to-orange-50/40 p-4 shadow-card">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <p class="text-xs font-semibold text-slate-500" data-i18n="octopusBalanceTitle">八達通餘額</p>
+              <button id="octopus-opening-toggle" type="button" class="min-h-[28px] rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50" data-i18n="octopusOpeningButton">⚙️ 初始餘額</button>
+            </div>
+            <p id="octopus-balance-value" class="mt-1 text-2xl font-black text-slate-900">HK$0.00</p>
+            <p id="octopus-balance-breakdown" class="mt-0.5 text-[11px] text-slate-400"></p>
+          </div>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-xl font-black text-white shadow-sm">O</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="no-spend-streak" class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700">🔥 連續無消費日：0 天</span>
-          <div class="flex flex-col items-end gap-1.5">
-            <button id="wrapped-button" type="button" class="rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm" data-i18n="wrappedButton">✨ 本月消費回顧</button>
-            <div class="w-48">
-              <div class="h-1.5 overflow-hidden rounded-full bg-slate-100"><div id="wrapped-progress-fill" class="h-full rounded-full bg-violet-500 transition-all" style="width:0%"></div></div>
+        <form id="octopus-opening-form" class="mt-3 hidden flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+          <label for="octopus-opening-input" class="text-xs font-semibold text-slate-600" data-i18n="octopusOpeningLabel">八達通初始餘額 (HK$)</label>
+          <div class="flex flex-1 items-center gap-2">
+            <input id="octopus-opening-input" type="number" step="0.01" inputmode="decimal" class="h-10 min-w-[110px] flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" placeholder="0.00">
+            <button type="submit" class="min-h-[40px] rounded-xl bg-slate-900 px-3.5 text-xs font-semibold text-white transition hover:bg-slate-800" data-i18n="quickSaveButton">儲存</button>
+            <button id="octopus-opening-cancel" type="button" class="min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 transition hover:bg-slate-50" data-i18n="cancel">取消</button>
+          </div>
+          <p class="w-full text-[11px] text-slate-400" data-i18n="octopusOpeningHint">只儲存在本機設定，不會寫入交易明細表。</p>
+        </form>
+      </section>
+
+      <!-- Quick-Log Merchant Pills Card -->
+      <section id="quick-expense-section" class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
+        <div id="quick-expense-mount"></div>
+      </section>
+
+      <!-- Monthly Wrapped Recap Trigger & Streak -->
+      <section id="personal-analytics" class="hidden space-y-4">
+        <div class="flex flex-col gap-3 rounded-2xl border border-violet-100 bg-gradient-to-r from-violet-50/70 via-white to-blue-50/60 p-4 shadow-card sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-sm font-bold tracking-tight text-slate-900 sm:text-base" data-i18n="analyticsTitle">多維度消費分析</h2>
+            <div class="mt-1.5 flex flex-wrap items-center gap-2">
+              <span id="no-spend-streak" class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">🔥 連續無消費日：0 天</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-stretch gap-1.5 sm:items-end">
+            <button id="wrapped-button" type="button" class="rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:opacity-95" data-i18n="wrappedButton">✨ 本月消費回顧</button>
+            <div class="w-full sm:w-48">
+              <div class="h-1.5 overflow-hidden rounded-full bg-slate-200/70"><div id="wrapped-progress-fill" class="h-full rounded-full bg-violet-500 transition-all" style="width:0%"></div></div>
               <p id="wrapped-progress-label" class="mt-1 text-right text-[10px] text-slate-500"></p>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
-        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-bold text-slate-800" data-i18n="weekComparisonTitle">本週 vs 上週消費對比</h3>
-              <p class="mt-1 text-xs text-slate-400" data-i18n="weekComparisonSubtitle">最近 7 日與前 7 日</p>
-            </div>
-            <span id="week-delta-badge" class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">0%</span>
-          </div>
-          <div class="mt-5 grid grid-cols-2 gap-4">
-            <div>
-              <p class="text-xs text-slate-500" data-i18n="thisWeek">本週</p>
-              <p id="this-week-spending" class="mt-1 text-xl font-bold text-slate-900">HK$0.00</p>
-              <div class="mt-3 h-3 overflow-hidden rounded-full bg-slate-100"><div id="this-week-bar" class="h-full rounded-full bg-blue-500" style="width:0%"></div></div>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500" data-i18n="lastWeek">上週</p>
-              <p id="last-week-spending" class="mt-1 text-xl font-bold text-slate-900">HK$0.00</p>
-              <div class="mt-3 h-3 overflow-hidden rounded-full bg-slate-100"><div id="last-week-bar" class="h-full rounded-full bg-slate-400" style="width:0%"></div></div>
-            </div>
-          </div>
-        </article>
+        <!-- Category Donut Chart + Breakdown + Frequent Small Purchases -->
+        <section id="personal-insights">
+          <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+              <div class="mb-4">
+                <h2 class="text-sm font-bold text-slate-800" data-i18n="categoryBreakdown">消費類別分佈 / Category Breakdown</h2>
+                <p class="mt-1 text-xs text-slate-500" data-i18n="categoryBreakdownDescription">按本地 SQL 彙總各類別筆數、總支出與佔比。</p>
+              </div>
+              <div id="category-donut-wrapper" class="mb-5 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <div class="relative flex h-40 w-40 shrink-0 items-center justify-center">
+                  <svg id="category-donut-svg" viewBox="0 0 120 120" class="h-full w-full -rotate-90" aria-label="Category spending donut chart"></svg>
+                  <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400" data-i18n="donutTotalLabel">總支出</span>
+                    <span id="category-donut-total" class="mt-0.5 text-sm font-black text-slate-900">HK$0</span>
+                  </div>
+                </div>
+                <div id="category-donut-legend" class="grid w-full grid-cols-2 gap-x-3 gap-y-1.5 text-xs"></div>
+              </div>
+              <div id="category-breakdown-list" class="space-y-3"></div>
+            </article>
 
-        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
-          <h3 class="text-sm font-bold text-slate-800" data-i18n="weekdayWeekendTitle">平日 vs 週末消費分佈</h3>
-          <p class="mt-1 text-xs text-slate-400" data-i18n="weekdayWeekendSubtitle">Mon–Fri / Sat–Sun</p>
-          <div class="mt-5 space-y-4">
-            <div>
-              <div class="flex items-center justify-between text-xs"><span class="font-semibold text-slate-600" data-i18n="weekday">平日</span><span id="weekday-value" class="font-bold text-slate-800">0% · HK$0.00</span></div>
-              <div class="mt-2 h-3 overflow-hidden rounded-full bg-slate-100"><div id="weekday-bar" class="h-full rounded-full bg-indigo-500" style="width:0%"></div></div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between text-xs"><span class="font-semibold text-slate-600" data-i18n="weekend">週末</span><span id="weekend-value" class="font-bold text-slate-800">0% · HK$0.00</span></div>
-              <div class="mt-2 h-3 overflow-hidden rounded-full bg-slate-100"><div id="weekend-bar" class="h-full rounded-full bg-amber-400" style="width:0%"></div></div>
-            </div>
-          </div>
-        </article>
+            <div class="space-y-4">
+              <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-800" data-i18n="weekComparisonTitle">本週 vs 上週消費對比</h3>
+                    <p class="mt-1 text-xs text-slate-400" data-i18n="weekComparisonSubtitle">最近 7 日與前 7 日</p>
+                  </div>
+                  <span id="week-delta-badge" class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">0%</span>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-4">
+                  <div>
+                    <p class="text-xs text-slate-500" data-i18n="thisWeek">本週</p>
+                    <p id="this-week-spending" class="mt-1 text-lg font-bold text-slate-900">HK$0.00</p>
+                    <div class="mt-2.5 h-2.5 overflow-hidden rounded-full bg-slate-100"><div id="this-week-bar" class="h-full rounded-full bg-blue-500" style="width:0%"></div></div>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500" data-i18n="lastWeek">上週</p>
+                    <p id="last-week-spending" class="mt-1 text-lg font-bold text-slate-900">HK$0.00</p>
+                    <div class="mt-2.5 h-2.5 overflow-hidden rounded-full bg-slate-100"><div id="last-week-bar" class="h-full rounded-full bg-slate-400" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </article>
 
-        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
-          <h3 class="text-sm font-bold text-slate-800" data-i18n="merchantLeaderboardTitle">商戶消費排行榜 Top 5</h3>
-          <p class="mt-1 text-xs text-slate-400" data-i18n="merchantLeaderboardSubtitle">按本機交易總額排序</p>
-          <div id="merchant-leaderboard" class="mt-4 space-y-3"></div>
-        </article>
-
-        <article class="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-5 shadow-card">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-bold text-violet-900" data-i18n="subscriptionRadarTitle">📡 重複訂閱雷達</h3>
-              <p class="mt-1 text-xs text-violet-700/70" data-i18n="subscriptionRadarSubtitle">自動偵測重複商戶及訂閱關鍵字</p>
+              <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+                <h3 class="text-sm font-bold text-slate-800" data-i18n="weekdayWeekendTitle">平日 vs 週末消費分佈</h3>
+                <p class="mt-1 text-xs text-slate-400" data-i18n="weekdayWeekendSubtitle">Mon–Fri / Sat–Sun</p>
+                <div class="mt-4 space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between text-xs"><span class="font-semibold text-slate-600" data-i18n="weekday">平日</span><span id="weekday-value" class="font-bold text-slate-800">0% · HK$0.00</span></div>
+                    <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100"><div id="weekday-bar" class="h-full rounded-full bg-indigo-500" style="width:0%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between text-xs"><span class="font-semibold text-slate-600" data-i18n="weekend">週末</span><span id="weekend-value" class="font-bold text-slate-800">0% · HK$0.00</span></div>
+                    <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100"><div id="weekend-bar" class="h-full rounded-full bg-amber-400" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </article>
             </div>
-            <div class="text-right">
-              <p id="recurring-monthly" class="text-lg font-bold text-violet-900">HK$0.00</p>
-              <p id="recurring-annual" class="text-[10px] font-semibold text-violet-600">× 12</p>
-            </div>
           </div>
-          <div id="subscription-radar-list" class="mt-4 space-y-2"></div>
-        </article>
-      </div>
-    </section>
+        </section>
 
-    <section id="personal-insights" class="mb-6">
-      <div class="mb-4">
-        <h2 class="text-lg font-bold tracking-tight text-slate-900" data-i18n="personalAnalyzer">日常消費與支出行為分析器 / Daily Consumption &amp; Spending Behavior Analyzer</h2>
-        <p class="mt-1 text-xs text-slate-500" data-i18n="personalAnalyzerDescription">以本地 SQLite 查詢掌握消費分佈、高頻小額支出與重複訂閱。</p>
-      </div>
-      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card sm:p-6">
-          <div class="mb-4">
-            <h2 class="text-sm font-bold text-slate-800" data-i18n="categoryBreakdown">消費類別分佈 / Category Breakdown</h2>
-            <p class="mt-1 text-xs text-slate-500" data-i18n="categoryBreakdownDescription">按本地 SQL 彙總各類別筆數、總支出與佔比。</p>
-          </div>
-          <div id="category-breakdown-list" class="space-y-4"></div>
-        </article>
-        <article class="rounded-2xl border border-amber-100 bg-white p-5 shadow-card sm:p-6">
-          <div class="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <h2 class="text-sm font-bold text-slate-800" data-i18n="frequentSmallPurchases">高頻小額消費</h2>
-              <p class="mt-1 text-xs text-slate-500"><span data-i18n="frequentSmallPurchasesEnglish">Frequent Small Purchases</span> · <span data-i18n="smallPurchaseThreshold">單筆低於 HK$80 且頻繁出現</span></p>
-            </div>
-            <span class="shrink-0 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700" data-i18n="frequentSmallBadge">FREQUENT SPENDING</span>
-          </div>
-          <div id="micro-spend-list" class="space-y-2"></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="subscription-simulator" class="mb-6 hidden overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-card">
-      <div class="border-b border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-white px-5 py-5 sm:px-6">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <h2 class="text-base font-bold text-slate-900" data-i18n="simulatorTitle">What-If 日常消費與訂閱節省模擬器</h2>
-            <p class="mt-1 text-xs text-slate-500" data-i18n="simulatorDescription">What-If Savings Simulator · 削減餐飲開支、模擬取消訂閱並估算存款滾存</p>
-          </div>
-          <div class="grid w-full gap-4 sm:grid-cols-2 lg:max-w-2xl">
-            <label class="block">
-              <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
-                <span data-i18n="diningCutLabel">削減餐飲／咖啡比例 / Cut Dining &amp; Coffee</span>
-                <output id="dining-cut-output" for="dining-cut" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">20%</output>
-              </span>
-              <input id="dining-cut" type="range" min="0" max="50" step="1" value="20" class="mt-3 w-full accent-emerald-600" aria-label="削減日常餐飲及咖啡支出比例" data-i18n-aria-label="diningCutLabel">
-              <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>0%</span><span>50%</span></span>
-            </label>
-            <label class="block">
-              <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
-                <span data-i18n="interestRateLabel">高息活期年利率 / Savings Interest Rate</span>
-                <output id="interest-rate-output" for="interest-rate" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">3.5%</output>
-              </span>
-              <input id="interest-rate" type="range" min="0" max="6" step="0.1" value="3.5" class="mt-3 w-full accent-emerald-600" aria-label="高息活期存款年利率" data-i18n-aria-label="interestRateLabel">
-              <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="interestMinimum">0.0%</span><span data-i18n="interestMaximum">6.0%</span></span>
-            </label>
-          </div>
-        </div>
-      </div>
-      <div class="grid gap-5 p-5 lg:grid-cols-[1.15fr_.85fr] sm:p-6">
-        <div>
-          <p class="mb-3 text-xs font-semibold text-slate-500" data-i18n="subscriptionDecisions">逐項選擇是否模擬取消 / Subscription decisions</p>
-          <div id="subscription-items" class="grid gap-2 sm:grid-cols-2"></div>
-        </div>
-        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-          <article class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
-            <p class="text-xs font-semibold text-emerald-800" data-i18n="annualSavings">每年預計總節省金額</p>
-            <p class="mt-0.5 text-[10px] text-emerald-700/70" data-i18n="annualSavingsEnglish">Projected Annual Savings, HKD</p>
-            <p id="annual-savings-value" class="mt-3 text-2xl font-bold tracking-tight text-emerald-900">HK$0.00</p>
+        <div class="grid gap-4 lg:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+            <h3 class="text-sm font-bold text-slate-800" data-i18n="merchantLeaderboardTitle">商戶消費排行榜 Top 5</h3>
+            <p class="mt-1 text-xs text-slate-400" data-i18n="merchantLeaderboardSubtitle">按本機交易總額排序</p>
+            <div id="merchant-leaderboard" class="mt-4 space-y-3"></div>
           </article>
-          <article class="rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
-            <p class="text-xs font-semibold text-blue-800" data-i18n="futureValue">投入高息戶口一年後總價值</p>
-            <p class="mt-0.5 text-[10px] text-blue-700/70" data-i18n="futureValueEnglish">1-Year Future Value with Interest, HKD</p>
-            <p id="future-value" class="mt-3 text-2xl font-bold tracking-tight text-blue-900">HK$0.00</p>
+
+          <article class="rounded-2xl border border-amber-100 bg-white p-5 shadow-card">
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-bold text-slate-800" data-i18n="frequentSmallPurchases">高頻小額消費</h2>
+                <p class="mt-1 text-xs text-slate-500"><span data-i18n="frequentSmallPurchasesEnglish">Frequent Small Purchases</span> · <span data-i18n="smallPurchaseThreshold">單筆低於 HK$80 且頻繁出現</span></p>
+              </div>
+              <span class="shrink-0 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700" data-i18n="frequentSmallBadge">FREQUENT SPENDING</span>
+            </div>
+            <div id="micro-spend-list" class="space-y-2"></div>
           </article>
         </div>
-      </div>
-      <p class="border-t border-slate-100 px-5 py-3 text-[11px] leading-5 text-slate-400 sm:px-6" data-i18n="simulatorDisclaimer">以最近 30 日餐飲／咖啡支出年化後套用削減比例，並加上取消訂閱的平均月費年化；假設每月月底投入、按月複利一年。實際利率及存款條件以銀行為準。</p>
-    </section>
+      </section>
+    </div>
 
-    <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
-      <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div>
-          <div class="flex items-center gap-2">
-            <h2 class="text-base font-bold text-slate-900" data-i18n="transactionDetails">交易明細</h2>
-            <span class="text-sm text-slate-300">/</span>
-            <span class="text-sm font-medium text-slate-500" data-i18n="transactionDetailsEnglish">Transaction Details</span>
-          </div>
-          <p id="table-caption" data-i18n="tableCaptionEmpty" class="mt-1 text-xs text-slate-400">載入模擬數據後，交易紀錄會顯示於此。</p>
+    <!-- TAB 2: LEDGER (🧾 明細) -->
+    <div id="tab-ledger" data-tab-panel="ledger" class="app-tab-panel hidden space-y-4">
+      <!-- Mode Toggle (Personal / Merchant) inside Ledger -->
+      <section aria-label="模式切換" data-i18n-aria-label="modeToggleLabel" class="rounded-2xl border border-slate-200/80 bg-white p-2 shadow-card">
+        <div class="grid w-full grid-cols-2 gap-1.5" role="group" aria-label="選擇分析模式" data-i18n-aria-label="modeGroupLabel">
+          <button type="button" class="mode-button min-w-0 rounded-xl px-3 py-2 text-left transition" data-mode="personal" aria-pressed="true">
+            <span class="block text-xs font-semibold" data-i18n="personalMode">個人日常消費模式</span>
+            <span class="mt-0.5 block text-[10px] text-slate-400" data-i18n="personalModeEnglish">Personal Spending Mode</span>
+          </button>
+          <button type="button" class="mode-button min-w-0 rounded-xl px-3 py-2 text-left transition" data-mode="merchant" aria-pressed="false">
+            <span class="block text-xs font-semibold" data-i18n="merchantMode">商戶交易模式</span>
+            <span class="mt-0.5 block text-[10px] text-slate-400" data-i18n="merchantModeEnglish">Merchant Mode</span>
+          </button>
         </div>
-        <div class="flex items-center gap-2 self-start rounded-full bg-slate-50 px-3 py-1.5 sm:self-auto">
-          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span id="persistence-status" class="text-xs font-medium text-slate-500" data-i18n="persistenceSaved">💾 已自動儲存於本機裝置</span>
-        </div>
-      </div>
-      <div class="flex gap-2 overflow-x-auto border-b border-slate-100 px-5 py-3 sm:px-6" aria-label="Transaction period filter">
-        <button type="button" class="period-pill rounded-full bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white" data-period="month" data-i18n="periodThisMonth">本月</button>
-        <button type="button" class="period-pill rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600" data-period="last-month" data-i18n="periodLastMonth">上月</button>
-        <button type="button" class="period-pill rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600" data-period="all" data-i18n="periodAllTime">全部</button>
-      </div>
-      <!-- 手機使用者可橫向滑動表格；iPad/桌面保留完整欄寬與多欄 KPI 版面。 -->
-      <div class="table-scroll w-full overflow-x-auto">
-        <table class="w-full min-w-[720px] text-left">
-          <thead class="bg-slate-50/80">
-            <tr class="text-[11px] font-semibold uppercase tracking-[.09em] text-slate-400">
-              <th scope="col" class="whitespace-nowrap px-6 py-3.5" data-i18n="dateColumn">交易日期 / Date</th>
-              <th scope="col" class="px-6 py-3.5" data-i18n="merchantColumn">商戶／客戶名稱 / Merchant</th>
-              <th scope="col" class="whitespace-nowrap px-6 py-3.5 text-right" data-i18n="amountColumn">金額 / Amount</th>
-              <th scope="col" class="px-6 py-3.5" data-i18n="statusColumn">狀態 / Status</th>
-              <th id="tag-column-header" scope="col" class="px-6 py-3.5" data-i18n="tagColumnPersonal">消費分類</th>
-            </tr>
-          </thead>
-          <tbody id="transaction-rows" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-      <div id="empty-state" class="px-6 py-16 text-center">
-        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-6 w-6"><path d="M5 6.5h14M5 11.5h14M5 16.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" stroke-width="1.5"/></svg>
-        </span>
-        <p class="mt-4 text-sm font-semibold text-slate-700" data-i18n="emptyTitle">尚未載入交易紀錄</p>
-        <p class="mt-1 text-xs text-slate-400" data-i18n="emptyDescription">選擇「載入模擬數據」以預覽本地分析結果。</p>
-      </div>
-      <div id="table-footer" class="hidden border-t border-slate-100 bg-slate-50/50 px-6 py-3 text-xs text-slate-400"></div>
-    </section>
+      </section>
 
-    <footer class="mt-6 flex flex-col items-center justify-between gap-2 pb-2 text-center text-[11px] text-slate-400 sm:flex-row sm:text-left">
-      <p id="footer-note" data-i18n="footerNote">PocketAudit MVP · 所有模擬紀錄僅用於介面示範</p>
-      <p class="inline-flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-3.5 w-3.5"><path d="M8 1.8 13 3.6v3.7c0 3.1-2 5.4-5 6.6-3-1.2-5-3.5-5-6.6V3.6l5-1.8Z" stroke="currentColor" stroke-width="1.2"/><path d="m5.9 7.8 1.4 1.4 2.9-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="privacyByDesign">Privacy-first by design</span></p>
-    </footer>
+      <!-- Merchant Mode Tools & Dynamic Risk Thresholds -->
+      <section id="merchant-risk-controls" class="hidden space-y-4 rounded-2xl border border-orange-100 bg-white p-5 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800"><span data-i18n="riskThresholds">動態 SQL 風控門檻</span> <span class="ml-1 font-medium text-slate-400" data-i18n="riskThresholdsEnglish">/ Dynamic Risk Thresholds</span></h2>
+            <p class="mt-1 text-xs text-slate-500" data-i18n="riskThresholdDescription">調整門檻時會即時以綁定參數重新執行 SQLite 分析。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="sample-button" type="button" class="hidden inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700">
+              <span data-i18n="loadSample">載入模擬數據</span>
+            </button>
+            <button id="upload-button" type="button" class="hidden inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
+              <span data-i18n="uploadCsv">上載 CSV 檔案</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <label class="block">
+            <span class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-600">
+              <span><span data-i18n="highValueThreshold">大額交易警示門檻</span> <span class="font-normal text-slate-400" data-i18n="highValueThresholdEnglish">/ High-Value Alert Threshold</span></span>
+              <output id="high-value-output" for="high-value-threshold" class="shrink-0 rounded-lg bg-orange-50 px-2.5 py-1 font-bold text-orange-700">HK$3,000</output>
+            </span>
+            <input id="high-value-threshold" type="range" min="1000" max="10000" step="500" value="3000" class="mt-3 min-h-[44px] w-full touch-pan-y accent-orange-600" aria-label="大額交易警示門檻" data-i18n-aria-label="highValueThreshold">
+            <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>HK$1,000</span><span>HK$10,000</span></span>
+          </label>
+          <label class="block">
+            <span class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-600">
+              <span><span data-i18n="minRefundThreshold">最低重複退款次數門檻</span> <span class="font-normal text-slate-400" data-i18n="minRefundThresholdEnglish">/ Min Refund Count</span></span>
+              <output id="refund-count-output" for="refund-count-threshold" class="shrink-0 rounded-lg bg-orange-50 px-2.5 py-1 font-bold text-orange-700">2 次</output>
+            </span>
+            <input id="refund-count-threshold" type="range" min="2" max="5" step="1" value="2" class="mt-3 min-h-[44px] w-full touch-pan-y accent-orange-600" aria-label="最低重複退款次數門檻" data-i18n-aria-label="minRefundThreshold">
+            <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="refundMinimum">2 次</span><span data-i18n="refundMaximum">5 次</span></span>
+          </label>
+        </div>
+      </section>
 
-    <details class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-      <summary class="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-slate-700 marker:hidden">
-        <span class="mr-2 text-base">🔍</span><span data-i18n="sqlInspectorTitle">查看目前執行的 SQL 查詢語法 / Live SQL Query Inspector</span>
-      </summary>
-      <div class="space-y-4 border-t border-slate-100 px-5 py-5">
+      <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+        <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900" data-i18n="transactionDetails">交易明細</h2>
+              <span class="text-sm text-slate-300">/</span>
+              <span class="text-sm font-medium text-slate-500" data-i18n="transactionDetailsEnglish">Transaction Details</span>
+            </div>
+            <p id="table-caption" data-i18n="tableCaptionEmpty" class="mt-1 text-xs text-slate-400">載入模擬數據後，交易紀錄會顯示於此。</p>
+          </div>
+          <div class="flex items-center gap-2 self-start rounded-full bg-slate-50 px-3 py-1.5 sm:self-auto">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span id="persistence-status" class="text-xs font-medium text-slate-500" data-i18n="persistenceSaved">💾 已自動儲存於本機裝置</span>
+          </div>
+        </div>
+
+        <!-- Search + Month Filter Pills + Category Filter -->
+        <div class="space-y-3 border-b border-slate-100 px-5 py-3 sm:px-6">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div class="relative flex-1">
+              <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">🔍</span>
+              <input id="ledger-search-input" type="search" class="h-10 w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-sm text-slate-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100" data-i18n-placeholder="ledgerSearchPlaceholder" placeholder="搜尋商戶、分類或金額...">
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="Transaction period filter">
+              <button type="button" class="period-pill shrink-0 rounded-full bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white" data-period="month" data-i18n="periodThisMonth">本月</button>
+              <button type="button" class="period-pill shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600" data-period="last-month" data-i18n="periodLastMonth">上月</button>
+              <button type="button" class="period-pill shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600" data-period="all" data-i18n="periodAllTime">全部</button>
+            </div>
+          </div>
+          <div id="ledger-category-filter" class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" aria-label="Filter by category"></div>
+        </div>
+
+        <div class="table-scroll w-full overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left">
+            <thead class="bg-slate-50/80">
+              <tr class="text-[11px] font-semibold uppercase tracking-[.09em] text-slate-400">
+                <th scope="col" class="whitespace-nowrap px-5 py-3.5" data-i18n="dateColumn">交易日期 / Date</th>
+                <th scope="col" class="px-5 py-3.5" data-i18n="merchantColumn">商戶／客戶名稱 / Merchant</th>
+                <th scope="col" class="whitespace-nowrap px-5 py-3.5 text-right" data-i18n="amountColumn">金額 / Amount</th>
+                <th scope="col" class="px-5 py-3.5" data-i18n="statusColumn">狀態 / Status</th>
+                <th id="tag-column-header" scope="col" class="px-5 py-3.5" data-i18n="tagColumnPersonal">消費分類</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-rows" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="px-6 py-14 text-center">
+          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-6 w-6"><path d="M5 6.5h14M5 11.5h14M5 16.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          </span>
+          <p class="mt-4 text-sm font-semibold text-slate-700" data-i18n="emptyTitle">尚未載入交易紀錄</p>
+          <p class="mt-1 text-xs text-slate-400" data-i18n="emptyDescription">點擊下方「＋」按鈕記帳或截圖辨識。</p>
+        </div>
+        <div id="table-footer" class="hidden border-t border-slate-100 bg-slate-50/50 px-6 py-3 text-xs text-slate-400"></div>
+      </section>
+
+      <details class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+        <summary class="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-slate-700 marker:hidden">
+          <span class="mr-2 text-base">🔍</span><span data-i18n="sqlInspectorTitle">查看目前執行的 SQL 查詢語法 / Live SQL Query Inspector</span>
+        </summary>
+        <div class="space-y-4 border-t border-slate-100 px-5 py-5">
+          <div>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="analysisQueryTitle">交易分析查詢 / Analysis Query</p>
+            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-emerald-300"><code id="analysis-query">資料庫初始化後，這裡會顯示目前模式實際執行的查詢。</code></pre>
+          </div>
+          <div>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="kpiQueryTitle">KPI 彙總查詢 / KPI Query</p>
+            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-sky-300"><code id="kpi-query">等待 SQL 查詢執行。</code></pre>
+          </div>
+          <div id="personal-query-inspector" class="hidden space-y-4">
+            <div>
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="categoryQueryTitle">A · 類別分佈 / Category Breakdown</p>
+              <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-cyan-300"><code id="category-breakdown-query"></code></pre>
+            </div>
+            <div>
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="frequentSmallQueryTitle">B · 高頻小額消費 / Frequent Small Purchases</p>
+              <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-amber-300"><code id="micro-spend-query"></code></pre>
+            </div>
+            <div>
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="recurringQueryTitle">C · 重複訂閱 / Recurring Subscriptions</p>
+              <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-emerald-300"><code id="recurring-query"></code></pre>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400" data-i18n="sqlInspectorDisclaimer">所有查詢透過 sql.js 在本機記憶體資料庫執行；商戶風控門檻使用綁定參數，交易資料不會上傳。</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- TAB 3: SPLIT / IOU (💸 AA 分帳) -->
+    <div id="tab-split" data-tab-panel="split" class="app-tab-panel hidden space-y-4">
+      <div class="flex items-center justify-between gap-3 rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-white p-4 shadow-card">
         <div>
-          <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="analysisQueryTitle">交易分析查詢 / Analysis Query</p>
-          <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-emerald-300"><code id="analysis-query">資料庫初始化後，這裡會顯示目前模式實際執行的查詢。</code></pre>
+          <h2 class="text-base font-bold text-slate-900" data-i18n="iouLedgerTitle">朋友欠款與分帳追蹤</h2>
+          <p class="mt-0.5 text-xs text-slate-500" data-i18n="iouModalSubtitle">管理朋友欠款與還款 · 全部儲存於本機</p>
         </div>
-        <div>
-          <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="kpiQueryTitle">KPI 彙總查詢 / KPI Query</p>
-          <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-sky-300"><code id="kpi-query">等待 SQL 查詢執行。</code></pre>
-        </div>
-        <div id="personal-query-inspector" class="hidden space-y-4">
-          <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="categoryQueryTitle">A · 類別分佈 / Category Breakdown</p>
-            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-cyan-300"><code id="category-breakdown-query"></code></pre>
-          </div>
-          <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="frequentSmallQueryTitle">B · 高頻小額消費 / Frequent Small Purchases</p>
-            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-amber-300"><code id="micro-spend-query"></code></pre>
-          </div>
-          <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="recurringQueryTitle">C · 重複訂閱 / Recurring Subscriptions</p>
-            <pre class="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-emerald-300"><code id="recurring-query"></code></pre>
-          </div>
-        </div>
-        <p class="text-xs text-slate-400" data-i18n="sqlInspectorDisclaimer">所有查詢透過 sql.js 在本機記憶體資料庫執行；商戶風控門檻使用綁定參數，交易資料不會上傳。</p>
+        <button id="iou-entry-button" type="button" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700" data-i18n="iouEntryButton">÷ AA 分帳</button>
       </div>
-    </details>
+      <div id="iou-tab-mount"></div>
+    </div>
+
+    <!-- TAB 4: PLAN & TOOLS (🌱 規劃) -->
+    <div id="tab-plan" data-tab-panel="plan" class="app-tab-panel hidden space-y-5">
+      <!-- Subscription Radar -->
+      <article id="subscription-radar-card" class="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-5 shadow-card">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-violet-900" data-i18n="subscriptionRadarTitle">📡 重複訂閱雷達</h3>
+            <p class="mt-1 text-xs text-violet-700/75" data-i18n="subscriptionRadarSubtitle">自動偵測訂閱類別與常見訂閱服務（排除交通及餐飲）</p>
+          </div>
+          <div class="text-right">
+            <p id="recurring-monthly" class="text-lg font-black text-violet-900">HK$0.00</p>
+            <p id="recurring-annual" class="text-[11px] font-semibold text-violet-600">× 12</p>
+          </div>
+        </div>
+        <div id="subscription-radar-list" class="mt-4 space-y-2"></div>
+      </article>
+
+      <!-- What-If Saving Simulator -->
+      <section id="subscription-simulator" class="hidden overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-card">
+        <div class="border-b border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-white px-5 py-5 sm:px-6">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slate-900" data-i18n="simulatorTitle">What-If 日常消費與訂閱節省模擬器</h2>
+              <p class="mt-1 text-xs text-slate-500" data-i18n="simulatorDescription">What-If Savings Simulator · 削減餐飲開支、模擬取消訂閱並估算存款滾存</p>
+            </div>
+            <div class="grid w-full gap-4 sm:grid-cols-2 lg:max-w-2xl">
+              <label class="block">
+                <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+                  <span data-i18n="diningCutLabel">削減餐飲／咖啡比例 / Cut Dining &amp; Coffee</span>
+                  <output id="dining-cut-output" for="dining-cut" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">20%</output>
+                </span>
+                <input id="dining-cut" type="range" min="0" max="50" step="1" value="20" class="mt-3 w-full accent-emerald-600" aria-label="削減日常餐飲及咖啡支出比例" data-i18n-aria-label="diningCutLabel">
+                <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>0%</span><span>50%</span></span>
+              </label>
+              <label class="block">
+                <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+                  <span data-i18n="interestRateLabel">高息活期年利率 / Savings Interest Rate</span>
+                  <output id="interest-rate-output" for="interest-rate" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">3.5%</output>
+                </span>
+                <input id="interest-rate" type="range" min="0" max="6" step="0.1" value="3.5" class="mt-3 w-full accent-emerald-600" aria-label="高息活期存款年利率" data-i18n-aria-label="interestRateLabel">
+                <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="interestMinimum">0.0%</span><span data-i18n="interestMaximum">6.0%</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="grid gap-5 p-5 lg:grid-cols-[1.15fr_.85fr] sm:p-6">
+          <div>
+            <p class="mb-3 text-xs font-semibold text-slate-500" data-i18n="subscriptionDecisions">逐項選擇是否模擬取消 / Subscription decisions</p>
+            <div id="subscription-items" class="grid gap-2 sm:grid-cols-2"></div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <article class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
+              <p class="text-xs font-semibold text-emerald-800" data-i18n="annualSavings">每年預計總節省金額</p>
+              <p class="mt-0.5 text-[10px] text-emerald-700/70" data-i18n="annualSavingsEnglish">Projected Annual Savings, HKD</p>
+              <p id="annual-savings-value" class="mt-3 text-2xl font-bold tracking-tight text-emerald-900">HK$0.00</p>
+            </article>
+            <article class="rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+              <p class="text-xs font-semibold text-blue-800" data-i18n="futureValue">投入高息戶口一年後總價值</p>
+              <p class="mt-0.5 text-[10px] text-blue-700/70" data-i18n="futureValueEnglish">1-Year Future Value with Interest, HKD</p>
+              <p id="future-value" class="mt-3 text-2xl font-bold tracking-tight text-blue-900">HK$0.00</p>
+            </article>
+          </div>
+        </div>
+        <p class="border-t border-slate-100 px-5 py-3 text-[11px] leading-5 text-slate-400 sm:px-6" data-i18n="simulatorDisclaimer">以最近 30 日餐飲／咖啡支出年化後套用削減比例，並加上取消訂閱的平均月費年化；假設每月月底投入、按月複利一年。實際利率及存款條件以銀行為準。</p>
+      </section>
+
+      <!-- PocketGarden Gamified Tree -->
+      <section id="pocket-garden-card" class="hidden overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-green-50 to-lime-50 p-5 shadow-card">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950" data-i18n="gardenTitle">🌳 PocketGarden / 自律小森林</h2>
+            <p class="mt-1 text-xs text-emerald-700" data-i18n="gardenSubtitle">每日守住預算，養成專屬森林</p>
+          </div>
+          <label class="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-semibold text-emerald-900">
+            <span data-i18n="dailyTargetLabel">每日目標預算</span>
+            <span>HK$</span>
+            <input id="garden-daily-target" type="number" min="1" step="1" value="150" class="h-8 w-20 rounded-lg border border-emerald-200 bg-white px-2 text-sm font-bold text-emerald-950">
+          </label>
+        </div>
+        <div class="mt-5 grid gap-5 md:grid-cols-[1fr_1.2fr] md:items-center">
+          <div class="flex flex-col items-center rounded-2xl bg-white/70 p-5">
+            <div id="garden-plant-stage" class="text-8xl leading-none" aria-live="polite">🌱</div>
+            <p id="garden-stage-label" class="mt-3 text-sm font-bold text-emerald-900" data-i18n="gardenStageSeed">🌱 種子</p>
+            <div class="mt-4 h-3 w-full overflow-hidden rounded-full bg-emerald-100">
+              <div id="garden-progress-fill" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div>
+            </div>
+            <p id="garden-progress-label" class="mt-2 text-xs font-semibold text-emerald-700"></p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-3 rounded-xl bg-white/80 px-4 py-3">
+              <div>
+                <p class="text-xs text-emerald-700" data-i18n="todaySpend">今日消費</p>
+                <p id="garden-today-spend" class="mt-1 text-xl font-black text-emerald-950">HK$0.00</p>
+              </div>
+              <p id="garden-budget-status" class="text-right text-xs font-bold text-emerald-700"></p>
+            </div>
+            <button id="garden-water-button" type="button" class="mt-3 min-h-[48px] w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" data-i18n="gardenUnderBudget">💧 今日達標 · 幫小樹淋水</button>
+            <div class="mt-4">
+              <p class="text-xs font-semibold text-emerald-800" data-i18n="gardenForest">森林收藏</p>
+              <div id="garden-forest-collection" class="mt-2 flex flex-wrap gap-2 text-2xl"></div>
+              <p id="garden-savings-bonus" class="mt-2 text-[11px] font-semibold text-emerald-700"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- iPhone Shortcuts Setup Card -->
+      <section id="shortcut-hint-section" class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
+        <div id="shortcut-hint-mount"></div>
+      </section>
+
+      <!-- Backup / Restore & Data Management -->
+      <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
+        <div class="mb-3">
+          <h3 class="text-sm font-bold text-slate-900" data-i18n="backupSectionTitle">💾 數據備份與還原</h3>
+          <p class="mt-0.5 text-xs text-slate-500" data-i18n="backupSectionSubtitle">所有資料僅儲存於你的瀏覽器本機，隨時可匯出 SQLite 備份。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <button id="backup-button" type="button" aria-expanded="false" aria-controls="backup-menu" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="backupButton">匯出 / 還原備份</button>
+            <div id="backup-menu" class="absolute bottom-full left-0 z-20 mb-1 hidden min-w-44 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
+              <button id="export-backup-button" type="button" class="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50" data-i18n="exportBackup">匯出 SQLite 備份</button>
+              <button id="restore-backup-button" type="button" class="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50" data-i18n="restoreBackup">還原 SQLite 備份</button>
+            </div>
+          </div>
+          <button id="clear-data-button" type="button" class="rounded-xl border border-rose-200 bg-rose-50/50 px-3.5 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50" data-i18n="clearDataButton">清空所有數據</button>
+        </div>
+        <footer class="mt-4 flex flex-col items-start justify-between gap-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-400 sm:flex-row sm:items-center">
+          <p id="footer-note" data-i18n="footerNote">PocketAudit MVP · 所有模擬紀錄僅用於介面示範</p>
+          <p class="inline-flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-3.5 w-3.5"><path d="M8 1.8 13 3.6v3.7c0 3.1-2 5.4-5 6.6-3-1.2-5-3.5-5-6.6V3.6l5-1.8Z" stroke="currentColor" stroke-width="1.2"/><path d="m5.9 7.8 1.4 1.4 2.9-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="privacyByDesign">Privacy-first by design</span></p>
+        </footer>
+      </section>
+    </div>
   </main>
+
+  <!-- Fixed Frosted-Glass Native Mobile Bottom Tab Bar (5-Slot App Shell) -->
+  <nav id="bottom-tab-bar" class="bottom-nav-bar fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/85 shadow-[0_-8px_24px_rgba(15,23,42,0.06)] backdrop-blur-xl" aria-label="Main navigation">
+    <div class="mx-auto grid max-w-lg grid-cols-5 items-end px-2 pt-1.5 pb-1.5">
+      <button type="button" class="app-tab-btn flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-blue-600 transition" data-tab="overview" aria-current="page">
+        <span class="text-xl leading-none" aria-hidden="true">📊</span>
+        <span class="text-[10px] font-bold" data-i18n="navOverview">總覽</span>
+      </button>
+      <button type="button" class="app-tab-btn flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-slate-400 transition hover:text-slate-700" data-tab="ledger">
+        <span class="text-xl leading-none" aria-hidden="true">🧾</span>
+        <span class="text-[10px] font-semibold" data-i18n="navLedger">明細</span>
+      </button>
+      <div class="flex flex-col items-center justify-center">
+        <button id="fab-quick-add" type="button" class="-mt-7 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-2xl font-bold text-white shadow-lg shadow-blue-600/35 ring-4 ring-white transition active:scale-95" aria-label="Quick add transaction" data-i18n-aria-label="navQuickAddAria">＋</button>
+      </div>
+      <button type="button" class="app-tab-btn flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-slate-400 transition hover:text-slate-700" data-tab="split">
+        <span class="text-xl leading-none" aria-hidden="true">💸</span>
+        <span class="text-[10px] font-semibold" data-i18n="navSplit">AA 分帳</span>
+      </button>
+      <button type="button" class="app-tab-btn flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-slate-400 transition hover:text-slate-700" data-tab="plan">
+        <span class="text-xl leading-none" aria-hidden="true">🌱</span>
+        <span class="text-[10px] font-semibold" data-i18n="navPlan">規劃</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Quick-Add Action Sheet -->
+  <div id="quick-add-sheet" class="fixed inset-0 z-[60] hidden items-end justify-center bg-slate-950/50 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="quick-add-sheet-title">
+    <div class="sheet-animate-up w-full max-w-md rounded-t-3xl bg-white p-5 pb-[calc(env(safe-area-inset-bottom,0px)+1.25rem)] shadow-2xl sm:rounded-3xl sm:pb-5">
+      <div class="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden"></div>
+      <div class="mb-4 flex items-center justify-between">
+        <h2 id="quick-add-sheet-title" class="text-base font-extrabold text-slate-900" data-i18n="quickAddSheetTitle">快速記帳</h2>
+        <button id="quick-add-sheet-close" type="button" class="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-500 hover:bg-slate-200" aria-label="Close">✕</button>
+      </div>
+      <div class="grid gap-2.5">
+        <button id="sheet-action-ocr" type="button" class="flex w-full items-center gap-3.5 rounded-2xl border border-violet-200 bg-violet-50/80 px-4 py-3.5 text-left transition hover:bg-violet-100 active:scale-[0.99]">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-xl text-white shadow-sm">📷</span>
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-violet-950" data-i18n="sheetActionOcr">📷 影相 / 截圖 OCR</p>
+            <p class="mt-0.5 text-xs text-violet-700/80" data-i18n="sheetActionOcrDesc">本機離線辨識收據或電子錢包截圖</p>
+          </div>
+        </button>
+        <button id="sheet-action-manual" type="button" class="flex w-full items-center gap-3.5 rounded-2xl border border-blue-200 bg-blue-50/80 px-4 py-3.5 text-left transition hover:bg-blue-100 active:scale-[0.99]">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-xl text-white shadow-sm">✍️</span>
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-blue-950" data-i18n="sheetActionManual">✍️ 手動記帳</p>
+            <p class="mt-0.5 text-xs text-blue-700/80" data-i18n="sheetActionManualDesc">輸入商戶、分類、付款方式與多幣種金額</p>
+          </div>
+        </button>
+        <button id="sheet-action-split" type="button" class="flex w-full items-center gap-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3.5 text-left transition hover:bg-emerald-100 active:scale-[0.99]">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-xl text-white shadow-sm">÷</span>
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-emerald-950" data-i18n="sheetActionSplit">÷ AA 分帳</p>
+            <p class="mt-0.5 text-xs text-emerald-700/80" data-i18n="sheetActionSplitDesc">多幣種分帳、雙向自動抵銷與一鍵結算</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <div id="ocr-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="ocr-modal-title">
     <section class="ocr-modal-panel flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
@@ -583,6 +723,19 @@
             </div>
           </fieldset>
           <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="manualCategoryLabel">消費分類</span>
+            <select id="manual-category" class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900">
+              <option value="AUTO" data-i18n="categoryAuto">✨ 自動辨識 / Auto</option>
+              <option value="Dining &amp; Coffee" data-i18n="categoryDining">🍜 餐飲</option>
+              <option value="Transport" data-i18n="categoryTransport">🚇 交通</option>
+              <option value="Shopping" data-i18n="categoryShopping">🛍️ 購物</option>
+              <option value="Entertainment" data-i18n="categoryEntertainment">🎬 娛樂</option>
+              <option value="Health" data-i18n="categoryHealth">💊 醫療</option>
+              <option value="Subscriptions" data-i18n="categorySubscriptions">🔄 訂閱</option>
+              <option value="Others" data-i18n="categoryOthers">📦 其他</option>
+            </select>
+          </label>
+          <label class="block">
             <span class="mb-1.5 block text-sm font-semibold text-slate-700" data-i18n="paymentMethodLabel">付款方式</span>
             <select id="manual-payment-method" class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900">
               <option value="GENERAL" data-i18n="paymentGeneral">一般 / 電子錢包</option>
@@ -610,8 +763,6 @@
     </section>
   </div>
 
-  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
-
   <div id="wrapped-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="wrapped-title">
     <section class="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
       <header class="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
@@ -626,8 +777,6 @@
       </footer>
     </section>
   </div>
-
-  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
 
   <div id="iou-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="iou-modal-title">
     <section class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
@@ -756,6 +905,11 @@
         <p id="onboarding-step-label" class="mt-5 text-center text-xs font-bold uppercase tracking-[.16em] text-blue-600"></p>
         <h2 id="onboarding-title" class="mt-2 text-center text-2xl font-black text-slate-900"></h2>
         <p id="onboarding-description" class="mt-3 text-center text-sm leading-6 text-slate-600"></p>
+        <div id="onboarding-octopus-box" class="mt-5 hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left">
+          <label for="onboarding-octopus-input" class="block text-xs font-bold text-slate-700" data-i18n="octopusOpeningLabel">⚙️ 八達通初始餘額 (HK$)</label>
+          <p class="mt-1 text-[11px] text-slate-500" data-i18n="octopusOpeningOnboardingHint">可選填目前八達通餘額，之後每次增值與消費會自動加減（不會寫入交易明細）。</p>
+          <input id="onboarding-octopus-input" type="number" step="0.01" inputmode="decimal" class="mt-2.5 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" placeholder="0.00">
+        </div>
       </div>
       <footer class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-5 py-4">
         <button id="onboarding-skip-button" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-500" data-i18n="onboardingSkip">跳過</button>
@@ -766,8 +920,6 @@
       </footer>
     </section>
   </div>
-
-  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
 
   <div id="help-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <section class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
@@ -813,8 +965,6 @@
     </section>
   </div>
 
-  <div id="category-switcher-popover" class="fixed z-[75] hidden w-44 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl ring-1 ring-slate-900/5" role="menu" aria-label="Category switcher"></div>
-
   <div id="quick-dock" class="fixed left-1/2 z-[80] hidden w-[calc(100vw-1rem)] max-w-md -translate-x-1/2 flex-col items-center -translate-y-3 opacity-0 transition-all duration-300" style="top: calc(env(safe-area-inset-top, 0px) + 0.75rem);">
     <div class="inline-flex max-w-full items-center gap-1 rounded-full border border-white/15 bg-slate-950/90 px-2 py-1.5 text-white shadow-2xl backdrop-blur-xl">
       <button id="quick-dock-camera" type="button" class="whitespace-nowrap rounded-full border border-sky-400/40 bg-sky-500/20 px-2.5 py-2 text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/30 sm:px-3 sm:text-xs" data-i18n="quickDockCamera">📷 影相 / 截圖</button>
@@ -836,6 +986,7 @@
             <button type="button" class="quick-mini-chip rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20" data-category="Dining & Coffee" data-i18n="quickMiniCatDining">🍜 餐飲</button>
             <button type="button" class="quick-mini-chip rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20" data-category="Transport" data-i18n="quickMiniCatTransport">🚇 交通</button>
             <button type="button" class="quick-mini-chip rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20" data-category="Shopping" data-i18n="quickMiniCatShopping">🛍️ 購物</button>
+            <button type="button" class="quick-mini-chip rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 transition hover:bg-white/20" data-category="Subscriptions" data-i18n="categorySubscriptions">🔄 訂閱</button>
           </div>
         </div>
         <div class="flex items-end gap-2">
@@ -956,7 +1107,7 @@
     </div>
   </div>
 
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-20 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl" role="status" aria-live="polite"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-24 left-1/2 z-[85] hidden -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl" role="status" aria-live="polite"></div>
 
   <script type="text/plain" id="replaced-demo-logic">
     const state = {
@@ -1220,7 +1371,21 @@
         addTransactionRow: "+ Add transaction row", cancel: "Cancel", confirmImport: "Confirm import to SQL database",
         categoryDining: "🍜 Dining", categoryTransport: "🚇 Transport", categoryShopping: "🛍️ Shopping",
         categoryEntertainment: "🎮 Entertainment", categoryHealth: "🏥 Health",
-        categorySubscriptions: "🔁 Subscriptions", categoryOthers: "📦 Other",
+        categorySubscriptions: "🔄 Subscription", categoryOthers: "📦 Other",
+        manualCategoryLabel: "Category", categoryAuto: "✨ Auto-detect",
+        navOverview: "Overview", navLedger: "Ledger", navSplit: "Split", navPlan: "Plan",
+        navQuickAddAria: "Quick add transaction", quickAddSheetTitle: "Quick Add",
+        sheetActionOcr: "📷 Photo / Screenshot OCR", sheetActionOcrDesc: "Scan receipts or e-wallet screenshots offline",
+        sheetActionManual: "✍️ Manual Entry", sheetActionManualDesc: "Log merchant, category, payment method & currency",
+        sheetActionSplit: "÷ AA Split", sheetActionSplitDesc: "Multi-currency split, bilateral netting & 1-tap settle",
+        ledgerSearchPlaceholder: "Search merchant, category, or amount...", ledgerFilterAll: "All",
+        donutTotalLabel: "Total",
+        backupSectionTitle: "💾 Backup & Restore", backupSectionSubtitle: "All data stays on your device. Export or restore SQLite anytime.",
+        octopusOpeningButton: "⚙️ Opening Balance", octopusOpeningLabel: "⚙️ Octopus Opening Balance (HK$)",
+        octopusOpeningHint: "Stored in local settings only; never added to the transaction ledger.",
+        octopusOpeningOnboardingHint: "Optionally enter your current Octopus balance. Top-ups and Octopus spending update it automatically without adding a ledger row.",
+        octopusOpeningSaved: "Octopus opening balance saved ({amount})",
+        octopusBreakdown: "Opening {opening} + Top-ups {topup} − Spend {spend}",
         recurringBadge: "🔁 Recurring", highRiskBadge: "⚠️ High Risk", refundBadge: "↩️ Refund", transferBadge: "Transfer Out", normalBadge: "Normal transaction",
         categorySwitchAria: "Change category", categoryUpdatedToast: "Updated category to {category}",
         statusRefunded: "Refunded", statusReview: "Needs review", statusCompleted: "Completed",
@@ -1343,7 +1508,21 @@
         addTransactionRow: "＋ 新增交易行", cancel: "取消", confirmImport: "確認匯入 SQL 資料庫",
         categoryDining: "🍜 餐飲", categoryTransport: "🚇 交通", categoryShopping: "🛍️ 購物",
         categoryEntertainment: "🎮 娛樂", categoryHealth: "🏥 醫療",
-        categorySubscriptions: "🔁 訂閱", categoryOthers: "📦 其他",
+        categorySubscriptions: "🔄 訂閱", categoryOthers: "📦 其他",
+        manualCategoryLabel: "消費分類", categoryAuto: "✨ 自動辨識 / Auto",
+        navOverview: "總覽", navLedger: "明細", navSplit: "AA 分帳", navPlan: "規劃",
+        navQuickAddAria: "快速記帳", quickAddSheetTitle: "快速記帳",
+        sheetActionOcr: "📷 影相 / 截圖 OCR", sheetActionOcrDesc: "本機離線辨識收據或電子錢包截圖",
+        sheetActionManual: "✍️ 手動記帳", sheetActionManualDesc: "輸入商戶、分類、付款方式與多幣種金額",
+        sheetActionSplit: "÷ AA 分帳", sheetActionSplitDesc: "多幣種分帳、雙向自動抵銷與一鍵結算",
+        ledgerSearchPlaceholder: "搜尋商戶、分類或金額...", ledgerFilterAll: "全部",
+        donutTotalLabel: "總支出",
+        backupSectionTitle: "💾 數據備份與還原", backupSectionSubtitle: "所有資料僅儲存於你的瀏覽器本機，隨時可匯出 SQLite 備份。",
+        octopusOpeningButton: "⚙️ 初始餘額", octopusOpeningLabel: "⚙️ 八達通初始餘額 (HK$)",
+        octopusOpeningHint: "只儲存在本機設定，不會寫入交易明細表。",
+        octopusOpeningOnboardingHint: "可選填目前八達通餘額，之後每次增值與消費會自動加減（不會寫入交易明細）。",
+        octopusOpeningSaved: "已儲存八達通初始餘額（{amount}）",
+        octopusBreakdown: "初始 {opening} + 增值 {topup} − 消費 {spend}",
         recurringBadge: "🔁 重複訂閱", highRiskBadge: "⚠️ 異常", refundBadge: "↩️ 退款", transferBadge: "轉賬支出", normalBadge: "一般交易",
         categorySwitchAria: "點擊更改消費分類", categoryUpdatedToast: "已將分類更新為 {category}",
         statusRefunded: "已退款", statusReview: "待檢視", statusCompleted: "已完成",
@@ -1466,7 +1645,21 @@
         addTransactionRow: "+ Ajouter une transaction", cancel: "Annuler", confirmImport: "Confirmer l’importation dans SQL",
         categoryDining: "🍜 Repas", categoryTransport: "🚇 Transport", categoryShopping: "🛍️ Achats",
         categoryEntertainment: "🎮 Loisirs", categoryHealth: "🏥 Santé",
-        categorySubscriptions: "🔁 Abonnements", categoryOthers: "📦 Autres",
+        categorySubscriptions: "🔄 Abonnement", categoryOthers: "📦 Autres",
+        manualCategoryLabel: "Catégorie", categoryAuto: "✨ Auto",
+        navOverview: "Aperçu", navLedger: "Journal", navSplit: "Partage", navPlan: "Plan",
+        navQuickAddAria: "Ajout rapide", quickAddSheetTitle: "Ajout rapide",
+        sheetActionOcr: "📷 Photo / Capture OCR", sheetActionOcrDesc: "Scanner reçus ou captures hors ligne",
+        sheetActionManual: "✍️ Saisie manuelle", sheetActionManualDesc: "Commerçant, catégorie, paiement et devise",
+        sheetActionSplit: "÷ Partage AA", sheetActionSplitDesc: "Partage multidevise, compensation et règlement",
+        ledgerSearchPlaceholder: "Rechercher commerçant, catégorie...", ledgerFilterAll: "Tout",
+        donutTotalLabel: "Total",
+        backupSectionTitle: "💾 Sauvegarde et restauration", backupSectionSubtitle: "Toutes les données restent sur votre appareil.",
+        octopusOpeningButton: "⚙️ Solde initial", octopusOpeningLabel: "⚙️ Solde initial Octopus (HK$)",
+        octopusOpeningHint: "Stocké localement, jamais ajouté au journal des transactions.",
+        octopusOpeningOnboardingHint: "Saisissez votre solde Octopus actuel (facultatif, non ajouté au journal).",
+        octopusOpeningSaved: "Solde initial Octopus enregistré ({amount})",
+        octopusBreakdown: "Initial {opening} + Recharges {topup} − Dépenses {spend}",
         recurringBadge: "🔁 Récurrent", highRiskBadge: "⚠️ Risque élevé", refundBadge: "↩️ Remboursement", transferBadge: "Virement sortant", normalBadge: "Transaction normale",
         categorySwitchAria: "Changer de catégorie", categoryUpdatedToast: "Catégorie mise à jour : {category}",
         statusRefunded: "Remboursé", statusReview: "À vérifier", statusCompleted: "Terminé",
@@ -1589,7 +1782,21 @@
         addTransactionRow: "+ Añadir transacción", cancel: "Cancelar", confirmImport: "Confirmar importación a SQL",
         categoryDining: "🍜 Comida", categoryTransport: "🚇 Transporte", categoryShopping: "🛍️ Compras",
         categoryEntertainment: "🎮 Ocio", categoryHealth: "🏥 Salud",
-        categorySubscriptions: "🔁 Suscripciones", categoryOthers: "📦 Otros",
+        categorySubscriptions: "🔄 Suscripción", categoryOthers: "📦 Otros",
+        manualCategoryLabel: "Categoría", categoryAuto: "✨ Auto",
+        navOverview: "Resumen", navLedger: "Movimientos", navSplit: "Dividir", navPlan: "Plan",
+        navQuickAddAria: "Registro rápido", quickAddSheetTitle: "Registro rápido",
+        sheetActionOcr: "📷 Foto / Captura OCR", sheetActionOcrDesc: "Escanea recibos o capturas sin conexión",
+        sheetActionManual: "✍️ Registro manual", sheetActionManualDesc: "Comercio, categoría, método de pago y divisa",
+        sheetActionSplit: "÷ Dividir AA", sheetActionSplitDesc: "División multidivisa, compensación y liquidación",
+        ledgerSearchPlaceholder: "Buscar comercio, categoría o importe...", ledgerFilterAll: "Todo",
+        donutTotalLabel: "Total",
+        backupSectionTitle: "💾 Copia de seguridad y restauración", backupSectionSubtitle: "Todos los datos permanecen en tu dispositivo.",
+        octopusOpeningButton: "⚙️ Saldo inicial", octopusOpeningLabel: "⚙️ Saldo inicial Octopus (HK$)",
+        octopusOpeningHint: "Guardado solo en ajustes locales; nunca se añade al libro de movimientos.",
+        octopusOpeningOnboardingHint: "Opcionalmente ingresa tu saldo actual de Octopus (no se añade como transacción).",
+        octopusOpeningSaved: "Saldo inicial de Octopus guardado ({amount})",
+        octopusBreakdown: "Inicial {opening} + Recargas {topup} − Gasto {spend}",
         recurringBadge: "🔁 Recurrente", highRiskBadge: "⚠️ Riesgo alto", refundBadge: "↩️ Reembolso", transferBadge: "Transferencia saliente", normalBadge: "Transacción normal",
         categorySwitchAria: "Cambiar categoría", categoryUpdatedToast: "Categoría actualizada a {category}",
         statusRefunded: "Reembolsado", statusReview: "Revisar", statusCompleted: "Completado",
@@ -1728,7 +1935,7 @@
       Shopping: "border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100",
       Entertainment: "border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100",
       Health: "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100",
-      Subscriptions: "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100",
+      Subscriptions: "border-purple-200 bg-purple-50 text-purple-800 hover:bg-purple-100",
       Others: "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
     };
 
@@ -1738,6 +1945,7 @@
       "Shopping",
       "Entertainment",
       "Health",
+      "Subscriptions",
       "Others"
     ];
 
@@ -2257,7 +2465,12 @@
     }
 
     function isOctopusTopUp(entityName) {
-      return /(?:octopus\s*(?:top[- ]?up|add\s*value)|八達通(?:增值|自動增值|自動增值))/i.test(String(entityName || ""));
+      return /(?:octopus\s*(?:top[- ]?up|add\s*value|aavs)|\baavs\b|八達通\s*(?:增值|自動增值)|自動增值|增值八達通)/i.test(String(entityName || ""));
+    }
+
+    function isOctopusMerchant(entityName, cardParam = "") {
+      if (String(cardParam || "").trim().toLowerCase() === "octopus") return true;
+      return /(?:MTR|港鐵|KMB|九巴|CITYBUS|城巴|MINIBUS|小巴|FERRY|渡輪|TRAM|叮叮|OCTOPUS|八達通)/i.test(String(entityName || ""));
     }
 
     // 匯入前統一依商戶關鍵字自動分類；先判斷 iCloud 等訂閱詞，再判斷較寬泛的 APPLE。
@@ -2267,10 +2480,17 @@
         .replace(/[\u0300-\u036f]/g, "")
         .toUpperCase();
       const categoryRules = [
+        { category: "Subscriptions", keywords: [
+          "SPOTIFY", "GEMINI", "CHATGPT", "OPENAI", "CLAUDE", "NETFLIX", "YOUTUBE",
+          "DISNEY+", "DISNEY PLUS", "ICLOUD", "APPLE ONE", "APPLE.COM/BILL", "ADOBE",
+          "PLAYSTATION", "NINTENDO", "GYM", "FITNESS", "BROADBAND", "MOBILE PLAN"
+        ] },
         { category: "Dining & Coffee", keywords: ["STARBUCKS", "CAFE", "TAMJAI", "DELIVEROO", "FOODPANDA", "MCDONALD"] },
-        { category: "Transport", keywords: ["OCTOPUS", "MTR", "KMB", "UBER", "TAXI"] },
-        { category: "Subscriptions", keywords: ["NETFLIX", "SPOTIFY", "ICLOUD", "FITNESS", "GYM"] },
-        { category: "Entertainment", keywords: ["CINEMA", "BROADWAY", "MCL", "STEAM", "PLAYSTATION", "NINTENDO", "DISNEY", "KARAOKE"] },
+        { category: "Transport", keywords: [
+          "OCTOPUS", "八達通", "MTR", "港鐵", "KMB", "九巴", "CITYBUS", "城巴",
+          "MINIBUS", "小巴", "FERRY", "渡輪", "TRAM", "叮叮", "UBER", "TAXI"
+        ] },
+        { category: "Entertainment", keywords: ["CINEMA", "BROADWAY", "MCL", "STEAM", "DISNEY", "KARAOKE"] },
         { category: "Health", keywords: ["CLINIC", "HOSPITAL", "PHARMACY", "MANNINGS", "WATSONS", "DENTAL", "MEDICAL"] },
         { category: "Shopping", keywords: ["HKTVMALL", "UNIQLO", "APPLE", "AMAZON"] }
       ];
@@ -2305,7 +2525,7 @@
             record.tx_type,
             record.mode,
             isTopUp ? "WALLET_TRANSFER" : (record.transaction_kind || "EXPENSE"),
-            isTopUp ? "OCTOPUS" : (record.payment_method || "GENERAL"),
+            isTopUp ? "octopus" : (record.payment_method || "GENERAL"),
             record.is_demo ?? (isDemo ? 1 : 0)
           ]);
         });
@@ -2539,9 +2759,20 @@
 
     function renderCategoryBreakdown(rows) {
       const container = document.getElementById("category-breakdown-list");
+      const donutSvg = document.getElementById("category-donut-svg");
+      const donutTotal = document.getElementById("category-donut-total");
+      const donutLegend = document.getElementById("category-donut-legend");
       container.replaceChildren();
+      if (donutSvg) donutSvg.replaceChildren();
+      if (donutLegend) donutLegend.replaceChildren();
       const total = rows.reduce((sum, row) => sum + Math.max(0, Number(row.total_spent)), 0);
+      if (donutTotal) {
+        donutTotal.textContent = total > 0 ? currency.format(total) : "HK$0";
+      }
       if (!rows.length) {
+        if (donutSvg) {
+          donutSvg.innerHTML = '<circle cx="60" cy="60" r="44" fill="none" stroke="#e2e8f0" stroke-width="14"></circle>';
+        }
         const empty = document.createElement("p");
         empty.className = "rounded-xl bg-slate-50 px-3 py-4 text-xs text-slate-400";
         empty.textContent = t("noCategoryData");
@@ -2559,9 +2790,63 @@
         Shopping: "bg-rose-500",
         Entertainment: "bg-indigo-500",
         Health: "bg-teal-500",
-        Subscriptions: "bg-amber-500",
+        Subscriptions: "bg-purple-500",
         Others: "bg-slate-400"
       };
+      const hexColors = {
+        "Dining & Coffee": "#f97316",
+        Transport: "#0ea5e9",
+        Shopping: "#f43f5e",
+        Entertainment: "#6366f1",
+        Health: "#14b8a6",
+        Subscriptions: "#a855f7",
+        Others: "#94a3b8"
+      };
+
+      // Render SVG Donut Chart
+      if (donutSvg) {
+        const radius = 44;
+        const circumference = 2 * Math.PI * radius;
+        const bgCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        bgCircle.setAttribute("cx", "60");
+        bgCircle.setAttribute("cy", "60");
+        bgCircle.setAttribute("r", String(radius));
+        bgCircle.setAttribute("fill", "none");
+        bgCircle.setAttribute("stroke", "#f1f5f9");
+        bgCircle.setAttribute("stroke-width", "14");
+        donutSvg.append(bgCircle);
+
+        let cumulativeOffset = 0;
+        rows.forEach((row) => {
+          const spent = Math.max(0, Number(row.total_spent));
+          if (spent <= 0 || total <= 0) return;
+          const fraction = spent / total;
+          const dashLength = fraction * circumference;
+          const seg = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          seg.setAttribute("cx", "60");
+          seg.setAttribute("cy", "60");
+          seg.setAttribute("r", String(radius));
+          seg.setAttribute("fill", "none");
+          seg.setAttribute("stroke", hexColors[row.category] || "#94a3b8");
+          seg.setAttribute("stroke-width", "14");
+          seg.setAttribute("stroke-dasharray", `${Math.max(0, dashLength - 1.5)} ${circumference}`);
+          seg.setAttribute("stroke-dashoffset", String(-cumulativeOffset));
+          donutSvg.append(seg);
+          cumulativeOffset += dashLength;
+
+          if (donutLegend) {
+            const leg = document.createElement("div");
+            leg.className = "flex items-center gap-1.5 truncate";
+            const dot = document.createElement("span");
+            dot.className = `h-2.5 w-2.5 shrink-0 rounded-full ${colors[row.category] || "bg-slate-400"}`;
+            const lbl = document.createElement("span");
+            lbl.className = "truncate text-[11px] font-medium text-slate-600";
+            lbl.textContent = `${displayCategory(row.category)} ${(fraction * 100).toFixed(0)}%`;
+            leg.append(dot, lbl);
+            donutLegend.append(leg);
+          }
+        });
+      }
       rows.forEach((row) => {
         const line = document.createElement("div");
         line.className = "space-y-1.5";
@@ -3540,6 +3825,7 @@
       event.preventDefault();
       const entity_name = document.getElementById("manual-merchant").value.trim();
       const txType = document.getElementById("manual-type").value;
+      const selectedCategory = document.getElementById("manual-category")?.value || "AUTO";
       const paymentMethod = document.getElementById("manual-payment-method").value;
       const amountValue = Number(document.getElementById("manual-amount").value);
       const date = document.getElementById("manual-date").value;
@@ -3556,6 +3842,7 @@
         const { demoCleared } = insertTransactions([{
           tx_date,
           entity_name,
+          category: selectedCategory !== "AUTO" ? selectedCategory : undefined,
           amount,
           tx_type: txType,
           transaction_kind: txType === "PAYMENT" ? "EXPENSE" : "REFUND",
@@ -4742,10 +5029,10 @@
     }
 
     function mountQuickExpenseControls() {
-      const workspace = document.getElementById("upload-button").closest("section");
+      const mountTarget = document.getElementById("quick-expense-mount") || document.getElementById("upload-button").closest("section");
       const container = document.createElement("div");
       container.id = "quick-expense-controls";
-      container.className = "border-t border-slate-100 pt-3";
+      container.className = "";
 
       const header = document.createElement("div");
       header.className = "mb-2 flex items-center justify-between gap-2";
@@ -4972,9 +5259,13 @@
       app.renderQuickTemplates = renderTemplates;
       renderTemplates();
       container.append(header, editHint, row, editorForm);
-      workspace.append(container);
+      mountTarget.append(container);
 
-      const updateVisibility = () => container.classList.toggle("hidden", app.mode !== "PERSONAL");
+      const updateVisibility = () => {
+        const section = document.getElementById("quick-expense-section");
+        if (section) section.classList.toggle("hidden", app.mode !== "PERSONAL");
+        container.classList.toggle("hidden", app.mode !== "PERSONAL");
+      };
       const modeObserver = new MutationObserver(updateVisibility);
       document.querySelectorAll(".mode-button").forEach((button) => {
         modeObserver.observe(button, { attributes: true, attributeFilter: ["aria-pressed"] });
@@ -5151,8 +5442,8 @@
           badge: isZh ? "Mode B · 步驟 1 / 4" : "Mode B · Step 1 of 4",
           title: isZh ? "打開「自動化」並選「交易」" : "Open Automation & Tap Transaction",
           desc: isZh
-            ? "⚠️ 重要提示：唔好喺「資料庫」搜尋「銀包」或「Apple Pay」！先點捷徑 App 最底部中間「自動化 (Automation)」→ 右上角「+」→ 向下拉（或搜尋）點擊銀包圖示「交易 (Transaction)」→ 選「卡 (Cards)」及「立即執行 (Run Immediately)」→ 新增「展開 URL」動作，再插入「商戶」與「金額」變數。"
-            : "⚠️ Important: Do NOT search \"Wallet\" or \"Apple Pay\" in Gallery. Tap the bottom-center \"Automation\" tab in Shortcuts → top-right \"+\" → scroll or search for the Wallet-icon \"Transaction\" → choose \"Cards\" and \"Run Immediately\" → add \"Open URLs\" and insert the \"Merchant\" and \"Amount\" variables.",
+            ? "⚠️ 重要提示：唔好喺「資料庫」搜尋「銀包」或「Apple Pay」！先點捷徑 App 最底部中間「自動化 (Automation)」→ 右上角「+」→ 向下拉（或搜尋）點擊銀包圖示「交易 (Transaction)」→ 選「卡 (Cards)」（可同時勾選 Apple Wallet 八達通）及「立即執行 (Run Immediately)」→ 新增「展開 URL」動作，再插入「商戶」與「貨幣金額」變數。"
+            : "⚠️ Important: Do NOT search \"Wallet\" or \"Apple Pay\" in Gallery. Tap the bottom-center \"Automation\" tab in Shortcuts → top-right \"+\" → scroll or search for the Wallet-icon \"Transaction\" → choose \"Cards\" (you can tick Apple Wallet Octopus cards too) and \"Run Immediately\" → add \"Open URLs\" and insert the \"Merchant\" and \"Currency Amount\" variables.",
           mockup: `
             <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-900 shadow-lg">
               <div class="flex items-center justify-between bg-white px-3 py-2 border-b border-slate-200">
@@ -5178,8 +5469,8 @@
           badge: isZh ? "Mode B · 步驟 2 / 4" : "Mode B · Step 2 of 4",
           title: isZh ? "揀選 Apple Pay 卡並設為「立即執行」" : "Pick Apple Pay Card & Set Run Immediately",
           desc: isZh
-            ? "勾選你要追蹤的 Apple Pay 信用卡／八達通，並將執行方式改為綠色的「立即執行 (Run Immediately)」。"
-            : "Select the Apple Pay cards you want to track and switch execution to \"Run Immediately\" (green).",
+            ? "勾選你要追蹤的 Apple Pay 信用卡，亦可同時在「卡 (Cards)」內勾選 Apple Wallet 八達通（拍卡會自動同步扣減八達通餘額），並將執行方式改為綠色的「立即執行 (Run Immediately)」。"
+            : "Select the Apple Pay cards you want to track — you can tick Apple Wallet Octopus cards inside \"Cards\" too (taps automatically sync with your Octopus Balance) — and switch execution to \"Run Immediately\" (green).",
           mockup: `
             <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-3 text-slate-900 shadow-lg">
               <div class="rounded-xl bg-white p-2.5 text-[11px] shadow-sm">
@@ -5202,10 +5493,10 @@
         },
         {
           badge: isZh ? "Mode B · 步驟 3 / 4" : "Mode B · Step 3 of 4",
-          title: isZh ? "在 URL 動作貼上網址並插入「商戶」與「金額」變數" : "Paste URL & Tap Merchant / Amount Variables",
+          title: isZh ? "在 URL 動作貼上網址並插入「商戶」與「貨幣金額」變數" : "Paste URL & Tap Merchant / Currency Amount Variables",
           desc: isZh
-            ? "加入「URL」動作，先貼上基礎網址，再點選鍵盤上方的「商戶」變數，接著貼上 &amount=，再點「金額」變數。"
-            : "Add the \"URL\" action: paste the Base URL, tap \"Merchant\" on the keyboard bar, paste &amount=, then tap \"Amount\".",
+            ? "加入「URL」動作，先貼上基礎網址，再點選鍵盤上方的「商戶」變數，接著貼上 &amount=，再點「貨幣金額」變數（如專為八達通建立自動化，可於末尾加 &card=octopus）。"
+            : "Add the \"URL\" action: paste the Base URL, tap \"Merchant\" on the keyboard bar, paste &amount=, then tap \"Currency Amount\" (optionally append &card=octopus for dedicated Octopus automations).",
           mockup: `
             <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-900 shadow-lg">
               <div class="p-2.5">
@@ -5218,7 +5509,7 @@
                     <span class="text-slate-700">.../?add=</span>
                     <span class="rounded bg-blue-600 px-1.5 py-0.5 font-sans font-bold text-white">🏪 ${isZh ? "商戶" : "Merchant"}</span>
                     <span class="text-slate-700">&amp;amount=</span>
-                    <span class="rounded bg-emerald-600 px-1.5 py-0.5 font-sans font-bold text-white">💵 ${isZh ? "金額" : "Amount"}</span>
+                    <span class="rounded bg-emerald-600 px-1.5 py-0.5 font-sans font-bold text-white">💵 ${isZh ? "貨幣金額" : "Currency Amount"}</span>
                   </div>
                 </div>
               </div>
@@ -5228,7 +5519,7 @@
                 </div>
                 <div class="flex gap-1.5 text-[11px]">
                   <span class="rounded-lg border-2 border-blue-500 bg-white px-2.5 py-1 font-bold text-blue-700 shadow-sm">🏪 ${isZh ? "商戶" : "Merchant"}</span>
-                  <span class="rounded-lg border-2 border-emerald-500 bg-white px-2.5 py-1 font-bold text-emerald-700 shadow-sm">💵 ${isZh ? "金額" : "Amount"}</span>
+                  <span class="rounded-lg border-2 border-emerald-500 bg-white px-2.5 py-1 font-bold text-emerald-700 shadow-sm">💵 ${isZh ? "貨幣金額" : "Currency Amount"}</span>
                   <span class="rounded-lg bg-white/70 px-2 py-1 text-slate-400">💳 ${isZh ? "卡" : "Card"}</span>
                 </div>
               </div>
@@ -5328,10 +5619,10 @@
     }
 
     function mountShortcutHint() {
-      const workspace = document.getElementById("upload-button").closest("section");
+      const mountTarget = document.getElementById("shortcut-hint-mount") || document.getElementById("upload-button").closest("section");
       const details = document.createElement("details");
       details.id = "shortcut-hint-details";
-      details.className = "border-t border-slate-100 pt-3";
+      details.className = "";
       details.classList.toggle("hidden", app.mode !== "PERSONAL");
       const summary = document.createElement("summary");
       summary.className = "flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-slate-600";
@@ -5371,8 +5662,8 @@
         const modeBSteps = document.createElement("ol");
         modeBSteps.className = "mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-5 text-blue-800";
         modeBSteps.innerHTML = isZh
-          ? "<li><strong>⚠️ 重要提示：</strong>唔好喺「資料庫」搜尋「銀包」或「Apple Pay」！請先點擊捷徑 App 最底部中間的「自動化 (Automation)」分頁 → 按右上角 <strong>+</strong> → 向下拉（或搜尋）點擊銀包圖示的<strong>「交易 (Transaction)」</strong> → 選擇<strong>「卡 (Cards)」</strong>與<strong>「立即執行 (Run Immediately)」</strong>。</li><li>新增「URL」動作，依序插入「商戶」與「金額」變數（下方有一鍵複製 widgets）。</li><li>再新增「展開 URL」動作，並關閉「運行前詢問」。</li>"
-          : "<li><strong>⚠️ Important:</strong> Do not search \"Wallet\" or \"Apple Pay\" in Gallery. First tap the bottom-center \"Automation\" tab → top-right <strong>+</strong> → scroll or search for the Wallet-icon <strong>\"Transaction\"</strong> → choose <strong>\"Cards\"</strong> and <strong>\"Run Immediately\"</strong>.</li><li>Add a \"URL\" action and insert the \"Merchant\" and \"Amount\" variables (copy widgets below).</li><li>Add an \"Open URLs\" action and turn off \"Ask Before Running\".</li>";
+          ? "<li><strong>⚠️ 重要提示：</strong>唔好喺「資料庫」搜尋「銀包」或「Apple Pay」！請先點擊捷徑 App 最底部中間的「自動化 (Automation)」分頁 → 按右上角 <strong>+</strong> → 向下拉（或搜尋）點擊銀包圖示的<strong>「交易 (Transaction)」</strong> → 選擇<strong>「卡 (Cards)」</strong>（💡 亦可一併勾選 <strong>Apple Wallet 八達通</strong>，拍卡會自動同步扣減八達通餘額）與<strong>「立即執行 (Run Immediately)」</strong>。</li><li>新增「URL」動作，依序插入「商戶」與<strong>「貨幣金額」</strong>變數（下方有一鍵複製 widgets）。</li><li>再新增「展開 URL」動作，並關閉「運行前詢問」。</li>"
+          : "<li><strong>⚠️ Important:</strong> Do not search \"Wallet\" or \"Apple Pay\" in Gallery. First tap the bottom-center \"Automation\" tab → top-right <strong>+</strong> → scroll or search for the Wallet-icon <strong>\"Transaction\"</strong> → choose <strong>\"Cards\"</strong> (💡 you can tick <strong>Apple Wallet Octopus</strong> cards here too to auto-sync your Octopus Balance) and <strong>\"Run Immediately\"</strong>.</li><li>Add a \"URL\" action and insert the \"Merchant\" and <strong>\"Currency Amount\"</strong> variables (copy widgets below).</li><li>Add an \"Open URLs\" action and turn off \"Ask Before Running\".</li>";
 
         const modeBWidgets = document.createElement("div");
         modeBWidgets.className = "mt-2.5 space-y-2";
@@ -5413,8 +5704,8 @@
               ["+", "text-slate-400"],
               ["&amount=", "border-emerald-200 bg-emerald-50 text-emerald-800"],
               ["+", "text-slate-400"],
-              ["金額變數", "border-amber-200 bg-amber-50 text-amber-800"],
-              ["(+ &auto=1)", "border-slate-200 bg-slate-50 text-slate-600"]
+              ["貨幣金額變數", "border-amber-200 bg-amber-50 text-amber-800"],
+              ["(+ &auto=1 / &card=octopus)", "border-slate-200 bg-slate-50 text-slate-600"]
             ]
           : [
               ["Base URL", "border-blue-200 bg-blue-50 text-blue-800"],
@@ -5423,8 +5714,8 @@
               ["+", "text-slate-400"],
               ["&amount=", "border-emerald-200 bg-emerald-50 text-emerald-800"],
               ["+", "text-slate-400"],
-              ["Amount Var", "border-amber-200 bg-amber-50 text-amber-800"],
-              ["(+ &auto=1)", "border-slate-200 bg-slate-50 text-slate-600"]
+              ["Currency Amount Var", "border-amber-200 bg-amber-50 text-amber-800"],
+              ["(+ &auto=1 / &card=octopus)", "border-slate-200 bg-slate-50 text-slate-600"]
             ];
         formulaParts.forEach(([text, cls]) => {
           const span = document.createElement("span");
@@ -5511,7 +5802,7 @@
       app.renderShortcutHint = renderShortcutHintContent;
       renderShortcutHintContent();
       details.append(summary, content);
-      workspace.append(details);
+      mountTarget.append(details);
     }
 
     function mountCurrencyControls() {
@@ -5813,19 +6104,21 @@
       }
     }
 
-    function autoSaveApplePayShortcut(merchant, amount) {
+    function autoSaveApplePayShortcut(merchant, amount, cardParam = "") {
       if (!app.db) {
         showToastKey("sqliteNotInitialized");
         return;
       }
       try {
+        const isTopUp = isOctopusTopUp(merchant);
+        const isOctopus = isTopUp || isOctopusMerchant(merchant, cardParam);
         insertTransactions([{
           tx_date: localDateKey(),
           entity_name: merchant,
           amount: Math.abs(amount),
           tx_type: "PAYMENT",
-          transaction_kind: "EXPENSE",
-          payment_method: "GENERAL",
+          transaction_kind: isTopUp ? "WALLET_TRANSFER" : "EXPENSE",
+          payment_method: isOctopus ? "octopus" : "GENERAL",
           mode: "PERSONAL",
           is_demo: 0
         }], false, false, true);
@@ -5876,11 +6169,12 @@
       if (!params.has("add")) return;
       const merchant = sanitizeMerchantName(params.get("add") || "");
       const amount = parseShortcutAmount(params.get("amount"));
+      const cardParam = (params.get("card") || "").trim().toLowerCase();
       if (!merchant || amount === null) return;
       shortcutLaunchHandled = true;
       if (params.get("auto") === "1") {
         history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-        databaseReady.then(() => autoSaveApplePayShortcut(merchant, amount));
+        databaseReady.then(() => autoSaveApplePayShortcut(merchant, amount, cardParam));
         return;
       }
       history.replaceState({}, document.title, window.location.pathname + window.location.hash);
@@ -5888,6 +6182,10 @@
       document.getElementById("manual-merchant").value = merchant;
       document.getElementById("manual-amount").value = amount.toFixed(2);
       document.getElementById("manual-date").value = localDateKey();
+      const paymentSelect = document.getElementById("manual-payment-method");
+      if (paymentSelect && (isOctopusTopUp(merchant) || isOctopusMerchant(merchant, cardParam))) {
+        paymentSelect.value = "OCTOPUS";
+      }
       document.querySelector('#manual-entry-modal button[form="manual-entry-form"][type="submit"]').focus();
     }
 
@@ -6910,14 +7208,11 @@
     }
 
     function mountIouLedgerCard() {
-      const workspace = document.getElementById("upload-button").closest("section");
+      const mountTarget = document.getElementById("iou-tab-mount");
       const card = document.createElement("section");
       card.id = "iou-ledger-card";
-      card.className = "mb-6 hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card";
+      card.className = "rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card";
       card.innerHTML = `
-        <div class="mb-4">
-          <h2 class="text-lg font-bold text-slate-900" data-i18n="iouLedgerTitle">朋友欠款與分帳追蹤</h2>
-        </div>
         <div class="mb-4 grid gap-3 sm:grid-cols-2">
           <div class="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
             <p class="text-xs font-semibold text-emerald-800" data-i18n="iouTotalOwed">總應收</p>
@@ -6929,7 +7224,11 @@
           </div>
         </div>`;
       card.insertAdjacentHTML("beforeend", '<div id="iou-unified-list" class="space-y-2"></div>');
-      workspace.insertAdjacentElement("afterend", card);
+      if (mountTarget) {
+        mountTarget.append(card);
+      } else {
+        document.getElementById("upload-button").closest("section").insertAdjacentElement("afterend", card);
+      }
     }
 
     document.getElementById("iou-entry-button").addEventListener("click", openIouModal);
@@ -7090,21 +7389,37 @@
       const recurring = runQuery(`
         SELECT entity_name, COUNT(*) AS tx_count,
           COUNT(DISTINCT substr(tx_date, 1, 10)) AS distinct_days,
-          COALESCE(SUM(CASE WHEN substr(tx_date, 1, 7) = ? THEN amount ELSE 0 END), 0) AS monthly_total
+          COALESCE(SUM(CASE WHEN substr(tx_date, 1, 7) = ? THEN amount ELSE 0 END), 0) AS monthly_total,
+          COALESCE(AVG(amount), 0) AS avg_amount
         FROM transactions
         WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
           AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
+          AND category NOT IN ('Transport', 'Dining & Coffee')
+          AND lower(entity_name) NOT LIKE '%octopus%'
+          AND entity_name NOT LIKE '%八達通%'
+          AND (
+            category = 'Subscriptions'
+            OR lower(entity_name) LIKE '%spotify%'
+            OR lower(entity_name) LIKE '%gemini%'
+            OR lower(entity_name) LIKE '%chatgpt%'
+            OR lower(entity_name) LIKE '%openai%'
+            OR lower(entity_name) LIKE '%claude%'
+            OR lower(entity_name) LIKE '%netflix%'
+            OR lower(entity_name) LIKE '%youtube%'
+            OR lower(entity_name) LIKE '%disney+%'
+            OR lower(entity_name) LIKE '%disney plus%'
+            OR lower(entity_name) LIKE '%icloud%'
+            OR lower(entity_name) LIKE '%apple one%'
+            OR lower(entity_name) LIKE '%adobe%'
+            OR lower(entity_name) LIKE '%playstation%'
+            OR lower(entity_name) LIKE '%nintendo%'
+            OR lower(entity_name) LIKE '%gym%'
+            OR lower(entity_name) LIKE '%fitness%'
+            OR lower(entity_name) LIKE '%broadband%'
+            OR lower(entity_name) LIKE '%mobile plan%'
+          )
         GROUP BY entity_name
-        HAVING COUNT(*) >= 2
-          OR lower(entity_name) LIKE '%icloud%'
-          OR lower(entity_name) LIKE '%spotify%'
-          OR lower(entity_name) LIKE '%netflix%'
-          OR lower(entity_name) LIKE '%24/7 fitness%'
-          OR lower(entity_name) LIKE '%youtube%'
-          OR lower(entity_name) LIKE '%apple.com/bill%'
-          OR lower(entity_name) LIKE '%chatgpt%'
-          OR lower(entity_name) LIKE '%claude%'
-        ORDER BY monthly_total DESC, tx_count DESC
+        ORDER BY monthly_total DESC, avg_amount DESC, tx_count DESC
       `, [currentMonth]);
 
       const monthlyMerchants = runQuery(`
@@ -7226,13 +7541,17 @@
         leaderboard.append(empty);
       }
 
-      const recurringMonthly = snapshot.recurring.reduce((sum, item) => sum + Number(item.monthly_total), 0);
+      const recurringMonthly = snapshot.recurring.reduce((sum, item) => {
+        const monthlyAmt = Number(item.monthly_total) > 0 ? Number(item.monthly_total) : Number(item.avg_amount || 0);
+        return sum + monthlyAmt;
+      }, 0);
       document.getElementById("recurring-monthly").textContent = currency.format(recurringMonthly);
       document.getElementById("recurring-annual").textContent =
         `${currency.format(recurringMonthly * 12)} × 12`;
       const radarList = document.getElementById("subscription-radar-list");
       radarList.replaceChildren();
       snapshot.recurring.forEach((item) => {
+        const monthlyAmt = Number(item.monthly_total) > 0 ? Number(item.monthly_total) : Number(item.avg_amount || 0);
         const row = document.createElement("div");
         row.className = "flex items-center justify-between gap-3 rounded-xl bg-white/80 px-3 py-2";
         const name = document.createElement("span");
@@ -7240,7 +7559,7 @@
         name.textContent = item.entity_name;
         const amount = document.createElement("span");
         amount.className = "shrink-0 text-xs font-bold text-violet-700";
-        amount.textContent = currency.format(Number(item.monthly_total));
+        amount.textContent = currency.format(monthlyAmt);
         row.append(name, amount);
         radarList.append(row);
       });
@@ -7398,16 +7717,25 @@
       const isPersonal = app.mode === "PERSONAL";
       const analysisSql = isPersonal ? PERSONAL_ANALYSIS_SQL : MERCHANT_ANALYSIS_SQL;
       const parameters = isPersonal ? [] : [app.minRefundCount, app.highValueThreshold];
-      const rows = filterRowsByPeriod(runQuery(analysisSql, parameters));
-      const spendingRows = rows.filter((row) => row.transaction_kind !== "WALLET_TRANSFER");
+      const periodRows = filterRowsByPeriod(runQuery(analysisSql, parameters));
+      const spendingRows = periodRows.filter((row) => row.transaction_kind !== "WALLET_TRANSFER");
       const totalVolume = spendingRows.reduce((sum, row) => sum + Number(row.amount || 0), 0);
       const flaggedCount = spendingRows.filter((row) => row.risk_tag && row.risk_tag !== "NORMAL").length;
       const riskAmount = spendingRows
         .filter((row) => row.risk_tag && row.risk_tag !== "NORMAL")
         .reduce((sum, row) => sum + Math.abs(Number(row.amount || 0)), 0);
-      renderRows(rows);
+
+      const query = String(app.searchQuery || "").trim().toLowerCase();
+      const catFilter = app.categoryFilter || "ALL";
+      const visibleRows = periodRows.filter((row) => {
+        if (isPersonal && catFilter !== "ALL" && row.category !== catFilter) return false;
+        if (!query) return true;
+        const haystack = `${row.entity_name || ""} ${row.category || ""} ${displayCategory(row.category)} ${row.tx_date || ""} ${row.amount ?? ""}`.toLowerCase();
+        return haystack.includes(query);
+      });
+      renderRows(visibleRows);
       document.getElementById("volume-value").textContent = currency.format(totalVolume);
-      document.getElementById("volume-note").textContent = t("volumeNote", { count: rows.length });
+      document.getElementById("volume-note").textContent = t("volumeNote", { count: periodRows.length });
       document.getElementById("anomaly-value").textContent = String(flaggedCount);
       document.getElementById("risk-value").textContent = currency.format(riskAmount);
       updateWrappedUnlockProgress();
@@ -7758,6 +8086,18 @@
           : "h-2 w-2 rounded-full bg-slate-200";
         dots.append(dot);
       });
+      const octopusBox = document.getElementById("onboarding-octopus-box");
+      if (octopusBox) {
+        const showOctopus = onboardingStep === steps.length - 1;
+        octopusBox.classList.toggle("hidden", !showOctopus);
+        if (showOctopus) {
+          const input = document.getElementById("onboarding-octopus-input");
+          if (input && input.value === "") {
+            const currentOpening = getOctopusOpeningBalance();
+            input.value = currentOpening ? String(currentOpening) : "";
+          }
+        }
+      }
     }
 
     function openOnboarding() {
@@ -7769,6 +8109,14 @@
     }
 
     function closeOnboarding(markComplete = true) {
+      const onboardingOctopusInput = document.getElementById("onboarding-octopus-input");
+      if (onboardingOctopusInput && onboardingOctopusInput.value.trim() !== "") {
+        const parsed = Number(onboardingOctopusInput.value);
+        if (Number.isFinite(parsed)) {
+          setOctopusOpeningBalance(parsed);
+          if (typeof renderPocketGarden === "function") renderPocketGarden();
+        }
+      }
       const modal = document.getElementById("onboarding-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
@@ -7953,20 +8301,49 @@
       }
     }
 
-    function getOctopusBalance() {
-      if (!app.db) return 0;
-      const [{ balance }] = runQuery(`
-        SELECT COALESCE(SUM(
-          CASE
-            WHEN transaction_kind = 'WALLET_TRANSFER' THEN amount
-            WHEN payment_method = 'OCTOPUS' AND tx_type = 'PAYMENT' THEN -amount
-            ELSE 0
-          END
-        ), 0) AS balance
+    function getOctopusOpeningBalance() {
+      try {
+        const raw = localStorage.getItem("octopus_opening_balance");
+        const value = Number(raw);
+        return Number.isFinite(value) ? value : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function setOctopusOpeningBalance(value) {
+      const numeric = Number(value);
+      const safeValue = Number.isFinite(numeric) ? numeric : 0;
+      try {
+        localStorage.setItem("octopus_opening_balance", String(safeValue));
+      } catch (error) {
+        console.error("八達通初始餘額儲存失敗：", error);
+      }
+      return safeValue;
+    }
+
+    function getOctopusBalanceDetails() {
+      const opening = getOctopusOpeningBalance();
+      if (!app.db) return { opening, topUps: 0, spending: 0, balance: opening };
+      const [row] = runQuery(`
+        SELECT
+          COALESCE(SUM(CASE WHEN transaction_kind = 'WALLET_TRANSFER' THEN ABS(amount) ELSE 0 END), 0) AS top_ups,
+          COALESCE(SUM(CASE WHEN UPPER(COALESCE(payment_method, '')) = 'OCTOPUS' AND tx_type = 'PAYMENT' AND transaction_kind != 'WALLET_TRANSFER' THEN ABS(amount) ELSE 0 END), 0) AS spending
         FROM transactions
         WHERE mode = 'PERSONAL'
       `);
-      return Number(balance);
+      const topUps = Number(row?.top_ups || 0);
+      const spending = Number(row?.spending || 0);
+      return {
+        opening,
+        topUps,
+        spending,
+        balance: opening + topUps - spending
+      };
+    }
+
+    function getOctopusBalance() {
+      return getOctopusBalanceDetails().balance;
     }
 
     function renderPocketGarden() {
@@ -7977,7 +8354,16 @@
       gardenCard.classList.toggle("hidden", !isPersonal);
       if (!app.db || !isPersonal) return;
 
-      document.getElementById("octopus-balance-value").textContent = currency.format(getOctopusBalance());
+      const octopusDetails = getOctopusBalanceDetails();
+      document.getElementById("octopus-balance-value").textContent = currency.format(octopusDetails.balance);
+      const breakdownEl = document.getElementById("octopus-balance-breakdown");
+      if (breakdownEl) {
+        breakdownEl.textContent = t("octopusBreakdown", {
+          opening: currency.format(octopusDetails.opening),
+          topup: currency.format(octopusDetails.topUps),
+          spend: currency.format(octopusDetails.spending)
+        });
+      }
       const state = loadPocketGardenState();
       const targetInput = document.getElementById("garden-daily-target");
       targetInput.value = String(state.dailyTarget);
@@ -8083,6 +8469,183 @@
     };
 
     renderPocketGarden();
+
+    // =========================================================================
+    // Native Mobile App Shell: 5-Tab Bottom Navigation, Action Sheet,
+    // Ledger Search/Category Filter, and Octopus Opening Balance Controls
+    // =========================================================================
+    app.activeTab = "overview";
+    app.searchQuery = "";
+    app.categoryFilter = "ALL";
+
+    function switchAppTab(tabName) {
+      const validTabs = ["overview", "ledger", "split", "plan"];
+      const nextTab = validTabs.includes(tabName) ? tabName : "overview";
+      app.activeTab = nextTab;
+      closeCategorySwitcherPopover();
+      document.querySelectorAll(".app-tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.tabPanel !== nextTab);
+      });
+      document.querySelectorAll(".app-tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === nextTab;
+        btn.setAttribute("aria-current", active ? "page" : "false");
+        btn.classList.toggle("text-blue-600", active);
+        btn.classList.toggle("text-slate-400", !active);
+        const label = btn.querySelectorAll("span")[1];
+        if (label) {
+          label.classList.toggle("font-bold", active);
+          label.classList.toggle("font-semibold", !active);
+        }
+      });
+      if (nextTab === "split" && app.db) renderIouLedger();
+      if (nextTab === "plan" && app.db) {
+        renderPersonalAnalytics();
+        renderPocketGarden();
+      }
+      if (nextTab === "ledger") {
+        renderLedgerCategoryFilter();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openQuickAddSheet() {
+      const sheet = document.getElementById("quick-add-sheet");
+      if (!sheet) return;
+      sheet.classList.remove("hidden");
+      sheet.classList.add("flex");
+    }
+
+    function closeQuickAddSheet() {
+      const sheet = document.getElementById("quick-add-sheet");
+      if (!sheet) return;
+      sheet.classList.add("hidden");
+      sheet.classList.remove("flex");
+    }
+
+    function renderLedgerCategoryFilter() {
+      const container = document.getElementById("ledger-category-filter");
+      if (!container) return;
+      const isPersonal = app.mode === "PERSONAL";
+      container.classList.toggle("hidden", !isPersonal);
+      if (!isPersonal) return;
+      container.replaceChildren();
+      const options = ["ALL", ...SWITCHABLE_CATEGORIES];
+      options.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const selected = (app.categoryFilter || "ALL") === cat;
+        btn.className = `shrink-0 min-h-[32px] rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
+          selected
+            ? "border-slate-900 bg-slate-900 text-white"
+            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+        }`;
+        btn.textContent = cat === "ALL" ? t("ledgerFilterAll") : displayCategory(cat);
+        btn.addEventListener("click", () => {
+          app.categoryFilter = cat;
+          renderLedgerCategoryFilter();
+          applyPeriodFilterToDashboard();
+        });
+        container.append(btn);
+      });
+    }
+
+    document.querySelectorAll(".app-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchAppTab(btn.dataset.tab));
+    });
+
+    const fabQuickAdd = document.getElementById("fab-quick-add");
+    if (fabQuickAdd) fabQuickAdd.addEventListener("click", openQuickAddSheet);
+    const quickAddSheet = document.getElementById("quick-add-sheet");
+    if (quickAddSheet) {
+      quickAddSheet.addEventListener("click", (event) => {
+        if (event.target.id === "quick-add-sheet") closeQuickAddSheet();
+      });
+    }
+    const quickAddSheetClose = document.getElementById("quick-add-sheet-close");
+    if (quickAddSheetClose) quickAddSheetClose.addEventListener("click", closeQuickAddSheet);
+
+    const sheetActionOcr = document.getElementById("sheet-action-ocr");
+    if (sheetActionOcr) {
+      sheetActionOcr.addEventListener("click", () => {
+        closeQuickAddSheet();
+        const ocrInput = document.getElementById("ocr-input");
+        if (ocrInput) ocrInput.click();
+      });
+    }
+    const sheetActionManual = document.getElementById("sheet-action-manual");
+    if (sheetActionManual) {
+      sheetActionManual.addEventListener("click", () => {
+        closeQuickAddSheet();
+        openManualEntryModal();
+      });
+    }
+    const sheetActionSplit = document.getElementById("sheet-action-split");
+    if (sheetActionSplit) {
+      sheetActionSplit.addEventListener("click", () => {
+        closeQuickAddSheet();
+        openIouModal();
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && quickAddSheet && !quickAddSheet.classList.contains("hidden")) {
+        closeQuickAddSheet();
+      }
+    });
+
+    const ledgerSearchInput = document.getElementById("ledger-search-input");
+    if (ledgerSearchInput) {
+      ledgerSearchInput.addEventListener("input", (event) => {
+        app.searchQuery = event.target.value;
+        applyPeriodFilterToDashboard();
+      });
+    }
+
+    const octopusOpeningToggle = document.getElementById("octopus-opening-toggle");
+    const octopusOpeningForm = document.getElementById("octopus-opening-form");
+    const octopusOpeningInput = document.getElementById("octopus-opening-input");
+    const octopusOpeningCancel = document.getElementById("octopus-opening-cancel");
+    if (octopusOpeningToggle && octopusOpeningForm && octopusOpeningInput) {
+      octopusOpeningToggle.addEventListener("click", () => {
+        const isHidden = octopusOpeningForm.classList.toggle("hidden");
+        octopusOpeningForm.classList.toggle("flex", !isHidden);
+        if (!isHidden) {
+          octopusOpeningInput.value = String(getOctopusOpeningBalance());
+          octopusOpeningInput.focus();
+          octopusOpeningInput.select();
+        }
+      });
+      if (octopusOpeningCancel) {
+        octopusOpeningCancel.addEventListener("click", () => {
+          octopusOpeningForm.classList.add("hidden");
+          octopusOpeningForm.classList.remove("flex");
+        });
+      }
+      octopusOpeningForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const saved = setOctopusOpeningBalance(octopusOpeningInput.value);
+        octopusOpeningForm.classList.add("hidden");
+        octopusOpeningForm.classList.remove("flex");
+        renderPocketGarden();
+        showToastKey("octopusOpeningSaved", { amount: currency.format(saved) });
+      });
+    }
+
+    const originalApplyLanguageForAppShell = applyLanguage;
+    applyLanguage = function(language) {
+      originalApplyLanguageForAppShell(language);
+      renderLedgerCategoryFilter();
+      renderPocketGarden();
+    };
+
+    const originalSetModeForAppShell = setMode;
+    setMode = function(mode) {
+      originalSetModeForAppShell(mode);
+      renderLedgerCategoryFilter();
+    };
+
+    renderLedgerCategoryFilter();
+    switchAppTab("overview");
   </script>
 </body>
 </html>
