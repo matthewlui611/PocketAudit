@@ -2,11 +2,11 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="PocketAudit — Privacy-First Financial &amp; Risk Scanner">
   <title>PocketAudit | Privacy-First Financial &amp; Risk Scanner</title>
-  <meta name="theme-color" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta id="theme-color-meta" name="theme-color" content="#f8fafc">
+  <meta id="apple-status-bar-meta" name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PocketAudit">
   <!-- iOS/iPadOS 使用內嵌盾牌帳本圖示；Android Chrome 讀取下方 Data-URI Manifest。 -->
@@ -19,13 +19,14 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <script>
     tailwind.config = {
+      darkMode: "class",
       theme: {
         extend: {
           colors: {
             ink: "#14243a",
             muted: "#718096",
             brand: "#2563eb",
-            canvas: "#f4f7fb"
+            canvas: "#f8fafc"
           },
           boxShadow: {
             card: "0 2px 12px rgba(20, 36, 58, 0.045)"
@@ -33,16 +34,50 @@
         }
       }
     };
+    (function initPocketAuditThemeEarly() {
+      try {
+        var saved = localStorage.getItem("pocket_audit_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        if (theme === "dark") document.documentElement.classList.add("dark");
+        var meta = document.getElementById("theme-color-meta");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc");
+      } catch (_) {}
+    })();
   </script>
   <style>
     :root { color-scheme: light; }
-    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif; }
+    html.dark { color-scheme: dark; }
+    html, body {
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+    }
+    * {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+      touch-action: manipulation;
+    }
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
     .soft-grid {
       background-image: radial-gradient(#dbe4f0 0.7px, transparent 0.7px);
       background-size: 15px 15px;
     }
-    .table-scroll { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
     button { min-height: 44px; touch-action: manipulation; }
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
     /* 安全區內縮可避免 iPhone/iPad 全螢幕模式的瀏海遮住內容。 */
     @supports (padding: max(0px)) {
       body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
@@ -65,6 +100,357 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
     }
     .aa-split-button { display: none !important; }
+
+    /* =====================================================================
+       High-Contrast Native OLED Dark Mode Theme (html.dark)
+       ===================================================================== */
+    html.dark body {
+      background-color: #0b1120 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .soft-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 0.7px, transparent 0.7px);
+      opacity: 0.45;
+    }
+    /* Elevated Dark Cards & Surfaces */
+    html.dark .bg-white,
+    html.dark .bg-white\/90,
+    html.dark .bg-white\/85,
+    html.dark .bg-white\/80,
+    html.dark .bg-white\/70 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/80,
+    html.dark .bg-slate-50\/70,
+    html.dark .bg-slate-50\/50 {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #172033 !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-50\/70:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #334155 !important;
+    }
+    html.dark .shadow-card {
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+    /* Borders & Dividers */
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300 {
+      border-color: rgba(51, 65, 85, 0.65) !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(51, 65, 85, 0.55) !important;
+    }
+    /* Typography */
+    html.dark .text-slate-900,
+    html.dark .text-slate-800,
+    html.dark .text-ink {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    /* Form Inputs */
+    html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    html.dark select,
+    html.dark textarea {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: rgba(71, 85, 105, 0.75) !important;
+    }
+    html.dark #language-select {
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: #64748b !important;
+    }
+    /* Bottom Navigation Bar & Center FAB */
+    html.dark #bottom-tab-bar {
+      background-color: rgba(15, 23, 42, 0.90) !important;
+      border-top-color: rgba(51, 65, 85, 0.75) !important;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45) !important;
+    }
+    html.dark #fab-quick-add {
+      --tw-ring-color: #0f172a !important;
+    }
+    html.dark .app-tab-btn.text-blue-600 {
+      color: #60a5fa !important;
+    }
+    /* Special Gradient Cards */
+    html.dark #octopus-balance-card {
+      background: linear-gradient(135deg, #1e293b 0%, #172033 65%, #27201b 100%) !important;
+      border-color: rgba(71, 85, 105, 0.65) !important;
+    }
+    html.dark #pocket-garden-card {
+      background: linear-gradient(135deg, #062c22 0%, #0a382a 55%, #112e23 100%) !important;
+      border-color: rgba(16, 185, 129, 0.28) !important;
+    }
+    html.dark #pocket-garden-card .bg-white\/70,
+    html.dark #pocket-garden-card .bg-white\/80 {
+      background-color: rgba(15, 23, 42, 0.55) !important;
+    }
+    html.dark #pocket-garden-card .text-emerald-950,
+    html.dark #pocket-garden-card .text-emerald-900 {
+      color: #ecfdf5 !important;
+    }
+    html.dark #pocket-garden-card .text-emerald-800,
+    html.dark #pocket-garden-card .text-emerald-700 {
+      color: #6ee7b7 !important;
+    }
+    html.dark #pocket-garden-card .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    html.dark #subscription-radar-card {
+      background: linear-gradient(135deg, #1e1b3a 0%, #1e293b 100%) !important;
+      border-color: rgba(139, 92, 246, 0.35) !important;
+    }
+    html.dark #subscription-radar-card .bg-white\/80 {
+      background-color: rgba(15, 23, 42, 0.6) !important;
+    }
+    html.dark #subscription-simulator > div:first-child {
+      background: linear-gradient(to right, rgba(6, 78, 59, 0.35), #1e293b) !important;
+      border-bottom-color: rgba(16, 185, 129, 0.25) !important;
+    }
+    html.dark #personal-analytics > div:first-child {
+      background: linear-gradient(to right, rgba(76, 29, 149, 0.3), #1e293b, rgba(30, 58, 138, 0.28)) !important;
+      border-color: rgba(139, 92, 246, 0.3) !important;
+    }
+    html.dark #tab-split > div:first-child {
+      background: linear-gradient(to right, rgba(6, 78, 59, 0.35), #1e293b) !important;
+      border-color: rgba(16, 185, 129, 0.3) !important;
+    }
+    /* Tinted Pills, Badges, Banners, Action Sheet Buttons */
+    html.dark .bg-orange-50, html.dark .bg-orange-50\/60 { background-color: rgba(249, 115, 22, 0.16) !important; }
+    html.dark .border-orange-100, html.dark .border-orange-200 { border-color: rgba(249, 115, 22, 0.35) !important; }
+    html.dark .text-orange-800, html.dark .text-orange-700 { color: #fdba74 !important; }
+
+    html.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.16) !important; }
+    html.dark .border-sky-200 { border-color: rgba(14, 165, 233, 0.35) !important; }
+    html.dark .text-sky-800, html.dark .text-sky-700 { color: #7dd3fc !important; }
+
+    html.dark .bg-rose-50, html.dark .bg-rose-50\/50 { background-color: rgba(244, 63, 94, 0.16) !important; }
+    html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
+    html.dark .text-rose-800, html.dark .text-rose-700, html.dark .text-rose-600 { color: #fda4af !important; }
+
+    html.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.16) !important; }
+    html.dark .border-indigo-200 { border-color: rgba(99, 102, 241, 0.35) !important; }
+    html.dark .text-indigo-800, html.dark .text-indigo-700 { color: #a5b4fc !important; }
+
+    html.dark .bg-teal-50 { background-color: rgba(20, 184, 166, 0.16) !important; }
+    html.dark .border-teal-200 { border-color: rgba(20, 184, 166, 0.35) !important; }
+    html.dark .text-teal-800, html.dark .text-teal-700 { color: #5eead4 !important; }
+
+    html.dark .bg-purple-50 { background-color: rgba(168, 85, 247, 0.18) !important; }
+    html.dark .border-purple-200 { border-color: rgba(168, 85, 247, 0.4) !important; }
+    html.dark .text-purple-800, html.dark .text-purple-700 { color: #d8b4fe !important; }
+
+    html.dark .bg-violet-50, html.dark .bg-violet-50\/80, html.dark .bg-violet-100 { background-color: rgba(139, 92, 246, 0.18) !important; }
+    html.dark .border-violet-100, html.dark .border-violet-200 { border-color: rgba(139, 92, 246, 0.38) !important; }
+    html.dark .text-violet-950, html.dark .text-violet-900, html.dark .text-violet-800 { color: #ede9fe !important; }
+    html.dark .text-violet-700, html.dark .text-violet-700\/80, html.dark .text-violet-700\/75, html.dark .text-violet-600 { color: #c4b5fd !important; }
+
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/60, html.dark .bg-amber-50\/50, html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.16) !important; }
+    html.dark .border-amber-100, html.dark .border-amber-200, html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.38) !important; }
+    html.dark .text-amber-900, html.dark .text-amber-800, html.dark .text-amber-700 { color: #fcd34d !important; }
+
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/80, html.dark .bg-emerald-50\/70, html.dark .bg-emerald-50\/50, html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.16) !important; }
+    html.dark .border-emerald-100, html.dark .border-emerald-200 { border-color: rgba(16, 185, 129, 0.36) !important; }
+    html.dark .text-emerald-950, html.dark .text-emerald-900, html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark .text-emerald-700\/80, html.dark .text-emerald-700\/70 { color: #34d399 !important; }
+
+    html.dark .bg-blue-50, html.dark .bg-blue-50\/80, html.dark .bg-blue-50\/70, html.dark .bg-blue-50\/60 { background-color: rgba(59, 130, 246, 0.16) !important; }
+    html.dark .border-blue-100, html.dark .border-blue-200 { border-color: rgba(59, 130, 246, 0.36) !important; }
+    html.dark .text-blue-950, html.dark .text-blue-900, html.dark .text-blue-800, html.dark .text-blue-700, html.dark .text-blue-600 { color: #93c5fd !important; }
+    html.dark .text-blue-700\/80, html.dark .text-blue-700\/70 { color: #60a5fa !important; }
+
+    /* Keep selected active solid buttons crisp white text */
+    html.dark .bg-blue-600,
+    html.dark .bg-emerald-600,
+    html.dark .bg-violet-600,
+    html.dark .bg-slate-900 {
+      color: #ffffff !important;
+    }
+    html.dark .bg-slate-900 {
+      background-color: #3b82f6 !important;
+    }
+    html.dark #toast {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+    /* Donut chart track in dark mode */
+    html.dark #category-donut-svg circle[stroke="#f1f5f9"],
+    html.dark #category-donut-svg circle[stroke="#e2e8f0"] {
+      stroke: #334155 !important;
+    }
+
+    /* =====================================================================
+       PocketPet 3D Animations, Cozy Room & Boss Cashier Coin Drop
+       ===================================================================== */
+    .pet-3d-stage {
+      perspective: 600px;
+      transform-style: preserve-3d;
+    }
+    .pet-3d-avatar {
+      transform-style: preserve-3d;
+      will-change: transform;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.22));
+    }
+    @keyframes petEntranceBounce {
+      0% { transform: translateX(48px) translateY(-14px) scale(0.65) rotate(-8deg); opacity: 0; }
+      55% { transform: translateX(-6px) translateY(3px) scale(1.08) rotate(3deg); opacity: 1; }
+      78% { transform: translateX(2px) translateY(-6px) scale(0.97) rotate(-2deg); }
+      100% { transform: translateX(0) translateY(0) scale(1) rotate(0); opacity: 1; }
+    }
+    @keyframes petIdleBreath {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-2.5px) scaleY(1.025); }
+    }
+    @keyframes petTailWag {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(14deg); }
+    }
+    @keyframes petEarWiggle {
+      0%, 86%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(-7deg); }
+      95% { transform: rotate(6deg); }
+    }
+    @keyframes petEyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.08); }
+    }
+    @keyframes petTrickSpinJump {
+      0% { transform: perspective(600px) translateY(0) rotateY(0deg) scale(1); }
+      35% { transform: perspective(600px) translateY(-22px) rotateY(180deg) scale(1.12); }
+      70% { transform: perspective(600px) translateY(-10px) rotateY(360deg) scale(1.05); }
+      86% { transform: perspective(600px) translateY(2px) rotateY(360deg) scale(0.96); }
+      100% { transform: perspective(600px) translateY(0) rotateY(360deg) scale(1); }
+    }
+    @keyframes petTrickBellyRoll {
+      0% { transform: perspective(600px) rotateZ(0deg) rotateX(0deg) translateY(0); }
+      30% { transform: perspective(600px) rotateZ(-165deg) rotateX(18deg) translateY(-8px) scale(1.06); }
+      62% { transform: perspective(600px) rotateZ(-192deg) rotateX(14deg) translateY(-4px) scale(1.05); }
+      85% { transform: perspective(600px) rotateZ(-350deg) rotateX(0deg) translateY(2px); }
+      100% { transform: perspective(600px) rotateZ(-360deg) rotateX(0deg) translateY(0); }
+    }
+    @keyframes petTrickShadesPop {
+      0% { transform: perspective(600px) scale(1) rotateY(0deg); }
+      28% { transform: perspective(600px) translateY(-10px) scale(1.12) rotateY(-18deg); }
+      60% { transform: perspective(600px) translateY(-5px) scale(1.1) rotateY(16deg); }
+      100% { transform: perspective(600px) translateY(0) scale(1) rotateY(0deg); }
+    }
+    @keyframes petTrickTailHeart {
+      0%, 100% { transform: perspective(600px) rotate(0deg) scale(1); }
+      20% { transform: perspective(600px) rotate(-12deg) translateY(-7px) scale(1.08); }
+      45% { transform: perspective(600px) rotate(12deg) translateY(-9px) scale(1.1); }
+      70% { transform: perspective(600px) rotate(-8deg) translateY(-5px) scale(1.05); }
+    }
+    @keyframes petFloatEmoji {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+      22% { transform: translate(-50%, -12px) scale(1.18); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(0.95); opacity: 0; }
+    }
+    @keyframes petAdoptSpin {
+      0% { transform: perspective(600px) rotateY(0deg) translateY(0) scale(1); }
+      40% { transform: perspective(600px) rotateY(180deg) translateY(-14px) scale(1.16); }
+      75% { transform: perspective(600px) rotateY(360deg) translateY(-4px) scale(1.06); }
+      100% { transform: perspective(600px) rotateY(360deg) translateY(0) scale(1); }
+    }
+    @keyframes bossNod {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(5px) rotate(-4deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+      75% { transform: translateY(3px) rotate(-2deg); }
+    }
+    @keyframes coinTossArcX {
+      0% { transform: translateX(0px); opacity: 0; }
+      10% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(96px); opacity: 0; }
+    }
+    @keyframes coinTossArcY {
+      0% { transform: translateY(10px) scale(0.75) rotateY(0deg); animation-timing-function: cubic-bezier(0.22, 0.85, 0.4, 1); }
+      46% { transform: translateY(-76px) scale(1.18) rotateY(360deg); animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.45); }
+      92% { transform: translateY(24px) scale(0.9) rotateY(720deg); }
+      100% { transform: translateY(34px) scale(0.5) rotateY(720deg); }
+    }
+    @keyframes boxImpactPop {
+      0%, 66% { transform: scale(1); }
+      78% { transform: scale(1.15) translateY(-4px); }
+      90% { transform: scale(0.95) translateY(2px); }
+      100% { transform: scale(1); }
+    }
+    @keyframes bossSparkleBurst {
+      0%, 65% { transform: scale(0.2); opacity: 0; }
+      80% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1.6) translateY(-16px); opacity: 0; }
+    }
+    .pet-anim-entrance { animation: petEntranceBounce 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .pet-anim-idle { animation: petIdleBreath 2.8s ease-in-out infinite; }
+    .pet-anim-spin { animation: petTrickSpinJump 0.92s cubic-bezier(0.25, 0.9, 0.3, 1.1) forwards; }
+    .pet-anim-belly { animation: petTrickBellyRoll 1.05s ease-in-out forwards; }
+    .pet-anim-shades { animation: petTrickShadesPop 0.9s ease-out forwards; }
+    .pet-anim-heart { animation: petTrickTailHeart 0.9s ease-in-out forwards; }
+    .pet-anim-adopt { animation: petAdoptSpin 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .pet-tail { transform-box: fill-box; transform-origin: 20% 80%; animation: petTailWag 1.3s ease-in-out infinite; }
+    .pet-ear { transform-box: fill-box; transform-origin: 50% 90%; animation: petEarWiggle 4.2s ease-in-out infinite; }
+    .pet-eye-blink { transform-box: fill-box; transform-origin: center; animation: petEyeBlink 4.4s ease-in-out infinite; }
+    .pet-float-emoji { animation: petFloatEmoji 1.05s ease-out forwards; }
+    .boss-pet-nod { animation: bossNod 0.75s ease-in-out 2; }
+    .boss-coin-x { animation: coinTossArcX 1.15s linear 0.18s both; }
+    .boss-coin-y { animation: coinTossArcY 1.15s 0.18s both; }
+    .boss-box-pop { animation: boxImpactPop 1.35s ease-out both; }
+    .boss-sparkle { animation: bossSparkleBurst 1.4s ease-out both; }
+
+    /* 2.5D Isometric / Perspective Cozy Pet Room */
+    .pet-cozy-room {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 54%, #d97706 54%, #b45309 100%);
+    }
+    .pet-cozy-room-floor {
+      position: absolute;
+      inset: auto -10% 0 -10%;
+      height: 46%;
+      background:
+        repeating-linear-gradient(90deg, rgba(146, 64, 14, 0.14) 0 2px, transparent 2px 34px),
+        linear-gradient(180deg, #f3d2a2 0%, #dfa667 100%);
+      transform: perspective(360px) rotateX(34deg);
+      transform-origin: bottom center;
+      border-top: 3px solid rgba(180, 83, 9, 0.28);
+    }
+    html.dark .pet-cozy-room {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 54%, #292524 54%, #1c1917 100%) !important;
+    }
+    html.dark .pet-cozy-room-floor {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 34px),
+        linear-gradient(180deg, #44403c 0%, #292524 100%) !important;
+      border-top-color: rgba(251, 191, 36, 0.22) !important;
+    }
+    html.dark #home-savings-card,
+    html.dark #plan-savings-card {
+      background: linear-gradient(135deg, #1e293b 0%, #1c1f35 100%) !important;
+      border-color: rgba(244, 114, 182, 0.32) !important;
+    }
+    html.dark #pet-header-pill {
+      background: linear-gradient(to right, rgba(245, 158, 11, 0.2), rgba(251, 146, 60, 0.18)) !important;
+      border-color: rgba(245, 158, 11, 0.45) !important;
+      color: #fde68a !important;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-canvas text-ink antialiased">
@@ -88,7 +474,13 @@
         </div>
       </div>
 
-      <div class="flex shrink-0 items-center gap-2">
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <button id="pet-header-pill" type="button" class="flex min-h-[40px] items-center gap-1 rounded-full border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-1 text-xs font-extrabold text-amber-800 shadow-card transition hover:brightness-95 active:scale-95" aria-label="Open PocketPet Cabin">
+          <span aria-hidden="true">🐾</span>
+          <span id="pet-header-avatar" class="inline-flex h-6 w-6 items-center justify-center"></span>
+          <span id="pet-header-coins" class="tabular-nums">60</span>
+        </button>
+        <button id="theme-toggle-button" type="button" class="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-slate-200 bg-white text-base shadow-card transition hover:bg-slate-50 active:scale-95" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">🌙</button>
         <label class="flex min-h-[40px] items-center rounded-full border border-slate-200 bg-white px-2.5 shadow-card">
           <span class="sr-only" data-i18n="languageLabel">Language</span>
           <select id="language-select" class="min-h-[40px] bg-transparent text-xs font-semibold text-slate-700 outline-none" aria-label="Select language" data-i18n-aria-label="languageLabel">
@@ -144,18 +536,26 @@
     <!-- TAB 1: OVERVIEW (📊 總覽) -->
     <div id="tab-overview" data-tab-panel="overview" class="app-tab-panel space-y-5">
       <section aria-label="核心指標" data-i18n-aria-label="kpiRegion" class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-        <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
-          <div class="flex items-start justify-between">
+        <article class="relative overflow-visible rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
+          <div class="flex items-start justify-between pr-20">
             <div>
               <p class="text-xs font-semibold text-slate-600 sm:text-sm" data-i18n="totalVolume">總交易金額</p>
               <p class="mt-0.5 text-[11px] text-slate-400" data-i18n="totalVolumeEnglish">Total Volume, HKD</p>
             </div>
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5v17m4-13.5c-.7-1-2-1.5-4-1.5-2.2 0-3.8 1.1-3.8 2.8 0 4.1 8 1.6 8 5.8 0 1.8-1.7 3.2-4.2 3.2-1.9 0-3.5-.6-4.5-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </span>
           </div>
-          <p id="volume-value" class="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">HK$0.00</p>
+          <p id="volume-value" class="mt-4 pr-20 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">HK$0.00</p>
           <p id="volume-note" class="mt-1.5 text-xs text-slate-400" data-i18n="volumeWaiting">等待載入交易數據</p>
+
+          <!-- Perched Animated Mini 3D PocketPet Companion -->
+          <div id="home-pet-corner" class="pet-3d-stage absolute right-3 top-2.5 z-10 flex flex-col items-end">
+            <div id="home-pet-bubble" class="pointer-events-none mb-1 max-w-[165px] truncate rounded-2xl rounded-br-sm border border-amber-200 bg-amber-50/95 px-2.5 py-1 text-[10px] font-bold text-amber-900 shadow-sm transition-opacity duration-300"></div>
+            <div class="relative flex items-center gap-1">
+              <button id="home-pet-trigger" type="button" class="relative flex h-16 w-16 min-h-0 items-center justify-center rounded-2xl bg-transparent p-0 focus:outline-none" aria-label="Tap pet to play trick">
+                <div id="home-pet-avatar-wrap" class="pet-3d-avatar h-16 w-16"></div>
+                <span id="home-pet-fx" class="pointer-events-none absolute left-1/2 top-0 text-lg"></span>
+              </button>
+            </div>
+          </div>
         </article>
 
         <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
@@ -316,6 +716,40 @@
             </div>
             <div id="micro-spend-list" class="space-y-2"></div>
           </article>
+        </div>
+      </section>
+
+      <!-- Compact Home Savings Progress Card (🐷 儲蓄目標進度) -->
+      <section id="home-savings-card" class="rounded-2xl border border-pink-200/80 bg-gradient-to-br from-pink-50/75 via-white to-amber-50/50 p-4 shadow-card sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-lg leading-none" aria-hidden="true">🐷</span>
+              <h2 id="home-savings-title" class="truncate text-sm font-extrabold text-slate-900">心願儲蓄目標</h2>
+              <span id="home-savings-percent" class="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-extrabold text-pink-700">0%</span>
+            </div>
+            <p id="home-savings-remaining" class="mt-1 text-xs font-semibold text-slate-500">距離目標仲差 HK$3,000.00</p>
+          </div>
+          <div class="text-right">
+            <p id="home-savings-total" class="text-xl font-black tracking-tight text-slate-900">HK$0.00</p>
+            <p id="home-savings-target-label" class="text-[10px] font-semibold text-slate-400">/ HK$3,000.00</p>
+          </div>
+        </div>
+        <div class="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+          <div id="home-savings-bar" class="h-full rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 transition-all duration-500" style="width:0%"></div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <select id="home-savings-channel" aria-label="Savings channel" class="h-10 min-w-[130px] flex-1 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none focus:border-pink-400 sm:max-w-[200px]">
+            <option value="PayMe">PayMe</option>
+            <option value="AlipayHK">AlipayHK</option>
+            <option value="WeChat Pay HK">WeChat Pay HK</option>
+            <option value="銀行戶口 (Bank)">銀行戶口 (Bank)</option>
+            <option value="實體錢罌 (Cash Jar)">實體錢罌 (Cash Jar)</option>
+          </select>
+          <div class="flex items-center gap-2">
+            <button id="home-savings-quick-btn" type="button" class="min-h-[40px] rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm shadow-pink-500/25 transition hover:brightness-105 active:scale-95">+$10 打卡儲錢</button>
+            <button id="home-savings-manage-btn" type="button" class="min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">詳情 →</button>
+          </div>
         </div>
       </section>
     </div>
@@ -536,6 +970,77 @@
           </div>
         </div>
         <p class="border-t border-slate-100 px-5 py-3 text-[11px] leading-5 text-slate-400 sm:px-6" data-i18n="simulatorDisclaimer">以最近 30 日餐飲／咖啡支出年化後套用削減比例，並加上取消訂閱的平均月費年化；假設每月月底投入、按月複利一年。實際利率及存款條件以銀行為準。</p>
+      </section>
+
+      <!-- Multi-Channel Savings Vault & Goal Tracker (🐷 儲蓄錢罌 & 目標追蹤) -->
+      <section id="plan-savings-card" class="overflow-hidden rounded-3xl border border-pink-200/80 bg-gradient-to-br from-pink-50/70 via-white to-amber-50/40 p-5 shadow-card">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-black text-slate-900">🐷 儲蓄錢罌 &amp; 目標追蹤</h2>
+            <p class="mt-0.5 text-xs text-slate-500">Multi-Channel Savings Vault · 追蹤各電子錢包、銀行及實體錢罌儲蓄</p>
+          </div>
+          <button id="savings-edit-goal-toggle" type="button" class="min-h-[36px] rounded-full border border-pink-200 bg-white px-3 py-1 text-xs font-bold text-pink-700 transition hover:bg-pink-50">✏️ 編輯目標</button>
+        </div>
+
+        <form id="savings-goal-form" class="mt-3 hidden grid gap-2.5 rounded-2xl border border-pink-200/80 bg-white/90 p-3.5 sm:grid-cols-[1.3fr_1fr_auto]">
+          <label class="block">
+            <span class="mb-1 block text-[11px] font-semibold text-slate-500">儲蓄目標名稱</span>
+            <input id="savings-goal-title-input" type="text" required class="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm font-semibold text-slate-900" placeholder="例如：日本旅行基金">
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-[11px] font-semibold text-slate-500">目標金額 (HK$)</span>
+            <input id="savings-goal-target-input" type="number" min="1" step="1" required class="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-900" placeholder="3000">
+          </label>
+          <div class="flex items-end gap-1.5">
+            <button type="submit" class="h-10 rounded-xl bg-pink-600 px-4 text-xs font-bold text-white transition hover:bg-pink-700">儲存</button>
+          </div>
+        </form>
+
+        <div class="mt-4 rounded-2xl border border-slate-200/70 bg-white/85 p-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p id="plan-savings-goal-title" class="text-sm font-extrabold text-slate-900">心願儲蓄目標</p>
+              <p id="plan-savings-remaining" class="mt-0.5 text-xs font-semibold text-pink-600">距離目標仲差 HK$3,000.00</p>
+            </div>
+            <div class="text-right">
+              <span id="plan-savings-saved" class="text-2xl font-black text-slate-900">HK$0.00</span>
+              <span id="plan-savings-target" class="ml-1 text-xs font-semibold text-slate-400">/ HK$3,000.00</span>
+            </div>
+          </div>
+          <div class="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+            <div id="plan-savings-bar" class="h-full rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div id="savings-channel-breakdown" class="mt-4 flex flex-wrap gap-2"></div>
+        </div>
+
+        <form id="savings-deposit-form" class="mt-4 grid gap-2.5 rounded-2xl border border-slate-200/70 bg-white/85 p-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1 block text-xs font-semibold text-slate-600">存入金額 (HK$)</span>
+            <input id="savings-deposit-amount" type="number" min="0.01" step="0.01" inputmode="decimal" required class="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-900" placeholder="例如：100">
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-xs font-semibold text-slate-600">儲蓄渠道</span>
+            <select id="savings-deposit-channel" class="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900">
+              <option value="PayMe">PayMe</option>
+              <option value="AlipayHK">AlipayHK</option>
+              <option value="WeChat Pay HK">WeChat Pay HK</option>
+              <option value="銀行戶口 (Bank)">銀行戶口 (Bank)</option>
+              <option value="實體錢罌 (Cash Jar)">實體錢罌 (Cash Jar)</option>
+            </select>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1 block text-xs font-semibold text-slate-600">備註（可選）</span>
+            <div class="flex gap-2">
+              <input id="savings-deposit-note" type="text" class="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 px-3 text-sm text-slate-900" placeholder="例如：慳咗一杯咖啡 / 每日打卡">
+              <button type="submit" class="min-h-[40px] shrink-0 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 px-4 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105 active:scale-95">🐷 存入 (+20 🐾)</button>
+            </div>
+          </label>
+        </form>
+
+        <div class="mt-4">
+          <p class="mb-2 text-xs font-bold text-slate-600">最近儲蓄紀錄</p>
+          <div id="savings-history-list" class="max-h-56 space-y-2 overflow-y-auto"></div>
+        </div>
       </section>
 
       <!-- PocketGarden Gamified Tree -->
@@ -1104,6 +1609,140 @@
         <span id="story-page-label" class="text-xs font-semibold text-white/60">1 / 5</span>
         <button id="story-next-button" type="button" class="min-h-[44px] rounded-xl bg-white/10 px-4 text-sm font-semibold" data-i18n="storyNext">Next →</button>
       </div>
+    </div>
+  </div>
+
+  <!-- PocketPet Cozy Cabin & Shop Slide-Up Modal (🐾 寵物小木屋) -->
+  <div id="pet-cabin-modal" class="fixed inset-0 z-[78] hidden items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pet-cabin-title">
+    <section class="sheet-animate-up flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
+      <header class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl" aria-hidden="true">🐾</span>
+          <div>
+            <h2 id="pet-cabin-title" class="text-base font-black text-slate-900">寵物小木屋 · PocketPet</h2>
+            <p id="pet-cabin-subtitle" class="text-[11px] font-semibold text-slate-500">記帳儲爪爪幣，佈置溫馨小屋</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="pet-modal-coins" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">🐾 60</span>
+          <button id="pet-cabin-close" type="button" class="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full bg-slate-100 text-base font-bold text-slate-500 hover:bg-slate-200" aria-label="Close">✕</button>
+        </div>
+      </header>
+
+      <div class="grid shrink-0 grid-cols-3 gap-1.5 border-b border-slate-100 bg-slate-50/80 px-4 py-2">
+        <button type="button" class="pet-cabin-tab rounded-xl bg-blue-600 px-2.5 py-2 text-xs font-bold text-white transition" data-pet-tab="room">🏠 溫馨小屋</button>
+        <button type="button" class="pet-cabin-tab rounded-xl bg-white px-2.5 py-2 text-xs font-semibold text-slate-600 transition" data-pet-tab="adopt">🐾 領養選寵</button>
+        <button type="button" class="pet-cabin-tab rounded-xl bg-white px-2.5 py-2 text-xs font-semibold text-slate-600 transition" data-pet-tab="shop">🛍️ 百貨食肆</button>
+      </div>
+
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] sm:p-5">
+        <!-- Sub-view 1: 2.5D Cozy Pet Room -->
+        <div id="pet-view-room" class="space-y-4">
+          <div id="pet-room-stage" class="pet-cozy-room pet-3d-stage relative h-56 w-full rounded-3xl border border-amber-200/70 shadow-inner">
+            <div class="pet-cozy-room-floor"></div>
+            <!-- Room Decor Layer (Window, Sofa, Bed, Gold Coin Decor, Toys) -->
+            <div id="pet-room-furniture-layer" class="pointer-events-none absolute inset-0"></div>
+            <!-- Speech Bubble inside Room -->
+            <div id="pet-room-bubble" class="pointer-events-none absolute left-1/2 top-3 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-200 bg-white/95 px-3.5 py-1 text-xs font-bold text-slate-800 shadow-md"></div>
+            <!-- Interactive Active 3D Pet -->
+            <button id="pet-room-pet-btn" type="button" class="absolute bottom-5 left-1/2 z-20 flex h-32 w-32 min-h-0 -translate-x-1/2 items-center justify-center bg-transparent p-0 focus:outline-none" aria-label="Tap pet to play 3D trick">
+              <div id="pet-room-avatar" class="pet-3d-avatar h-28 w-28"></div>
+              <span id="pet-room-fx" class="pointer-events-none absolute left-1/2 top-0 text-2xl"></span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+            <div>
+              <p id="pet-room-name" class="text-sm font-black text-slate-900">小柴</p>
+              <p id="pet-room-trick-label" class="mt-0.5 text-[11px] font-semibold text-slate-500">輕點寵物或按右邊按鈕表演 3D 特技！</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="pet-play-trick-btn" type="button" class="min-h-[40px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105 active:scale-95">✨ 互動玩耍</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/80 bg-white p-3.5 text-xs text-slate-600">
+            <p class="font-bold text-slate-800">🐾 賺取爪爪幣攻略</p>
+            <div class="mt-2 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-blue-50 p-2">
+                <p class="font-black text-blue-700">+15 🐾</p>
+                <p class="mt-0.5 text-[10px] text-slate-500">每次記帳</p>
+              </div>
+              <div class="rounded-xl bg-emerald-50 p-2">
+                <p class="font-black text-emerald-700">+10 🐾</p>
+                <p class="mt-0.5 text-[10px] text-slate-500">守住每日預算</p>
+              </div>
+              <div class="rounded-xl bg-pink-50 p-2">
+                <p class="font-black text-pink-700">+20 🐾</p>
+                <p class="mt-0.5 text-[10px] text-slate-500">儲蓄錢罌打卡</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-view 2: Interactive 6-Pet Adoption Selector -->
+        <div id="pet-view-adopt" class="hidden space-y-4">
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs font-semibold text-amber-900">
+            👆 點擊任何一隻 3D 寵物卡片即可觀看 360° 轉圈賣萌預覽，揀好後改名領養！
+          </div>
+          <div id="pet-adopt-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+          <form id="pet-adopt-confirm-form" class="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 sm:flex-row sm:items-end">
+            <label class="block flex-1">
+              <span class="mb-1 block text-xs font-bold text-slate-700">幫你嘅新夥伴改個名</span>
+              <input id="pet-adopt-name-input" type="text" maxlength="16" class="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900" placeholder="例如：波波 / Mochi">
+            </label>
+            <button type="submit" class="min-h-[40px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 active:scale-95">💖 確認領養 / 切換</button>
+          </form>
+        </div>
+
+        <!-- Sub-view 3: Tabbed Cafe & Shop (🐾 寵物百貨 & 原創食肆) -->
+        <div id="pet-view-shop" class="hidden space-y-4">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" class="pet-shop-subtab shrink-0 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white" data-shop-cat="food">🍔 原創食肆美食</button>
+            <button type="button" class="pet-shop-subtab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-shop-cat="furniture">🛋️ 小屋傢俬</button>
+            <button type="button" class="pet-shop-subtab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-shop-cat="toys">🎾 趣味玩具</button>
+          </div>
+          <div id="pet-shop-items" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Boss Cashier & Dual-Box Coin Drop Overlay (1.8s) -->
+  <div id="boss-cashier-overlay" class="pointer-events-none fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/35 p-4 backdrop-blur-[2px]">
+    <div class="relative w-full max-w-xs overflow-hidden rounded-3xl border border-amber-300/70 bg-gradient-to-b from-amber-50 via-white to-orange-50 p-5 text-center shadow-2xl">
+      <p id="boss-cashier-title" class="text-xs font-black uppercase tracking-wider text-amber-700">BOSS CASHIER · 老闆收銀</p>
+      <div class="relative mx-auto mt-2 flex h-36 w-full items-end justify-between px-4 pb-2">
+        <!-- Left: Boss Pet behind 3D wooden counter -->
+        <div class="relative flex flex-col items-center">
+          <div id="boss-cashier-pet" class="boss-pet-nod pet-3d-avatar h-24 w-24"></div>
+          <!-- 3D-Shaded Wooden Counter -->
+          <div class="-mt-4 h-7 w-28 rounded-t-lg border-t-2 border-amber-300 bg-gradient-to-b from-amber-700 via-amber-800 to-amber-950 shadow-lg">
+            <div class="mt-1.5 flex justify-center gap-1.5">
+              <span class="h-1 w-6 rounded-full bg-amber-300/60"></span>
+              <span class="h-1 w-3 rounded-full bg-amber-200/40"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Parabolic Gold Coin -->
+        <div id="boss-coin-track" class="boss-coin-x pointer-events-none absolute bottom-14 left-24 z-20">
+          <div class="boss-coin-y flex h-9 w-9 items-center justify-center rounded-full border-2 border-amber-200 bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-600 text-sm font-black text-amber-950 shadow-lg">$</div>
+        </div>
+
+        <!-- Right: Target Box (Expense Box vs Piggy Bank) -->
+        <div id="boss-target-box" class="boss-box-pop relative flex flex-col items-center">
+          <span id="boss-sparkle-fx" class="boss-sparkle pointer-events-none absolute -top-5 text-xl">✨</span>
+          <div id="boss-box-icon" class="flex h-16 w-20 flex-col items-center justify-center rounded-2xl border-2 border-blue-300 bg-gradient-to-br from-blue-500 to-indigo-600 text-3xl text-white shadow-xl">💸</div>
+          <span id="boss-box-label" class="mt-1.5 text-[11px] font-extrabold text-slate-800">消費箱</span>
+        </div>
+      </div>
+
+      <div class="mt-2 flex items-center justify-center gap-2">
+        <span id="boss-amount-badge" class="rounded-full bg-slate-900 px-3 py-1 text-xs font-extrabold text-white">HK$0.00</span>
+        <span id="boss-coins-badge" class="rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">+15 🐾</span>
+      </div>
+      <p id="boss-cashier-note" class="mt-1.5 text-[11px] font-semibold text-slate-500"></p>
     </div>
   </div>
 
@@ -8646,6 +9285,1237 @@
 
     renderLedgerCategoryFilter();
     switchAppTab("overview");
+
+    // =========================================================================
+    // Dark / Light Theme Toggle (localStorage: pocket_audit_theme)
+    // =========================================================================
+    const THEME_STORAGE_KEY = "pocket_audit_theme";
+
+    function getActiveTheme() {
+      return document.documentElement.classList.contains("dark") ? "dark" : "light";
+    }
+
+    function applyPocketAuditTheme(theme, persist = true) {
+      const normalized = theme === "dark" ? "dark" : "light";
+      const isDark = normalized === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      const themeMeta = document.getElementById("theme-color-meta") || document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0b1120" : "#f8fafc");
+      const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (statusMeta) statusMeta.setAttribute("content", isDark ? "black-translucent" : "default");
+      const toggleBtn = document.getElementById("theme-toggle-button");
+      if (toggleBtn) {
+        toggleBtn.textContent = isDark ? "☀️" : "🌙";
+        toggleBtn.setAttribute("aria-pressed", String(isDark));
+        toggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      }
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, normalized);
+        } catch (error) {
+          console.error("主題模式儲存失敗：", error);
+        }
+      }
+    }
+
+    const themeToggleButton = document.getElementById("theme-toggle-button");
+    if (themeToggleButton) {
+      themeToggleButton.addEventListener("click", () => {
+        const nextTheme = getActiveTheme() === "dark" ? "light" : "dark";
+        applyPocketAuditTheme(nextTheme, true);
+      });
+    }
+    applyPocketAuditTheme(getActiveTheme(), false);
+
+    // =========================================================================
+    // 1. PocketPet 3D-Styled 6-Pet Companion, Cozy Room & Original Shop
+    //    (localStorage: pocket_audit_pet_v1)
+    // 2. Boss Cashier & Dual-Box Coin Drop Animation (1.8s)
+    // 3. Multi-Channel Savings Vault & Goal Tracker
+    //    (localStorage: pocket_audit_savings_v1)
+    // =========================================================================
+    (() => {
+      const PET_STORAGE_KEY = "pocket_audit_pet_v1";
+      const SAVINGS_STORAGE_KEY = "pocket_audit_savings_v1";
+      const SAVINGS_CHANNELS = [
+        { id: "PayMe", icon: "🔴", label: "PayMe" },
+        { id: "AlipayHK", icon: "🔵", label: "AlipayHK" },
+        { id: "WeChat Pay HK", icon: "🟢", label: "WeChat Pay HK" },
+        { id: "銀行戶口 (Bank)", icon: "🏦", label: "銀行戶口 (Bank)" },
+        { id: "實體錢罌 (Cash Jar)", icon: "🏺", label: "實體錢罌 (Cash Jar)" }
+      ];
+
+      const PET_CATALOG = [
+        {
+          id: "shiba",
+          nameZh: "柴犬",
+          nameEn: "Shiba Inu",
+          defaultName: "小柴",
+          tagline: "忠心守財小隊長",
+          voice: "汪汪！同你一齊守住荷包！🐕💛"
+        },
+        {
+          id: "calico",
+          nameZh: "三花貓",
+          nameEn: "Calico Cat",
+          defaultName: "三花",
+          tagline: "傲嬌招財小老闆",
+          voice: "喵～今日慳到錢就俾你摸肚肚！🐱✨"
+        },
+        {
+          id: "capybara",
+          nameZh: "水豚",
+          nameEn: "Capybara",
+          defaultName: "豚豚",
+          tagline: "佛系理財大師",
+          voice: "情緒穩定～慢慢儲錢最舒服 🍊🫧"
+        },
+        {
+          id: "lopbunny",
+          nameZh: "垂耳兔",
+          nameEn: "Lop Bunny",
+          defaultName: "綿綿",
+          tagline: "元氣儲蓄小跳豆",
+          voice: "蹦蹦跳！儲夠錢買紅蘿蔔大餐～🐰💕"
+        },
+        {
+          id: "redpanda",
+          nameZh: "小熊貓",
+          nameEn: "Red Panda",
+          defaultName: "赤丸",
+          tagline: "機靈精算小掌櫃",
+          voice: "舉高雙手！每一蚊我都幫你計清楚！🦝🔥"
+        },
+        {
+          id: "penguin",
+          nameZh: "小企鵝",
+          nameEn: "Emperor Penguin",
+          defaultName: "企企",
+          tagline: "冷靜克制不剁手",
+          voice: "保持冷靜！衝動消費唔過關喔～🐧❄️"
+        }
+      ];
+
+      const PET_TRICKS = [
+        { key: "spin", animClass: "pet-anim-spin", fx: "❤️", label: "360° 轉圈跳躍 ❤️", speech: "睇我 360° 華麗轉圈跳！❤️" },
+        { key: "belly", animClass: "pet-anim-belly", fx: "✨", label: "翻肚肚賣萌 ✨", speech: "翻肚肚賣萌～快啲記帳餵我啦！✨" },
+        { key: "shades", animClass: "pet-anim-shades", fx: "😎", label: "戴黑超耍帥 😎", speech: "戴返副黑超先！理財界最型係我 😎", shades: true },
+        { key: "heart", animClass: "pet-anim-heart", fx: "💕", label: "搖尾比心 💕", speech: "搖搖尾巴送你一個大心心！💕" }
+      ];
+
+      const SHOP_ITEMS = [
+        // 🍔 Original Copyright-Free Treats
+        { id: "food_burger", cat: "food", name: "黃金脆脆漢堡餐", desc: "香脆多汁原創漢堡配薯角，補充滿滿元氣", price: 25, emoji: "🍔", reaction: "咔滋咔滋！黃金漢堡超好味！🍔❤️" },
+        { id: "food_cloudtea", cat: "food", name: "芝士奶蓋雲朵茶", desc: "綿密鹹香奶蓋配清香烏龍，幸福感爆棚", price: 20, emoji: "🧋", reaction: "咕嚕咕嚕～奶蓋留咗條白鬍鬚！🧋✨" },
+        { id: "food_boloyau", cat: "food", name: "港式菠蘿油奶茶", desc: "熱辣辣菠蘿包夾冰牛油，正宗茶記風味", price: 22, emoji: "🥐", reaction: "好正呀！冰火菠蘿油配奶茶無敵！🥐💛" },
+        { id: "food_sushi", cat: "food", name: "三文魚壽司拼盤", desc: "厚切肥美三文魚，高級慶功大餐", price: 35, emoji: "🍣", reaction: "入口即溶！多謝老闆請食壽司大餐！🍣💕" },
+        // 🛋️ Room Furniture
+        { id: "furn_bed", cat: "furniture", name: "軟綿綿寵物窩", desc: "雲朵般柔軟的暖暖小窩，放於小屋左下角", price: 45, emoji: "🛏️" },
+        { id: "furn_sofa", cat: "furniture", name: "北歐懶人梳化", desc: "奶油色木腳小梳化，小屋質感即時升級", price: 70, emoji: "🛋️" },
+        { id: "furn_gold", cat: "furniture", name: "招財金幣擺設", desc: "閃亮聚寶盆金幣座，財運滾滾來", price: 60, emoji: "🪙" },
+        { id: "furn_window", cat: "furniture", name: "落地大窗景", desc: "採光滿滿的藍天白雲／星空窗景", price: 85, emoji: "🪟" },
+        // 🎾 Toys
+        { id: "toy_tennis", cat: "toys", name: "彈彈網球", desc: "螢光彈性網球，陪你一齊玩接球", price: 30, emoji: "🎾" },
+        { id: "toy_yarn", cat: "toys", name: "彩虹毛線球", desc: "七彩軟綿綿毛線球，滾來滾去超解壓", price: 35, emoji: "🧶" },
+        { id: "toy_tent", cat: "toys", name: "露營小帳篷", desc: "三角波希米亞小帳篷，專屬秘密基地", price: 65, emoji: "⛺" }
+      ];
+
+      let svgUidCounter = 0;
+
+      // Rich 3D-Shaded SVG Renderer for all 6 Pets (multi-stop gradients, specular eye highlights, soft floor shadow, optional Cool Shades & Boss Visor/Tie)
+      function renderPetSvg(petId, opts = {}) {
+        const uid = `p${++svgUidCounter}`;
+        const shades = Boolean(opts.shades);
+        const boss = Boolean(opts.boss);
+        const shadesOverlay = shades ? `
+          <g class="pet-shades">
+            <rect x="27" y="45" width="21" height="12" rx="4" fill="url(#${uid}_shade)" stroke="#0f172a" stroke-width="1.6"/>
+            <rect x="52" y="45" width="21" height="12" rx="4" fill="url(#${uid}_shade)" stroke="#0f172a" stroke-width="1.6"/>
+            <path d="M48 50h4M23 48l4 1M77 48l-4 1" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M31 48l7 0M56 48l7 0" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+          </g>` : "";
+
+        const bossOverlay = boss ? `
+          <g class="pet-boss-gear">
+            <!-- Boss Green/Gold Banker Visor -->
+            <path d="M24 31c8-8 44-8 52 0l3 5c-15-5-43-5-58 0l3-5z" fill="url(#${uid}_visor)" stroke="#065f46" stroke-width="1.4"/>
+            <ellipse cx="50" cy="30" rx="22" ry="4" fill="#10b981" opacity="0.35"/>
+            <path d="M28 29c10-4 34-4 44 0" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+            <!-- Crisp Red Boss Tie -->
+            <polygon points="46,72 54,72 52,78 48,78" fill="#dc2626"/>
+            <polygon points="48,78 52,78 55,91 50,95 45,91" fill="url(#${uid}_tie)" stroke="#991b1b" stroke-width="0.9"/>
+            <path d="M49 80l1 8" stroke="#fca5a5" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+          </g>` : "";
+
+        const commonDefs = `
+          <linearGradient id="${uid}_shade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>
+          </linearGradient>
+          <linearGradient id="${uid}_visor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+          <linearGradient id="${uid}_tie" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
+          </linearGradient>
+          <radialGradient id="${uid}_shadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#0f172a" stop-opacity="0.32"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+          </radialGradient>`;
+
+        const eyeBlock = (lx, rx, y, r = 4.6) => `
+          <g class="pet-eye-blink">
+            <circle cx="${lx}" cy="${y}" r="${r}" fill="#1e293b"/>
+            <circle cx="${lx - 1.5}" cy="${y - 1.6}" r="${r * 0.36}" fill="#ffffff"/>
+            <circle cx="${lx + 1.4}" cy="${y + 1.3}" r="${r * 0.16}" fill="#ffffff" opacity="0.8"/>
+            <circle cx="${rx}" cy="${y}" r="${r}" fill="#1e293b"/>
+            <circle cx="${rx - 1.5}" cy="${y - 1.6}" r="${r * 0.36}" fill="#ffffff"/>
+            <circle cx="${rx + 1.4}" cy="${y + 1.3}" r="${r * 0.16}" fill="#ffffff" opacity="0.8"/>
+          </g>`;
+
+        let body = "";
+        if (petId === "calico") {
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_fur" cx="42%" cy="32%" r="62%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#e7d3b3"/>
+              </radialGradient>
+              <radialGradient id="${uid}_orange" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/>
+              </radialGradient>
+              <radialGradient id="${uid}_dark" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="50" cy="92" rx="30" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <path class="pet-tail" d="M74 78c13-3 18-16 11-23-4-4-9 1-6 7 3 6-1 10-8 11" fill="none" stroke="#d97706" stroke-width="6.5" stroke-linecap="round"/>
+            <ellipse cx="50" cy="75" rx="22" ry="17" fill="url(#${uid}_fur)"/>
+            <ellipse cx="62" cy="74" rx="8" ry="9" fill="url(#${uid}_orange)" opacity="0.85"/>
+            <path class="pet-ear" d="M26 39L21 15l19 13z" fill="url(#${uid}_orange)"/>
+            <path class="pet-ear" d="M26 35l-2-13 11 8z" fill="#fbcfe8"/>
+            <path class="pet-ear" d="M74 39l5-24-19 13z" fill="url(#${uid}_dark)"/>
+            <path class="pet-ear" d="M74 35l2-13-11 8z" fill="#fbcfe8"/>
+            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_fur)"/>
+            <path d="M24 41c4-12 18-16 25-15-4 8-12 14-25 15z" fill="url(#${uid}_orange)"/>
+            <path d="M76 42c-3-11-14-16-22-16 3 9 11 15 22 16z" fill="url(#${uid}_dark)"/>
+            <ellipse cx="32" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.65"/>
+            <ellipse cx="68" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.65"/>
+            ${eyeBlock(38, 62, 50, 4.7)}
+            <polygon points="47.5,55 52.5,55 50,58.5" fill="#f472b6"/>
+            <path d="M44 60.5c2 2.5 5 2 6-1 1 3 4 3.5 6 1" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M21 53l10 1M20 58l10-1M79 53l-10 1M80 58l-10-1" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="39" cy="88" rx="6" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <ellipse cx="61" cy="88" rx="6" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>`;
+        } else if (petId === "capybara") {
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_capy" cx="38%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#d6a271"/><stop offset="65%" stop-color="#a87346"/><stop offset="100%" stop-color="#7c4e2a"/>
+              </radialGradient>
+              <radialGradient id="${uid}_snout" cx="40%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#b98356"/><stop offset="100%" stop-color="#7a4c29"/>
+              </radialGradient>
+              <radialGradient id="${uid}_yuzu" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="50" cy="92" rx="31" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <ellipse cx="50" cy="73" rx="25" ry="18" fill="url(#${uid}_capy)"/>
+            <ellipse class="pet-ear" cx="30" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/>
+            <ellipse class="pet-ear" cx="70" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/>
+            <rect x="23" y="31" width="54" height="41" rx="22" fill="url(#${uid}_capy)"/>
+            <rect x="33" y="48" width="34" height="22" rx="11" fill="url(#${uid}_snout)"/>
+            <!-- Signature Mini Yuzu Orange perched on head -->
+            <circle cx="50" cy="24" r="8.5" fill="url(#${uid}_yuzu)"/>
+            <path d="M50 15.5c2-3 6-3 7-1-2 2-5 2-7 1z" fill="#22c55e"/>
+            <ellipse cx="47" cy="21" rx="2.5" ry="1.4" fill="#ffffff" opacity="0.55" transform="rotate(-20 47 21)"/>
+            <!-- Chill Zen Eyes -->
+            <g class="pet-eye-blink">
+              <path d="M33 46c2.5-2 6.5-2 9 0" fill="none" stroke="#29180b" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M58 46c2.5-2 6.5-2 9 0" fill="none" stroke="#29180b" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="32" cy="53" rx="5" ry="2.8" fill="#fb7185" opacity="0.45"/>
+            <ellipse cx="68" cy="53" rx="5" ry="2.8" fill="#fb7185" opacity="0.45"/>
+            <ellipse cx="44" cy="55" rx="2.4" ry="1.6" fill="#29180b"/>
+            <ellipse cx="56" cy="55" rx="2.4" ry="1.6" fill="#29180b"/>
+            <path d="M46 61c2 2.2 6 2.2 8 0" fill="none" stroke="#29180b" stroke-width="1.9" stroke-linecap="round"/>
+            <ellipse cx="38" cy="88" rx="6.5" ry="4" fill="#8b5a33"/>
+            <ellipse cx="62" cy="88" rx="6.5" ry="4" fill="#8b5a33"/>`;
+        } else if (petId === "lopbunny") {
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_bun" cx="40%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#f5c2d9"/>
+              </radialGradient>
+              <linearGradient id="${uid}_ear" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf2f8"/><stop offset="100%" stop-color="#f4b5d1"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="50" cy="92" rx="29" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <circle class="pet-tail" cx="73" cy="79" r="7.5" fill="#ffffff"/>
+            <ellipse cx="50" cy="75" rx="21" ry="16.5" fill="url(#${uid}_bun)"/>
+            <!-- Cute Floppy Lop Ears -->
+            <ellipse class="pet-ear" cx="21" cy="54" rx="9" ry="21" transform="rotate(14 21 54)" fill="url(#${uid}_ear)"/>
+            <ellipse class="pet-ear" cx="21" cy="56" rx="4.5" ry="14" transform="rotate(14 21 56)" fill="#f9a8d4" opacity="0.65"/>
+            <ellipse class="pet-ear" cx="79" cy="54" rx="9" ry="21" transform="rotate(-14 79 54)" fill="url(#${uid}_ear)"/>
+            <ellipse class="pet-ear" cx="79" cy="56" rx="4.5" ry="14" transform="rotate(-14 79 56)" fill="#f9a8d4" opacity="0.65"/>
+            <ellipse cx="50" cy="48" rx="26" ry="23" fill="url(#${uid}_bun)"/>
+            <ellipse cx="34" cy="55" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.5"/>
+            <ellipse cx="66" cy="55" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.5"/>
+            ${eyeBlock(39, 61, 49, 4.8)}
+            <ellipse cx="50" cy="55.5" rx="3" ry="2" fill="#ec4899"/>
+            <path d="M45 59.5c1.8 2.2 4.2 1.8 5-1 0.8 2.8 3.2 3.2 5 1" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="40" cy="88" rx="6" ry="4" fill="#ffffff"/>
+            <ellipse cx="60" cy="88" rx="6" ry="4" fill="#ffffff"/>`;
+        } else if (petId === "redpanda") {
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_rp" cx="38%" cy="28%" r="66%">
+                <stop offset="0%" stop-color="#fb923c"/><stop offset="62%" stop-color="#ea580c"/><stop offset="100%" stop-color="#9a3412"/>
+              </radialGradient>
+              <linearGradient id="${uid}_rpTail" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ea580c"/><stop offset="50%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#ea580c"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="50" cy="92" rx="30" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <path class="pet-tail" d="M70 79c14 2 22-8 17-17-4-7-12-3-12 4" fill="none" stroke="url(#${uid}_rpTail)" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="50" cy="75" rx="22" ry="16" fill="#431407"/>
+            <ellipse cx="50" cy="74" rx="16" ry="12" fill="url(#${uid}_rp)"/>
+            <circle class="pet-ear" cx="27" cy="31" r="9.5" fill="#ffffff"/>
+            <circle class="pet-ear" cx="27" cy="31" r="6" fill="#9a3412"/>
+            <circle class="pet-ear" cx="73" cy="31" r="9.5" fill="#ffffff"/>
+            <circle class="pet-ear" cx="73" cy="31" r="6" fill="#9a3412"/>
+            <ellipse cx="50" cy="49" rx="27" ry="23" fill="url(#${uid}_rp)"/>
+            <!-- White Eyebrows & Cheek Masks -->
+            <ellipse cx="38" cy="40" rx="5.5" ry="3.2" fill="#fff7ed"/>
+            <ellipse cx="62" cy="40" rx="5.5" ry="3.2" fill="#fff7ed"/>
+            <ellipse cx="31" cy="56" rx="9" ry="7.5" fill="#fff7ed"/>
+            <ellipse cx="69" cy="56" rx="9" ry="7.5" fill="#fff7ed"/>
+            <ellipse cx="50" cy="58" rx="11" ry="8.5" fill="#fff7ed"/>
+            <path d="M36 53l3 10M64 53l-3 10" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round" opacity="0.7"/>
+            ${eyeBlock(38, 62, 49, 4.6)}
+            <ellipse cx="50" cy="55.5" rx="3.4" ry="2.4" fill="#1e293b"/>
+            <path d="M45 60.5c2 2.4 8 2.4 10 0" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="39" cy="88" rx="6" ry="4" fill="#431407"/>
+            <ellipse cx="61" cy="88" rx="6" ry="4" fill="#431407"/>`;
+        } else if (petId === "penguin") {
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_pg" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#64748b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+              </radialGradient>
+              <radialGradient id="${uid}_belly" cx="45%" cy="35%" r="62%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="78%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/>
+              </radialGradient>
+              <linearGradient id="${uid}_beak" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="50" cy="92" rx="28" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <!-- Cute Flippers -->
+            <ellipse class="pet-tail" cx="22" cy="64" rx="7.5" ry="16" transform="rotate(18 22 64)" fill="url(#${uid}_pg)"/>
+            <ellipse class="pet-ear" cx="78" cy="64" rx="7.5" ry="16" transform="rotate(-18 78 64)" fill="url(#${uid}_pg)"/>
+            <!-- Plump 3D Body -->
+            <ellipse cx="50" cy="58" rx="26" ry="31" fill="url(#${uid}_pg)"/>
+            <path d="M31 54c0-11 7-18 19-14 12-4 19 3 19 14 0 18-8 31-19 31s-19-13-19-31z" fill="url(#${uid}_belly)"/>
+            <!-- Golden Emperor Cheeks -->
+            <ellipse cx="33" cy="54" rx="5.5" ry="4" fill="#fde047" opacity="0.8"/>
+            <ellipse cx="67" cy="54" rx="5.5" ry="4" fill="#fde047" opacity="0.8"/>
+            ${eyeBlock(39, 61, 47, 4.7)}
+            <path d="M44 53h12l-6 8z" fill="url(#${uid}_beak)" stroke="#ea580c" stroke-width="1" stroke-linejoin="round"/>
+            <ellipse cx="39" cy="89" rx="7.5" ry="3.8" fill="#fb923c"/>
+            <ellipse cx="61" cy="89" rx="7.5" ry="3.8" fill="#fb923c"/>`;
+        } else {
+          // Default: Shiba Inu (柴犬)
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_shiba" cx="38%" cy="28%" r="65%">
+                <stop offset="0%" stop-color="#fcd34d"/><stop offset="62%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+              </radialGradient>
+              <radialGradient id="${uid}_cream" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="80%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="50" cy="92" rx="30" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <!-- Curly Shiba Tail -->
+            <path class="pet-tail" d="M71 78c12-2 17-12 11-18-5-5-12-1-9 5" fill="none" stroke="#f59e0b" stroke-width="7.5" stroke-linecap="round"/>
+            <ellipse cx="50" cy="75" rx="22" ry="16.5" fill="url(#${uid}_shiba)"/>
+            <ellipse cx="50" cy="78" rx="14" ry="12" fill="url(#${uid}_cream)"/>
+            <!-- Pointed Shiba Ears -->
+            <path class="pet-ear" d="M25 40L21 15l19 13z" fill="url(#${uid}_shiba)"/>
+            <path class="pet-ear" d="M26 35l-2-12 11 8z" fill="#fef3c7"/>
+            <path class="pet-ear" d="M75 40l4-25-19 13z" fill="url(#${uid}_shiba)"/>
+            <path class="pet-ear" d="M74 35l2-12-11 8z" fill="#fef3c7"/>
+            <!-- 3D Rounded Shiba Head -->
+            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_shiba)"/>
+            <!-- Cream Cheeks & Muzzle -->
+            <path d="M24 53c5-5 14-6 26-2 12-4 21-3 26 2 0 12-11 20-26 20S24 65 24 53z" fill="url(#${uid}_cream)"/>
+            <!-- Cute Shiba Eyebrow Dots -->
+            <ellipse cx="38" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/>
+            <ellipse cx="62" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/>
+            <ellipse cx="32" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.6"/>
+            <ellipse cx="68" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.6"/>
+            ${eyeBlock(38, 62, 49, 4.6)}
+            <ellipse cx="50" cy="55" rx="3.8" ry="2.7" fill="#1e293b"/>
+            <path d="M44 60c2.2 2.8 4.8 2.2 6-1 1.2 3.2 3.8 3.8 6 1" fill="none" stroke="#451a03" stroke-width="1.9" stroke-linecap="round"/>
+            <!-- Red Collar -->
+            <path d="M35 71c9 4 21 4 30 0" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="50" cy="74" r="3" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+            <ellipse cx="39" cy="88" rx="6" ry="4" fill="#fef3c7"/>
+            <ellipse cx="61" cy="88" rx="6" ry="4" fill="#fef3c7"/>`;
+        }
+
+        return `<svg viewBox="0 0 100 100" class="h-full w-full overflow-visible" aria-hidden="true">${body}${shadesOverlay}${bossOverlay}</svg>`;
+      }
+
+      // ---- State Helpers: PocketPet ----
+      function loadPetState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PET_STORAGE_KEY) || "{}");
+          const validPet = PET_CATALOG.some((p) => p.id === saved.petId) ? saved.petId : "shiba";
+          const catalogItem = PET_CATALOG.find((p) => p.id === validPet) || PET_CATALOG[0];
+          return {
+            petId: validPet,
+            petName: String(saved.petName || catalogItem.defaultName).trim() || catalogItem.defaultName,
+            coins: Number.isFinite(Number(saved.coins)) ? Math.max(0, Number(saved.coins)) : 60,
+            ownedItems: Array.isArray(saved.ownedItems) ? saved.ownedItems : [],
+            equippedFurniture: Array.isArray(saved.equippedFurniture) ? saved.equippedFurniture : [],
+            equippedToys: Array.isArray(saved.equippedToys) ? saved.equippedToys : [],
+            fedCount: Number(saved.fedCount) || 0,
+            trickIndex: Number(saved.trickIndex) || 0
+          };
+        } catch (_) {
+          return {
+            petId: "shiba",
+            petName: "小柴",
+            coins: 60,
+            ownedItems: [],
+            equippedFurniture: [],
+            equippedToys: [],
+            fedCount: 0,
+            trickIndex: 0
+          };
+        }
+      }
+
+      function savePetState(state) {
+        try {
+          localStorage.setItem(PET_STORAGE_KEY, JSON.stringify(state));
+        } catch (error) {
+          console.error("PocketPet 狀態儲存失敗：", error);
+        }
+      }
+
+      function getTodayPersonalSpend() {
+        if (!app.db) return 0;
+        try {
+          const [{ todaySpend }] = runQuery(`
+            SELECT COALESCE(SUM(amount), 0) AS todaySpend
+            FROM transactions
+            WHERE mode = 'PERSONAL'
+              AND tx_type = 'PAYMENT'
+              AND transaction_kind != 'WALLET_TRANSFER'
+              AND substr(tx_date, 1, 10) = ?
+          `, [localDateKey()]);
+          return Number(todaySpend) || 0;
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      function getBudgetGreeting(state) {
+        const garden = loadPocketGardenState();
+        const todaySpend = getTodayPersonalSpend();
+        const target = Number(garden.dailyTarget) || 150;
+        if (todaySpend === 0) return `早安！${state.petName}陪你今日零支出衝刺 ✨`;
+        if (todaySpend <= target * 0.6) return `今日只使咗 $${todaySpend.toFixed(0)}，超自律！💛`;
+        if (todaySpend <= target) return `仲喺預算 HK$${target} 內，加油！🐾`;
+        return `今日超支少少喇～小心荷包呀！💡`;
+      }
+
+      let activePetTab = "room";
+      let activeShopCat = "food";
+      let selectedAdoptPetId = loadPetState().petId;
+      let trickTimerHome = null;
+      let trickTimerRoom = null;
+
+      function renderRoomFurniture(state) {
+        const layer = document.getElementById("pet-room-furniture-layer");
+        if (!layer) return;
+        const pieces = [];
+        const has = (id) => state.equippedFurniture.includes(id) || state.equippedToys.includes(id);
+
+        if (has("furn_window")) {
+          pieces.push(`
+            <div class="absolute left-6 top-4 h-20 w-24 overflow-hidden rounded-xl border-4 border-amber-700/80 bg-gradient-to-b from-sky-300 via-sky-200 to-amber-100 shadow-md">
+              <div class="absolute right-2 top-2 h-4 w-4 rounded-full bg-yellow-200 shadow-[0_0_12px_#fef08a]"></div>
+              <div class="absolute left-2 top-5 h-3 w-8 rounded-full bg-white/80"></div>
+              <div class="absolute inset-x-0 top-1/2 h-1 bg-amber-700/70"></div>
+              <div class="absolute inset-y-0 left-1/2 w-1 bg-amber-700/70"></div>
+            </div>`);
+        }
+        if (has("furn_sofa")) {
+          pieces.push(`
+            <div class="absolute right-4 bottom-12 flex flex-col items-center drop-shadow-md">
+              <div class="h-9 w-24 rounded-t-2xl border border-amber-200 bg-gradient-to-b from-amber-50 to-orange-100"></div>
+              <div class="-mt-1 h-5 w-28 rounded-xl border border-amber-300 bg-gradient-to-b from-orange-100 to-amber-200"></div>
+              <div class="flex w-20 justify-between">
+                <span class="h-2.5 w-2 rounded-b bg-amber-800"></span>
+                <span class="h-2.5 w-2 rounded-b bg-amber-800"></span>
+              </div>
+            </div>`);
+        }
+        if (has("furn_bed")) {
+          pieces.push(`
+            <div class="absolute left-4 bottom-5 flex h-10 w-24 items-center justify-center rounded-full border-4 border-pink-300 bg-gradient-to-b from-pink-100 to-rose-200 shadow-md">
+              <div class="h-5 w-16 rounded-full bg-white/80"></div>
+            </div>`);
+        }
+        if (has("furn_gold")) {
+          pieces.push(`
+            <div class="absolute right-6 top-10 flex flex-col items-center drop-shadow">
+              <span class="text-2xl">🪙</span>
+              <span class="-mt-1 rounded-full bg-amber-500/90 px-1.5 py-0.5 text-[9px] font-black text-white">招財</span>
+            </div>`);
+        }
+        if (has("toy_tent")) {
+          pieces.push(`
+            <div class="absolute left-5 bottom-14 text-5xl drop-shadow-md" aria-hidden="true">⛺</div>`);
+        }
+        if (has("toy_tennis")) {
+          pieces.push(`
+            <div class="absolute right-10 bottom-4 text-2xl drop-shadow" aria-hidden="true">🎾</div>`);
+        }
+        if (has("toy_yarn")) {
+          pieces.push(`
+            <div class="absolute left-28 bottom-3 text-2xl drop-shadow" aria-hidden="true">🧶</div>`);
+        }
+        layer.innerHTML = pieces.join("");
+      }
+
+      function renderPetHeaderAndHome(animateEntrance = false) {
+        const state = loadPetState();
+        const headerAvatar = document.getElementById("pet-header-avatar");
+        const headerCoins = document.getElementById("pet-header-coins");
+        const modalCoins = document.getElementById("pet-modal-coins");
+        const homeWrap = document.getElementById("home-pet-avatar-wrap");
+        const homeBubble = document.getElementById("home-pet-bubble");
+
+        if (headerAvatar) headerAvatar.innerHTML = renderPetSvg(state.petId);
+        if (headerCoins) headerCoins.textContent = String(state.coins);
+        if (modalCoins) modalCoins.textContent = `🐾 ${state.coins}`;
+
+        if (homeWrap) {
+          homeWrap.innerHTML = renderPetSvg(state.petId);
+          homeWrap.classList.remove("pet-anim-entrance", "pet-anim-idle", "pet-anim-spin", "pet-anim-belly", "pet-anim-shades", "pet-anim-heart");
+          if (animateEntrance) {
+            void homeWrap.offsetWidth;
+            homeWrap.classList.add("pet-anim-entrance");
+            setTimeout(() => {
+              homeWrap.classList.remove("pet-anim-entrance");
+              homeWrap.classList.add("pet-anim-idle");
+            }, 860);
+          } else {
+            homeWrap.classList.add("pet-anim-idle");
+          }
+        }
+        if (homeBubble) {
+          homeBubble.textContent = getBudgetGreeting(state);
+        }
+      }
+
+      function playPetTrick(target = "home") {
+        const state = loadPetState();
+        const trick = PET_TRICKS[state.trickIndex % PET_TRICKS.length];
+        state.trickIndex = (state.trickIndex + 1) % PET_TRICKS.length;
+        savePetState(state);
+
+        const wrapId = target === "room" ? "pet-room-avatar" : "home-pet-avatar-wrap";
+        const fxId = target === "room" ? "pet-room-fx" : "home-pet-fx";
+        const bubbleId = target === "room" ? "pet-room-bubble" : "home-pet-bubble";
+        const wrap = document.getElementById(wrapId);
+        const fx = document.getElementById(fxId);
+        const bubble = document.getElementById(bubbleId);
+        const trickLabel = document.getElementById("pet-room-trick-label");
+
+        if (wrap) {
+          wrap.innerHTML = renderPetSvg(state.petId, { shades: Boolean(trick.shades) });
+          wrap.classList.remove("pet-anim-idle", "pet-anim-entrance", "pet-anim-spin", "pet-anim-belly", "pet-anim-shades", "pet-anim-heart");
+          void wrap.offsetWidth;
+          wrap.classList.add(trick.animClass);
+
+          const clearExisting = target === "room" ? trickTimerRoom : trickTimerHome;
+          if (clearExisting) clearTimeout(clearExisting);
+          const nextTimer = setTimeout(() => {
+            wrap.classList.remove(trick.animClass);
+            if (trick.shades) wrap.innerHTML = renderPetSvg(state.petId);
+            wrap.classList.add("pet-anim-idle");
+          }, trick.shades ? 1650 : 1100);
+          if (target === "room") trickTimerRoom = nextTimer;
+          else trickTimerHome = nextTimer;
+        }
+        if (fx) {
+          fx.textContent = trick.fx;
+          fx.classList.remove("pet-float-emoji");
+          void fx.offsetWidth;
+          fx.classList.add("pet-float-emoji");
+        }
+        if (bubble) bubble.textContent = trick.speech;
+        if (target === "room" && trickLabel) trickLabel.textContent = `剛才表演：${trick.label}`;
+      }
+
+      function renderPetCabinRoom() {
+        const state = loadPetState();
+        const petInfo = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
+        const roomAvatar = document.getElementById("pet-room-avatar");
+        const roomName = document.getElementById("pet-room-name");
+        const roomBubble = document.getElementById("pet-room-bubble");
+        const modalCoins = document.getElementById("pet-modal-coins");
+
+        if (modalCoins) modalCoins.textContent = `🐾 ${state.coins}`;
+        if (roomName) roomName.textContent = `${state.petName}（${petInfo.nameZh} · ${petInfo.nameEn}）`;
+        if (roomBubble) roomBubble.textContent = getBudgetGreeting(state);
+        if (roomAvatar) {
+          roomAvatar.innerHTML = renderPetSvg(state.petId);
+          roomAvatar.classList.add("pet-anim-idle");
+        }
+        renderRoomFurniture(state);
+      }
+
+      function renderAdoptGrid() {
+        const grid = document.getElementById("pet-adopt-grid");
+        const nameInput = document.getElementById("pet-adopt-name-input");
+        if (!grid) return;
+        const state = loadPetState();
+        grid.replaceChildren();
+
+        PET_CATALOG.forEach((pet) => {
+          const isSelected = pet.id === selectedAdoptPetId;
+          const isCurrent = pet.id === state.petId;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `pet-3d-stage relative flex flex-col items-center rounded-2xl border p-3 text-center transition ${
+            isSelected
+              ? "border-blue-500 bg-blue-50/70 ring-2 ring-blue-400/40"
+              : "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/30"
+          }`;
+          card.innerHTML = `
+            ${isCurrent ? '<span class="absolute right-2 top-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-extrabold text-emerald-700">陪伴中</span>' : ""}
+            <span class="adopt-voice-bubble pointer-events-none absolute -top-2 left-1/2 z-20 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-pink-200 bg-white px-2.5 py-0.5 text-[10px] font-bold text-pink-700 shadow-md"></span>
+            <span class="adopt-fx pointer-events-none absolute left-1/2 top-2 z-20 text-lg"></span>
+            <div class="adopt-pet-svg pet-3d-avatar h-20 w-20">${renderPetSvg(pet.id)}</div>
+            <p class="mt-1 text-xs font-black text-slate-900">${pet.nameZh}</p>
+            <p class="text-[10px] font-semibold text-slate-400">${pet.nameEn}</p>
+            <p class="mt-0.5 text-[10px] text-amber-700">${pet.tagline}</p>
+          `;
+          card.addEventListener("click", () => {
+            selectedAdoptPetId = pet.id;
+            if (nameInput) nameInput.value = pet.id === state.petId ? state.petName : pet.defaultName;
+            // Re-highlight cards without wiping current animation, then animate this card
+            grid.querySelectorAll("button").forEach((b) => {
+              b.classList.remove("border-blue-500", "bg-blue-50/70", "ring-2", "ring-blue-400/40");
+              b.classList.add("border-slate-200", "bg-white");
+              const oldBubble = b.querySelector(".adopt-voice-bubble");
+              if (oldBubble) oldBubble.classList.add("hidden");
+            });
+            card.classList.remove("border-slate-200", "bg-white");
+            card.classList.add("border-blue-500", "bg-blue-50/70", "ring-2", "ring-blue-400/40");
+
+            const svgWrap = card.querySelector(".adopt-pet-svg");
+            const fx = card.querySelector(".adopt-fx");
+            const voice = card.querySelector(".adopt-voice-bubble");
+            if (svgWrap) {
+              svgWrap.classList.remove("pet-anim-adopt");
+              void svgWrap.offsetWidth;
+              svgWrap.classList.add("pet-anim-adopt");
+            }
+            if (fx) {
+              fx.textContent = "❤️";
+              fx.classList.remove("pet-float-emoji");
+              void fx.offsetWidth;
+              fx.classList.add("pet-float-emoji");
+            }
+            if (voice) {
+              voice.textContent = pet.voice;
+              voice.classList.remove("hidden");
+            }
+          });
+          grid.append(card);
+        });
+
+        const selectedPet = PET_CATALOG.find((p) => p.id === selectedAdoptPetId) || PET_CATALOG[0];
+        if (nameInput && !nameInput.value.trim()) {
+          nameInput.value = selectedPet.id === state.petId ? state.petName : selectedPet.defaultName;
+        }
+      }
+
+      function renderPetShop() {
+        const container = document.getElementById("pet-shop-items");
+        if (!container) return;
+        const state = loadPetState();
+        container.replaceChildren();
+
+        const items = SHOP_ITEMS.filter((item) => item.cat === activeShopCat);
+        items.forEach((item) => {
+          const owned = item.cat !== "food" && state.ownedItems.includes(item.id);
+          const equipped = item.cat === "furniture"
+            ? state.equippedFurniture.includes(item.id)
+            : item.cat === "toys"
+              ? state.equippedToys.includes(item.id)
+              : false;
+
+          const card = document.createElement("div");
+          card.className = "flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm";
+          const info = document.createElement("div");
+          info.className = "flex min-w-0 items-center gap-3";
+          info.innerHTML = `
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-2xl">${item.emoji}</span>
+            <div class="min-w-0">
+              <p class="truncate text-xs font-extrabold text-slate-900">${item.name}</p>
+              <p class="mt-0.5 text-[11px] leading-4 text-slate-500">${item.desc}</p>
+            </div>
+          `;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "min-h-[38px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold transition active:scale-95";
+
+          if (item.cat === "food") {
+            const canAfford = state.coins >= item.price;
+            btn.textContent = `🐾 ${item.price} 餵食`;
+            btn.className += canAfford
+              ? " bg-amber-500 text-white hover:bg-amber-600"
+              : " bg-slate-100 text-slate-400";
+          } else if (owned) {
+            btn.textContent = equipped ? "✓ 已擺放" : "擺放小屋";
+            btn.className += equipped
+              ? " border border-emerald-300 bg-emerald-50 text-emerald-700"
+              : " bg-blue-600 text-white hover:bg-blue-700";
+          } else {
+            const canAfford = state.coins >= item.price;
+            btn.textContent = `🐾 ${item.price}`;
+            btn.className += canAfford
+              ? " bg-slate-900 text-white hover:bg-slate-800"
+              : " bg-slate-100 text-slate-400";
+          }
+
+          btn.addEventListener("click", () => {
+            const cur = loadPetState();
+            if (item.cat === "food") {
+              if (cur.coins < item.price) {
+                showToast(`爪爪幣不足（需要 ${item.price} 🐾），快啲記帳或打卡儲錢賺取！`);
+                return;
+              }
+              cur.coins -= item.price;
+              cur.fedCount += 1;
+              savePetState(cur);
+              renderPetHeaderAndHome(false);
+              renderPetShop();
+              switchPetCabinTab("room");
+              const roomBubble = document.getElementById("pet-room-bubble");
+              const roomFx = document.getElementById("pet-room-fx");
+              if (roomBubble) roomBubble.textContent = item.reaction;
+              if (roomFx) {
+                roomFx.textContent = item.emoji;
+                roomFx.classList.remove("pet-float-emoji");
+                void roomFx.offsetWidth;
+                roomFx.classList.add("pet-float-emoji");
+              }
+              showToast(`已請 ${cur.petName} 食「${item.name}」！`);
+              return;
+            }
+
+            const alreadyOwned = cur.ownedItems.includes(item.id);
+            if (!alreadyOwned) {
+              if (cur.coins < item.price) {
+                showToast(`爪爪幣不足（需要 ${item.price} 🐾），記帳或儲蓄即可獲得！`);
+                return;
+              }
+              cur.coins -= item.price;
+              cur.ownedItems.push(item.id);
+              if (item.cat === "furniture") cur.equippedFurniture.push(item.id);
+              else if (item.cat === "toys") cur.equippedToys.push(item.id);
+              savePetState(cur);
+              renderPetHeaderAndHome(false);
+              renderPetCabinRoom();
+              renderPetShop();
+              showToast(`已購入並擺放「${item.name}」！`);
+            } else {
+              const targetArr = item.cat === "furniture" ? cur.equippedFurniture : cur.equippedToys;
+              const idx = targetArr.indexOf(item.id);
+              if (idx >= 0) targetArr.splice(idx, 1);
+              else targetArr.push(item.id);
+              savePetState(cur);
+              renderPetCabinRoom();
+              renderPetShop();
+            }
+          });
+
+          card.append(info, btn);
+          container.append(card);
+        });
+      }
+
+      function switchPetCabinTab(tabName) {
+        activePetTab = tabName;
+        document.querySelectorAll(".pet-cabin-tab").forEach((btn) => {
+          const active = btn.dataset.petTab === tabName;
+          btn.classList.toggle("bg-blue-600", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("font-bold", active);
+          btn.classList.toggle("bg-white", !active);
+          btn.classList.toggle("text-slate-600", !active);
+          btn.classList.toggle("font-semibold", !active);
+        });
+        document.getElementById("pet-view-room")?.classList.toggle("hidden", tabName !== "room");
+        document.getElementById("pet-view-adopt")?.classList.toggle("hidden", tabName !== "adopt");
+        document.getElementById("pet-view-shop")?.classList.toggle("hidden", tabName !== "shop");
+
+        if (tabName === "room") renderPetCabinRoom();
+        if (tabName === "adopt") {
+          selectedAdoptPetId = loadPetState().petId;
+          const nameInput = document.getElementById("pet-adopt-name-input");
+          if (nameInput) nameInput.value = loadPetState().petName;
+          renderAdoptGrid();
+        }
+        if (tabName === "shop") renderPetShop();
+      }
+
+      function openPetCabinModal(initialTab = "room") {
+        const modal = document.getElementById("pet-cabin-modal");
+        if (!modal) return;
+        switchPetCabinTab(initialTab);
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closePetCabinModal() {
+        const modal = document.getElementById("pet-cabin-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      // ---- Boss Cashier & Dual-Box Coin Drop Overlay (1.8s) ----
+      let bossOverlayTimer = null;
+      let lastExpenseAnimTs = 0;
+
+      function triggerBossCashierAnimation({ kind = "expense", amount = 0, coinsAwarded = 15, bonusNote = "" }) {
+        const overlay = document.getElementById("boss-cashier-overlay");
+        if (!overlay) return;
+        const state = loadPetState();
+        const isSavings = kind === "savings";
+
+        const petSlot = document.getElementById("boss-cashier-pet");
+        const titleEl = document.getElementById("boss-cashier-title");
+        const boxIcon = document.getElementById("boss-box-icon");
+        const boxLabel = document.getElementById("boss-box-label");
+        const amountBadge = document.getElementById("boss-amount-badge");
+        const coinsBadge = document.getElementById("boss-coins-badge");
+        const noteEl = document.getElementById("boss-cashier-note");
+        const coinTrack = document.getElementById("boss-coin-track");
+        const targetBox = document.getElementById("boss-target-box");
+        const sparkle = document.getElementById("boss-sparkle-fx");
+
+        if (petSlot) {
+          petSlot.innerHTML = renderPetSvg(state.petId, { boss: true });
+          petSlot.classList.remove("boss-pet-nod");
+          void petSlot.offsetWidth;
+          petSlot.classList.add("boss-pet-nod");
+        }
+        if (titleEl) {
+          titleEl.textContent = isSavings
+            ? `${state.petName} 老闆 · 存入儲蓄錢罌`
+            : `${state.petName} 老闆 · 收銀記帳完成`;
+        }
+        if (boxIcon) {
+          boxIcon.textContent = isSavings ? "🐷" : "💸";
+          boxIcon.className = isSavings
+            ? "flex h-16 w-20 flex-col items-center justify-center rounded-2xl border-2 border-pink-300 bg-gradient-to-br from-pink-500 to-rose-500 text-3xl text-white shadow-xl"
+            : "flex h-16 w-20 flex-col items-center justify-center rounded-2xl border-2 border-blue-300 bg-gradient-to-br from-blue-500 to-indigo-600 text-3xl text-white shadow-xl";
+        }
+        if (boxLabel) boxLabel.textContent = isSavings ? "儲蓄錢罌" : "消費箱";
+        if (amountBadge) amountBadge.textContent = currency.format(Math.abs(Number(amount) || 0));
+        if (coinsBadge) coinsBadge.textContent = `+${coinsAwarded} 🐾`;
+        if (noteEl) noteEl.textContent = bonusNote || (isSavings ? "積少成多！距離目標又近一步 ✨" : "記低一筆！老闆已幫你分類入箱 👍");
+
+        // Restart CSS animations cleanly
+        [coinTrack, targetBox, sparkle].forEach((el) => {
+          if (!el) return;
+          const classes = [...el.classList].filter((c) => c.startsWith("boss-"));
+          el.classList.remove(...classes);
+          void el.offsetWidth;
+          el.classList.add(...classes);
+        });
+
+        overlay.classList.remove("hidden");
+        overlay.classList.add("flex");
+        if (bossOverlayTimer) clearTimeout(bossOverlayTimer);
+        bossOverlayTimer = setTimeout(() => {
+          overlay.classList.add("hidden");
+          overlay.classList.remove("flex");
+        }, 1800);
+      }
+
+      function rewardExpenseLogging(totalAmount) {
+        const now = Date.now();
+        if (now - lastExpenseAnimTs < 450) return;
+        lastExpenseAnimTs = now;
+
+        const state = loadPetState();
+        const garden = loadPocketGardenState();
+        const todaySpend = getTodayPersonalSpend();
+        const withinDailyBudget = todaySpend <= (Number(garden.dailyTarget) || 150);
+        const earned = 15 + (withinDailyBudget ? 10 : 0);
+        state.coins += earned;
+        savePetState(state);
+        renderPetHeaderAndHome(false);
+        triggerBossCashierAnimation({
+          kind: "expense",
+          amount: totalAmount,
+          coinsAwarded: earned,
+          bonusNote: withinDailyBudget
+            ? "記帳 +15 🐾 · 守住每日預算額外賞 +10 🐾！"
+            : "記帳獎勵 +15 🐾 · 老闆已入消費箱！"
+        });
+      }
+
+      // Hook insertTransactions cleanly to reward & animate real PERSONAL expense logs
+      const originalInsertTransactionsForPet = insertTransactions;
+      insertTransactions = function(records, replaceAll = false, isDemo = false, purgeDemo = false) {
+        const result = originalInsertTransactionsForPet(records, replaceAll, isDemo, purgeDemo);
+        if (!isDemo && !replaceAll && Array.isArray(records) && records.length > 0) {
+          const personalExpenses = records.filter((r) => {
+            const mode = r.mode || "PERSONAL";
+            const isTopUp = isOctopusTopUp(r.entity_name) || r.transaction_kind === "WALLET_TRANSFER";
+            return mode === "PERSONAL" && !isTopUp && r.tx_type !== "REFUND" && Number(r.amount) > 0;
+          });
+          if (personalExpenses.length > 0) {
+            const sumAmount = personalExpenses.reduce((s, r) => s + Math.abs(Number(r.amount) || 0), 0);
+            rewardExpenseLogging(sumAmount);
+          }
+        }
+        return result;
+      };
+
+      // Also reward & animate AA Split submissions when own share wasn't already inserted as a transaction
+      const iouOwedFormEl = document.getElementById("iou-owed-form");
+      if (iouOwedFormEl) {
+        iouOwedFormEl.addEventListener("submit", () => {
+          const total = Number(document.getElementById("iou-total")?.value || 0);
+          setTimeout(() => {
+            if (document.getElementById("iou-modal")?.classList.contains("hidden")) {
+              rewardExpenseLogging(total > 0 ? total : 0);
+            }
+          }, 80);
+        });
+      }
+      const iouOweFormEl = document.getElementById("iou-owe-form");
+      if (iouOweFormEl) {
+        iouOweFormEl.addEventListener("submit", () => {
+          const amt = Number(document.getElementById("iou-owe-amount")?.value || 0);
+          setTimeout(() => {
+            if (document.getElementById("iou-modal")?.classList.contains("hidden") && amt > 0) {
+              rewardExpenseLogging(amt);
+            }
+          }, 80);
+        });
+      }
+
+      // ---- Multi-Channel Savings Vault (pocket_audit_savings_v1) ----
+      function loadSavingsState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SAVINGS_STORAGE_KEY) || "{}");
+          return {
+            goalTitle: String(saved.goalTitle || "心願儲蓄目標").trim() || "心願儲蓄目標",
+            goalTarget: Number(saved.goalTarget) > 0 ? Number(saved.goalTarget) : 3000,
+            selectedChannel: SAVINGS_CHANNELS.some((c) => c.id === saved.selectedChannel)
+              ? saved.selectedChannel
+              : SAVINGS_CHANNELS[0].id,
+            deposits: Array.isArray(saved.deposits)
+              ? saved.deposits.filter((d) => d && Number(d.amount) > 0)
+              : []
+          };
+        } catch (_) {
+          return {
+            goalTitle: "心願儲蓄目標",
+            goalTarget: 3000,
+            selectedChannel: SAVINGS_CHANNELS[0].id,
+            deposits: []
+          };
+        }
+      }
+
+      function saveSavingsState(state) {
+        try {
+          localStorage.setItem(SAVINGS_STORAGE_KEY, JSON.stringify(state));
+        } catch (error) {
+          console.error("儲蓄錢罌資料儲存失敗：", error);
+        }
+      }
+
+      function addSavingsDeposit(amount, channel, note = "") {
+        const cleanAmt = Math.abs(Number(amount));
+        if (!Number.isFinite(cleanAmt) || cleanAmt <= 0) return;
+        const validChannel = SAVINGS_CHANNELS.some((c) => c.id === channel) ? channel : SAVINGS_CHANNELS[0].id;
+        const savings = loadSavingsState();
+        savings.selectedChannel = validChannel;
+        savings.deposits.unshift({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          amount: cleanAmt,
+          channel: validChannel,
+          date: localDateKey(),
+          note: String(note || "").trim()
+        });
+        saveSavingsState(savings);
+
+        // Award +20 Paw Coins & trigger Boss Cashier Piggy Bank animation!
+        const pet = loadPetState();
+        pet.coins += 20;
+        savePetState(pet);
+        renderPetHeaderAndHome(false);
+        renderSavingsVault();
+        triggerBossCashierAnimation({
+          kind: "savings",
+          amount: cleanAmt,
+          coinsAwarded: 20,
+          bonusNote: `已存入「${validChannel}」· 儲蓄獎勵 +20 🐾！`
+        });
+      }
+
+      function renderSavingsVault() {
+        const savings = loadSavingsState();
+        const totalSaved = savings.deposits.reduce((sum, d) => sum + Number(d.amount || 0), 0);
+        const remaining = Math.max(0, savings.goalTarget - totalSaved);
+        const pct = savings.goalTarget > 0 ? Math.min(100, (totalSaved / savings.goalTarget) * 100) : 0;
+
+        // Compact Home Overview Savings Card
+        const homeTitle = document.getElementById("home-savings-title");
+        const homePct = document.getElementById("home-savings-percent");
+        const homeRem = document.getElementById("home-savings-remaining");
+        const homeTotal = document.getElementById("home-savings-total");
+        const homeTargetLabel = document.getElementById("home-savings-target-label");
+        const homeBar = document.getElementById("home-savings-bar");
+        const homeChannel = document.getElementById("home-savings-channel");
+
+        if (homeTitle) homeTitle.textContent = savings.goalTitle;
+        if (homePct) homePct.textContent = `${pct.toFixed(0)}%`;
+        if (homeRem) {
+          homeRem.textContent = remaining > 0
+            ? `距離目標仲差 ${currency.format(remaining)}`
+            : `🎉 恭喜！已達成儲蓄目標！`;
+        }
+        if (homeTotal) homeTotal.textContent = currency.format(totalSaved);
+        if (homeTargetLabel) homeTargetLabel.textContent = `/ ${currency.format(savings.goalTarget)}`;
+        if (homeBar) homeBar.style.width = `${pct}%`;
+        if (homeChannel) homeChannel.value = savings.selectedChannel;
+
+        // Detailed Plan Savings Card
+        const planTitle = document.getElementById("plan-savings-goal-title");
+        const planRem = document.getElementById("plan-savings-remaining");
+        const planSaved = document.getElementById("plan-savings-saved");
+        const planTarget = document.getElementById("plan-savings-target");
+        const planBar = document.getElementById("plan-savings-bar");
+        const planChannel = document.getElementById("savings-deposit-channel");
+        const channelWrap = document.getElementById("savings-channel-breakdown");
+        const historyWrap = document.getElementById("savings-history-list");
+
+        if (planTitle) planTitle.textContent = savings.goalTitle;
+        if (planRem) {
+          planRem.textContent = remaining > 0
+            ? `距離目標仲差 ${currency.format(remaining)}`
+            : `🎉 已達成儲蓄目標！`;
+        }
+        if (planSaved) planSaved.textContent = currency.format(totalSaved);
+        if (planTarget) planTarget.textContent = `/ ${currency.format(savings.goalTarget)}`;
+        if (planBar) planBar.style.width = `${pct}%`;
+        if (planChannel) planChannel.value = savings.selectedChannel;
+
+        if (channelWrap) {
+          channelWrap.replaceChildren();
+          SAVINGS_CHANNELS.forEach((ch) => {
+            const chTotal = savings.deposits
+              .filter((d) => d.channel === ch.id)
+              .reduce((sum, d) => sum + Number(d.amount || 0), 0);
+            const pill = document.createElement("div");
+            pill.className = "flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700";
+            pill.innerHTML = `<span>${ch.icon}</span><span>${escapeHTML(ch.label)}</span><span class="font-extrabold text-pink-600">${escapeHTML(currency.format(chTotal))}</span>`;
+            channelWrap.append(pill);
+          });
+        }
+
+        if (historyWrap) {
+          historyWrap.replaceChildren();
+          if (!savings.deposits.length) {
+            const empty = document.createElement("p");
+            empty.className = "rounded-xl bg-slate-50 px-3 py-3 text-xs text-slate-400";
+            empty.textContent = "未有儲蓄紀錄，試下按上方存入第一筆儲蓄（即時賺 +20 🐾）！";
+            historyWrap.append(empty);
+          } else {
+            savings.deposits.slice(0, 30).forEach((entry) => {
+              const chMeta = SAVINGS_CHANNELS.find((c) => c.id === entry.channel) || SAVINGS_CHANNELS[0];
+              const row = document.createElement("div");
+              row.className = "flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2.5";
+              const left = document.createElement("div");
+              left.className = "min-w-0";
+              left.innerHTML = `
+                <p class="truncate text-xs font-bold text-slate-800">${chMeta.icon} ${escapeHTML(entry.channel)}${entry.note ? ` · <span class="font-medium text-slate-500">${escapeHTML(entry.note)}</span>` : ""}</p>
+                <p class="mt-0.5 text-[10px] text-slate-400">${escapeHTML(entry.date)}</p>
+              `;
+              const right = document.createElement("div");
+              right.className = "flex shrink-0 items-center gap-2";
+              const amtSpan = document.createElement("span");
+              amtSpan.className = "text-xs font-extrabold text-emerald-700";
+              amtSpan.textContent = `+${currency.format(Number(entry.amount))}`;
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "min-h-[30px] rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-400 hover:bg-rose-50 hover:text-rose-600";
+              delBtn.textContent = "✕";
+              delBtn.setAttribute("aria-label", "Delete deposit");
+              delBtn.addEventListener("click", () => {
+                const cur = loadSavingsState();
+                cur.deposits = cur.deposits.filter((d) => d.id !== entry.id);
+                saveSavingsState(cur);
+                renderSavingsVault();
+              });
+              right.append(amtSpan, delBtn);
+              row.append(left, right);
+              historyWrap.append(row);
+            });
+          }
+        }
+      }
+
+      // ---- Event Wiring ----
+      document.getElementById("pet-header-pill")?.addEventListener("click", () => openPetCabinModal("room"));
+      document.getElementById("pet-cabin-close")?.addEventListener("click", closePetCabinModal);
+      document.getElementById("pet-cabin-modal")?.addEventListener("click", (event) => {
+        if (event.target.id === "pet-cabin-modal") closePetCabinModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !document.getElementById("pet-cabin-modal")?.classList.contains("hidden")) {
+          closePetCabinModal();
+        }
+      });
+
+      document.getElementById("home-pet-trigger")?.addEventListener("click", () => playPetTrick("home"));
+      document.getElementById("pet-room-pet-btn")?.addEventListener("click", () => playPetTrick("room"));
+      document.getElementById("pet-play-trick-btn")?.addEventListener("click", () => playPetTrick("room"));
+
+      document.querySelectorAll(".pet-cabin-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchPetCabinTab(btn.dataset.petTab));
+      });
+
+      document.querySelectorAll(".pet-shop-subtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeShopCat = btn.dataset.shopCat;
+          document.querySelectorAll(".pet-shop-subtab").forEach((b) => {
+            const active = b.dataset.shopCat === activeShopCat;
+            b.classList.toggle("bg-slate-900", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("font-bold", active);
+            b.classList.toggle("border", !active);
+            b.classList.toggle("border-slate-200", !active);
+            b.classList.toggle("bg-white", !active);
+            b.classList.toggle("text-slate-600", !active);
+            b.classList.toggle("font-semibold", !active);
+          });
+          renderPetShop();
+        });
+      });
+
+      document.getElementById("pet-adopt-confirm-form")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const petInfo = PET_CATALOG.find((p) => p.id === selectedAdoptPetId) || PET_CATALOG[0];
+        const customName = document.getElementById("pet-adopt-name-input")?.value.trim() || petInfo.defaultName;
+        const state = loadPetState();
+        state.petId = petInfo.id;
+        state.petName = customName;
+        savePetState(state);
+        renderPetHeaderAndHome(true);
+        switchPetCabinTab("room");
+        showToast(`🎉 歡迎新夥伴「${customName}（${petInfo.nameZh}）」入住小木屋！`);
+      });
+
+      // Home Savings Card events
+      document.getElementById("home-savings-channel")?.addEventListener("change", (event) => {
+        const s = loadSavingsState();
+        s.selectedChannel = event.target.value;
+        saveSavingsState(s);
+        const planSelect = document.getElementById("savings-deposit-channel");
+        if (planSelect) planSelect.value = s.selectedChannel;
+      });
+      document.getElementById("home-savings-quick-btn")?.addEventListener("click", () => {
+        const channel = document.getElementById("home-savings-channel")?.value || SAVINGS_CHANNELS[0].id;
+        addSavingsDeposit(10, channel, "每日打卡");
+      });
+      document.getElementById("home-savings-manage-btn")?.addEventListener("click", () => {
+        switchAppTab("plan");
+        setTimeout(() => {
+          document.getElementById("plan-savings-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      });
+
+      // Plan Savings Card events
+      document.getElementById("savings-edit-goal-toggle")?.addEventListener("click", () => {
+        const form = document.getElementById("savings-goal-form");
+        if (!form) return;
+        const hidden = form.classList.toggle("hidden");
+        if (!hidden) {
+          const s = loadSavingsState();
+          document.getElementById("savings-goal-title-input").value = s.goalTitle;
+          document.getElementById("savings-goal-target-input").value = String(s.goalTarget);
+          document.getElementById("savings-goal-title-input").focus();
+        }
+      });
+
+      document.getElementById("savings-goal-form")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const title = document.getElementById("savings-goal-title-input").value.trim();
+        const target = Number(document.getElementById("savings-goal-target-input").value);
+        if (!title || !Number.isFinite(target) || target <= 0) return;
+        const s = loadSavingsState();
+        s.goalTitle = title;
+        s.goalTarget = target;
+        saveSavingsState(s);
+        document.getElementById("savings-goal-form").classList.add("hidden");
+        renderSavingsVault();
+        showToast(`🎯 已更新儲蓄目標：「${title}」(${currency.format(target)})`);
+      });
+
+      document.getElementById("savings-deposit-form")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const amtInput = document.getElementById("savings-deposit-amount");
+        const chSelect = document.getElementById("savings-deposit-channel");
+        const noteInput = document.getElementById("savings-deposit-note");
+        const amount = Number(amtInput.value);
+        if (!Number.isFinite(amount) || amount <= 0) return;
+        addSavingsDeposit(amount, chSelect.value, noteInput.value);
+        amtInput.value = "";
+        noteInput.value = "";
+      });
+
+      // Keep Pet budget greeting synced when dashboard refreshes
+      const originalRefreshForPet = refreshDashboard;
+      refreshDashboard = function() {
+        originalRefreshForPet();
+        const bubble = document.getElementById("home-pet-bubble");
+        if (bubble) bubble.textContent = getBudgetGreeting(loadPetState());
+      };
+
+      // Initial Boot: Open-app entrance bounce & render savings vault
+      renderPetHeaderAndHome(true);
+      renderSavingsVault();
+      if (typeof databaseReady !== "undefined" && databaseReady?.then) {
+        databaseReady.then(() => {
+          const bubble = document.getElementById("home-pet-bubble");
+          if (bubble) bubble.textContent = getBudgetGreeting(loadPetState());
+        });
+      }
+    })();
   </script>
 </body>
 </html>
