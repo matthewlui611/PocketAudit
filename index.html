@@ -17,6 +17,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.11.0/sql-wasm.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: "class",
@@ -451,6 +452,130 @@
       border-color: rgba(245, 158, 11, 0.45) !important;
       color: #fde68a !important;
     }
+
+    /* =====================================================================
+       Strict High-Contrast Adaptive Typography (Light & Dark Modes)
+       ===================================================================== */
+    .badge-warn {
+      color: #78350f !important;
+      background-color: #fef3c7 !important;
+      border: 1px solid #fcd34d !important;
+      font-weight: 600 !important;
+    }
+    html.dark .badge-warn {
+      color: #fde68a !important;
+      background-color: rgba(69, 26, 3, 0.92) !important;
+      border-color: rgba(180, 83, 9, 0.65) !important;
+    }
+    .badge-alert {
+      color: #881337 !important;
+      background-color: #ffe4e6 !important;
+      border: 1px solid #fda4af !important;
+      font-weight: 600 !important;
+    }
+    html.dark .badge-alert {
+      color: #fecdd3 !important;
+      background-color: rgba(76, 5, 25, 0.92) !important;
+      border-color: rgba(190, 18, 60, 0.65) !important;
+    }
+    .badge-healthy {
+      color: #064e3b !important;
+      background-color: #d1fae5 !important;
+      border: 1px solid #6ee7b7 !important;
+      font-weight: 600 !important;
+    }
+    html.dark .badge-healthy {
+      color: #a7f3d0 !important;
+      background-color: rgba(2, 44, 34, 0.92) !important;
+      border-color: rgba(4, 120, 87, 0.65) !important;
+    }
+    .pet-speech-bubble {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14) !important;
+    }
+    html.dark .pet-speech-bubble {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border: 1px solid #475569 !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    /* =====================================================================
+       Dedicated Full-Screen Pet Villa Themes & Drag-and-Drop Decor
+       ===================================================================== */
+    #pet-villa-page {
+      background-color: #f8fafc;
+    }
+    html.dark #pet-villa-page {
+      background-color: #0b1120 !important;
+    }
+    .villa-stage {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .villa-theme-nordic {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 52%, #d9a066 52%, #b7793e 100%);
+    }
+    .villa-theme-nordic .villa-floor {
+      background:
+        repeating-linear-gradient(90deg, rgba(120, 53, 15, 0.13) 0 2px, transparent 2px 38px),
+        linear-gradient(180deg, #f3cfa1 0%, #d89b5d 100%);
+      border-top: 3px solid rgba(146, 64, 14, 0.32);
+    }
+    .villa-theme-tatami {
+      background: linear-gradient(180deg, #f5f0e1 0%, #e7dec5 52%, #c9bd8c 52%, #9e9361 100%);
+    }
+    .villa-theme-tatami .villa-floor {
+      background:
+        repeating-linear-gradient(0deg, rgba(87, 83, 45, 0.16) 0 2px, transparent 2px 26px),
+        repeating-linear-gradient(90deg, rgba(87, 83, 45, 0.22) 0 3px, transparent 3px 68px),
+        linear-gradient(180deg, #dcd29f 0%, #bcb178 100%);
+      border-top: 4px solid #57534e;
+    }
+    .villa-theme-starry {
+      background: radial-gradient(circle at 22% 20%, #312e81 0%, #1e1b4b 45%, #0f172a 53%, #1e293b 100%);
+    }
+    .villa-theme-starry .villa-floor {
+      background:
+        repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.08) 0 2px, transparent 2px 36px),
+        linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      border-top: 3px solid rgba(165, 180, 252, 0.35);
+    }
+    .villa-theme-ocean {
+      background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 36%, #38bdf8 52%, #e2e8f0 52%, #cbd5e1 100%);
+    }
+    .villa-theme-ocean .villa-floor {
+      background:
+        repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.07) 0 2px, transparent 2px 42px),
+        linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 100%);
+      border-top: 4px solid #38bdf8;
+    }
+    .villa-floor {
+      position: absolute;
+      inset: auto -12% 0 -12%;
+      height: 48%;
+      transform: perspective(420px) rotateX(34deg);
+      transform-origin: bottom center;
+      pointer-events: none;
+    }
+    .villa-decor-item {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      touch-action: none;
+      cursor: grab;
+      transition: filter 0.15s ease;
+    }
+    .villa-decor-item:active {
+      cursor: grabbing;
+    }
+    .villa-decor-item.is-selected {
+      filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.65));
+    }
   </style>
 </head>
 <body class="min-h-screen bg-canvas text-ink antialiased">
@@ -475,11 +600,12 @@
       </div>
 
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <button id="pet-header-pill" type="button" class="flex min-h-[40px] items-center gap-1 rounded-full border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-1 text-xs font-extrabold text-amber-800 shadow-card transition hover:brightness-95 active:scale-95" aria-label="Open PocketPet Cabin">
+        <button id="pet-header-pill" type="button" class="flex min-h-[40px] items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-900 shadow-card transition hover:brightness-95 active:scale-95" aria-label="Open Pet Villa">
           <span aria-hidden="true">🐾</span>
           <span id="pet-header-avatar" class="inline-flex h-6 w-6 items-center justify-center"></span>
           <span id="pet-header-coins" class="tabular-nums">60</span>
         </button>
+        <button id="roaming-pet-toggle" type="button" class="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-slate-200 bg-white text-sm shadow-card transition hover:bg-slate-50 active:scale-95" aria-label="Toggle roaming pet" title="顯示 / 隱藏漫步寵物">👀</button>
         <button id="theme-toggle-button" type="button" class="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-slate-200 bg-white text-base shadow-card transition hover:bg-slate-50 active:scale-95" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">🌙</button>
         <label class="flex min-h-[40px] items-center rounded-full border border-slate-200 bg-white px-2.5 shadow-card">
           <span class="sr-only" data-i18n="languageLabel">Language</span>
@@ -536,26 +662,18 @@
     <!-- TAB 1: OVERVIEW (📊 總覽) -->
     <div id="tab-overview" data-tab-panel="overview" class="app-tab-panel space-y-5">
       <section aria-label="核心指標" data-i18n-aria-label="kpiRegion" class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-        <article class="relative overflow-visible rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
-          <div class="flex items-start justify-between pr-20">
+        <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
+          <div class="flex items-start justify-between">
             <div>
               <p class="text-xs font-semibold text-slate-600 sm:text-sm" data-i18n="totalVolume">總交易金額</p>
               <p class="mt-0.5 text-[11px] text-slate-400" data-i18n="totalVolumeEnglish">Total Volume, HKD</p>
             </div>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5"><path d="M12 3.5v17m4-13.5c-.7-1-2-1.5-4-1.5-2.2 0-3.8 1.1-3.8 2.8 0 4.1 8 1.6 8 5.8 0 1.8-1.7 3.2-4.2 3.2-1.9 0-3.5-.6-4.5-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
           </div>
-          <p id="volume-value" class="mt-4 pr-20 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">HK$0.00</p>
+          <p id="volume-value" class="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">HK$0.00</p>
           <p id="volume-note" class="mt-1.5 text-xs text-slate-400" data-i18n="volumeWaiting">等待載入交易數據</p>
-
-          <!-- Perched Animated Mini 3D PocketPet Companion -->
-          <div id="home-pet-corner" class="pet-3d-stage absolute right-3 top-2.5 z-10 flex flex-col items-end">
-            <div id="home-pet-bubble" class="pointer-events-none mb-1 max-w-[165px] truncate rounded-2xl rounded-br-sm border border-amber-200 bg-amber-50/95 px-2.5 py-1 text-[10px] font-bold text-amber-900 shadow-sm transition-opacity duration-300"></div>
-            <div class="relative flex items-center gap-1">
-              <button id="home-pet-trigger" type="button" class="relative flex h-16 w-16 min-h-0 items-center justify-center rounded-2xl bg-transparent p-0 focus:outline-none" aria-label="Tap pet to play trick">
-                <div id="home-pet-avatar-wrap" class="pet-3d-avatar h-16 w-16"></div>
-                <span id="home-pet-fx" class="pointer-events-none absolute left-1/2 top-0 text-lg"></span>
-              </button>
-            </div>
-          </div>
         </article>
 
         <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
@@ -625,7 +743,7 @@
           <div>
             <h2 class="text-sm font-bold tracking-tight text-slate-900 sm:text-base" data-i18n="analyticsTitle">多維度消費分析</h2>
             <div class="mt-1.5 flex flex-wrap items-center gap-2">
-              <span id="no-spend-streak" class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">🔥 連續無消費日：0 天</span>
+              <span id="no-spend-streak" class="badge-warn rounded-full px-3 py-1 text-xs">🔥 連續無消費日：0 天</span>
             </div>
           </div>
           <div class="flex flex-col items-stretch gap-1.5 sm:items-end">
@@ -726,9 +844,9 @@
             <div class="flex items-center gap-2">
               <span class="text-lg leading-none" aria-hidden="true">🐷</span>
               <h2 id="home-savings-title" class="truncate text-sm font-extrabold text-slate-900">心願儲蓄目標</h2>
-              <span id="home-savings-percent" class="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-extrabold text-pink-700">0%</span>
+              <span id="home-savings-percent" class="badge-healthy rounded-full px-2 py-0.5 text-[10px]">0%</span>
             </div>
-            <p id="home-savings-remaining" class="mt-1 text-xs font-semibold text-slate-500">距離目標仲差 HK$3,000.00</p>
+            <p id="home-savings-remaining" class="badge-warn mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[11px]">距離目標仲差 HK$3,000.00</p>
           </div>
           <div class="text-right">
             <p id="home-savings-total" class="text-xl font-black tracking-tight text-slate-900">HK$0.00</p>
@@ -1000,7 +1118,7 @@
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <p id="plan-savings-goal-title" class="text-sm font-extrabold text-slate-900">心願儲蓄目標</p>
-              <p id="plan-savings-remaining" class="mt-0.5 text-xs font-semibold text-pink-600">距離目標仲差 HK$3,000.00</p>
+              <p id="plan-savings-remaining" class="badge-warn mt-1 inline-block rounded-full px-2.5 py-0.5 text-[11px]">距離目標仲差 HK$3,000.00</p>
             </div>
             <div class="text-right">
               <span id="plan-savings-saved" class="text-2xl font-black text-slate-900">HK$0.00</span>
@@ -1612,100 +1730,119 @@
     </div>
   </div>
 
-  <!-- PocketPet Cozy Cabin & Shop Slide-Up Modal (🐾 寵物小木屋) -->
-  <div id="pet-cabin-modal" class="fixed inset-0 z-[78] hidden items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pet-cabin-title">
-    <section class="sheet-animate-up flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
-      <header class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
-        <div class="flex items-center gap-2.5">
-          <span class="text-xl" aria-hidden="true">🐾</span>
-          <div>
-            <h2 id="pet-cabin-title" class="text-base font-black text-slate-900">寵物小木屋 · PocketPet</h2>
-            <p id="pet-cabin-subtitle" class="text-[11px] font-semibold text-slate-500">記帳儲爪爪幣，佈置溫馨小屋</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="pet-modal-coins" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">🐾 60</span>
-          <button id="pet-cabin-close" type="button" class="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full bg-slate-100 text-base font-bold text-slate-500 hover:bg-slate-200" aria-label="Close">✕</button>
-        </div>
-      </header>
+  <!-- Full-Screen 2D Roaming 3D Pet Companion (88x88, z-40) -->
+  <div id="roaming-pet-layer" class="pointer-events-auto fixed left-0 top-0 z-40 flex flex-col items-center select-none" style="transform: translate3d(24px, 140px, 0); will-change: transform;">
+    <div id="roaming-pet-bubble" class="pet-speech-bubble pointer-events-none mb-1 flex items-center gap-1.5 whitespace-nowrap rounded-2xl px-2.5 py-1 text-[11px] font-semibold transition-all duration-200">
+      <span id="roaming-budget-pill" class="badge-healthy rounded-full px-1.5 py-0.5 text-[10px]">預算健康</span>
+      <span id="roaming-bubble-text">今日加油！</span>
+    </div>
+    <button id="roaming-pet-trigger" type="button" class="relative flex h-[88px] w-[88px] min-h-0 items-center justify-center rounded-full bg-transparent p-0 focus:outline-none active:scale-95" aria-label="Tap roaming 3D pet">
+      <div id="roaming-pet-canvas-slot" class="h-[88px] w-[88px]"></div>
+      <span id="roaming-pet-fx" class="pointer-events-none absolute left-1/2 top-0 text-2xl"></span>
+    </button>
+  </div>
 
-      <div class="grid shrink-0 grid-cols-3 gap-1.5 border-b border-slate-100 bg-slate-50/80 px-4 py-2">
-        <button type="button" class="pet-cabin-tab rounded-xl bg-blue-600 px-2.5 py-2 text-xs font-bold text-white transition" data-pet-tab="room">🏠 溫馨小屋</button>
-        <button type="button" class="pet-cabin-tab rounded-xl bg-white px-2.5 py-2 text-xs font-semibold text-slate-600 transition" data-pet-tab="adopt">🐾 領養選寵</button>
-        <button type="button" class="pet-cabin-tab rounded-xl bg-white px-2.5 py-2 text-xs font-semibold text-slate-600 transition" data-pet-tab="shop">🛍️ 百貨食肆</button>
+  <!-- Dedicated Full-Screen "🐾 豪華寵物別墅 (Pet Villa)" Page -->
+  <div id="pet-villa-page" class="fixed inset-0 z-50 hidden flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="pet-villa-title">
+    <header class="app-header flex shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-4 pb-3 backdrop-blur-xl" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.65rem) !important;">
+      <button id="pet-villa-back-btn" type="button" class="min-h-[40px] rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-800 shadow-sm transition hover:bg-slate-50 active:scale-95">← 返回記帳</button>
+      <div class="min-w-0 text-center">
+        <h2 id="pet-villa-title" class="truncate text-sm font-black text-slate-900 sm:text-base">🐾 豪華寵物別墅</h2>
+        <p id="villa-subtitle" class="truncate text-[10px] font-semibold text-slate-500">自由拖拉擺設 · 3D 實時互動</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-1.5">
+        <span id="pet-modal-coins" class="badge-warn rounded-full px-2.5 py-1 text-xs tabular-nums">🐾 60</span>
+        <button id="villa-roaming-toggle" type="button" class="flex min-h-[38px] items-center justify-center rounded-full border border-slate-200 bg-white px-2.5 text-[11px] font-bold text-slate-700" title="主畫面漫步開關">漫步: 開</button>
+      </div>
+    </header>
+
+    <!-- Upper Half: Expansive 2.5D Perspective Villa Room -->
+    <div id="villa-stage" class="villa-stage villa-theme-nordic relative h-[46vh] min-h-[290px] max-h-[410px] w-full shrink-0 border-b border-slate-200/80">
+      <div id="villa-backdrop-art" class="pointer-events-none absolute inset-0"></div>
+      <div class="villa-floor"></div>
+
+      <!-- Free-Placement Drag-and-Drop Furniture & Decor Layer -->
+      <div id="villa-items-layer" class="absolute inset-0 z-10"></div>
+
+      <!-- Live 3D Walking Pet inside Villa -->
+      <div id="villa-pet-walker" class="pointer-events-auto absolute left-0 top-0 z-20 flex flex-col items-center" style="transform: translate3d(120px, 165px, 0); will-change: transform;">
+        <div id="villa-pet-bubble" class="pet-speech-bubble pointer-events-none mb-1 whitespace-nowrap rounded-2xl px-3 py-1 text-[11px] font-semibold">歡迎返到別墅！✨</div>
+        <button id="villa-pet-btn" type="button" class="relative flex h-[96px] w-[96px] min-h-0 items-center justify-center bg-transparent p-0 focus:outline-none" aria-label="Play 3D trick in villa">
+          <div id="villa-pet-canvas-slot" class="h-[96px] w-[96px]"></div>
+          <span id="villa-pet-fx" class="pointer-events-none absolute left-1/2 top-0 text-2xl"></span>
+        </button>
       </div>
 
-      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)] sm:p-5">
-        <!-- Sub-view 1: 2.5D Cozy Pet Room -->
-        <div id="pet-view-room" class="space-y-4">
-          <div id="pet-room-stage" class="pet-cozy-room pet-3d-stage relative h-56 w-full rounded-3xl border border-amber-200/70 shadow-inner">
-            <div class="pet-cozy-room-floor"></div>
-            <!-- Room Decor Layer (Window, Sofa, Bed, Gold Coin Decor, Toys) -->
-            <div id="pet-room-furniture-layer" class="pointer-events-none absolute inset-0"></div>
-            <!-- Speech Bubble inside Room -->
-            <div id="pet-room-bubble" class="pointer-events-none absolute left-1/2 top-3 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-200 bg-white/95 px-3.5 py-1 text-xs font-bold text-slate-800 shadow-md"></div>
-            <!-- Interactive Active 3D Pet -->
-            <button id="pet-room-pet-btn" type="button" class="absolute bottom-5 left-1/2 z-20 flex h-32 w-32 min-h-0 -translate-x-1/2 items-center justify-center bg-transparent p-0 focus:outline-none" aria-label="Tap pet to play 3D trick">
-              <div id="pet-room-avatar" class="pet-3d-avatar h-28 w-28"></div>
-              <span id="pet-room-fx" class="pointer-events-none absolute left-1/2 top-0 text-2xl"></span>
-            </button>
-          </div>
+      <!-- Selected Decor Floating Control Pill (Flip / Remove) -->
+      <div id="villa-decor-toolbar" class="pet-speech-bubble absolute bottom-2.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 rounded-full px-3 py-1.5 text-xs">
+        <span id="villa-selected-name" class="max-w-[110px] truncate font-bold">傢俬</span>
+        <button id="villa-flip-btn" type="button" class="min-h-[30px] rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-bold text-white">↔️ 轉向</button>
+        <button id="villa-remove-btn" type="button" class="min-h-[30px] rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white">🗑️ 收起</button>
+        <button id="villa-deselect-btn" type="button" class="min-h-[30px] rounded-full border border-slate-300 px-2 py-0.5 text-[11px] font-bold">✓</button>
+      </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-            <div>
-              <p id="pet-room-name" class="text-sm font-black text-slate-900">小柴</p>
-              <p id="pet-room-trick-label" class="mt-0.5 text-[11px] font-semibold text-slate-500">輕點寵物或按右邊按鈕表演 3D 特技！</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="pet-play-trick-btn" type="button" class="min-h-[40px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105 active:scale-95">✨ 互動玩耍</button>
-            </div>
-          </div>
+      <!-- Compact Room Hint -->
+      <div class="pet-speech-bubble pointer-events-none absolute left-3 top-2.5 z-20 rounded-full px-2.5 py-1 text-[10px] font-semibold opacity-90">
+        ✋ 拖拉傢俬自由擺位 · 輕點翻轉
+      </div>
+    </div>
 
-          <div class="rounded-2xl border border-slate-200/80 bg-white p-3.5 text-xs text-slate-600">
-            <p class="font-bold text-slate-800">🐾 賺取爪爪幣攻略</p>
-            <div class="mt-2 grid grid-cols-3 gap-2 text-center">
-              <div class="rounded-xl bg-blue-50 p-2">
-                <p class="font-black text-blue-700">+15 🐾</p>
-                <p class="mt-0.5 text-[10px] text-slate-500">每次記帳</p>
-              </div>
-              <div class="rounded-xl bg-emerald-50 p-2">
-                <p class="font-black text-emerald-700">+10 🐾</p>
-                <p class="mt-0.5 text-[10px] text-slate-500">守住每日預算</p>
-              </div>
-              <div class="rounded-xl bg-pink-50 p-2">
-                <p class="font-black text-pink-700">+20 🐾</p>
-                <p class="mt-0.5 text-[10px] text-slate-500">儲蓄錢罌打卡</p>
-              </div>
-            </div>
+    <!-- Pet Status Strip (Name, Hunger, Happiness, Trick Button) -->
+    <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-4 py-2.5">
+      <div class="flex min-w-0 items-center gap-3">
+        <div>
+          <p id="villa-pet-name" class="text-xs font-black text-slate-900 sm:text-sm">小柴（柴犬）</p>
+          <div class="mt-1 flex items-center gap-2.5 text-[10px] font-bold text-slate-600">
+            <span class="flex items-center gap-1">🍗 <span class="inline-block h-1.5 w-14 overflow-hidden rounded-full bg-slate-200"><span id="pet-hunger-bar" class="block h-full rounded-full bg-amber-500 transition-all" style="width:80%"></span></span></span>
+            <span class="flex items-center gap-1">💖 <span class="inline-block h-1.5 w-14 overflow-hidden rounded-full bg-slate-200"><span id="pet-happy-bar" class="block h-full rounded-full bg-pink-500 transition-all" style="width:85%"></span></span></span>
           </div>
-        </div>
-
-        <!-- Sub-view 2: Interactive 6-Pet Adoption Selector -->
-        <div id="pet-view-adopt" class="hidden space-y-4">
-          <div class="rounded-2xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs font-semibold text-amber-900">
-            👆 點擊任何一隻 3D 寵物卡片即可觀看 360° 轉圈賣萌預覽，揀好後改名領養！
-          </div>
-          <div id="pet-adopt-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
-          <form id="pet-adopt-confirm-form" class="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 sm:flex-row sm:items-end">
-            <label class="block flex-1">
-              <span class="mb-1 block text-xs font-bold text-slate-700">幫你嘅新夥伴改個名</span>
-              <input id="pet-adopt-name-input" type="text" maxlength="16" class="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900" placeholder="例如：波波 / Mochi">
-            </label>
-            <button type="submit" class="min-h-[40px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 active:scale-95">💖 確認領養 / 切換</button>
-          </form>
-        </div>
-
-        <!-- Sub-view 3: Tabbed Cafe & Shop (🐾 寵物百貨 & 原創食肆) -->
-        <div id="pet-view-shop" class="hidden space-y-4">
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            <button type="button" class="pet-shop-subtab shrink-0 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white" data-shop-cat="food">🍔 原創食肆美食</button>
-            <button type="button" class="pet-shop-subtab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-shop-cat="furniture">🛋️ 小屋傢俬</button>
-            <button type="button" class="pet-shop-subtab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-shop-cat="toys">🎾 趣味玩具</button>
-          </div>
-          <div id="pet-shop-items" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
         </div>
       </div>
-    </section>
+      <button id="villa-trick-btn" type="button" class="min-h-[36px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm active:scale-95">✨ 專屬 3D 特技</button>
+    </div>
+
+    <!-- Navigation Tabs inside Pet Villa -->
+    <div class="flex shrink-0 gap-1.5 overflow-x-auto border-b border-slate-200/80 bg-slate-50 px-4 py-2 no-scrollbar">
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white" data-villa-tab="furniture">🛋️ 豪華傢俬</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="decor">🪴 氛圍擺設</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="food">🍔 原創食肆</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="themes">🎨 主題牆紙</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="adopt">🐾 領養 3D 寵物</button>
+    </div>
+
+    <!-- Lower Half: Scrollable Villa Studio Content -->
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[calc(env(safe-area-inset-bottom,0px)+1.5rem)]">
+      <div id="villa-shop-grid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+
+      <div id="villa-themes-panel" class="hidden grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+
+      <div id="villa-adopt-panel" class="hidden space-y-4">
+        <!-- Live Real-Time Three.js 3D Preview Stage for Adoption -->
+        <div class="flex flex-col items-center gap-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-card sm:flex-row">
+          <div class="relative flex h-36 w-36 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 via-amber-50/70 to-pink-50 dark:from-slate-800 dark:to-slate-900">
+            <div id="adopt-3d-canvas-slot" class="h-36 w-36"></div>
+            <span id="adopt-3d-fx" class="pointer-events-none absolute left-1/2 top-2 text-2xl"></span>
+          </div>
+          <div class="min-w-0 flex-1 text-center sm:text-left">
+            <span id="adopt-preview-badge" class="badge-healthy inline-block rounded-full px-2.5 py-0.5 text-[10px]">實時 3D 模型預覽</span>
+            <h3 id="adopt-preview-title" class="mt-1.5 text-base font-black text-slate-900">柴犬 · Shiba Inu</h3>
+            <p id="adopt-preview-voice" class="mt-1 text-xs font-semibold text-slate-600">汪汪！同你一齊守住荷包！</p>
+            <p id="adopt-preview-trick-desc" class="mt-1 text-[11px] font-medium text-blue-600">專屬特技：柴犬高速甩頭「Shiba Drill」</p>
+            <button id="adopt-replay-trick-btn" type="button" class="mt-2.5 min-h-[34px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100">🎬 重播專屬 3D 動作</button>
+          </div>
+        </div>
+
+        <div id="pet-adopt-grid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
+
+        <form id="pet-adopt-confirm-form" class="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-card sm:flex-row sm:items-end">
+          <label class="block flex-1">
+            <span class="mb-1 block text-xs font-bold text-slate-700">幫你嘅 3D 夥伴改個名</span>
+            <input id="pet-adopt-name-input" type="text" maxlength="16" class="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900" placeholder="例如：波波 / Mochi">
+          </label>
+          <button type="submit" class="min-h-[40px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 active:scale-95">💖 確認領養 / 切換</button>
+        </form>
+      </div>
+    </div>
   </div>
 
   <!-- Boss Cashier & Dual-Box Coin Drop Overlay (1.8s) -->
@@ -2569,13 +2706,13 @@
     };
 
     const categoryPillStyles = {
-      "Dining & Coffee": "border-orange-200 bg-orange-50 text-orange-800 hover:bg-orange-100",
-      Transport: "border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100",
-      Shopping: "border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100",
-      Entertainment: "border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100",
-      Health: "border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100",
-      Subscriptions: "border-purple-200 bg-purple-50 text-purple-800 hover:bg-purple-100",
-      Others: "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
+      "Dining & Coffee": "border-orange-300 bg-orange-100 text-orange-900 hover:bg-orange-200 dark:border-orange-700/60 dark:bg-orange-950/80 dark:text-orange-200",
+      Transport: "border-sky-300 bg-sky-100 text-sky-900 hover:bg-sky-200 dark:border-sky-700/60 dark:bg-sky-950/80 dark:text-sky-200",
+      Shopping: "border-rose-300 bg-rose-100 text-rose-900 hover:bg-rose-200 dark:border-rose-700/60 dark:bg-rose-950/80 dark:text-rose-200",
+      Entertainment: "border-indigo-300 bg-indigo-100 text-indigo-900 hover:bg-indigo-200 dark:border-indigo-700/60 dark:bg-indigo-950/80 dark:text-indigo-200",
+      Health: "border-teal-300 bg-teal-100 text-teal-900 hover:bg-teal-200 dark:border-teal-700/60 dark:bg-teal-950/80 dark:text-teal-200",
+      Subscriptions: "border-purple-300 bg-purple-100 text-purple-900 hover:bg-purple-200 dark:border-purple-700/60 dark:bg-purple-950/80 dark:text-purple-200",
+      Others: "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
     };
 
     const SWITCHABLE_CATEGORIES = [
@@ -4664,7 +4801,6 @@
         }
         refreshDashboard();
         if (app.refreshQuickMiniAaPicks) app.refreshQuickMiniAaPicks();
-        showToastKey("sqliteReady");
       } catch (error) {
         console.error("SQLite 初始化失敗：", error);
         showToastKey("sqliteInitFailed", { message: error.message });
@@ -8131,8 +8267,8 @@
         ? `0% ${t("deltaChange")}`
         : `${delta <= 0 ? t("saved") : t("increased")} ${Math.abs(delta).toFixed(0)}%`;
       deltaBadge.className = delta <= 0
-        ? "rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700"
-        : "rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700";
+        ? "badge-healthy rounded-full px-2.5 py-1 text-[11px]"
+        : "badge-warn rounded-full px-2.5 py-1 text-[11px]";
 
       const totalWeekday = snapshot.weekday + snapshot.weekend;
       const weekdayShare = totalWeekday ? snapshot.weekday / totalWeekday * 100 : 0;
@@ -9019,9 +9155,13 @@
       const withinBudget = spend <= state.dailyTarget;
       const alreadyWatered = state.lastWaterDate === today;
       document.getElementById("garden-today-spend").textContent = currency.format(spend);
-      document.getElementById("garden-budget-status").textContent = withinBudget
+      const budgetStatusEl = document.getElementById("garden-budget-status");
+      budgetStatusEl.textContent = withinBudget
         ? t("gardenUnderBudget")
         : t("gardenOverBudget");
+      budgetStatusEl.className = withinBudget
+        ? "badge-healthy rounded-full px-2.5 py-1 text-right text-[11px]"
+        : "badge-alert rounded-full px-2.5 py-1 text-right text-[11px]";
       const waterButton = document.getElementById("garden-water-button");
       waterButton.disabled = !withinBudget || alreadyWatered;
       waterButton.textContent = alreadyWatered
@@ -9328,15 +9468,17 @@
     applyPocketAuditTheme(getActiveTheme(), false);
 
     // =========================================================================
-    // 1. PocketPet 3D-Styled 6-Pet Companion, Cozy Room & Original Shop
-    //    (localStorage: pocket_audit_pet_v1)
-    // 2. Boss Cashier & Dual-Box Coin Drop Animation (1.8s)
-    // 3. Multi-Channel Savings Vault & Goal Tracker
-    //    (localStorage: pocket_audit_savings_v1)
+    // 1. True Three.js Procedural 3D Chibi 6-Pet Engine + Fallback 3D-SVG
+    // 2. Full-Screen 2D Roaming 3D Pet Companion (88x88)
+    // 3. Dedicated Full-Screen "🐾 豪華寵物別墅 (Pet Villa)" + 4 Themes
+    //    + 16 Multi-Layered 2.5D Decor/Food Items + Free Drag-and-Drop/Flip
+    // 4. Boss Cashier & Dual-Box Coin Drop Animation (1.8s)
+    // 5. Multi-Channel Savings Vault & Goal Tracker (pocket_audit_savings_v1)
     // =========================================================================
     (() => {
       const PET_STORAGE_KEY = "pocket_audit_pet_v1";
       const SAVINGS_STORAGE_KEY = "pocket_audit_savings_v1";
+
       const SAVINGS_CHANNELS = [
         { id: "PayMe", icon: "🔴", label: "PayMe" },
         { id: "AlipayHK", icon: "🔵", label: "AlipayHK" },
@@ -9352,7 +9494,9 @@
           nameEn: "Shiba Inu",
           defaultName: "小柴",
           tagline: "忠心守財小隊長",
-          voice: "汪汪！同你一齊守住荷包！🐕💛"
+          voice: "汪汪！同你一齊守住荷包！🐕💛",
+          trickName: "柴犬高速甩頭「Shiba Drill」",
+          trickSpeech: "呼嚕嚕嚕！柴犬高速電鑽甩頭！❤️"
         },
         {
           id: "calico",
@@ -9360,7 +9504,9 @@
           nameEn: "Calico Cat",
           defaultName: "三花",
           tagline: "傲嬌招財小老闆",
-          voice: "喵～今日慳到錢就俾你摸肚肚！🐱✨"
+          voice: "喵～今日慳到錢就俾你摸肚肚！🐱✨",
+          trickName: "招財貓舉手洗臉",
+          trickSpeech: "喵～招財手手洗洗臉，幫你招財！✨"
         },
         {
           id: "capybara",
@@ -9368,7 +9514,9 @@
           nameEn: "Capybara",
           defaultName: "豚豚",
           tagline: "佛系理財大師",
-          voice: "情緒穩定～慢慢儲錢最舒服 🍊🫧"
+          voice: "情緒穩定～慢慢儲錢最舒服 🍊🫧",
+          trickName: "頭頂 3D 柚子佛系開心搖擺",
+          trickSpeech: "頭頂柚子好穩陣～慢慢儲錢最Chill 🍊"
         },
         {
           id: "lopbunny",
@@ -9376,7 +9524,9 @@
           nameEn: "Lop Bunny",
           defaultName: "綿綿",
           tagline: "元氣儲蓄小跳豆",
-          voice: "蹦蹦跳！儲夠錢買紅蘿蔔大餐～🐰💕"
+          voice: "蹦蹦跳！儲夠錢買紅蘿蔔大餐～🐰💕",
+          trickName: "雙耳交替拍動 + 超高 360° 兔跳",
+          trickSpeech: "呼呼～垂耳起飛 360° 兔兔跳！💕"
         },
         {
           id: "redpanda",
@@ -9384,7 +9534,9 @@
           nameEn: "Red Panda",
           defaultName: "赤丸",
           tagline: "機靈精算小掌櫃",
-          voice: "舉高雙手！每一蚊我都幫你計清楚！🦝🔥"
+          voice: "舉高雙手！每一蚊我都幫你計清楚！🦝🔥",
+          trickName: "招牌站立雙手舉高威嚇賣萌",
+          trickSpeech: "雙手舉高高！唔准亂買嘢呀！🔥"
         },
         {
           id: "penguin",
@@ -9392,312 +9544,890 @@
           nameEn: "Emperor Penguin",
           defaultName: "企企",
           tagline: "冷靜克制不剁手",
-          voice: "保持冷靜！衝動消費唔過關喔～🐧❄️"
+          voice: "保持冷靜！衝動消費唔過關喔～🐧❄️",
+          trickName: "肚皮俯衝滑行 + 拍翼擺動",
+          trickSpeech: "咻——肚皮滑冰拍拍翼，冷靜消費！❄️"
         }
       ];
 
-      const PET_TRICKS = [
-        { key: "spin", animClass: "pet-anim-spin", fx: "❤️", label: "360° 轉圈跳躍 ❤️", speech: "睇我 360° 華麗轉圈跳！❤️" },
-        { key: "belly", animClass: "pet-anim-belly", fx: "✨", label: "翻肚肚賣萌 ✨", speech: "翻肚肚賣萌～快啲記帳餵我啦！✨" },
-        { key: "shades", animClass: "pet-anim-shades", fx: "😎", label: "戴黑超耍帥 😎", speech: "戴返副黑超先！理財界最型係我 😎", shades: true },
-        { key: "heart", animClass: "pet-anim-heart", fx: "💕", label: "搖尾比心 💕", speech: "搖搖尾巴送你一個大心心！💕" }
+      const VILLA_THEMES = [
+        { id: "nordic", name: "北歐暖木屋", nameEn: "Nordic Oak", desc: "溫潤橡木地板配奶油暖牆與陽光窗景", price: 0, preview: "linear-gradient(135deg,#fef3c7,#d9a066)" },
+        { id: "tatami", name: "日系和風榻榻米", nameEn: "Japanese Tatami", desc: "清新藺草榻榻米配障子和紙拉門與月影", price: 65, preview: "linear-gradient(135deg,#f5f0e1,#bcb178)" },
+        { id: "starry", name: "星空夜景閣樓", nameEn: "Starry Loft", desc: "深藍星河天窗、彎月與浪漫城市夜色", price: 80, preview: "linear-gradient(135deg,#312e81,#0f172a)" },
+        { id: "ocean", name: "海景落地玻璃屋", nameEn: "Ocean View Glasshouse", desc: "無敵湛藍海景落地大窗與白沙質感地板", price: 95, preview: "linear-gradient(135deg,#7dd3fc,#38bdf8,#e2e8f0)" }
       ];
 
+      // 16 Rich Multi-Layered 2.5D Decor, Furniture & Copyright-Free Food Items
       const SHOP_ITEMS = [
-        // 🍔 Original Copyright-Free Treats
-        { id: "food_burger", cat: "food", name: "黃金脆脆漢堡餐", desc: "香脆多汁原創漢堡配薯角，補充滿滿元氣", price: 25, emoji: "🍔", reaction: "咔滋咔滋！黃金漢堡超好味！🍔❤️" },
-        { id: "food_cloudtea", cat: "food", name: "芝士奶蓋雲朵茶", desc: "綿密鹹香奶蓋配清香烏龍，幸福感爆棚", price: 20, emoji: "🧋", reaction: "咕嚕咕嚕～奶蓋留咗條白鬍鬚！🧋✨" },
-        { id: "food_boloyau", cat: "food", name: "港式菠蘿油奶茶", desc: "熱辣辣菠蘿包夾冰牛油，正宗茶記風味", price: 22, emoji: "🥐", reaction: "好正呀！冰火菠蘿油配奶茶無敵！🥐💛" },
-        { id: "food_sushi", cat: "food", name: "三文魚壽司拼盤", desc: "厚切肥美三文魚，高級慶功大餐", price: 35, emoji: "🍣", reaction: "入口即溶！多謝老闆請食壽司大餐！🍣💕" },
-        // 🛋️ Room Furniture
-        { id: "furn_bed", cat: "furniture", name: "軟綿綿寵物窩", desc: "雲朵般柔軟的暖暖小窩，放於小屋左下角", price: 45, emoji: "🛏️" },
-        { id: "furn_sofa", cat: "furniture", name: "北歐懶人梳化", desc: "奶油色木腳小梳化，小屋質感即時升級", price: 70, emoji: "🛋️" },
-        { id: "furn_gold", cat: "furniture", name: "招財金幣擺設", desc: "閃亮聚寶盆金幣座，財運滾滾來", price: 60, emoji: "🪙" },
-        { id: "furn_window", cat: "furniture", name: "落地大窗景", desc: "採光滿滿的藍天白雲／星空窗景", price: 85, emoji: "🪟" },
-        // 🎾 Toys
-        { id: "toy_tennis", cat: "toys", name: "彈彈網球", desc: "螢光彈性網球，陪你一齊玩接球", price: 30, emoji: "🎾" },
-        { id: "toy_yarn", cat: "toys", name: "彩虹毛線球", desc: "七彩軟綿綿毛線球，滾來滾去超解壓", price: 35, emoji: "🧶" },
-        { id: "toy_tent", cat: "toys", name: "露營小帳篷", desc: "三角波希米亞小帳篷，專屬秘密基地", price: 65, emoji: "⛺" }
+        // 🛋️ 豪華傢俬 (Furniture - 6)
+        { id: "furn_sofa", cat: "furniture", name: "絲絨雙人梳化", desc: "柔軟祖母綠絲絨雙人梳化配實木腳與咕𠱸", price: 60, width: 108, defaultPos: { x: 26, y: 66 }, reaction: "絲絨梳化超軟熟～🛋️" },
+        { id: "furn_cattree", cat: "furniture", name: "實木三層貓爬架", desc: "三層實木瞭望台、麻繩柱與毛球吊飾", price: 75, width: 78, defaultPos: { x: 80, y: 58 }, reaction: "爬上最高層望風景！🪵" },
+        { id: "furn_cloudbed", cat: "furniture", name: "雲朵軟綿寵物床", desc: "馬卡龍粉雲朵造型軟床，瞓覺最香甜", price: 45, width: 82, defaultPos: { x: 20, y: 80 }, reaction: "雲朵床好暖好舒服～☁️" },
+        { id: "furn_vinyl", cat: "furniture", name: "復古黑膠唱機", desc: "胡桃木底座配旋轉黑膠唱片與音符氛圍", price: 70, width: 66, defaultPos: { x: 64, y: 60 }, reaction: "聽住黑膠唱片 chill 一下 🎵" },
+        { id: "furn_fireplace", cat: "furniture", name: "溫馨磚砌壁爐", desc: "暖橘紅磚壁爐配躍動小火光與壁爐架", price: 90, width: 92, defaultPos: { x: 50, y: 54 }, reaction: "壁爐暖笠笠好治癒 🔥" },
+        { id: "furn_feeder", cat: "furniture", name: "雙碗實木自動餵食器", desc: "原木支架配陶瓷糧碗與清水自動補充塔", price: 50, width: 70, defaultPos: { x: 76, y: 80 }, reaction: "自動糧碗永遠滿滿！🥣" },
+
+        // 🪴 氛圍擺設 (Decor & Plants - 6)
+        { id: "decor_monstera", cat: "decor", name: "龜背竹大盆栽", desc: "翠綠立體龜背竹葉配北歐陶泥花盆", price: 35, width: 62, defaultPos: { x: 12, y: 60 }, reaction: "屋企綠意盎然好清新 🌿" },
+        { id: "decor_rug", cat: "decor", name: "北歐編織圓地毯", desc: "米白流蘇立體編織地毯，暖心居家必備", price: 40, width: 118, defaultPos: { x: 50, y: 79 }, reaction: "喺地毯上面轆來轆去～🧶" },
+        { id: "decor_lamp", cat: "decor", name: "暖光雲朵吊燈", desc: "懸浮暖黃光暈雲朵吊燈，點亮整個別墅", price: 55, width: 74, defaultPos: { x: 50, y: 20 }, reaction: "暖暖燈光好浪漫 ✨" },
+        { id: "decor_maneki", cat: "decor", name: "黃金招財貓擺設", desc: "閃耀金身配千萬兩金幣，財運日日升", price: 65, width: 58, defaultPos: { x: 88, y: 74 }, reaction: "黃金招財貓保佑財源滾滾 🪙" },
+        { id: "decor_tent", cat: "decor", name: "童話露營小帳篷", desc: "奶油條紋波希米亞三角帳篷配小彩旗", price: 70, width: 90, defaultPos: { x: 84, y: 68 }, reaction: "秘密露營基地出發！⛺" },
+        { id: "decor_bookshelf", cat: "decor", name: "落地書架", desc: "原木多層書架放滿彩色理財書與小盆栽", price: 60, width: 72, defaultPos: { x: 15, y: 52 }, reaction: "睇多啲理財書變有錢 📚" },
+
+        // 🍔 原創食肆美食 (Copyright-Free Treats - 4)
+        { id: "food_burger", cat: "food", name: "黃金脆脆漢堡餐", desc: "香脆多汁原創漢堡配薯角，飽肚 +25 / 開心 +15", price: 25, emoji: "🍔", hunger: 25, happy: 15, reaction: "咔滋咔滋！黃金漢堡超好味！🍔❤️" },
+        { id: "food_cloudtea", cat: "food", name: "芝士奶蓋雲朵茶", desc: "綿密鹹香奶蓋配清香烏龍，飽肚 +15 / 開心 +25", price: 20, emoji: "🧋", hunger: 15, happy: 25, reaction: "咕嚕咕嚕～奶蓋留咗白鬍鬚！🧋✨" },
+        { id: "food_boloyau", cat: "food", name: "港式菠蘿油奶茶", desc: "冰火脆皮菠蘿包配香滑奶茶，飽肚 +22 / 開心 +20", price: 22, emoji: "🥐", hunger: 22, happy: 20, reaction: "冰火菠蘿油配奶茶無敵！🥐💛" },
+        { id: "food_sushi", cat: "food", name: "三文魚壽司拼盤", desc: "厚切肥美三文魚慶功大餐，飽肚 +35 / 開心 +30", price: 35, emoji: "🍣", hunger: 35, happy: 30, reaction: "入口即溶！多謝老闆請食壽司！🍣💕" }
       ];
 
-      let svgUidCounter = 0;
+      // Rich Multi-Layered 2.5D Illustrated SVGs for Every Furniture & Decor Item
+      function renderDecorSvg(itemId) {
+        switch (itemId) {
+          case "furn_sofa":
+            return `<svg viewBox="0 0 120 74" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="60" cy="67" rx="50" ry="6" fill="rgba(15,23,42,.22)"/>
+              <rect x="18" y="56" width="6" height="11" rx="2" fill="#78350f"/>
+              <rect x="96" y="56" width="6" height="11" rx="2" fill="#78350f"/>
+              <rect x="14" y="16" width="92" height="36" rx="14" fill="#047857"/>
+              <rect x="18" y="19" width="84" height="24" rx="11" fill="#10b981"/>
+              <rect x="8" y="28" width="16" height="30" rx="8" fill="#065f46"/>
+              <rect x="96" y="28" width="16" height="30" rx="8" fill="#065f46"/>
+              <rect x="20" y="38" width="80" height="21" rx="8" fill="#059669"/>
+              <rect x="22" y="39" width="37" height="15" rx="6" fill="#34d399" opacity=".65"/>
+              <rect x="61" y="39" width="37" height="15" rx="6" fill="#34d399" opacity=".65"/>
+              <rect x="28" y="26" width="18" height="15" rx="5" fill="#fde68a" transform="rotate(-10 37 33)"/>
+              <rect x="74" y="26" width="18" height="15" rx="5" fill="#fbcfe8" transform="rotate(9 83 33)"/>
+            </svg>`;
+          case "furn_cattree":
+            return `<svg viewBox="0 0 90 110" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="45" cy="103" rx="34" ry="5.5" fill="rgba(15,23,42,.2)"/>
+              <rect x="12" y="92" width="66" height="11" rx="5" fill="#b45309"/>
+              <rect x="15" y="92" width="60" height="6" rx="3" fill="#f59e0b"/>
+              <rect x="26" y="56" width="10" height="38" rx="3" fill="#d6b88d"/>
+              <rect x="54" y="26" width="10" height="68" rx="3" fill="#d6b88d"/>
+              <rect x="10" y="52" width="44" height="10" rx="5" fill="#d97706"/>
+              <rect x="12" y="52" width="40" height="5" rx="3" fill="#fef3c7"/>
+              <rect x="38" y="16" width="42" height="14" rx="7" fill="#b45309"/>
+              <rect x="41" y="17" width="36" height="8" rx="4" fill="#fde68a"/>
+              <path d="M46 30v14" stroke="#92400e" stroke-width="1.6"/>
+              <circle cx="46" cy="46" r="4.5" fill="#f472b6"/>
+            </svg>`;
+          case "furn_cloudbed":
+            return `<svg viewBox="0 0 100 58" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="50" cy="51" rx="42" ry="6" fill="rgba(15,23,42,.2)"/>
+              <circle cx="24" cy="34" r="16" fill="#f9a8d4"/>
+              <circle cx="42" cy="27" r="18" fill="#fbcfe8"/>
+              <circle cx="62" cy="27" r="18" fill="#fbcfe8"/>
+              <circle cx="77" cy="34" r="15" fill="#f9a8d4"/>
+              <rect x="16" y="32" width="68" height="18" rx="9" fill="#f472b6"/>
+              <ellipse cx="50" cy="38" rx="30" ry="9" fill="#fff1f2"/>
+              <ellipse cx="50" cy="39" rx="22" ry="5.5" fill="#fce7f3"/>
+            </svg>`;
+          case "furn_vinyl":
+            return `<svg viewBox="0 0 80 86" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="40" cy="80" rx="28" ry="5" fill="rgba(15,23,42,.22)"/>
+              <path d="M18 58l-4 20M62 58l4 20" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="12" y="34" width="56" height="26" rx="6" fill="#92400e"/>
+              <rect x="15" y="37" width="50" height="20" rx="4" fill="#b45309"/>
+              <ellipse cx="36" cy="33" rx="18" ry="6" fill="#0f172a"/>
+              <ellipse cx="36" cy="33" rx="6" ry="2.2" fill="#f59e0b"/>
+              <path d="M58 28l-10 6" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="54" y="20" font-size="14" fill="#f59e0b">♪</text>
+              <text x="20" y="16" font-size="11" fill="#ec4899">♫</text>
+            </svg>`;
+          case "furn_fireplace":
+            return `<svg viewBox="0 0 110 92" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="55" cy="87" rx="46" ry="5" fill="rgba(15,23,42,.22)"/>
+              <rect x="12" y="18" width="86" height="68" rx="6" fill="#b91c1c"/>
+              <rect x="16" y="22" width="78" height="62" rx="4" fill="#dc2626"/>
+              <path d="M16 36h78M16 50h78M16 64h78M34 22v14M60 22v14M80 22v14" stroke="#fca5a5" stroke-opacity=".35" stroke-width="1.5"/>
+              <rect x="6" y="10" width="98" height="11" rx="4" fill="#78350f"/>
+              <rect x="8" y="10" width="94" height="5" rx="3" fill="#b45309"/>
+              <path d="M32 84V52a23 23 0 0 1 46 0v32z" fill="#1e293b"/>
+              <path d="M43 82c0-14 8-22 12-28 5 7 12 14 12 28z" fill="#f97316"/>
+              <path d="M48 82c0-9 5-14 7-18 3 4 7 9 7 18z" fill="#fde047"/>
+              <rect x="38" y="79" width="34" height="5" rx="2" fill="#78350f"/>
+            </svg>`;
+          case "furn_feeder":
+            return `<svg viewBox="0 0 88 68" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="44" cy="62" rx="36" ry="5" fill="rgba(15,23,42,.2)"/>
+              <rect x="10" y="38" width="68" height="22" rx="6" fill="#d97706"/>
+              <rect x="13" y="40" width="62" height="16" rx="4" fill="#f59e0b"/>
+              <rect x="49" y="10" width="24" height="30" rx="10" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="52" y="20" width="18" height="18" rx="6" fill="#38bdf8" opacity=".75"/>
+              <ellipse cx="28" cy="43" rx="13" ry="5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <ellipse cx="28" cy="42" rx="9" ry="3.5" fill="#92400e"/>
+              <ellipse cx="60" cy="43" rx="13" ry="5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <ellipse cx="60" cy="42" rx="9" ry="3.5" fill="#38bdf8"/>
+            </svg>`;
+          case "decor_monstera":
+            return `<svg viewBox="0 0 80 96" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="40" cy="90" rx="24" ry="5" fill="rgba(15,23,42,.2)"/>
+              <path d="M24 62h32l-4 28H28z" fill="#ea580c"/>
+              <rect x="21" y="56" width="38" height="8" rx="4" fill="#fb923c"/>
+              <path d="M40 58V28M40 56L22 36M40 56l18-18" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="40" cy="24" rx="16" ry="14" fill="#16a34a"/>
+              <ellipse cx="22" cy="36" rx="14" ry="11" transform="rotate(-24 22 36)" fill="#22c55e"/>
+              <ellipse cx="58" cy="37" rx="14" ry="11" transform="rotate(24 58 37)" fill="#15803d"/>
+              <path d="M36 22l6 4M18 35l5 3M57 35l5-2" stroke="#dcfce7" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            </svg>`;
+          case "decor_rug":
+            return `<svg viewBox="0 0 140 54" class="h-auto w-full">
+              <ellipse cx="70" cy="29" rx="64" ry="20" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/>
+              <ellipse cx="70" cy="29" rx="52" ry="15" fill="#fffbeb" stroke="#fbbf24" stroke-width="2"/>
+              <ellipse cx="70" cy="29" rx="34" ry="9.5" fill="#fde68a" opacity=".7"/>
+              <ellipse cx="70" cy="29" rx="16" ry="4.5" fill="#f59e0b" opacity=".5"/>
+            </svg>`;
+          case "decor_lamp":
+            return `<svg viewBox="0 0 90 74" class="h-auto w-full">
+              <line x1="45" y1="0" x2="45" y2="24" stroke="#64748b" stroke-width="2.5"/>
+              <ellipse cx="45" cy="48" rx="34" ry="18" fill="#fef08a" opacity=".32"/>
+              <circle cx="30" cy="36" r="14" fill="#fffbeb"/>
+              <circle cx="46" cy="30" r="16" fill="#ffffff"/>
+              <circle cx="61" cy="36" r="13" fill="#fef9c3"/>
+              <rect x="24" y="35" width="43" height="14" rx="7" fill="#fef08a"/>
+            </svg>`;
+          case "decor_maneki":
+            return `<svg viewBox="0 0 74 84" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="37" cy="78" rx="22" ry="4.5" fill="rgba(15,23,42,.22)"/>
+              <rect x="17" y="70" width="40" height="8" rx="4" fill="#dc2626"/>
+              <ellipse cx="37" cy="52" rx="19" ry="20" fill="#f59e0b"/>
+              <circle cx="37" cy="31" r="16" fill="#fbbf24"/>
+              <polygon points="24,22 21,9 33,17" fill="#f59e0b"/>
+              <polygon points="50,22 53,9 41,17" fill="#f59e0b"/>
+              <path d="M50 38c6-10 12-10 12-2 0 7-4 14-10 16" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+              <path d="M29 30c2-2 4-2 6 0M39 30c2-2 4-2 6 0" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="37" cy="54" rx="9" ry="11" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/>
+              <text x="37" y="58" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">福</text>
+            </svg>`;
+          case "decor_tent":
+            return `<svg viewBox="0 0 110 98" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="55" cy="91" rx="44" ry="6" fill="rgba(15,23,42,.2)"/>
+              <line x1="48" y1="6" x2="62" y2="24" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="62" y1="6" x2="48" y2="24" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="55,14 14,88 96,88" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <polygon points="55,14 34,88 76,88" fill="#fde68a"/>
+              <polygon points="55,40 38,88 72,88" fill="#1e293b"/>
+              <polygon points="55,40 44,88 55,88" fill="#334155"/>
+              <path d="M24 68l8-4 8 4 8-4 8 4 8-4 8 4 8-4 6 3" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+            </svg>`;
+          case "decor_bookshelf":
+            return `<svg viewBox="0 0 84 108" class="h-auto w-full drop-shadow-md">
+              <ellipse cx="42" cy="102" rx="34" ry="4.5" fill="rgba(15,23,42,.2)"/>
+              <rect x="10" y="8" width="64" height="92" rx="6" fill="#92400e"/>
+              <rect x="15" y="14" width="54" height="24" rx="2" fill="#fef3c7"/>
+              <rect x="15" y="42" width="54" height="24" rx="2" fill="#fef3c7"/>
+              <rect x="15" y="70" width="54" height="24" rx="2" fill="#fef3c7"/>
+              <rect x="18" y="18" width="8" height="20" rx="1.5" fill="#ef4444"/>
+              <rect x="27" y="20" width="7" height="18" rx="1.5" fill="#3b82f6"/>
+              <rect x="35" y="16" width="9" height="22" rx="1.5" fill="#10b981"/>
+              <circle cx="57" cy="27" r="6" fill="#22c55e"/>
+              <rect x="53" y="31" width="8" height="7" rx="1" fill="#ea580c"/>
+              <rect x="20" y="46" width="9" height="20" rx="1.5" fill="#8b5cf6"/>
+              <rect x="30" y="49" width="8" height="17" rx="1.5" fill="#f59e0b"/>
+              <rect x="44" y="47" width="8" height="19" rx="1.5" fill="#ec4899"/>
+              <rect x="18" y="74" width="12" height="20" rx="1.5" fill="#0ea5e9"/>
+              <rect x="32" y="77" width="10" height="17" rx="1.5" fill="#f97316"/>
+            </svg>`;
+          default:
+            return `<span class="text-4xl">✨</span>`;
+        }
+      }
 
-      // Rich 3D-Shaded SVG Renderer for all 6 Pets (multi-stop gradients, specular eye highlights, soft floor shadow, optional Cool Shades & Boss Visor/Tie)
+      // 3D-Shaded Fallback / Thumbnail SVG Renderer (also used for Header Pill, Adoption Cards & Boss Cashier)
+      let svgUidCounter = 0;
       function renderPetSvg(petId, opts = {}) {
         const uid = `p${++svgUidCounter}`;
-        const shades = Boolean(opts.shades);
         const boss = Boolean(opts.boss);
-        const shadesOverlay = shades ? `
-          <g class="pet-shades">
-            <rect x="27" y="45" width="21" height="12" rx="4" fill="url(#${uid}_shade)" stroke="#0f172a" stroke-width="1.6"/>
-            <rect x="52" y="45" width="21" height="12" rx="4" fill="url(#${uid}_shade)" stroke="#0f172a" stroke-width="1.6"/>
-            <path d="M48 50h4M23 48l4 1M77 48l-4 1" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-            <path d="M31 48l7 0M56 48l7 0" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
-          </g>` : "";
-
         const bossOverlay = boss ? `
           <g class="pet-boss-gear">
-            <!-- Boss Green/Gold Banker Visor -->
             <path d="M24 31c8-8 44-8 52 0l3 5c-15-5-43-5-58 0l3-5z" fill="url(#${uid}_visor)" stroke="#065f46" stroke-width="1.4"/>
-            <ellipse cx="50" cy="30" rx="22" ry="4" fill="#10b981" opacity="0.35"/>
             <path d="M28 29c10-4 34-4 44 0" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
-            <!-- Crisp Red Boss Tie -->
             <polygon points="46,72 54,72 52,78 48,78" fill="#dc2626"/>
             <polygon points="48,78 52,78 55,91 50,95 45,91" fill="url(#${uid}_tie)" stroke="#991b1b" stroke-width="0.9"/>
-            <path d="M49 80l1 8" stroke="#fca5a5" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
           </g>` : "";
-
         const commonDefs = `
-          <linearGradient id="${uid}_shade" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>
-          </linearGradient>
-          <linearGradient id="${uid}_visor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/>
-          </linearGradient>
-          <linearGradient id="${uid}_tie" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f87171"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#991b1b"/>
-          </linearGradient>
-          <radialGradient id="${uid}_shadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#0f172a" stop-opacity="0.32"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
-          </radialGradient>`;
-
-        const eyeBlock = (lx, rx, y, r = 4.6) => `
+          <linearGradient id="${uid}_visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+          <linearGradient id="${uid}_tie" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#991b1b"/></linearGradient>
+          <radialGradient id="${uid}_shadow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0f172a" stop-opacity="0.3"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/></radialGradient>`;
+        const eyes = (lx, rx, y, r = 4.6) => `
           <g class="pet-eye-blink">
-            <circle cx="${lx}" cy="${y}" r="${r}" fill="#1e293b"/>
-            <circle cx="${lx - 1.5}" cy="${y - 1.6}" r="${r * 0.36}" fill="#ffffff"/>
-            <circle cx="${lx + 1.4}" cy="${y + 1.3}" r="${r * 0.16}" fill="#ffffff" opacity="0.8"/>
-            <circle cx="${rx}" cy="${y}" r="${r}" fill="#1e293b"/>
-            <circle cx="${rx - 1.5}" cy="${y - 1.6}" r="${r * 0.36}" fill="#ffffff"/>
-            <circle cx="${rx + 1.4}" cy="${y + 1.3}" r="${r * 0.16}" fill="#ffffff" opacity="0.8"/>
+            <circle cx="${lx}" cy="${y}" r="${r}" fill="#1e293b"/><circle cx="${lx - 1.5}" cy="${y - 1.5}" r="${r * 0.36}" fill="#fff"/>
+            <circle cx="${rx}" cy="${y}" r="${r}" fill="#1e293b"/><circle cx="${rx - 1.5}" cy="${y - 1.5}" r="${r * 0.36}" fill="#fff"/>
           </g>`;
 
         let body = "";
         if (petId === "calico") {
-          body = `
-            <defs>
-              ${commonDefs}
-              <radialGradient id="${uid}_fur" cx="42%" cy="32%" r="62%">
-                <stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#e7d3b3"/>
-              </radialGradient>
-              <radialGradient id="${uid}_orange" cx="35%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/>
-              </radialGradient>
-              <radialGradient id="${uid}_dark" cx="35%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="50" cy="92" rx="30" ry="6.5" fill="url(#${uid}_shadow)"/>
-            <path class="pet-tail" d="M74 78c13-3 18-16 11-23-4-4-9 1-6 7 3 6-1 10-8 11" fill="none" stroke="#d97706" stroke-width="6.5" stroke-linecap="round"/>
-            <ellipse cx="50" cy="75" rx="22" ry="17" fill="url(#${uid}_fur)"/>
-            <ellipse cx="62" cy="74" rx="8" ry="9" fill="url(#${uid}_orange)" opacity="0.85"/>
-            <path class="pet-ear" d="M26 39L21 15l19 13z" fill="url(#${uid}_orange)"/>
-            <path class="pet-ear" d="M26 35l-2-13 11 8z" fill="#fbcfe8"/>
-            <path class="pet-ear" d="M74 39l5-24-19 13z" fill="url(#${uid}_dark)"/>
-            <path class="pet-ear" d="M74 35l2-13-11 8z" fill="#fbcfe8"/>
-            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_fur)"/>
-            <path d="M24 41c4-12 18-16 25-15-4 8-12 14-25 15z" fill="url(#${uid}_orange)"/>
-            <path d="M76 42c-3-11-14-16-22-16 3 9 11 15 22 16z" fill="url(#${uid}_dark)"/>
-            <ellipse cx="32" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.65"/>
-            <ellipse cx="68" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.65"/>
-            ${eyeBlock(38, 62, 50, 4.7)}
-            <polygon points="47.5,55 52.5,55 50,58.5" fill="#f472b6"/>
-            <path d="M44 60.5c2 2.5 5 2 6-1 1 3 4 3.5 6 1" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M21 53l10 1M20 58l10-1M79 53l-10 1M80 58l-10-1" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round"/>
-            <ellipse cx="39" cy="88" rx="6" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-            <ellipse cx="61" cy="88" rx="6" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>`;
+          body = `<defs>${commonDefs}
+            <radialGradient id="${uid}_f" cx="40%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#e7d3b3"/></radialGradient></defs>
+            <ellipse cx="50" cy="92" rx="28" ry="6" fill="url(#${uid}_shadow)"/>
+            <path class="pet-tail" d="M74 78c13-3 18-16 11-23-4-4-9 1-6 7" fill="none" stroke="#d97706" stroke-width="6.5" stroke-linecap="round"/>
+            <ellipse cx="50" cy="75" rx="22" ry="17" fill="url(#${uid}_f)"/>
+            <path class="pet-ear" d="M26 39L21 15l19 13z" fill="#f59e0b"/><path class="pet-ear" d="M74 39l5-24-19 13z" fill="#334155"/>
+            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_f)"/>
+            <path d="M24 41c4-12 18-16 25-15-4 8-12 14-25 15z" fill="#f59e0b"/>
+            <path d="M76 42c-3-11-14-16-22-16 3 9 11 15 22 16z" fill="#334155"/>
+            ${eyes(38, 62, 50)}<polygon points="47.5,55 52.5,55 50,58.5" fill="#f472b6"/>
+            <path d="M44 60.5c2 2.5 5 2 6-1 1 3 4 3.5 6 1" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>`;
         } else if (petId === "capybara") {
-          body = `
-            <defs>
-              ${commonDefs}
-              <radialGradient id="${uid}_capy" cx="38%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#d6a271"/><stop offset="65%" stop-color="#a87346"/><stop offset="100%" stop-color="#7c4e2a"/>
-              </radialGradient>
-              <radialGradient id="${uid}_snout" cx="40%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#b98356"/><stop offset="100%" stop-color="#7a4c29"/>
-              </radialGradient>
-              <radialGradient id="${uid}_yuzu" cx="35%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="50" cy="92" rx="31" ry="6.5" fill="url(#${uid}_shadow)"/>
-            <ellipse cx="50" cy="73" rx="25" ry="18" fill="url(#${uid}_capy)"/>
-            <ellipse class="pet-ear" cx="30" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/>
-            <ellipse class="pet-ear" cx="70" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/>
-            <rect x="23" y="31" width="54" height="41" rx="22" fill="url(#${uid}_capy)"/>
-            <rect x="33" y="48" width="34" height="22" rx="11" fill="url(#${uid}_snout)"/>
-            <!-- Signature Mini Yuzu Orange perched on head -->
-            <circle cx="50" cy="24" r="8.5" fill="url(#${uid}_yuzu)"/>
-            <path d="M50 15.5c2-3 6-3 7-1-2 2-5 2-7 1z" fill="#22c55e"/>
-            <ellipse cx="47" cy="21" rx="2.5" ry="1.4" fill="#ffffff" opacity="0.55" transform="rotate(-20 47 21)"/>
-            <!-- Chill Zen Eyes -->
-            <g class="pet-eye-blink">
-              <path d="M33 46c2.5-2 6.5-2 9 0" fill="none" stroke="#29180b" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M58 46c2.5-2 6.5-2 9 0" fill="none" stroke="#29180b" stroke-width="2.6" stroke-linecap="round"/>
-            </g>
-            <ellipse cx="32" cy="53" rx="5" ry="2.8" fill="#fb7185" opacity="0.45"/>
-            <ellipse cx="68" cy="53" rx="5" ry="2.8" fill="#fb7185" opacity="0.45"/>
-            <ellipse cx="44" cy="55" rx="2.4" ry="1.6" fill="#29180b"/>
-            <ellipse cx="56" cy="55" rx="2.4" ry="1.6" fill="#29180b"/>
-            <path d="M46 61c2 2.2 6 2.2 8 0" fill="none" stroke="#29180b" stroke-width="1.9" stroke-linecap="round"/>
-            <ellipse cx="38" cy="88" rx="6.5" ry="4" fill="#8b5a33"/>
-            <ellipse cx="62" cy="88" rx="6.5" ry="4" fill="#8b5a33"/>`;
+          body = `<defs>${commonDefs}
+            <radialGradient id="${uid}_c" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#d6a271"/><stop offset="100%" stop-color="#7c4e2a"/></radialGradient></defs>
+            <ellipse cx="50" cy="92" rx="30" ry="6" fill="url(#${uid}_shadow)"/>
+            <ellipse cx="50" cy="73" rx="25" ry="18" fill="url(#${uid}_c)"/>
+            <ellipse cx="30" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/><ellipse cx="70" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/>
+            <rect x="23" y="31" width="54" height="41" rx="22" fill="url(#${uid}_c)"/>
+            <rect x="33" y="48" width="34" height="22" rx="11" fill="#8b5a33"/>
+            <circle cx="50" cy="24" r="8.5" fill="#fb923c"/><path d="M50 15.5c2-3 6-3 7-1-2 2-5 2-7 1z" fill="#22c55e"/>
+            <path d="M33 46c2.5-2 6.5-2 9 0M58 46c2.5-2 6.5-2 9 0" fill="none" stroke="#29180b" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="44" cy="55" rx="2.4" ry="1.6" fill="#29180b"/><ellipse cx="56" cy="55" rx="2.4" ry="1.6" fill="#29180b"/>`;
         } else if (petId === "lopbunny") {
-          body = `
-            <defs>
-              ${commonDefs}
-              <radialGradient id="${uid}_bun" cx="40%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#f5c2d9"/>
-              </radialGradient>
-              <linearGradient id="${uid}_ear" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fdf2f8"/><stop offset="100%" stop-color="#f4b5d1"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="50" cy="92" rx="29" ry="6.5" fill="url(#${uid}_shadow)"/>
-            <circle class="pet-tail" cx="73" cy="79" r="7.5" fill="#ffffff"/>
-            <ellipse cx="50" cy="75" rx="21" ry="16.5" fill="url(#${uid}_bun)"/>
-            <!-- Cute Floppy Lop Ears -->
-            <ellipse class="pet-ear" cx="21" cy="54" rx="9" ry="21" transform="rotate(14 21 54)" fill="url(#${uid}_ear)"/>
-            <ellipse class="pet-ear" cx="21" cy="56" rx="4.5" ry="14" transform="rotate(14 21 56)" fill="#f9a8d4" opacity="0.65"/>
-            <ellipse class="pet-ear" cx="79" cy="54" rx="9" ry="21" transform="rotate(-14 79 54)" fill="url(#${uid}_ear)"/>
-            <ellipse class="pet-ear" cx="79" cy="56" rx="4.5" ry="14" transform="rotate(-14 79 56)" fill="#f9a8d4" opacity="0.65"/>
-            <ellipse cx="50" cy="48" rx="26" ry="23" fill="url(#${uid}_bun)"/>
-            <ellipse cx="34" cy="55" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.5"/>
-            <ellipse cx="66" cy="55" rx="5.5" ry="3.2" fill="#f472b6" opacity="0.5"/>
-            ${eyeBlock(39, 61, 49, 4.8)}
-            <ellipse cx="50" cy="55.5" rx="3" ry="2" fill="#ec4899"/>
-            <path d="M45 59.5c1.8 2.2 4.2 1.8 5-1 0.8 2.8 3.2 3.2 5 1" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
-            <ellipse cx="40" cy="88" rx="6" ry="4" fill="#ffffff"/>
-            <ellipse cx="60" cy="88" rx="6" ry="4" fill="#ffffff"/>`;
+          body = `<defs>${commonDefs}
+            <radialGradient id="${uid}_b" cx="40%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#f5c2d9"/></radialGradient></defs>
+            <ellipse cx="50" cy="92" rx="28" ry="6" fill="url(#${uid}_shadow)"/>
+            <ellipse cx="50" cy="75" rx="21" ry="16.5" fill="url(#${uid}_b)"/>
+            <ellipse class="pet-ear" cx="21" cy="54" rx="9" ry="21" transform="rotate(14 21 54)" fill="#f4b5d1"/>
+            <ellipse class="pet-ear" cx="79" cy="54" rx="9" ry="21" transform="rotate(-14 79 54)" fill="#f4b5d1"/>
+            <ellipse cx="50" cy="48" rx="26" ry="23" fill="url(#${uid}_b)"/>
+            ${eyes(39, 61, 49)}<ellipse cx="50" cy="55.5" rx="3" ry="2" fill="#ec4899"/>
+            <path d="M45 59.5c1.8 2.2 4.2 1.8 5-1 0.8 2.8 3.2 3.2 5 1" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>`;
         } else if (petId === "redpanda") {
-          body = `
-            <defs>
-              ${commonDefs}
-              <radialGradient id="${uid}_rp" cx="38%" cy="28%" r="66%">
-                <stop offset="0%" stop-color="#fb923c"/><stop offset="62%" stop-color="#ea580c"/><stop offset="100%" stop-color="#9a3412"/>
-              </radialGradient>
-              <linearGradient id="${uid}_rpTail" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ea580c"/><stop offset="50%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#ea580c"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="50" cy="92" rx="30" ry="6.5" fill="url(#${uid}_shadow)"/>
-            <path class="pet-tail" d="M70 79c14 2 22-8 17-17-4-7-12-3-12 4" fill="none" stroke="url(#${uid}_rpTail)" stroke-width="10" stroke-linecap="round"/>
+          body = `<defs>${commonDefs}
+            <radialGradient id="${uid}_r" cx="38%" cy="28%" r="66%"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#9a3412"/></radialGradient></defs>
+            <ellipse cx="50" cy="92" rx="29" ry="6" fill="url(#${uid}_shadow)"/>
+            <path class="pet-tail" d="M70 79c14 2 22-8 17-17" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
             <ellipse cx="50" cy="75" rx="22" ry="16" fill="#431407"/>
-            <ellipse cx="50" cy="74" rx="16" ry="12" fill="url(#${uid}_rp)"/>
-            <circle class="pet-ear" cx="27" cy="31" r="9.5" fill="#ffffff"/>
-            <circle class="pet-ear" cx="27" cy="31" r="6" fill="#9a3412"/>
-            <circle class="pet-ear" cx="73" cy="31" r="9.5" fill="#ffffff"/>
-            <circle class="pet-ear" cx="73" cy="31" r="6" fill="#9a3412"/>
-            <ellipse cx="50" cy="49" rx="27" ry="23" fill="url(#${uid}_rp)"/>
-            <!-- White Eyebrows & Cheek Masks -->
-            <ellipse cx="38" cy="40" rx="5.5" ry="3.2" fill="#fff7ed"/>
-            <ellipse cx="62" cy="40" rx="5.5" ry="3.2" fill="#fff7ed"/>
-            <ellipse cx="31" cy="56" rx="9" ry="7.5" fill="#fff7ed"/>
-            <ellipse cx="69" cy="56" rx="9" ry="7.5" fill="#fff7ed"/>
-            <ellipse cx="50" cy="58" rx="11" ry="8.5" fill="#fff7ed"/>
-            <path d="M36 53l3 10M64 53l-3 10" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round" opacity="0.7"/>
-            ${eyeBlock(38, 62, 49, 4.6)}
-            <ellipse cx="50" cy="55.5" rx="3.4" ry="2.4" fill="#1e293b"/>
-            <path d="M45 60.5c2 2.4 8 2.4 10 0" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
-            <ellipse cx="39" cy="88" rx="6" ry="4" fill="#431407"/>
-            <ellipse cx="61" cy="88" rx="6" ry="4" fill="#431407"/>`;
+            <circle cx="27" cy="31" r="9" fill="#fff"/><circle cx="27" cy="31" r="5.5" fill="#9a3412"/>
+            <circle cx="73" cy="31" r="9" fill="#fff"/><circle cx="73" cy="31" r="5.5" fill="#9a3412"/>
+            <ellipse cx="50" cy="49" rx="27" ry="23" fill="url(#${uid}_r)"/>
+            <ellipse cx="38" cy="40" rx="5" ry="3" fill="#fff7ed"/><ellipse cx="62" cy="40" rx="5" ry="3" fill="#fff7ed"/>
+            <ellipse cx="31" cy="56" rx="9" ry="7" fill="#fff7ed"/><ellipse cx="69" cy="56" rx="9" ry="7" fill="#fff7ed"/>
+            <ellipse cx="50" cy="58" rx="11" ry="8" fill="#fff7ed"/>
+            ${eyes(38, 62, 49)}<ellipse cx="50" cy="55.5" rx="3.4" ry="2.4" fill="#1e293b"/>`;
         } else if (petId === "penguin") {
-          body = `
-            <defs>
-              ${commonDefs}
-              <radialGradient id="${uid}_pg" cx="38%" cy="28%" r="68%">
-                <stop offset="0%" stop-color="#64748b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
-              </radialGradient>
-              <radialGradient id="${uid}_belly" cx="45%" cy="35%" r="62%">
-                <stop offset="0%" stop-color="#ffffff"/><stop offset="78%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/>
-              </radialGradient>
-              <linearGradient id="${uid}_beak" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="50" cy="92" rx="28" ry="6.5" fill="url(#${uid}_shadow)"/>
-            <!-- Cute Flippers -->
-            <ellipse class="pet-tail" cx="22" cy="64" rx="7.5" ry="16" transform="rotate(18 22 64)" fill="url(#${uid}_pg)"/>
-            <ellipse class="pet-ear" cx="78" cy="64" rx="7.5" ry="16" transform="rotate(-18 78 64)" fill="url(#${uid}_pg)"/>
-            <!-- Plump 3D Body -->
-            <ellipse cx="50" cy="58" rx="26" ry="31" fill="url(#${uid}_pg)"/>
-            <path d="M31 54c0-11 7-18 19-14 12-4 19 3 19 14 0 18-8 31-19 31s-19-13-19-31z" fill="url(#${uid}_belly)"/>
-            <!-- Golden Emperor Cheeks -->
-            <ellipse cx="33" cy="54" rx="5.5" ry="4" fill="#fde047" opacity="0.8"/>
-            <ellipse cx="67" cy="54" rx="5.5" ry="4" fill="#fde047" opacity="0.8"/>
-            ${eyeBlock(39, 61, 47, 4.7)}
-            <path d="M44 53h12l-6 8z" fill="url(#${uid}_beak)" stroke="#ea580c" stroke-width="1" stroke-linejoin="round"/>
-            <ellipse cx="39" cy="89" rx="7.5" ry="3.8" fill="#fb923c"/>
-            <ellipse cx="61" cy="89" rx="7.5" ry="3.8" fill="#fb923c"/>`;
+          body = `<defs>${commonDefs}
+            <radialGradient id="${uid}_p" cx="38%" cy="28%" r="68%"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs>
+            <ellipse cx="50" cy="92" rx="27" ry="6" fill="url(#${uid}_shadow)"/>
+            <ellipse cx="22" cy="64" rx="7" ry="15" transform="rotate(18 22 64)" fill="url(#${uid}_p)"/>
+            <ellipse cx="78" cy="64" rx="7" ry="15" transform="rotate(-18 78 64)" fill="url(#${uid}_p)"/>
+            <ellipse cx="50" cy="58" rx="26" ry="31" fill="url(#${uid}_p)"/>
+            <path d="M31 54c0-11 7-18 19-14 12-4 19 3 19 14 0 18-8 31-19 31s-19-13-19-31z" fill="#f8fafc"/>
+            <ellipse cx="33" cy="54" rx="5" ry="3.8" fill="#fde047"/><ellipse cx="67" cy="54" rx="5" ry="3.8" fill="#fde047"/>
+            ${eyes(39, 61, 47)}<path d="M44 53h12l-6 8z" fill="#fb923c"/>`;
         } else {
-          // Default: Shiba Inu (柴犬)
-          body = `
-            <defs>
-              ${commonDefs}
-              <radialGradient id="${uid}_shiba" cx="38%" cy="28%" r="65%">
-                <stop offset="0%" stop-color="#fcd34d"/><stop offset="62%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
-              </radialGradient>
-              <radialGradient id="${uid}_cream" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stop-color="#ffffff"/><stop offset="80%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="50" cy="92" rx="30" ry="6.5" fill="url(#${uid}_shadow)"/>
-            <!-- Curly Shiba Tail -->
+          body = `<defs>${commonDefs}
+            <radialGradient id="${uid}_s" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>
+            <ellipse cx="50" cy="92" rx="29" ry="6" fill="url(#${uid}_shadow)"/>
             <path class="pet-tail" d="M71 78c12-2 17-12 11-18-5-5-12-1-9 5" fill="none" stroke="#f59e0b" stroke-width="7.5" stroke-linecap="round"/>
-            <ellipse cx="50" cy="75" rx="22" ry="16.5" fill="url(#${uid}_shiba)"/>
-            <ellipse cx="50" cy="78" rx="14" ry="12" fill="url(#${uid}_cream)"/>
-            <!-- Pointed Shiba Ears -->
-            <path class="pet-ear" d="M25 40L21 15l19 13z" fill="url(#${uid}_shiba)"/>
-            <path class="pet-ear" d="M26 35l-2-12 11 8z" fill="#fef3c7"/>
-            <path class="pet-ear" d="M75 40l4-25-19 13z" fill="url(#${uid}_shiba)"/>
-            <path class="pet-ear" d="M74 35l2-12-11 8z" fill="#fef3c7"/>
-            <!-- 3D Rounded Shiba Head -->
-            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_shiba)"/>
-            <!-- Cream Cheeks & Muzzle -->
-            <path d="M24 53c5-5 14-6 26-2 12-4 21-3 26 2 0 12-11 20-26 20S24 65 24 53z" fill="url(#${uid}_cream)"/>
-            <!-- Cute Shiba Eyebrow Dots -->
-            <ellipse cx="38" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/>
-            <ellipse cx="62" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/>
-            <ellipse cx="32" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.6"/>
-            <ellipse cx="68" cy="56" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.6"/>
-            ${eyeBlock(38, 62, 49, 4.6)}
-            <ellipse cx="50" cy="55" rx="3.8" ry="2.7" fill="#1e293b"/>
-            <path d="M44 60c2.2 2.8 4.8 2.2 6-1 1.2 3.2 3.8 3.8 6 1" fill="none" stroke="#451a03" stroke-width="1.9" stroke-linecap="round"/>
-            <!-- Red Collar -->
-            <path d="M35 71c9 4 21 4 30 0" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="50" cy="74" r="3" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
-            <ellipse cx="39" cy="88" rx="6" ry="4" fill="#fef3c7"/>
-            <ellipse cx="61" cy="88" rx="6" ry="4" fill="#fef3c7"/>`;
+            <ellipse cx="50" cy="75" rx="22" ry="16.5" fill="url(#${uid}_s)"/>
+            <path class="pet-ear" d="M25 40L21 15l19 13z" fill="url(#${uid}_s)"/><path class="pet-ear" d="M75 40l4-25-19 13z" fill="url(#${uid}_s)"/>
+            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_s)"/>
+            <path d="M24 53c5-5 14-6 26-2 12-4 21-3 26 2 0 12-11 20-26 20S24 65 24 53z" fill="#fef3c7"/>
+            <ellipse cx="38" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/><ellipse cx="62" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/>
+            ${eyes(38, 62, 49)}<ellipse cx="50" cy="55" rx="3.8" ry="2.7" fill="#1e293b"/>
+            <path d="M35 71c9 4 21 4 30 0" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>`;
         }
-
-        return `<svg viewBox="0 0 100 100" class="h-full w-full overflow-visible" aria-hidden="true">${body}${shadesOverlay}${bossOverlay}</svg>`;
+        return `<svg viewBox="0 0 100 100" class="h-full w-full overflow-visible" aria-hidden="true">${body}${bossOverlay}</svg>`;
       }
 
-      // ---- State Helpers: PocketPet ----
+      // =======================================================================
+      // True Three.js Procedural 3D Chibi Character Builder (6 Distinct Species)
+      // =======================================================================
+      function buildThreeChibiPet(petId) {
+        const T = window.THREE;
+        const root = new T.Group();
+        const bodyGroup = new T.Group();
+        const headGroup = new T.Group();
+        const parts = { root, bodyGroup, headGroup, leftEar: null, rightEar: null, tail: null, leftArm: null, rightArm: null, yuzu: null };
+
+        const mat = (hex, rough = 0.55, metal = 0.04) => new T.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal });
+        const glossyEyeMat = new T.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.25 });
+        const whiteSpecMat = new T.MeshBasicMaterial({ color: 0xffffff });
+        const blushMat = new T.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.7 });
+
+        // Soft 3D Ground Shadow Disc
+        const shadowMesh = new T.Mesh(
+          new T.CircleGeometry(0.95, 28),
+          new T.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.22 })
+        );
+        shadowMesh.rotation.x = -Math.PI / 2;
+        shadowMesh.position.y = -0.92;
+        root.add(shadowMesh);
+
+        function addGlossyEyes(parent, xOff, yPos, zPos, radius = 0.145) {
+          [-1, 1].forEach((side) => {
+            const eye = new T.Mesh(new T.SphereGeometry(radius, 16, 16), glossyEyeMat);
+            eye.position.set(side * xOff, yPos, zPos);
+            const spec = new T.Mesh(new T.SphereGeometry(radius * 0.36, 10, 10), whiteSpecMat);
+            spec.position.set(side * xOff - 0.04, yPos + 0.05, zPos + radius * 0.82);
+            parent.add(eye, spec);
+          });
+        }
+
+        function addBlush(parent, xOff, yPos, zPos) {
+          [-1, 1].forEach((side) => {
+            const b = new T.Mesh(new T.SphereGeometry(0.11, 12, 12), blushMat);
+            b.scale.set(1.2, 0.7, 0.45);
+            b.position.set(side * xOff, yPos, zPos);
+            parent.add(b);
+          });
+        }
+
+        if (petId === "calico") {
+          const fur = mat(0xfffbeb);
+          const orange = mat(0xf59e0b);
+          const charcoal = mat(0x334155);
+          const pink = mat(0xf472b6);
+
+          const torso = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), fur);
+          torso.scale.set(1, 0.92, 0.92);
+          torso.position.y = -0.25;
+          const patchBody = new T.Mesh(new T.SphereGeometry(0.35, 16, 16), orange);
+          patchBody.position.set(0.42, -0.2, 0.2);
+          bodyGroup.add(torso, patchBody);
+
+          // Paws (Right arm articulated for Lucky Cat raise & face-wash!)
+          const pawGeo = new T.SphereGeometry(0.2, 16, 16);
+          parts.leftArm = new T.Mesh(pawGeo, fur);
+          parts.leftArm.scale.set(0.9, 1.2, 0.9);
+          parts.leftArm.position.set(-0.48, -0.45, 0.44);
+          parts.rightArm = new T.Mesh(pawGeo, fur);
+          parts.rightArm.scale.set(0.9, 1.25, 0.9);
+          parts.rightArm.position.set(0.48, -0.45, 0.44);
+          bodyGroup.add(parts.leftArm, parts.rightArm);
+
+          // Swaying Curved Tail
+          const tail = new T.Mesh(new T.CylinderGeometry(0.09, 0.12, 0.95, 14), orange);
+          tail.position.set(0, -0.2, -0.78);
+          tail.rotation.x = -0.55;
+          parts.tail = tail;
+          bodyGroup.add(tail);
+
+          // Head + Calico Patches + Pointed Ears
+          headGroup.position.set(0, 0.48, 0.08);
+          const head = new T.Mesh(new T.SphereGeometry(0.76, 26, 26), fur);
+          head.scale.set(1.06, 0.94, 0.96);
+          const pOrange = new T.Mesh(new T.SphereGeometry(0.42, 18, 18), orange);
+          pOrange.position.set(-0.44, 0.28, 0.22);
+          const pDark = new T.Mesh(new T.SphereGeometry(0.42, 18, 18), charcoal);
+          pDark.position.set(0.44, 0.28, 0.2);
+          headGroup.add(head, pOrange, pDark);
+
+          const earGeo = new T.ConeGeometry(0.24, 0.48, 14);
+          parts.leftEar = new T.Mesh(earGeo, orange);
+          parts.leftEar.position.set(-0.48, 0.68, 0.05);
+          parts.leftEar.rotation.z = 0.26;
+          parts.rightEar = new T.Mesh(earGeo, charcoal);
+          parts.rightEar.position.set(0.48, 0.68, 0.05);
+          parts.rightEar.rotation.z = -0.26;
+          headGroup.add(parts.leftEar, parts.rightEar);
+
+          const nose = new T.Mesh(new T.SphereGeometry(0.08, 12, 12), pink);
+          nose.position.set(0, -0.06, 0.72);
+          headGroup.add(nose);
+          addGlossyEyes(headGroup, 0.3, 0.04, 0.66);
+          addBlush(headGroup, 0.46, -0.1, 0.58);
+
+        } else if (petId === "capybara") {
+          const brown = mat(0xa87346, 0.68);
+          const darkBrown = mat(0x7c4e2a, 0.68);
+          const yuzuMat = mat(0xfb923c, 0.32);
+          const leafMat = mat(0x22c55e, 0.45);
+
+          const torso = new T.Mesh(new T.SphereGeometry(0.8, 24, 24), brown);
+          torso.scale.set(1.05, 0.9, 1.12);
+          torso.position.y = -0.24;
+          bodyGroup.add(torso);
+
+          [-0.42, 0.42].forEach((x) => {
+            const foot = new T.Mesh(new T.SphereGeometry(0.2, 14, 14), darkBrown);
+            foot.position.set(x, -0.76, 0.35);
+            bodyGroup.add(foot);
+          });
+
+          headGroup.position.set(0, 0.42, 0.16);
+          const head = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), brown);
+          head.scale.set(1.04, 0.9, 1.05);
+          const snout = new T.Mesh(new T.SphereGeometry(0.46, 20, 20), darkBrown);
+          snout.scale.set(1.1, 0.85, 0.9);
+          snout.position.set(0, -0.12, 0.46);
+          headGroup.add(head, snout);
+
+          const earGeo = new T.SphereGeometry(0.16, 14, 14);
+          parts.leftEar = new T.Mesh(earGeo, darkBrown);
+          parts.leftEar.position.set(-0.56, 0.42, -0.08);
+          parts.rightEar = new T.Mesh(earGeo, darkBrown);
+          parts.rightEar.position.set(0.56, 0.42, -0.08);
+          headGroup.add(parts.leftEar, parts.rightEar);
+
+          // Chill Zen Squinted Eyes
+          [-0.32, 0.32].forEach((x) => {
+            const lid = new T.Mesh(new T.BoxGeometry(0.22, 0.055, 0.08), glossyEyeMat);
+            lid.position.set(x, 0.12, 0.65);
+            headGroup.add(lid);
+          });
+          addBlush(headGroup, 0.46, -0.04, 0.55);
+
+          // 3D Orange Yuzu balanced on top of head!
+          const yuzuGroup = new T.Group();
+          const yuzu = new T.Mesh(new T.SphereGeometry(0.26, 20, 20), yuzuMat);
+          yuzu.scale.set(1.05, 0.92, 1.05);
+          const leaf = new T.Mesh(new T.SphereGeometry(0.12, 12, 12), leafMat);
+          leaf.scale.set(1.4, 0.35, 0.7);
+          leaf.position.set(0.14, 0.25, 0.02);
+          leaf.rotation.z = 0.35;
+          yuzuGroup.add(yuzu, leaf);
+          yuzuGroup.position.set(0, 0.82, 0.05);
+          parts.yuzu = yuzuGroup;
+          headGroup.add(yuzuGroup);
+
+        } else if (petId === "lopbunny") {
+          const cream = mat(0xfff1f2);
+          const pinkEar = mat(0xf4b5d1);
+          const nosePink = mat(0xec4899);
+
+          const torso = new T.Mesh(new T.SphereGeometry(0.7, 24, 24), cream);
+          torso.scale.set(0.98, 0.95, 0.92);
+          torso.position.y = -0.26;
+          const tail = new T.Mesh(new T.SphereGeometry(0.24, 16, 16), mat(0xffffff));
+          tail.position.set(0, -0.45, -0.72);
+          parts.tail = tail;
+          bodyGroup.add(torso, tail);
+
+          [-0.34, 0.34].forEach((x) => {
+            const foot = new T.Mesh(new T.SphereGeometry(0.21, 14, 14), cream);
+            foot.scale.set(1, 0.7, 1.3);
+            foot.position.set(x, -0.78, 0.3);
+            bodyGroup.add(foot);
+          });
+
+          headGroup.position.set(0, 0.48, 0.08);
+          const head = new T.Mesh(new T.SphereGeometry(0.73, 24, 24), cream);
+          head.scale.set(1.05, 0.95, 0.96);
+          headGroup.add(head);
+
+          // Long Floppy Lop Ears pivoted near top of head
+          const earGeo = new T.SphereGeometry(0.22, 16, 16);
+          earGeo.scale(0.85, 2.35, 0.55);
+          earGeo.translate(0, -0.42, 0);
+          parts.leftEar = new T.Mesh(earGeo, pinkEar);
+          parts.leftEar.position.set(-0.66, 0.34, 0.04);
+          parts.leftEar.rotation.z = -0.22;
+          parts.rightEar = new T.Mesh(earGeo, pinkEar);
+          parts.rightEar.position.set(0.66, 0.34, 0.04);
+          parts.rightEar.rotation.z = 0.22;
+          headGroup.add(parts.leftEar, parts.rightEar);
+
+          const nose = new T.Mesh(new T.SphereGeometry(0.08, 12, 12), nosePink);
+          nose.position.set(0, -0.05, 0.7);
+          headGroup.add(nose);
+          addGlossyEyes(headGroup, 0.29, 0.06, 0.65);
+          addBlush(headGroup, 0.44, -0.1, 0.56);
+
+        } else if (petId === "redpanda") {
+          const rust = mat(0xea580c);
+          const choco = mat(0x431407);
+          const white = mat(0xfff7ed);
+
+          const torso = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), choco);
+          torso.scale.set(1, 0.96, 0.92);
+          torso.position.y = -0.26;
+          const belly = new T.Mesh(new T.SphereGeometry(0.55, 18, 18), rust);
+          belly.position.set(0, -0.18, 0.22);
+          bodyGroup.add(torso, belly);
+
+          // Articulated Dark-Brown Front Arms for Standing "Arms-Up Intimidating Cute Pose"!
+          const armGeo = new T.SphereGeometry(0.2, 14, 14);
+          armGeo.scale(0.85, 1.45, 0.85);
+          armGeo.translate(0, -0.18, 0);
+          parts.leftArm = new T.Mesh(armGeo, choco);
+          parts.leftArm.position.set(-0.62, -0.12, 0.35);
+          parts.leftArm.rotation.z = 0.3;
+          parts.rightArm = new T.Mesh(armGeo, choco);
+          parts.rightArm.position.set(0.62, -0.12, 0.35);
+          parts.rightArm.rotation.z = -0.3;
+          bodyGroup.add(parts.leftArm, parts.rightArm);
+
+          // Striped Fluffy Tail
+          const tailGroup = new T.Group();
+          for (let i = 0; i < 4; i += 1) {
+            const seg = new T.Mesh(new T.SphereGeometry(0.22 - i * 0.02, 14, 14), i % 2 === 0 ? rust : choco);
+            seg.position.set(0, i * 0.06, -0.22 * i);
+            tailGroup.add(seg);
+          }
+          tailGroup.position.set(0, -0.42, -0.68);
+          parts.tail = tailGroup;
+          bodyGroup.add(tailGroup);
+
+          headGroup.position.set(0, 0.48, 0.08);
+          const head = new T.Mesh(new T.SphereGeometry(0.74, 24, 24), rust);
+          head.scale.set(1.08, 0.94, 0.96);
+          const muzzle = new T.Mesh(new T.SphereGeometry(0.32, 16, 16), white);
+          muzzle.position.set(0, -0.14, 0.56);
+          headGroup.add(head, muzzle);
+
+          [-1, 1].forEach((side) => {
+            const brow = new T.Mesh(new T.SphereGeometry(0.13, 12, 12), white);
+            brow.scale.set(1.2, 0.7, 0.5);
+            brow.position.set(side * 0.28, 0.28, 0.62);
+            const cheek = new T.Mesh(new T.SphereGeometry(0.24, 14, 14), white);
+            cheek.position.set(side * 0.48, -0.12, 0.45);
+            const ear = new T.Mesh(new T.SphereGeometry(0.23, 14, 14), white);
+            ear.position.set(side * 0.52, 0.58, 0.02);
+            const inner = new T.Mesh(new T.SphereGeometry(0.14, 12, 12), rust);
+            inner.position.set(side * 0.52, 0.58, 0.14);
+            headGroup.add(brow, cheek, ear, inner);
+            if (side < 0) parts.leftEar = ear; else parts.rightEar = ear;
+          });
+          const nose = new T.Mesh(new T.SphereGeometry(0.09, 12, 12), glossyEyeMat);
+          nose.position.set(0, -0.06, 0.8);
+          headGroup.add(nose);
+          addGlossyEyes(headGroup, 0.3, 0.06, 0.65);
+
+        } else if (petId === "penguin") {
+          const slate = mat(0x1e293b, 0.42);
+          const snowy = mat(0xf8fafc, 0.5);
+          const gold = mat(0xfde047, 0.5);
+          const orange = mat(0xf97316, 0.4);
+
+          const torso = new T.Mesh(new T.SphereGeometry(0.8, 26, 26), slate);
+          torso.scale.set(0.95, 1.15, 0.92);
+          torso.position.y = -0.02;
+          const belly = new T.Mesh(new T.SphereGeometry(0.68, 22, 22), snowy);
+          belly.scale.set(0.88, 1.04, 0.65);
+          belly.position.set(0, -0.1, 0.35);
+          bodyGroup.add(torso, belly);
+
+          // Flippers
+          const flipGeo = new T.SphereGeometry(0.2, 16, 16);
+          flipGeo.scale(0.55, 2.0, 0.85);
+          parts.leftArm = new T.Mesh(flipGeo, slate);
+          parts.leftArm.position.set(-0.78, -0.08, 0.08);
+          parts.leftArm.rotation.z = 0.25;
+          parts.rightArm = new T.Mesh(flipGeo, slate);
+          parts.rightArm.position.set(0.78, -0.08, 0.08);
+          parts.rightArm.rotation.z = -0.25;
+          bodyGroup.add(parts.leftArm, parts.rightArm);
+
+          [-0.3, 0.3].forEach((x) => {
+            const foot = new T.Mesh(new T.SphereGeometry(0.22, 14, 14), orange);
+            foot.scale.set(1.1, 0.45, 1.4);
+            foot.position.set(x, -0.84, 0.25);
+            bodyGroup.add(foot);
+          });
+
+          headGroup.position.set(0, 0.46, 0.06);
+          const beak = new T.Mesh(new T.ConeGeometry(0.18, 0.38, 14), orange);
+          beak.rotation.x = Math.PI / 2;
+          beak.position.set(0, -0.04, 0.78);
+          headGroup.add(beak);
+          [-0.45, 0.45].forEach((x) => {
+            const cheek = new T.Mesh(new T.SphereGeometry(0.16, 14, 14), gold);
+            cheek.scale.set(0.8, 0.65, 0.5);
+            cheek.position.set(x, -0.06, 0.56);
+            headGroup.add(cheek);
+          });
+          addGlossyEyes(headGroup, 0.28, 0.1, 0.64);
+
+        } else {
+          // Default: Shiba Inu (柴犬)
+          const shibaGold = mat(0xf59e0b);
+          const cream = mat(0xfef3c7);
+          const red = mat(0xef4444, 0.4);
+          const bellGold = mat(0xfde047, 0.2, 0.55);
+
+          const torso = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), shibaGold);
+          torso.scale.set(1, 0.92, 0.96);
+          torso.position.y = -0.26;
+          const chest = new T.Mesh(new T.SphereGeometry(0.54, 18, 18), cream);
+          chest.position.set(0, -0.28, 0.34);
+          const collar = new T.Mesh(new T.TorusGeometry(0.46, 0.075, 12, 24), red);
+          collar.rotation.x = Math.PI / 2 + 0.12;
+          collar.position.set(0, 0.08, 0.08);
+          const bell = new T.Mesh(new T.SphereGeometry(0.11, 14, 14), bellGold);
+          bell.position.set(0, 0.01, 0.55);
+          bodyGroup.add(torso, chest, collar, bell);
+
+          [-0.36, 0.36].forEach((x) => {
+            const paw = new T.Mesh(new T.SphereGeometry(0.2, 14, 14), cream);
+            paw.position.set(x, -0.78, 0.32);
+            bodyGroup.add(paw);
+          });
+
+          // Curled Shiba Donut Tail!
+          const tail = new T.Mesh(new T.TorusGeometry(0.24, 0.11, 14, 22, Math.PI * 1.45), shibaGold);
+          tail.position.set(0, -0.1, -0.78);
+          tail.rotation.y = Math.PI / 2;
+          parts.tail = tail;
+          bodyGroup.add(tail);
+
+          headGroup.position.set(0, 0.5, 0.08);
+          const head = new T.Mesh(new T.SphereGeometry(0.76, 26, 26), shibaGold);
+          head.scale.set(1.08, 0.94, 0.96);
+          const muzzle = new T.Mesh(new T.SphereGeometry(0.42, 18, 18), cream);
+          muzzle.scale.set(1.25, 0.82, 0.85);
+          muzzle.position.set(0, -0.16, 0.5);
+          headGroup.add(head, muzzle);
+
+          const earGeo = new T.ConeGeometry(0.24, 0.48, 14);
+          parts.leftEar = new T.Mesh(earGeo, shibaGold);
+          parts.leftEar.position.set(-0.48, 0.68, 0.04);
+          parts.leftEar.rotation.z = 0.25;
+          parts.rightEar = new T.Mesh(earGeo, shibaGold);
+          parts.rightEar.position.set(0.48, 0.68, 0.04);
+          parts.rightEar.rotation.z = -0.25;
+          headGroup.add(parts.leftEar, parts.rightEar);
+
+          // Cute Shiba Eyebrow Dots
+          [-0.27, 0.27].forEach((x) => {
+            const dot = new T.Mesh(new T.SphereGeometry(0.085, 10, 10), cream);
+            dot.scale.set(1.2, 0.75, 0.5);
+            dot.position.set(x, 0.26, 0.66);
+            headGroup.add(dot);
+          });
+          const nose = new T.Mesh(new T.SphereGeometry(0.095, 12, 12), glossyEyeMat);
+          nose.position.set(0, -0.07, 0.84);
+          headGroup.add(nose);
+          addGlossyEyes(headGroup, 0.3, 0.05, 0.67);
+          addBlush(headGroup, 0.48, -0.1, 0.56);
+        }
+
+        bodyGroup.add(headGroup);
+        root.add(bodyGroup);
+        return parts;
+      }
+
+      // Reusable Live Three.js 3D Pet Stage (with automatic SVG fallback if offline)
+      function createThreePetStage(containerEl, initialPetId, size = 88) {
+        if (!containerEl) return null;
+        let currentPetId = initialPetId;
+        let trickActiveUntil = 0;
+        let trickStartTs = 0;
+        let facingYaw = 0;
+        let isWalking = false;
+        let paused = false;
+        let rafId = null;
+
+        // Fallback mode if THREE is missing or WebGL fails
+        if (!window.THREE) {
+          const renderFallback = () => {
+            containerEl.innerHTML = `<div class="pet-3d-avatar pet-anim-idle h-full w-full">${renderPetSvg(currentPetId)}</div>`;
+          };
+          renderFallback();
+          return {
+            setPet(id) { currentPetId = id; renderFallback(); },
+            setFacing(yaw) {
+              const inner = containerEl.firstElementChild;
+              if (inner) inner.style.transform = yaw < -0.15 ? "scaleX(-1)" : "scaleX(1)";
+            },
+            setWalking(w) { isWalking = w; },
+            triggerTrick() {
+              const inner = containerEl.firstElementChild;
+              if (!inner) return;
+              inner.classList.remove("pet-anim-spin");
+              void inner.offsetWidth;
+              inner.classList.add("pet-anim-spin");
+            },
+            setPaused(p) { paused = p; }
+          };
+        }
+
+        const T = window.THREE;
+        let renderer;
+        try {
+          renderer = new T.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
+        } catch (_) {
+          containerEl.innerHTML = `<div class="pet-3d-avatar pet-anim-idle h-full w-full">${renderPetSvg(currentPetId)}</div>`;
+          return { setPet(id) { currentPetId = id; containerEl.innerHTML = `<div class="pet-3d-avatar pet-anim-idle h-full w-full">${renderPetSvg(currentPetId)}</div>`; }, setFacing() {}, setWalking() {}, triggerTrick() {}, setPaused() {} };
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(size, size);
+        renderer.setClearColor(0x000000, 0);
+        containerEl.replaceChildren(renderer.domElement);
+        renderer.domElement.style.width = "100%";
+        renderer.domElement.style.height = "100%";
+
+        const scene = new T.Scene();
+        const camera = new T.PerspectiveCamera(36, 1, 0.1, 30);
+        camera.position.set(0, 0.45, 4.35);
+        camera.lookAt(0, 0.08, 0);
+
+        const hemi = new T.HemisphereLight(0xffffff, 0x94a3b8, 0.95);
+        scene.add(hemi);
+        const dir = new T.DirectionalLight(0xfffbeb, 0.95);
+        dir.position.set(2.5, 4.5, 4.0);
+        scene.add(dir);
+        const rim = new T.DirectionalLight(0x93c5fd, 0.45);
+        rim.position.set(-3, 2, -2.5);
+        scene.add(rim);
+
+        let petParts = buildThreeChibiPet(currentPetId);
+        scene.add(petParts.root);
+
+        function animate(now) {
+          rafId = requestAnimationFrame(animate);
+          if (paused) return;
+          const t = now * 0.001;
+          const inTrick = now < trickActiveUntil;
+          const p = inTrick ? Math.min(1, (now - trickStartTs) / (trickActiveUntil - trickStartTs)) : 0;
+
+          // Smoothly rotate toward walking direction
+          petParts.root.rotation.y += (facingYaw - petParts.root.rotation.y) * 0.12;
+
+          // Reset base transforms cleanly before applying species animations
+          petParts.bodyGroup.position.set(0, 0, 0);
+          petParts.bodyGroup.rotation.set(0, 0, 0);
+          petParts.headGroup.rotation.set(0, 0, 0);
+          if (petParts.leftArm) petParts.leftArm.rotation.set(0, 0, currentPetId === "redpanda" || currentPetId === "penguin" ? 0.28 : 0);
+          if (petParts.rightArm) petParts.rightArm.rotation.set(0, 0, currentPetId === "redpanda" || currentPetId === "penguin" ? -0.28 : 0);
+
+          // Walking bob vs gentle breathing idle
+          if (isWalking && !inTrick) {
+            petParts.bodyGroup.position.y = Math.abs(Math.sin(t * 10)) * 0.16;
+            petParts.bodyGroup.rotation.z = Math.sin(t * 10) * 0.09;
+          } else {
+            petParts.bodyGroup.position.y = Math.sin(t * 2.6) * 0.05;
+          }
+
+          // Species-Unique Idle Animations
+          if (currentPetId === "shiba" && petParts.tail) {
+            petParts.tail.rotation.z = Math.sin(t * 9) * 0.28;
+          } else if (currentPetId === "calico" && petParts.tail) {
+            petParts.tail.rotation.z = Math.sin(t * 3.5) * 0.35;
+          } else if (currentPetId === "capybara" && petParts.yuzu) {
+            petParts.yuzu.position.y = 0.82 + Math.sin(t * 3.2) * 0.03;
+          } else if (currentPetId === "lopbunny") {
+            if (petParts.leftEar) petParts.leftEar.rotation.z = -0.22 + Math.sin(t * 3.2) * 0.08;
+            if (petParts.rightEar) petParts.rightEar.rotation.z = 0.22 - Math.sin(t * 3.2) * 0.08;
+          } else if (currentPetId === "redpanda" && petParts.tail) {
+            petParts.tail.rotation.y = Math.sin(t * 4) * 0.25;
+          } else if (currentPetId === "penguin") {
+            petParts.bodyGroup.rotation.z = Math.sin(t * (isWalking ? 11 : 4.2)) * 0.14;
+          }
+
+          // Species-Unique Tap-to-Play Signature 3D Tricks!
+          if (inTrick) {
+            const env = Math.sin(p * Math.PI);
+            if (currentPetId === "shiba") {
+              // Signature "Shiba Drill" rapid head-shake!
+              petParts.headGroup.rotation.z = Math.sin(t * 48) * 0.42 * env;
+              petParts.headGroup.rotation.y = Math.sin(t * 38) * 0.48 * env;
+              if (petParts.leftEar) petParts.leftEar.rotation.z = 0.25 + Math.sin(t * 50) * 0.35 * env;
+              if (petParts.rightEar) petParts.rightEar.rotation.z = -0.25 - Math.sin(t * 50) * 0.35 * env;
+              petParts.bodyGroup.position.y = env * 0.18;
+            } else if (currentPetId === "calico") {
+              // "Lucky Cat" paw-raise & cute face-wash!
+              if (petParts.rightArm) {
+                petParts.rightArm.rotation.x = -1.65 * env + Math.sin(t * 16) * 0.35 * env;
+                petParts.rightArm.rotation.z = 0.55 * env;
+              }
+              petParts.headGroup.rotation.z = -0.25 * env + Math.sin(t * 10) * 0.12 * env;
+            } else if (currentPetId === "capybara") {
+              // Sleepy happy wiggle + floating 3D yuzu bounce!
+              petParts.bodyGroup.rotation.z = Math.sin(t * 12) * 0.22 * env;
+              petParts.bodyGroup.position.y = Math.abs(Math.sin(t * 12)) * 0.12 * env;
+              if (petParts.yuzu) {
+                petParts.yuzu.position.y = 0.82 + Math.abs(Math.sin(t * 14)) * 0.28 * env;
+                petParts.yuzu.rotation.y += 0.12;
+              }
+            } else if (currentPetId === "lopbunny") {
+              // Alternating ear-flap & high bunny-hop 360° spin!
+              petParts.bodyGroup.position.y = Math.sin(p * Math.PI) * 0.72;
+              petParts.bodyGroup.rotation.y = p * Math.PI * 2;
+              if (petParts.leftEar) petParts.leftEar.rotation.z = -0.22 - Math.abs(Math.sin(t * 18)) * 1.1 * env;
+              if (petParts.rightEar) petParts.rightEar.rotation.z = 0.22 + Math.abs(Math.cos(t * 18)) * 1.1 * env;
+            } else if (currentPetId === "redpanda") {
+              // Standing "arms-up intimidating cute pose"!
+              petParts.bodyGroup.position.y = 0.22 * env;
+              petParts.bodyGroup.rotation.x = -0.18 * env;
+              if (petParts.leftArm) {
+                petParts.leftArm.rotation.z = 2.4 * env + Math.sin(t * 18) * 0.25 * env;
+                petParts.leftArm.rotation.x = -0.35 * env;
+              }
+              if (petParts.rightArm) {
+                petParts.rightArm.rotation.z = -2.4 * env - Math.sin(t * 18) * 0.25 * env;
+                petParts.rightArm.rotation.x = -0.35 * env;
+              }
+            } else if (currentPetId === "penguin") {
+              // Belly-slide forward tilt & rapid flipper-flap!
+              petParts.bodyGroup.rotation.x = 1.05 * env;
+              petParts.bodyGroup.position.y = -0.16 * env;
+              petParts.bodyGroup.position.z = Math.sin(p * Math.PI) * 0.45;
+              if (petParts.leftArm) petParts.leftArm.rotation.z = 0.4 + Math.sin(t * 32) * 0.85 * env;
+              if (petParts.rightArm) petParts.rightArm.rotation.z = -0.4 - Math.sin(t * 32) * 0.85 * env;
+            }
+          }
+
+          renderer.render(scene, camera);
+        }
+        rafId = requestAnimationFrame(animate);
+
+        return {
+          setPet(nextId) {
+            if (nextId === currentPetId) return;
+            currentPetId = nextId;
+            scene.remove(petParts.root);
+            petParts = buildThreeChibiPet(currentPetId);
+            scene.add(petParts.root);
+          },
+          setFacing(yaw) { facingYaw = yaw; },
+          setWalking(w) { isWalking = w; },
+          triggerTrick(durationMs = 1350) {
+            trickStartTs = performance.now();
+            trickActiveUntil = trickStartTs + durationMs;
+          },
+          setPaused(p) { paused = p; },
+          destroy() {
+            if (rafId) cancelAnimationFrame(rafId);
+            renderer.dispose();
+          }
+        };
+      }
+
+      // =======================================================================
+      // State Persistence: pocket_audit_pet_v1
+      // =======================================================================
       function loadPetState() {
         try {
           const saved = JSON.parse(localStorage.getItem(PET_STORAGE_KEY) || "{}");
           const validPet = PET_CATALOG.some((p) => p.id === saved.petId) ? saved.petId : "shiba";
           const catalogItem = PET_CATALOG.find((p) => p.id === validPet) || PET_CATALOG[0];
+          const validTheme = VILLA_THEMES.some((t) => t.id === saved.theme) ? saved.theme : "nordic";
+          const unlockedThemes = Array.isArray(saved.unlockedThemes) && saved.unlockedThemes.length
+            ? [...new Set(["nordic", ...saved.unlockedThemes])]
+            : ["nordic"];
           return {
             petId: validPet,
             petName: String(saved.petName || catalogItem.defaultName).trim() || catalogItem.defaultName,
-            coins: Number.isFinite(Number(saved.coins)) ? Math.max(0, Number(saved.coins)) : 60,
-            ownedItems: Array.isArray(saved.ownedItems) ? saved.ownedItems : [],
-            equippedFurniture: Array.isArray(saved.equippedFurniture) ? saved.equippedFurniture : [],
-            equippedToys: Array.isArray(saved.equippedToys) ? saved.equippedToys : [],
-            fedCount: Number(saved.fedCount) || 0,
-            trickIndex: Number(saved.trickIndex) || 0
+            coins: Number.isFinite(Number(saved.coins)) ? Math.max(0, Number(saved.coins)) : 120,
+            hunger: Number.isFinite(Number(saved.hunger)) ? Math.min(100, Math.max(10, Number(saved.hunger))) : 80,
+            happiness: Number.isFinite(Number(saved.happiness)) ? Math.min(100, Math.max(10, Number(saved.happiness))) : 85,
+            ownedItems: Array.isArray(saved.ownedItems) ? saved.ownedItems : ["furn_cloudbed", "decor_monstera"],
+            placedItems: Array.isArray(saved.placedItems) ? saved.placedItems : [
+              { instanceId: "init_bed", itemId: "furn_cloudbed", x: 22, y: 78, flipped: false },
+              { instanceId: "init_plant", itemId: "decor_monstera", x: 84, y: 62, flipped: false }
+            ],
+            theme: validTheme,
+            unlockedThemes,
+            showRoaming: saved.showRoaming !== false
           };
         } catch (_) {
           return {
             petId: "shiba",
             petName: "小柴",
-            coins: 60,
-            ownedItems: [],
-            equippedFurniture: [],
-            equippedToys: [],
-            fedCount: 0,
-            trickIndex: 0
+            coins: 120,
+            hunger: 80,
+            happiness: 85,
+            ownedItems: ["furn_cloudbed", "decor_monstera"],
+            placedItems: [
+              { instanceId: "init_bed", itemId: "furn_cloudbed", x: 22, y: 78, flipped: false },
+              { instanceId: "init_plant", itemId: "decor_monstera", x: 84, y: 62, flipped: false }
+            ],
+            theme: "nordic",
+            unlockedThemes: ["nordic"],
+            showRoaming: true
           };
         }
       }
@@ -9727,379 +10457,711 @@
         }
       }
 
-      function getBudgetGreeting(state) {
+      function getBudgetStatusInfo(state) {
         const garden = loadPocketGardenState();
         const todaySpend = getTodayPersonalSpend();
         const target = Number(garden.dailyTarget) || 150;
-        if (todaySpend === 0) return `早安！${state.petName}陪你今日零支出衝刺 ✨`;
-        if (todaySpend <= target * 0.6) return `今日只使咗 $${todaySpend.toFixed(0)}，超自律！💛`;
-        if (todaySpend <= target) return `仲喺預算 HK$${target} 內，加油！🐾`;
-        return `今日超支少少喇～小心荷包呀！💡`;
+        if (todaySpend === 0) {
+          return { pillClass: "badge-healthy", pillText: "預算健康", text: `${state.petName}：今日零支出衝刺！` };
+        }
+        if (todaySpend <= target) {
+          return { pillClass: "badge-healthy", pillText: "預算健康", text: `今日 $${todaySpend.toFixed(0)} / $${target}` };
+        }
+        if (todaySpend <= target * 1.25) {
+          return { pillClass: "badge-warn", pillText: "超支少少", text: `已花 $${todaySpend.toFixed(0)}，留意預算喔` };
+        }
+        return { pillClass: "badge-alert", pillText: "荷包告急", text: `已超出每日目標！快停手 🛑` };
       }
 
-      let activePetTab = "room";
-      let activeShopCat = "food";
-      let selectedAdoptPetId = loadPetState().petId;
-      let trickTimerHome = null;
-      let trickTimerRoom = null;
-
-      function renderRoomFurniture(state) {
-        const layer = document.getElementById("pet-room-furniture-layer");
-        if (!layer) return;
-        const pieces = [];
-        const has = (id) => state.equippedFurniture.includes(id) || state.equippedToys.includes(id);
-
-        if (has("furn_window")) {
-          pieces.push(`
-            <div class="absolute left-6 top-4 h-20 w-24 overflow-hidden rounded-xl border-4 border-amber-700/80 bg-gradient-to-b from-sky-300 via-sky-200 to-amber-100 shadow-md">
-              <div class="absolute right-2 top-2 h-4 w-4 rounded-full bg-yellow-200 shadow-[0_0_12px_#fef08a]"></div>
-              <div class="absolute left-2 top-5 h-3 w-8 rounded-full bg-white/80"></div>
-              <div class="absolute inset-x-0 top-1/2 h-1 bg-amber-700/70"></div>
-              <div class="absolute inset-y-0 left-1/2 w-1 bg-amber-700/70"></div>
-            </div>`);
-        }
-        if (has("furn_sofa")) {
-          pieces.push(`
-            <div class="absolute right-4 bottom-12 flex flex-col items-center drop-shadow-md">
-              <div class="h-9 w-24 rounded-t-2xl border border-amber-200 bg-gradient-to-b from-amber-50 to-orange-100"></div>
-              <div class="-mt-1 h-5 w-28 rounded-xl border border-amber-300 bg-gradient-to-b from-orange-100 to-amber-200"></div>
-              <div class="flex w-20 justify-between">
-                <span class="h-2.5 w-2 rounded-b bg-amber-800"></span>
-                <span class="h-2.5 w-2 rounded-b bg-amber-800"></span>
-              </div>
-            </div>`);
-        }
-        if (has("furn_bed")) {
-          pieces.push(`
-            <div class="absolute left-4 bottom-5 flex h-10 w-24 items-center justify-center rounded-full border-4 border-pink-300 bg-gradient-to-b from-pink-100 to-rose-200 shadow-md">
-              <div class="h-5 w-16 rounded-full bg-white/80"></div>
-            </div>`);
-        }
-        if (has("furn_gold")) {
-          pieces.push(`
-            <div class="absolute right-6 top-10 flex flex-col items-center drop-shadow">
-              <span class="text-2xl">🪙</span>
-              <span class="-mt-1 rounded-full bg-amber-500/90 px-1.5 py-0.5 text-[9px] font-black text-white">招財</span>
-            </div>`);
-        }
-        if (has("toy_tent")) {
-          pieces.push(`
-            <div class="absolute left-5 bottom-14 text-5xl drop-shadow-md" aria-hidden="true">⛺</div>`);
-        }
-        if (has("toy_tennis")) {
-          pieces.push(`
-            <div class="absolute right-10 bottom-4 text-2xl drop-shadow" aria-hidden="true">🎾</div>`);
-        }
-        if (has("toy_yarn")) {
-          pieces.push(`
-            <div class="absolute left-28 bottom-3 text-2xl drop-shadow" aria-hidden="true">🧶</div>`);
-        }
-        layer.innerHTML = pieces.join("");
+      function spawnFloatHeart(el, emoji = "❤️") {
+        if (!el) return;
+        el.textContent = emoji;
+        el.classList.remove("pet-float-emoji");
+        void el.offsetWidth;
+        el.classList.add("pet-float-emoji");
       }
 
-      function renderPetHeaderAndHome(animateEntrance = false) {
+      // =======================================================================
+      // Three.js Stages: Roaming Pet (88x88), Villa Walker (96x96), Adopt Preview (144x144)
+      // =======================================================================
+      const initialState = loadPetState();
+      const roamingStage = createThreePetStage(document.getElementById("roaming-pet-canvas-slot"), initialState.petId, 88);
+      let villaStage3D = null;
+      let adoptStage3D = null;
+      let villaOpen = false;
+      let activeVillaTab = "furniture";
+      let selectedAdoptPetId = initialState.petId;
+      let selectedDecorInstanceId = null;
+
+      function syncHeaderAndStats() {
         const state = loadPetState();
+        const petInfo = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
         const headerAvatar = document.getElementById("pet-header-avatar");
         const headerCoins = document.getElementById("pet-header-coins");
         const modalCoins = document.getElementById("pet-modal-coins");
-        const homeWrap = document.getElementById("home-pet-avatar-wrap");
-        const homeBubble = document.getElementById("home-pet-bubble");
+        const roamingToggle = document.getElementById("roaming-pet-toggle");
+        const villaRoamToggle = document.getElementById("villa-roaming-toggle");
 
         if (headerAvatar) headerAvatar.innerHTML = renderPetSvg(state.petId);
         if (headerCoins) headerCoins.textContent = String(state.coins);
         if (modalCoins) modalCoins.textContent = `🐾 ${state.coins}`;
+        if (roamingToggle) {
+          roamingToggle.textContent = state.showRoaming ? "👀" : "🙈";
+          roamingToggle.setAttribute("aria-pressed", String(state.showRoaming));
+        }
+        if (villaRoamToggle) {
+          villaRoamToggle.textContent = state.showRoaming ? "漫步: 開" : "漫步: 關";
+        }
+        const nameEl = document.getElementById("villa-pet-name");
+        if (nameEl) nameEl.textContent = `${state.petName}（${petInfo.nameZh} · ${petInfo.nameEn}）`;
+        const hBar = document.getElementById("pet-hunger-bar");
+        const hapBar = document.getElementById("pet-happy-bar");
+        if (hBar) hBar.style.width = `${state.hunger}%`;
+        if (hapBar) hapBar.style.width = `${state.happiness}%`;
 
-        if (homeWrap) {
-          homeWrap.innerHTML = renderPetSvg(state.petId);
-          homeWrap.classList.remove("pet-anim-entrance", "pet-anim-idle", "pet-anim-spin", "pet-anim-belly", "pet-anim-shades", "pet-anim-heart");
-          if (animateEntrance) {
-            void homeWrap.offsetWidth;
-            homeWrap.classList.add("pet-anim-entrance");
-            setTimeout(() => {
-              homeWrap.classList.remove("pet-anim-entrance");
-              homeWrap.classList.add("pet-anim-idle");
-            }, 860);
-          } else {
-            homeWrap.classList.add("pet-anim-idle");
+        if (roamingStage) roamingStage.setPet(state.petId);
+        if (villaStage3D) villaStage3D.setPet(state.petId);
+        updateRoamingBudgetBubble();
+        updateRoamingVisibility();
+      }
+
+      function updateRoamingBudgetBubble() {
+        const state = loadPetState();
+        const info = getBudgetStatusInfo(state);
+        const pill = document.getElementById("roaming-budget-pill");
+        const txt = document.getElementById("roaming-bubble-text");
+        if (pill) {
+          pill.className = `${info.pillClass} rounded-full px-1.5 py-0.5 text-[10px]`;
+          pill.textContent = info.pillText;
+        }
+        if (txt) txt.textContent = info.text;
+      }
+
+      function isAnyBlockingOverlayOpen() {
+        if (villaOpen) return true;
+        const modalIds = ["ocr-modal", "manual-entry-modal", "iou-modal", "wrapped-modal", "story-modal", "onboarding-modal", "help-modal", "shortcut-guide-modal", "quick-add-sheet"];
+        return modalIds.some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains("hidden");
+        });
+      }
+
+      function updateRoamingVisibility() {
+        const layer = document.getElementById("roaming-pet-layer");
+        if (!layer) return;
+        const state = loadPetState();
+        const visible = state.showRoaming && !isAnyBlockingOverlayOpen();
+        layer.classList.toggle("hidden", !visible);
+        if (roamingStage) roamingStage.setPaused(!visible);
+      }
+
+      // =======================================================================
+      // Full-Screen 2D Roaming Pet Movement Loop (Safe Zones)
+      // =======================================================================
+      const roam = {
+        x: 24,
+        y: 160,
+        targetX: 160,
+        targetY: 240,
+        pauseUntil: 0,
+        bubbleHideAt: 0
+      };
+
+      function pickNextRoamWaypoint() {
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const minX = 12;
+        const maxX = Math.max(minX + 20, vw - 104);
+        const minY = 82;
+        const maxY = Math.max(minY + 40, vh - 190);
+        roam.targetX = minX + Math.random() * (maxX - minX);
+        roam.targetY = minY + Math.random() * (maxY - minY);
+      }
+      pickNextRoamWaypoint();
+
+      let lastRoamTs = performance.now();
+      function stepRoamingPet(now) {
+        requestAnimationFrame(stepRoamingPet);
+        const dt = Math.min(0.05, (now - lastRoamTs) / 1000);
+        lastRoamTs = now;
+
+        const layer = document.getElementById("roaming-pet-layer");
+        if (!layer) return;
+        const shouldShow = loadPetState().showRoaming && !isAnyBlockingOverlayOpen();
+        if (layer.classList.contains("hidden") === shouldShow) {
+          layer.classList.toggle("hidden", !shouldShow);
+          if (roamingStage) roamingStage.setPaused(!shouldShow);
+        }
+        if (!shouldShow) return;
+
+        const bubble = document.getElementById("roaming-pet-bubble");
+        if (now < roam.pauseUntil) {
+          if (roamingStage) {
+            roamingStage.setWalking(false);
+            roamingStage.setFacing(0);
           }
+          if (bubble) bubble.style.opacity = "1";
+          return;
         }
-        if (homeBubble) {
-          homeBubble.textContent = getBudgetGreeting(state);
+
+        const dx = roam.targetX - roam.x;
+        const dy = roam.targetY - roam.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 10) {
+          roam.pauseUntil = now + 2600 + Math.random() * 2400;
+          updateRoamingBudgetBubble();
+          pickNextRoamWaypoint();
+          return;
+        }
+
+        const speed = 44; // px per second — smooth leisurely stroll
+        const vx = (dx / dist) * speed;
+        const vy = (dy / dist) * speed;
+        roam.x += vx * dt;
+        roam.y += vy * dt;
+
+        // Clamp on viewport resize
+        const maxX = Math.max(12, (window.innerWidth || 390) - 100);
+        const maxY = Math.max(82, (window.innerHeight || 844) - 185);
+        roam.x = Math.max(8, Math.min(maxX, roam.x));
+        roam.y = Math.max(76, Math.min(maxY, roam.y));
+
+        layer.style.transform = `translate3d(${roam.x.toFixed(1)}px, ${roam.y.toFixed(1)}px, 0)`;
+        if (roamingStage) {
+          roamingStage.setWalking(true);
+          roamingStage.setFacing(Math.atan2(vx, 42) * 0.85);
+        }
+        if (bubble) bubble.style.opacity = now < roam.bubbleHideAt ? "1" : "0.92";
+      }
+      requestAnimationFrame(stepRoamingPet);
+
+      // =======================================================================
+      // Dedicated Full-Screen Pet Villa + Free Drag-and-Drop + 4 Room Themes
+      // =======================================================================
+      const villaWalker = { x: 140, y: 170, tx: 180, ty: 185, pauseUntil: 0 };
+
+      function stepVillaWalker(now) {
+        requestAnimationFrame(stepVillaWalker);
+        if (!villaOpen) return;
+        const stage = document.getElementById("villa-stage");
+        const walkerEl = document.getElementById("villa-pet-walker");
+        if (!stage || !walkerEl) return;
+
+        const w = stage.clientWidth || 360;
+        const h = stage.clientHeight || 320;
+        const minX = 24;
+        const maxX = Math.max(minX + 30, w - 116);
+        const minY = h * 0.42;
+        const maxY = Math.max(minY + 20, h - 120);
+
+        if (now < villaWalker.pauseUntil) {
+          if (villaStage3D) {
+            villaStage3D.setWalking(false);
+            villaStage3D.setFacing(0);
+          }
+          return;
+        }
+        const dx = villaWalker.tx - villaWalker.x;
+        const dy = villaWalker.ty - villaWalker.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 10) {
+          villaWalker.pauseUntil = now + 2200 + Math.random() * 2000;
+          const state = loadPetState();
+          // Occasionally walk near a placed furniture item and react!
+          if (state.placedItems.length && Math.random() < 0.65) {
+            const pick = state.placedItems[Math.floor(Math.random() * state.placedItems.length)];
+            const meta = SHOP_ITEMS.find((s) => s.id === pick.itemId);
+            villaWalker.tx = Math.max(minX, Math.min(maxX, (pick.x / 100) * w - 48));
+            villaWalker.ty = Math.max(minY, Math.min(maxY, (pick.y / 100) * h - 64));
+            const vb = document.getElementById("villa-pet-bubble");
+            if (vb && meta?.reaction) vb.textContent = meta.reaction;
+          } else {
+            villaWalker.tx = minX + Math.random() * (maxX - minX);
+            villaWalker.ty = minY + Math.random() * (maxY - minY);
+          }
+          return;
+        }
+        const step = 0.72;
+        villaWalker.x += (dx / dist) * step;
+        villaWalker.y += (dy / dist) * step;
+        walkerEl.style.transform = `translate3d(${villaWalker.x.toFixed(1)}px, ${villaWalker.y.toFixed(1)}px, 0)`;
+        if (villaStage3D) {
+          villaStage3D.setWalking(true);
+          villaStage3D.setFacing(Math.atan2(dx, 55) * 0.9);
+        }
+      }
+      requestAnimationFrame(stepVillaWalker);
+
+      function renderVillaBackdrop(themeId) {
+        const stage = document.getElementById("villa-stage");
+        const art = document.getElementById("villa-backdrop-art");
+        if (!stage || !art) return;
+        stage.classList.remove("villa-theme-nordic", "villa-theme-tatami", "villa-theme-starry", "villa-theme-ocean");
+        stage.classList.add(`villa-theme-${themeId}`);
+
+        if (themeId === "tatami") {
+          art.innerHTML = `
+            <div class="absolute left-6 top-6 h-28 w-36 rounded-lg border-4 border-stone-700 bg-amber-50/90 shadow-inner">
+              <div class="grid h-full w-full grid-cols-3 grid-rows-3 border-stone-500/40">
+                ${Array(9).fill('<div class="border border-stone-400/50"></div>').join("")}
+              </div>
+              <div class="absolute right-3 top-3 h-7 w-7 rounded-full bg-amber-200/80"></div>
+            </div>
+            <div class="absolute right-8 top-8 h-24 w-24 rounded-full border-4 border-stone-700 bg-gradient-to-b from-amber-100 to-orange-100 opacity-90 shadow">
+              <div class="mt-4 text-center text-3xl">🎋</div>
+            </div>`;
+        } else if (themeId === "starry") {
+          art.innerHTML = `
+            <div class="absolute inset-x-8 top-4 h-28 overflow-hidden rounded-2xl border-2 border-indigo-400/40 bg-gradient-to-b from-slate-950 via-indigo-950 to-indigo-900/80 shadow-lg">
+              <div class="absolute right-6 top-3 text-2xl">🌙</div>
+              <span class="absolute left-6 top-5 text-xs text-yellow-200">✦</span>
+              <span class="absolute left-20 top-12 text-[10px] text-sky-200">✧</span>
+              <span class="absolute left-1/2 top-4 text-xs text-amber-200">✦</span>
+              <span class="absolute right-20 top-14 text-[10px] text-indigo-200">✦</span>
+              <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+            </div>`;
+        } else if (themeId === "ocean") {
+          art.innerHTML = `
+            <div class="absolute inset-x-4 top-3 h-36 overflow-hidden rounded-2xl border-4 border-white/80 bg-gradient-to-b from-sky-200 via-sky-300 to-cyan-500 shadow-inner">
+              <div class="absolute right-7 top-3 h-9 w-9 rounded-full bg-yellow-200 shadow-[0_0_24px_#fef08a]"></div>
+              <div class="absolute left-8 top-6 h-4 w-16 rounded-full bg-white/80"></div>
+              <div class="absolute left-28 top-10 h-3 w-12 rounded-full bg-white/70"></div>
+              <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-cyan-400 to-blue-600/80"></div>
+              <div class="absolute bottom-4 left-12 text-lg">⛵</div>
+              <div class="absolute inset-y-0 left-1/3 w-1 bg-white/60"></div>
+              <div class="absolute inset-y-0 right-1/3 w-1 bg-white/60"></div>
+            </div>`;
+        } else {
+          // Nordic Oak
+          art.innerHTML = `
+            <div class="absolute left-6 top-6 h-28 w-28 overflow-hidden rounded-t-full border-4 border-amber-800/75 bg-gradient-to-b from-sky-200 via-sky-100 to-amber-50 shadow-inner">
+              <div class="absolute right-4 top-4 h-6 w-6 rounded-full bg-yellow-200 shadow-[0_0_14px_#fef08a]"></div>
+              <div class="absolute inset-x-0 top-1/2 h-1 bg-amber-800/60"></div>
+              <div class="absolute inset-y-0 left-1/2 w-1 bg-amber-800/60"></div>
+            </div>
+            <div class="absolute right-8 top-7 h-16 w-20 rounded-xl border-4 border-amber-800/70 bg-white/85 p-1.5 shadow-sm">
+              <div class="flex h-full w-full items-center justify-center rounded bg-emerald-50 text-xl">🏔️</div>
+            </div>`;
         }
       }
 
-      function playPetTrick(target = "home") {
+      function updateDecorToolbar() {
+        const toolbar = document.getElementById("villa-decor-toolbar");
+        const nameEl = document.getElementById("villa-selected-name");
+        if (!toolbar) return;
+        if (!selectedDecorInstanceId) {
+          toolbar.classList.add("hidden");
+          toolbar.classList.remove("flex");
+          return;
+        }
         const state = loadPetState();
-        const trick = PET_TRICKS[state.trickIndex % PET_TRICKS.length];
-        state.trickIndex = (state.trickIndex + 1) % PET_TRICKS.length;
-        savePetState(state);
-
-        const wrapId = target === "room" ? "pet-room-avatar" : "home-pet-avatar-wrap";
-        const fxId = target === "room" ? "pet-room-fx" : "home-pet-fx";
-        const bubbleId = target === "room" ? "pet-room-bubble" : "home-pet-bubble";
-        const wrap = document.getElementById(wrapId);
-        const fx = document.getElementById(fxId);
-        const bubble = document.getElementById(bubbleId);
-        const trickLabel = document.getElementById("pet-room-trick-label");
-
-        if (wrap) {
-          wrap.innerHTML = renderPetSvg(state.petId, { shades: Boolean(trick.shades) });
-          wrap.classList.remove("pet-anim-idle", "pet-anim-entrance", "pet-anim-spin", "pet-anim-belly", "pet-anim-shades", "pet-anim-heart");
-          void wrap.offsetWidth;
-          wrap.classList.add(trick.animClass);
-
-          const clearExisting = target === "room" ? trickTimerRoom : trickTimerHome;
-          if (clearExisting) clearTimeout(clearExisting);
-          const nextTimer = setTimeout(() => {
-            wrap.classList.remove(trick.animClass);
-            if (trick.shades) wrap.innerHTML = renderPetSvg(state.petId);
-            wrap.classList.add("pet-anim-idle");
-          }, trick.shades ? 1650 : 1100);
-          if (target === "room") trickTimerRoom = nextTimer;
-          else trickTimerHome = nextTimer;
+        const placed = state.placedItems.find((p) => p.instanceId === selectedDecorInstanceId);
+        if (!placed) {
+          selectedDecorInstanceId = null;
+          toolbar.classList.add("hidden");
+          toolbar.classList.remove("flex");
+          return;
         }
-        if (fx) {
-          fx.textContent = trick.fx;
-          fx.classList.remove("pet-float-emoji");
-          void fx.offsetWidth;
-          fx.classList.add("pet-float-emoji");
-        }
-        if (bubble) bubble.textContent = trick.speech;
-        if (target === "room" && trickLabel) trickLabel.textContent = `剛才表演：${trick.label}`;
+        const meta = SHOP_ITEMS.find((s) => s.id === placed.itemId);
+        if (nameEl) nameEl.textContent = meta ? meta.name : "擺設";
+        toolbar.classList.remove("hidden");
+        toolbar.classList.add("flex");
       }
 
-      function renderPetCabinRoom() {
+      function renderVillaDecorItems() {
+        const layer = document.getElementById("villa-items-layer");
+        const stage = document.getElementById("villa-stage");
+        if (!layer || !stage) return;
         const state = loadPetState();
-        const petInfo = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
-        const roomAvatar = document.getElementById("pet-room-avatar");
-        const roomName = document.getElementById("pet-room-name");
-        const roomBubble = document.getElementById("pet-room-bubble");
-        const modalCoins = document.getElementById("pet-modal-coins");
+        layer.replaceChildren();
 
-        if (modalCoins) modalCoins.textContent = `🐾 ${state.coins}`;
-        if (roomName) roomName.textContent = `${state.petName}（${petInfo.nameZh} · ${petInfo.nameEn}）`;
-        if (roomBubble) roomBubble.textContent = getBudgetGreeting(state);
-        if (roomAvatar) {
-          roomAvatar.innerHTML = renderPetSvg(state.petId);
-          roomAvatar.classList.add("pet-anim-idle");
-        }
-        renderRoomFurniture(state);
+        state.placedItems.forEach((placed) => {
+          const meta = SHOP_ITEMS.find((s) => s.id === placed.itemId);
+          if (!meta) return;
+          const wrap = document.createElement("div");
+          wrap.className = `villa-decor-item${placed.instanceId === selectedDecorInstanceId ? " is-selected" : ""}`;
+          wrap.style.left = `${placed.x}%`;
+          wrap.style.top = `${placed.y}%`;
+          wrap.style.width = `${meta.width || 72}px`;
+          wrap.style.zIndex = meta.id === "decor_rug" ? "1" : String(Math.round(placed.y));
+          wrap.dataset.instanceId = placed.instanceId;
+
+          const inner = document.createElement("div");
+          inner.style.transform = placed.flipped ? "scaleX(-1)" : "scaleX(1)";
+          inner.style.transition = "transform 0.18s ease";
+          inner.innerHTML = renderDecorSvg(meta.id);
+          wrap.append(inner);
+
+          // Free Drag-and-Drop (Touch + Mouse with e.preventDefault on touchmove)
+          let dragging = false;
+          let moved = false;
+          let startClientX = 0;
+          let startClientY = 0;
+          let origX = placed.x;
+          let origY = placed.y;
+
+          const beginDrag = (clientX, clientY) => {
+            dragging = true;
+            moved = false;
+            startClientX = clientX;
+            startClientY = clientY;
+            const cur = loadPetState().placedItems.find((p) => p.instanceId === placed.instanceId);
+            origX = cur ? cur.x : placed.x;
+            origY = cur ? cur.y : placed.y;
+            selectedDecorInstanceId = placed.instanceId;
+            layer.querySelectorAll(".villa-decor-item").forEach((n) => n.classList.remove("is-selected"));
+            wrap.classList.add("is-selected");
+            updateDecorToolbar();
+          };
+
+          const moveDrag = (clientX, clientY) => {
+            if (!dragging) return;
+            const rect = stage.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const dxPct = ((clientX - startClientX) / rect.width) * 100;
+            const dyPct = ((clientY - startClientY) / rect.height) * 100;
+            if (Math.abs(clientX - startClientX) > 4 || Math.abs(clientY - startClientY) > 4) moved = true;
+            const nx = Math.max(8, Math.min(92, origX + dxPct));
+            const ny = Math.max(16, Math.min(90, origY + dyPct));
+            wrap.style.left = `${nx.toFixed(1)}%`;
+            wrap.style.top = `${ny.toFixed(1)}%`;
+            if (meta.id !== "decor_rug") wrap.style.zIndex = String(Math.round(ny));
+            placed.x = nx;
+            placed.y = ny;
+          };
+
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            const curState = loadPetState();
+            const target = curState.placedItems.find((p) => p.instanceId === placed.instanceId);
+            if (target) {
+              target.x = Number(placed.x.toFixed(1));
+              target.y = Number(placed.y.toFixed(1));
+              savePetState(curState);
+            }
+          };
+
+          wrap.addEventListener("touchstart", (e) => {
+            if (!e.touches.length) return;
+            e.stopPropagation();
+            beginDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+          wrap.addEventListener("touchmove", (e) => {
+            if (!dragging || !e.touches.length) return;
+            e.preventDefault();
+            e.stopPropagation();
+            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: false });
+          wrap.addEventListener("touchend", endDrag);
+
+          wrap.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            beginDrag(e.clientX, e.clientY);
+            const onMove = (ev) => moveDrag(ev.clientX, ev.clientY);
+            const onUp = () => {
+              window.removeEventListener("mousemove", onMove);
+              window.removeEventListener("mouseup", onUp);
+              endDrag();
+            };
+            window.addEventListener("mousemove", onMove);
+            window.addEventListener("mouseup", onUp);
+          });
+
+          layer.append(wrap);
+        });
+        updateDecorToolbar();
       }
 
-      function renderAdoptGrid() {
-        const grid = document.getElementById("pet-adopt-grid");
-        const nameInput = document.getElementById("pet-adopt-name-input");
+      function renderVillaShop() {
+        const grid = document.getElementById("villa-shop-grid");
         if (!grid) return;
         const state = loadPetState();
         grid.replaceChildren();
 
-        PET_CATALOG.forEach((pet) => {
-          const isSelected = pet.id === selectedAdoptPetId;
-          const isCurrent = pet.id === state.petId;
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = `pet-3d-stage relative flex flex-col items-center rounded-2xl border p-3 text-center transition ${
-            isSelected
-              ? "border-blue-500 bg-blue-50/70 ring-2 ring-blue-400/40"
-              : "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/30"
-          }`;
-          card.innerHTML = `
-            ${isCurrent ? '<span class="absolute right-2 top-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-extrabold text-emerald-700">陪伴中</span>' : ""}
-            <span class="adopt-voice-bubble pointer-events-none absolute -top-2 left-1/2 z-20 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-pink-200 bg-white px-2.5 py-0.5 text-[10px] font-bold text-pink-700 shadow-md"></span>
-            <span class="adopt-fx pointer-events-none absolute left-1/2 top-2 z-20 text-lg"></span>
-            <div class="adopt-pet-svg pet-3d-avatar h-20 w-20">${renderPetSvg(pet.id)}</div>
-            <p class="mt-1 text-xs font-black text-slate-900">${pet.nameZh}</p>
-            <p class="text-[10px] font-semibold text-slate-400">${pet.nameEn}</p>
-            <p class="mt-0.5 text-[10px] text-amber-700">${pet.tagline}</p>
-          `;
-          card.addEventListener("click", () => {
-            selectedAdoptPetId = pet.id;
-            if (nameInput) nameInput.value = pet.id === state.petId ? state.petName : pet.defaultName;
-            // Re-highlight cards without wiping current animation, then animate this card
-            grid.querySelectorAll("button").forEach((b) => {
-              b.classList.remove("border-blue-500", "bg-blue-50/70", "ring-2", "ring-blue-400/40");
-              b.classList.add("border-slate-200", "bg-white");
-              const oldBubble = b.querySelector(".adopt-voice-bubble");
-              if (oldBubble) oldBubble.classList.add("hidden");
-            });
-            card.classList.remove("border-slate-200", "bg-white");
-            card.classList.add("border-blue-500", "bg-blue-50/70", "ring-2", "ring-blue-400/40");
-
-            const svgWrap = card.querySelector(".adopt-pet-svg");
-            const fx = card.querySelector(".adopt-fx");
-            const voice = card.querySelector(".adopt-voice-bubble");
-            if (svgWrap) {
-              svgWrap.classList.remove("pet-anim-adopt");
-              void svgWrap.offsetWidth;
-              svgWrap.classList.add("pet-anim-adopt");
-            }
-            if (fx) {
-              fx.textContent = "❤️";
-              fx.classList.remove("pet-float-emoji");
-              void fx.offsetWidth;
-              fx.classList.add("pet-float-emoji");
-            }
-            if (voice) {
-              voice.textContent = pet.voice;
-              voice.classList.remove("hidden");
-            }
-          });
-          grid.append(card);
-        });
-
-        const selectedPet = PET_CATALOG.find((p) => p.id === selectedAdoptPetId) || PET_CATALOG[0];
-        if (nameInput && !nameInput.value.trim()) {
-          nameInput.value = selectedPet.id === state.petId ? state.petName : selectedPet.defaultName;
-        }
-      }
-
-      function renderPetShop() {
-        const container = document.getElementById("pet-shop-items");
-        if (!container) return;
-        const state = loadPetState();
-        container.replaceChildren();
-
-        const items = SHOP_ITEMS.filter((item) => item.cat === activeShopCat);
+        const items = SHOP_ITEMS.filter((i) => i.cat === activeVillaTab);
         items.forEach((item) => {
           const owned = item.cat !== "food" && state.ownedItems.includes(item.id);
-          const equipped = item.cat === "furniture"
-            ? state.equippedFurniture.includes(item.id)
-            : item.cat === "toys"
-              ? state.equippedToys.includes(item.id)
-              : false;
+          const placed = item.cat !== "food" && state.placedItems.some((p) => p.itemId === item.id);
 
           const card = document.createElement("div");
-          card.className = "flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm";
+          card.className = "flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-card";
+
+          const left = document.createElement("div");
+          left.className = "flex min-w-0 items-center gap-3";
+          const thumb = document.createElement("div");
+          thumb.className = "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-50 p-1.5";
+          thumb.innerHTML = item.cat === "food" ? `<span class="text-3xl">${item.emoji}</span>` : renderDecorSvg(item.id);
           const info = document.createElement("div");
-          info.className = "flex min-w-0 items-center gap-3";
-          info.innerHTML = `
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-2xl">${item.emoji}</span>
-            <div class="min-w-0">
-              <p class="truncate text-xs font-extrabold text-slate-900">${item.name}</p>
-              <p class="mt-0.5 text-[11px] leading-4 text-slate-500">${item.desc}</p>
-            </div>
-          `;
+          info.className = "min-w-0";
+          info.innerHTML = `<p class="truncate text-xs font-extrabold text-slate-900">${escapeHTML(item.name)}</p><p class="mt-0.5 text-[11px] leading-4 text-slate-500">${escapeHTML(item.desc)}</p>`;
+          left.append(thumb, info);
+
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "min-h-[38px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold transition active:scale-95";
-
           if (item.cat === "food") {
-            const canAfford = state.coins >= item.price;
             btn.textContent = `🐾 ${item.price} 餵食`;
-            btn.className += canAfford
+            btn.className += state.coins >= item.price
               ? " bg-amber-500 text-white hover:bg-amber-600"
-              : " bg-slate-100 text-slate-400";
+              : " bg-slate-100 text-slate-500";
           } else if (owned) {
-            btn.textContent = equipped ? "✓ 已擺放" : "擺放小屋";
-            btn.className += equipped
-              ? " border border-emerald-300 bg-emerald-50 text-emerald-700"
+            btn.textContent = placed ? "✓ 已擺放" : "+ 擺入別墅";
+            btn.className += placed
+              ? " badge-healthy"
               : " bg-blue-600 text-white hover:bg-blue-700";
           } else {
-            const canAfford = state.coins >= item.price;
             btn.textContent = `🐾 ${item.price}`;
-            btn.className += canAfford
+            btn.className += state.coins >= item.price
               ? " bg-slate-900 text-white hover:bg-slate-800"
-              : " bg-slate-100 text-slate-400";
+              : " bg-slate-100 text-slate-500";
           }
 
           btn.addEventListener("click", () => {
             const cur = loadPetState();
             if (item.cat === "food") {
               if (cur.coins < item.price) {
-                showToast(`爪爪幣不足（需要 ${item.price} 🐾），快啲記帳或打卡儲錢賺取！`);
+                showToast(`爪爪幣不足（需要 ${item.price} 🐾），記帳或儲蓄打卡即可獲得！`);
                 return;
               }
               cur.coins -= item.price;
-              cur.fedCount += 1;
+              cur.hunger = Math.min(100, cur.hunger + (item.hunger || 20));
+              cur.happiness = Math.min(100, cur.happiness + (item.happy || 20));
               savePetState(cur);
-              renderPetHeaderAndHome(false);
-              renderPetShop();
-              switchPetCabinTab("room");
-              const roomBubble = document.getElementById("pet-room-bubble");
-              const roomFx = document.getElementById("pet-room-fx");
-              if (roomBubble) roomBubble.textContent = item.reaction;
-              if (roomFx) {
-                roomFx.textContent = item.emoji;
-                roomFx.classList.remove("pet-float-emoji");
-                void roomFx.offsetWidth;
-                roomFx.classList.add("pet-float-emoji");
-              }
-              showToast(`已請 ${cur.petName} 食「${item.name}」！`);
+              syncHeaderAndStats();
+              renderVillaShop();
+              if (villaStage3D) villaStage3D.triggerTrick(1500);
+              const vb = document.getElementById("villa-pet-bubble");
+              if (vb) vb.textContent = item.reaction;
+              spawnFloatHeart(document.getElementById("villa-pet-fx"), `${item.emoji}❤️`);
+              showToast(`😋 已請 ${cur.petName} 品嚐「${item.name}」！`);
               return;
             }
 
-            const alreadyOwned = cur.ownedItems.includes(item.id);
-            if (!alreadyOwned) {
+            if (!cur.ownedItems.includes(item.id)) {
               if (cur.coins < item.price) {
-                showToast(`爪爪幣不足（需要 ${item.price} 🐾），記帳或儲蓄即可獲得！`);
+                showToast(`爪爪幣不足（需要 ${item.price} 🐾），記帳或儲蓄即可賺取！`);
                 return;
               }
               cur.coins -= item.price;
               cur.ownedItems.push(item.id);
-              if (item.cat === "furniture") cur.equippedFurniture.push(item.id);
-              else if (item.cat === "toys") cur.equippedToys.push(item.id);
+              const instId = `${item.id}_${Date.now()}`;
+              cur.placedItems.push({
+                instanceId: instId,
+                itemId: item.id,
+                x: item.defaultPos?.x ?? 50,
+                y: item.defaultPos?.y ?? 70,
+                flipped: false
+              });
+              selectedDecorInstanceId = instId;
               savePetState(cur);
-              renderPetHeaderAndHome(false);
-              renderPetCabinRoom();
-              renderPetShop();
-              showToast(`已購入並擺放「${item.name}」！`);
+              syncHeaderAndStats();
+              renderVillaDecorItems();
+              renderVillaShop();
+              showToast(`🎉 已購入「${item.name}」，可自由拖拉調整位置！`);
             } else {
-              const targetArr = item.cat === "furniture" ? cur.equippedFurniture : cur.equippedToys;
-              const idx = targetArr.indexOf(item.id);
-              if (idx >= 0) targetArr.splice(idx, 1);
-              else targetArr.push(item.id);
+              const existing = cur.placedItems.find((p) => p.itemId === item.id);
+              if (existing) {
+                cur.placedItems = cur.placedItems.filter((p) => p.itemId !== item.id);
+                if (selectedDecorInstanceId === existing.instanceId) selectedDecorInstanceId = null;
+              } else {
+                const instId = `${item.id}_${Date.now()}`;
+                cur.placedItems.push({
+                  instanceId: instId,
+                  itemId: item.id,
+                  x: item.defaultPos?.x ?? 50,
+                  y: item.defaultPos?.y ?? 70,
+                  flipped: false
+                });
+                selectedDecorInstanceId = instId;
+              }
               savePetState(cur);
-              renderPetCabinRoom();
-              renderPetShop();
+              renderVillaDecorItems();
+              renderVillaShop();
             }
           });
 
-          card.append(info, btn);
-          container.append(card);
+          card.append(left, btn);
+          grid.append(card);
         });
       }
 
-      function switchPetCabinTab(tabName) {
-        activePetTab = tabName;
-        document.querySelectorAll(".pet-cabin-tab").forEach((btn) => {
-          const active = btn.dataset.petTab === tabName;
+      function renderVillaThemes() {
+        const panel = document.getElementById("villa-themes-panel");
+        if (!panel) return;
+        const state = loadPetState();
+        panel.replaceChildren();
+
+        VILLA_THEMES.forEach((theme) => {
+          const unlocked = state.unlockedThemes.includes(theme.id);
+          const active = state.theme === theme.id;
+          const card = document.createElement("div");
+          card.className = `flex items-center justify-between gap-3 rounded-2xl border bg-white p-3.5 shadow-card ${active ? "border-blue-500 ring-2 ring-blue-400/30" : "border-slate-200/80"}`;
+          card.innerHTML = `
+            <div class="flex min-w-0 items-center gap-3">
+              <span class="h-12 w-12 shrink-0 rounded-2xl border border-slate-200 shadow-inner" style="background:${theme.preview}"></span>
+              <div class="min-w-0">
+                <p class="truncate text-xs font-extrabold text-slate-900">${escapeHTML(theme.name)}</p>
+                <p class="text-[10px] font-semibold text-slate-400">${escapeHTML(theme.nameEn)}</p>
+                <p class="mt-0.5 text-[11px] text-slate-500">${escapeHTML(theme.desc)}</p>
+              </div>
+            </div>
+          `;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "min-h-[38px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold transition active:scale-95";
+          if (active) {
+            btn.textContent = "✓ 使用中";
+            btn.className += " badge-healthy";
+          } else if (unlocked) {
+            btn.textContent = "套用主題";
+            btn.className += " bg-blue-600 text-white hover:bg-blue-700";
+          } else {
+            btn.textContent = `🐾 ${theme.price}`;
+            btn.className += state.coins >= theme.price ? " bg-slate-900 text-white" : " bg-slate-100 text-slate-500";
+          }
+          btn.addEventListener("click", () => {
+            const cur = loadPetState();
+            if (!cur.unlockedThemes.includes(theme.id)) {
+              if (cur.coins < theme.price) {
+                showToast(`爪爪幣不足（需要 ${theme.price} 🐾）！`);
+                return;
+              }
+              cur.coins -= theme.price;
+              cur.unlockedThemes.push(theme.id);
+            }
+            cur.theme = theme.id;
+            savePetState(cur);
+            syncHeaderAndStats();
+            renderVillaBackdrop(theme.id);
+            renderVillaThemes();
+            showToast(`🎨 已切換別墅主題：「${theme.name}」！`);
+          });
+          card.append(btn);
+          panel.append(card);
+        });
+      }
+
+      function updateAdoptLivePreview(petId, playTrick = true) {
+        selectedAdoptPetId = petId;
+        const pet = PET_CATALOG.find((p) => p.id === petId) || PET_CATALOG[0];
+        const state = loadPetState();
+        if (!adoptStage3D) {
+          adoptStage3D = createThreePetStage(document.getElementById("adopt-3d-canvas-slot"), pet.id, 144);
+        } else {
+          adoptStage3D.setPet(pet.id);
+          adoptStage3D.setPaused(false);
+        }
+        if (playTrick && adoptStage3D) {
+          adoptStage3D.triggerTrick(1500);
+          spawnFloatHeart(document.getElementById("adopt-3d-fx"), "❤️");
+        }
+        const titleEl = document.getElementById("adopt-preview-title");
+        const voiceEl = document.getElementById("adopt-preview-voice");
+        const trickEl = document.getElementById("adopt-preview-trick-desc");
+        const nameInput = document.getElementById("pet-adopt-name-input");
+        if (titleEl) titleEl.textContent = `${pet.nameZh} · ${pet.nameEn}`;
+        if (voiceEl) voiceEl.textContent = pet.voice;
+        if (trickEl) trickEl.textContent = `專屬 3D 動作：${pet.trickName}`;
+        if (nameInput) nameInput.value = pet.id === state.petId ? state.petName : pet.defaultName;
+      }
+
+      function renderAdoptGrid() {
+        const grid = document.getElementById("pet-adopt-grid");
+        if (!grid) return;
+        const state = loadPetState();
+        grid.replaceChildren();
+        PET_CATALOG.forEach((pet) => {
+          const isSelected = pet.id === selectedAdoptPetId;
+          const isCurrent = pet.id === state.petId;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `relative flex flex-col items-center rounded-2xl border p-3 text-center transition active:scale-95 ${
+            isSelected
+              ? "border-blue-500 bg-blue-50/70 ring-2 ring-blue-400/40"
+              : "border-slate-200 bg-white hover:border-amber-300"
+          }`;
+          card.innerHTML = `
+            ${isCurrent ? '<span class="badge-healthy absolute right-2 top-2 rounded-full px-1.5 py-0.5 text-[9px]">陪伴中</span>' : ""}
+            <div class="h-16 w-16">${renderPetSvg(pet.id)}</div>
+            <p class="mt-1 text-xs font-black text-slate-900">${pet.nameZh}</p>
+            <p class="text-[10px] font-semibold text-slate-400">${pet.nameEn}</p>
+            <p class="mt-0.5 text-[10px] font-semibold text-blue-600">${pet.tagline}</p>
+          `;
+          card.addEventListener("click", () => {
+            updateAdoptLivePreview(pet.id, true);
+            renderAdoptGrid();
+          });
+          grid.append(card);
+        });
+      }
+
+      function switchVillaTab(tabName) {
+        activeVillaTab = tabName;
+        document.querySelectorAll(".villa-studio-tab").forEach((btn) => {
+          const active = btn.dataset.villaTab === tabName;
           btn.classList.toggle("bg-blue-600", active);
           btn.classList.toggle("text-white", active);
           btn.classList.toggle("font-bold", active);
+          btn.classList.toggle("border", !active);
+          btn.classList.toggle("border-slate-200", !active);
           btn.classList.toggle("bg-white", !active);
           btn.classList.toggle("text-slate-600", !active);
           btn.classList.toggle("font-semibold", !active);
         });
-        document.getElementById("pet-view-room")?.classList.toggle("hidden", tabName !== "room");
-        document.getElementById("pet-view-adopt")?.classList.toggle("hidden", tabName !== "adopt");
-        document.getElementById("pet-view-shop")?.classList.toggle("hidden", tabName !== "shop");
+        const isShop = tabName === "furniture" || tabName === "decor" || tabName === "food";
+        document.getElementById("villa-shop-grid")?.classList.toggle("hidden", !isShop);
+        document.getElementById("villa-themes-panel")?.classList.toggle("hidden", tabName !== "themes");
+        document.getElementById("villa-adopt-panel")?.classList.toggle("hidden", tabName !== "adopt");
 
-        if (tabName === "room") renderPetCabinRoom();
+        if (isShop) renderVillaShop();
+        if (tabName === "themes") renderVillaThemes();
         if (tabName === "adopt") {
-          selectedAdoptPetId = loadPetState().petId;
-          const nameInput = document.getElementById("pet-adopt-name-input");
-          if (nameInput) nameInput.value = loadPetState().petName;
+          updateAdoptLivePreview(selectedAdoptPetId, true);
           renderAdoptGrid();
+        } else if (adoptStage3D) {
+          adoptStage3D.setPaused(true);
         }
-        if (tabName === "shop") renderPetShop();
       }
 
-      function openPetCabinModal(initialTab = "room") {
-        const modal = document.getElementById("pet-cabin-modal");
-        if (!modal) return;
-        switchPetCabinTab(initialTab);
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
+      function openPetVillaPage(initialTab = "furniture") {
+        const page = document.getElementById("pet-villa-page");
+        if (!page) return;
+        const state = loadPetState();
+        villaOpen = true;
+        page.classList.remove("hidden");
+        page.classList.add("flex");
+        updateRoamingVisibility();
+
+        if (!villaStage3D) {
+          villaStage3D = createThreePetStage(document.getElementById("villa-pet-canvas-slot"), state.petId, 96);
+        } else {
+          villaStage3D.setPet(state.petId);
+          villaStage3D.setPaused(false);
+        }
+        renderVillaBackdrop(state.theme);
+        renderVillaDecorItems();
+        syncHeaderAndStats();
+        switchVillaTab(initialTab);
       }
 
-      function closePetCabinModal() {
-        const modal = document.getElementById("pet-cabin-modal");
-        if (!modal) return;
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
+      function closePetVillaPage() {
+        const page = document.getElementById("pet-villa-page");
+        if (!page) return;
+        villaOpen = false;
+        selectedDecorInstanceId = null;
+        updateDecorToolbar();
+        page.classList.add("hidden");
+        page.classList.remove("flex");
+        if (villaStage3D) villaStage3D.setPaused(true);
+        if (adoptStage3D) adoptStage3D.setPaused(true);
+        updateRoamingVisibility();
       }
 
-      // ---- Boss Cashier & Dual-Box Coin Drop Overlay (1.8s) ----
+      // =======================================================================
+      // Boss Cashier & Dual-Box Coin Drop Overlay (1.8s)
+      // =======================================================================
       let bossOverlayTimer = null;
       let lastExpenseAnimTs = 0;
 
@@ -10139,10 +11201,12 @@
         }
         if (boxLabel) boxLabel.textContent = isSavings ? "儲蓄錢罌" : "消費箱";
         if (amountBadge) amountBadge.textContent = currency.format(Math.abs(Number(amount) || 0));
-        if (coinsBadge) coinsBadge.textContent = `+${coinsAwarded} 🐾`;
+        if (coinsBadge) {
+          coinsBadge.className = "badge-warn rounded-full px-3 py-1 text-xs";
+          coinsBadge.textContent = `+${coinsAwarded} 🐾`;
+        }
         if (noteEl) noteEl.textContent = bonusNote || (isSavings ? "積少成多！距離目標又近一步 ✨" : "記低一筆！老闆已幫你分類入箱 👍");
 
-        // Restart CSS animations cleanly
         [coinTrack, targetBox, sparkle].forEach((el) => {
           if (!el) return;
           const classes = [...el.classList].filter((c) => c.startsWith("boss-"));
@@ -10172,7 +11236,7 @@
         const earned = 15 + (withinDailyBudget ? 10 : 0);
         state.coins += earned;
         savePetState(state);
-        renderPetHeaderAndHome(false);
+        syncHeaderAndStats();
         triggerBossCashierAnimation({
           kind: "expense",
           amount: totalAmount,
@@ -10183,7 +11247,6 @@
         });
       }
 
-      // Hook insertTransactions cleanly to reward & animate real PERSONAL expense logs
       const originalInsertTransactionsForPet = insertTransactions;
       insertTransactions = function(records, replaceAll = false, isDemo = false, purgeDemo = false) {
         const result = originalInsertTransactionsForPet(records, replaceAll, isDemo, purgeDemo);
@@ -10201,31 +11264,26 @@
         return result;
       };
 
-      // Also reward & animate AA Split submissions when own share wasn't already inserted as a transaction
-      const iouOwedFormEl = document.getElementById("iou-owed-form");
-      if (iouOwedFormEl) {
-        iouOwedFormEl.addEventListener("submit", () => {
-          const total = Number(document.getElementById("iou-total")?.value || 0);
-          setTimeout(() => {
-            if (document.getElementById("iou-modal")?.classList.contains("hidden")) {
-              rewardExpenseLogging(total > 0 ? total : 0);
-            }
-          }, 80);
-        });
-      }
-      const iouOweFormEl = document.getElementById("iou-owe-form");
-      if (iouOweFormEl) {
-        iouOweFormEl.addEventListener("submit", () => {
-          const amt = Number(document.getElementById("iou-owe-amount")?.value || 0);
-          setTimeout(() => {
-            if (document.getElementById("iou-modal")?.classList.contains("hidden") && amt > 0) {
-              rewardExpenseLogging(amt);
-            }
-          }, 80);
-        });
-      }
+      document.getElementById("iou-owed-form")?.addEventListener("submit", () => {
+        const total = Number(document.getElementById("iou-total")?.value || 0);
+        setTimeout(() => {
+          if (document.getElementById("iou-modal")?.classList.contains("hidden")) {
+            rewardExpenseLogging(total > 0 ? total : 0);
+          }
+        }, 80);
+      });
+      document.getElementById("iou-owe-form")?.addEventListener("submit", () => {
+        const amt = Number(document.getElementById("iou-owe-amount")?.value || 0);
+        setTimeout(() => {
+          if (document.getElementById("iou-modal")?.classList.contains("hidden") && amt > 0) {
+            rewardExpenseLogging(amt);
+          }
+        }, 80);
+      });
 
-      // ---- Multi-Channel Savings Vault (pocket_audit_savings_v1) ----
+      // =======================================================================
+      // Multi-Channel Savings Vault & Goal Tracker (pocket_audit_savings_v1)
+      // =======================================================================
       function loadSavingsState() {
         try {
           const saved = JSON.parse(localStorage.getItem(SAVINGS_STORAGE_KEY) || "{}");
@@ -10272,11 +11330,10 @@
         });
         saveSavingsState(savings);
 
-        // Award +20 Paw Coins & trigger Boss Cashier Piggy Bank animation!
         const pet = loadPetState();
         pet.coins += 20;
         savePetState(pet);
-        renderPetHeaderAndHome(false);
+        syncHeaderAndStats();
         renderSavingsVault();
         triggerBossCashierAnimation({
           kind: "savings",
@@ -10292,7 +11349,6 @@
         const remaining = Math.max(0, savings.goalTarget - totalSaved);
         const pct = savings.goalTarget > 0 ? Math.min(100, (totalSaved / savings.goalTarget) * 100) : 0;
 
-        // Compact Home Overview Savings Card
         const homeTitle = document.getElementById("home-savings-title");
         const homePct = document.getElementById("home-savings-percent");
         const homeRem = document.getElementById("home-savings-remaining");
@@ -10304,6 +11360,7 @@
         if (homeTitle) homeTitle.textContent = savings.goalTitle;
         if (homePct) homePct.textContent = `${pct.toFixed(0)}%`;
         if (homeRem) {
+          homeRem.className = `${remaining > 0 ? "badge-warn" : "badge-healthy"} mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[11px]`;
           homeRem.textContent = remaining > 0
             ? `距離目標仲差 ${currency.format(remaining)}`
             : `🎉 恭喜！已達成儲蓄目標！`;
@@ -10313,7 +11370,6 @@
         if (homeBar) homeBar.style.width = `${pct}%`;
         if (homeChannel) homeChannel.value = savings.selectedChannel;
 
-        // Detailed Plan Savings Card
         const planTitle = document.getElementById("plan-savings-goal-title");
         const planRem = document.getElementById("plan-savings-remaining");
         const planSaved = document.getElementById("plan-savings-saved");
@@ -10325,6 +11381,7 @@
 
         if (planTitle) planTitle.textContent = savings.goalTitle;
         if (planRem) {
+          planRem.className = `${remaining > 0 ? "badge-warn" : "badge-healthy"} mt-1 inline-block rounded-full px-2.5 py-0.5 text-[11px]`;
           planRem.textContent = remaining > 0
             ? `距離目標仲差 ${currency.format(remaining)}`
             : `🎉 已達成儲蓄目標！`;
@@ -10341,8 +11398,8 @@
               .filter((d) => d.channel === ch.id)
               .reduce((sum, d) => sum + Number(d.amount || 0), 0);
             const pill = document.createElement("div");
-            pill.className = "flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700";
-            pill.innerHTML = `<span>${ch.icon}</span><span>${escapeHTML(ch.label)}</span><span class="font-extrabold text-pink-600">${escapeHTML(currency.format(chTotal))}</span>`;
+            pill.className = "flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800";
+            pill.innerHTML = `<span>${ch.icon}</span><span>${escapeHTML(ch.label)}</span><span class="font-extrabold text-emerald-700">${escapeHTML(currency.format(chTotal))}</span>`;
             channelWrap.append(pill);
           });
         }
@@ -10351,7 +11408,7 @@
           historyWrap.replaceChildren();
           if (!savings.deposits.length) {
             const empty = document.createElement("p");
-            empty.className = "rounded-xl bg-slate-50 px-3 py-3 text-xs text-slate-400";
+            empty.className = "rounded-xl bg-slate-50 px-3 py-3 text-xs text-slate-500";
             empty.textContent = "未有儲蓄紀錄，試下按上方存入第一筆儲蓄（即時賺 +20 🐾）！";
             historyWrap.append(empty);
           } else {
@@ -10368,11 +11425,11 @@
               const right = document.createElement("div");
               right.className = "flex shrink-0 items-center gap-2";
               const amtSpan = document.createElement("span");
-              amtSpan.className = "text-xs font-extrabold text-emerald-700";
+              amtSpan.className = "badge-healthy rounded-full px-2 py-0.5 text-[11px]";
               amtSpan.textContent = `+${currency.format(Number(entry.amount))}`;
               const delBtn = document.createElement("button");
               delBtn.type = "button";
-              delBtn.className = "min-h-[30px] rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-400 hover:bg-rose-50 hover:text-rose-600";
+              delBtn.className = "min-h-[30px] rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-rose-50 hover:text-rose-700";
               delBtn.textContent = "✕";
               delBtn.setAttribute("aria-label", "Delete deposit");
               delBtn.addEventListener("click", () => {
@@ -10389,42 +11446,93 @@
         }
       }
 
-      // ---- Event Wiring ----
-      document.getElementById("pet-header-pill")?.addEventListener("click", () => openPetCabinModal("room"));
-      document.getElementById("pet-cabin-close")?.addEventListener("click", closePetCabinModal);
-      document.getElementById("pet-cabin-modal")?.addEventListener("click", (event) => {
-        if (event.target.id === "pet-cabin-modal") closePetCabinModal();
-      });
+      // =======================================================================
+      // Event Wiring
+      // =======================================================================
+      document.getElementById("pet-header-pill")?.addEventListener("click", () => openPetVillaPage("furniture"));
+      document.getElementById("pet-villa-back-btn")?.addEventListener("click", closePetVillaPage);
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !document.getElementById("pet-cabin-modal")?.classList.contains("hidden")) {
-          closePetCabinModal();
+        if (event.key === "Escape" && villaOpen) closePetVillaPage();
+      });
+
+      const toggleRoamingPref = () => {
+        const cur = loadPetState();
+        cur.showRoaming = !cur.showRoaming;
+        savePetState(cur);
+        syncHeaderAndStats();
+        showToast(cur.showRoaming ? "🐾 3D 漫步寵物已開啟" : "🙈 已暫時隱藏漫步寵物（隨時可再開啟）");
+      };
+      document.getElementById("roaming-pet-toggle")?.addEventListener("click", toggleRoamingPref);
+      document.getElementById("villa-roaming-toggle")?.addEventListener("click", toggleRoamingPref);
+
+      // Tap Roaming 3D Pet -> Species-Unique Signature 3D Trick + Floating Hearts
+      document.getElementById("roaming-pet-trigger")?.addEventListener("click", () => {
+        const state = loadPetState();
+        const pet = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
+        if (roamingStage) {
+          roamingStage.setFacing(0);
+          roamingStage.triggerTrick(1450);
+        }
+        roam.pauseUntil = performance.now() + 2600;
+        roam.bubbleHideAt = performance.now() + 3500;
+        const txt = document.getElementById("roaming-bubble-text");
+        if (txt) txt.textContent = pet.trickSpeech;
+        spawnFloatHeart(document.getElementById("roaming-pet-fx"), "❤️");
+      });
+
+      // Tap Villa Pet or Trick Button -> Species-Unique Signature 3D Trick
+      const playVillaTrick = () => {
+        const state = loadPetState();
+        const pet = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
+        if (villaStage3D) {
+          villaStage3D.setFacing(0);
+          villaStage3D.triggerTrick(1500);
+        }
+        villaWalker.pauseUntil = performance.now() + 2200;
+        const vb = document.getElementById("villa-pet-bubble");
+        if (vb) vb.textContent = pet.trickSpeech;
+        spawnFloatHeart(document.getElementById("villa-pet-fx"), "❤️");
+      };
+      document.getElementById("villa-pet-btn")?.addEventListener("click", playVillaTrick);
+      document.getElementById("villa-trick-btn")?.addEventListener("click", playVillaTrick);
+
+      // Villa Decor Selection / Flip / Remove
+      document.getElementById("villa-stage")?.addEventListener("click", (e) => {
+        if (e.target.id === "villa-stage" || e.target.id === "villa-items-layer") {
+          selectedDecorInstanceId = null;
+          renderVillaDecorItems();
         }
       });
-
-      document.getElementById("home-pet-trigger")?.addEventListener("click", () => playPetTrick("home"));
-      document.getElementById("pet-room-pet-btn")?.addEventListener("click", () => playPetTrick("room"));
-      document.getElementById("pet-play-trick-btn")?.addEventListener("click", () => playPetTrick("room"));
-
-      document.querySelectorAll(".pet-cabin-tab").forEach((btn) => {
-        btn.addEventListener("click", () => switchPetCabinTab(btn.dataset.petTab));
+      document.getElementById("villa-flip-btn")?.addEventListener("click", () => {
+        if (!selectedDecorInstanceId) return;
+        const cur = loadPetState();
+        const target = cur.placedItems.find((p) => p.instanceId === selectedDecorInstanceId);
+        if (target) {
+          target.flipped = !target.flipped;
+          savePetState(cur);
+          renderVillaDecorItems();
+        }
+      });
+      document.getElementById("villa-remove-btn")?.addEventListener("click", () => {
+        if (!selectedDecorInstanceId) return;
+        const cur = loadPetState();
+        cur.placedItems = cur.placedItems.filter((p) => p.instanceId !== selectedDecorInstanceId);
+        selectedDecorInstanceId = null;
+        savePetState(cur);
+        renderVillaDecorItems();
+        renderVillaShop();
+      });
+      document.getElementById("villa-deselect-btn")?.addEventListener("click", () => {
+        selectedDecorInstanceId = null;
+        renderVillaDecorItems();
       });
 
-      document.querySelectorAll(".pet-shop-subtab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeShopCat = btn.dataset.shopCat;
-          document.querySelectorAll(".pet-shop-subtab").forEach((b) => {
-            const active = b.dataset.shopCat === activeShopCat;
-            b.classList.toggle("bg-slate-900", active);
-            b.classList.toggle("text-white", active);
-            b.classList.toggle("font-bold", active);
-            b.classList.toggle("border", !active);
-            b.classList.toggle("border-slate-200", !active);
-            b.classList.toggle("bg-white", !active);
-            b.classList.toggle("text-slate-600", !active);
-            b.classList.toggle("font-semibold", !active);
-          });
-          renderPetShop();
-        });
+      document.querySelectorAll(".villa-studio-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchVillaTab(btn.dataset.villaTab));
+      });
+
+      document.getElementById("adopt-replay-trick-btn")?.addEventListener("click", () => {
+        updateAdoptLivePreview(selectedAdoptPetId, true);
       });
 
       document.getElementById("pet-adopt-confirm-form")?.addEventListener("submit", (event) => {
@@ -10435,12 +11543,14 @@
         state.petId = petInfo.id;
         state.petName = customName;
         savePetState(state);
-        renderPetHeaderAndHome(true);
-        switchPetCabinTab("room");
-        showToast(`🎉 歡迎新夥伴「${customName}（${petInfo.nameZh}）」入住小木屋！`);
+        syncHeaderAndStats();
+        renderAdoptGrid();
+        if (villaStage3D) villaStage3D.triggerTrick(1500);
+        spawnFloatHeart(document.getElementById("villa-pet-fx"), "💖");
+        showToast(`🎉 歡迎新 3D 夥伴「${customName}（${petInfo.nameZh}）」入住豪華別墅！`);
       });
 
-      // Home Savings Card events
+      // Home & Plan Savings Vault Listeners
       document.getElementById("home-savings-channel")?.addEventListener("change", (event) => {
         const s = loadSavingsState();
         s.selectedChannel = event.target.value;
@@ -10458,8 +11568,6 @@
           document.getElementById("plan-savings-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 80);
       });
-
-      // Plan Savings Card events
       document.getElementById("savings-edit-goal-toggle")?.addEventListener("click", () => {
         const form = document.getElementById("savings-goal-form");
         if (!form) return;
@@ -10471,7 +11579,6 @@
           document.getElementById("savings-goal-title-input").focus();
         }
       });
-
       document.getElementById("savings-goal-form")?.addEventListener("submit", (event) => {
         event.preventDefault();
         const title = document.getElementById("savings-goal-title-input").value.trim();
@@ -10485,7 +11592,6 @@
         renderSavingsVault();
         showToast(`🎯 已更新儲蓄目標：「${title}」(${currency.format(target)})`);
       });
-
       document.getElementById("savings-deposit-form")?.addEventListener("submit", (event) => {
         event.preventDefault();
         const amtInput = document.getElementById("savings-deposit-amount");
@@ -10498,22 +11604,17 @@
         noteInput.value = "";
       });
 
-      // Keep Pet budget greeting synced when dashboard refreshes
+      // Keep budget bubble synced on dashboard refresh & DB ready
       const originalRefreshForPet = refreshDashboard;
       refreshDashboard = function() {
         originalRefreshForPet();
-        const bubble = document.getElementById("home-pet-bubble");
-        if (bubble) bubble.textContent = getBudgetGreeting(loadPetState());
+        updateRoamingBudgetBubble();
       };
 
-      // Initial Boot: Open-app entrance bounce & render savings vault
-      renderPetHeaderAndHome(true);
+      syncHeaderAndStats();
       renderSavingsVault();
       if (typeof databaseReady !== "undefined" && databaseReady?.then) {
-        databaseReady.then(() => {
-          const bubble = document.getElementById("home-pet-bubble");
-          if (bubble) bubble.textContent = getBudgetGreeting(loadPetState());
-        });
+        databaseReady.then(() => updateRoamingBudgetBubble());
       }
     })();
   </script>
