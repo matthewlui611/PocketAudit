@@ -3113,24 +3113,24 @@
         ON transactions (mode, entity_name, tx_type);
     `;
 
-    // 個人模式：以訂閱類別與重複商戶查詢結果標記定期扣款。
+    // 個人模式：以訂閱類別與重複商戶查詢結果標記定期扣款（不分大小寫合併）。
     const PERSONAL_ANALYSIS_SQL = `
       WITH recurring_subscriptions AS (
-        SELECT entity_name
+        SELECT LOWER(TRIM(entity_name)) AS entity_key
         FROM transactions
         WHERE mode = 'PERSONAL' AND category = 'Subscriptions'
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         HAVING COUNT(*) >= 2
       )
       SELECT t.id, t.tx_date, t.entity_name, t.category, t.amount, t.tx_type, t.mode,
         t.transaction_kind, t.payment_method,
         CASE
-          WHEN r.entity_name IS NOT NULL THEN 'RECURRING'
+          WHEN r.entity_key IS NOT NULL THEN 'RECURRING'
           WHEN ABS(t.amount) > 3000 THEN 'HIGH_RISK'
           ELSE 'NORMAL'
         END AS risk_tag
       FROM transactions AS t
-      LEFT JOIN recurring_subscriptions AS r ON r.entity_name = t.entity_name
+      LEFT JOIN recurring_subscriptions AS r ON r.entity_key = LOWER(TRIM(t.entity_name))
       WHERE t.mode = 'PERSONAL'
       ORDER BY substr(t.tx_date, 1, 10) DESC, t.tx_date DESC, t.id DESC;
     `;
@@ -3138,22 +3138,22 @@
     // 商戶模式用 ? 綁定退款次數與大額交易門檻，滑桿變更時以新參數重新查詢。
     const MERCHANT_ANALYSIS_SQL = `
       WITH repeated_refund_customers AS (
-        SELECT entity_name
+        SELECT LOWER(TRIM(entity_name)) AS entity_key
         FROM transactions
         WHERE mode = 'MERCHANT' AND tx_type = 'REFUND'
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         HAVING COUNT(*) >= ?
       )
       SELECT t.id, t.tx_date, t.entity_name, t.category, t.amount, t.tx_type, t.mode,
         t.transaction_kind, t.payment_method,
         CASE
-          WHEN (t.tx_type = 'REFUND' AND r.entity_name IS NOT NULL)
+          WHEN (t.tx_type = 'REFUND' AND r.entity_key IS NOT NULL)
             OR ABS(t.amount) > ? THEN 'HIGH_RISK'
           WHEN t.tx_type = 'REFUND' THEN 'REFUND'
           ELSE 'NORMAL'
         END AS risk_tag
       FROM transactions AS t
-      LEFT JOIN repeated_refund_customers AS r ON r.entity_name = t.entity_name
+      LEFT JOIN repeated_refund_customers AS r ON r.entity_key = LOWER(TRIM(t.entity_name))
       WHERE t.mode = 'MERCHANT'
       ORDER BY substr(t.tx_date, 1, 10) DESC, t.tx_date DESC, t.id DESC;
     `;
@@ -3161,11 +3161,11 @@
     // 個人 KPI 從真實分類及重複訂閱資料計算，訂閱年費以平均月費乘十二。
     const PERSONAL_KPI_SQL = `
       WITH recurring_subscriptions AS (
-        SELECT entity_name, AVG(ABS(amount)) AS avg_amount
+        SELECT LOWER(TRIM(entity_name)) AS entity_key, AVG(ABS(amount)) AS avg_amount
         FROM transactions
         WHERE mode = 'PERSONAL' AND category = 'Subscriptions'
           AND transaction_kind != 'WALLET_TRANSFER'
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         HAVING COUNT(*) >= 2
       )
       SELECT
@@ -3178,7 +3178,7 @@
           WHERE t.mode = 'PERSONAL'
             AND transaction_kind != 'WALLET_TRANSFER'
             AND (
-              EXISTS (SELECT 1 FROM recurring_subscriptions AS r WHERE r.entity_name = t.entity_name)
+              EXISTS (SELECT 1 FROM recurring_subscriptions AS r WHERE r.entity_key = LOWER(TRIM(t.entity_name)))
               OR ABS(t.amount) > 3000
             )
         ), 0) AS flagged_count,
@@ -3211,31 +3211,31 @@
       ORDER BY total_spent DESC;
     `;
 
-    // C：限定訂閱分類，避免高頻咖啡或交通消費被誤列為訂閱項目。
+    // C：限定訂閱分類，不分大小寫合併，避免高頻咖啡或交通消費被誤列為訂閱項目。
     const RECURRING_SUBSCRIPTIONS_SQL = `
-      SELECT entity_name, COUNT(*) AS sub_count, AVG(amount) AS avg_amt
+      SELECT MIN(entity_name) AS entity_name, COUNT(*) AS sub_count, AVG(amount) AS avg_amt
       FROM transactions
       WHERE mode = 'PERSONAL' AND category = 'Subscriptions'
-      GROUP BY entity_name
+      GROUP BY LOWER(TRIM(entity_name))
       HAVING COUNT(*) >= 2
-      ORDER BY entity_name;
+      ORDER BY LOWER(TRIM(entity_name));
     `;
 
     const MERCHANT_KPI_SQL = `
       WITH repeated_refund_customers AS (
-        SELECT entity_name
+        SELECT LOWER(TRIM(entity_name)) AS entity_key
         FROM transactions
         WHERE mode = 'MERCHANT' AND tx_type = 'REFUND'
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         HAVING COUNT(*) >= ?
       ),
       flagged_transactions AS (
         SELECT t.id, t.amount
         FROM transactions AS t
-        LEFT JOIN repeated_refund_customers AS r ON r.entity_name = t.entity_name
+        LEFT JOIN repeated_refund_customers AS r ON r.entity_key = LOWER(TRIM(t.entity_name))
         WHERE t.mode = 'MERCHANT'
           AND (
-            (t.tx_type = 'REFUND' AND r.entity_name IS NOT NULL)
+            (t.tx_type = 'REFUND' AND r.entity_key IS NOT NULL)
             OR ABS(t.amount) > ?
           )
       )
@@ -3485,6 +3485,61 @@
       } catch (error) {
         console.warn("SQLite transaction migration backfill skipped:", error);
       }
+
+      // One-time merchant canonicalization backfill: align all rows to earliest casing (MIN(id)) per LOWER(TRIM(entity_name))
+      try {
+        database.run(`
+          UPDATE transactions
+          SET entity_name = TRIM(entity_name)
+          WHERE entity_name != TRIM(entity_name)
+        `);
+        database.run(`
+          UPDATE transactions
+          SET entity_name = (
+            SELECT first_tx.entity_name
+            FROM transactions AS first_tx
+            WHERE LOWER(TRIM(first_tx.entity_name)) = LOWER(TRIM(transactions.entity_name))
+            ORDER BY first_tx.id ASC
+            LIMIT 1
+          )
+          WHERE entity_name != (
+            SELECT first_tx.entity_name
+            FROM transactions AS first_tx
+            WHERE LOWER(TRIM(first_tx.entity_name)) = LOWER(TRIM(transactions.entity_name))
+            ORDER BY first_tx.id ASC
+            LIMIT 1
+          )
+        `);
+      } catch (error) {
+        console.warn("SQLite entity_name canonicalization backfill skipped:", error);
+      }
+    }
+
+    // Match earliest user-entered casing (ordered by id ASC) for case-insensitive merchant canonicalization
+    function canonicalizeEntityName(rawName, database = app.db) {
+      const cleaned = String(rawName || "").trim().replace(/\s+/g, " ");
+      if (!cleaned) return "";
+      if (!database) return cleaned;
+      let stmt = null;
+      try {
+        stmt = database.prepare(`
+          SELECT entity_name
+          FROM transactions
+          WHERE LOWER(TRIM(entity_name)) = LOWER(TRIM(?))
+          ORDER BY id ASC
+          LIMIT 1
+        `);
+        stmt.bind([cleaned]);
+        if (stmt.step()) {
+          const existing = stmt.getAsObject().entity_name;
+          if (existing && String(existing).trim()) return String(existing).trim();
+        }
+      } catch (error) {
+        console.warn("canonicalizeEntityName lookup skipped:", error);
+      } finally {
+        if (stmt) stmt.free();
+      }
+      return cleaned;
     }
 
     function isOctopusTopUp(entityName) {
@@ -3538,12 +3593,20 @@
           demoCount = Number(runQuery("SELECT COUNT(*) AS count FROM transactions WHERE is_demo = 1")[0].count);
           app.db.run("DELETE FROM transactions WHERE is_demo = 1");
         }
+        const batchCanonicalMap = new Map();
         records.forEach((record) => {
-          const isTopUp = isOctopusTopUp(record.entity_name);
+          const trimmedName = String(record.entity_name || "").trim().replace(/\s+/g, " ");
+          const lowerKey = trimmedName.toLowerCase();
+          let canonicalName = batchCanonicalMap.get(lowerKey);
+          if (!canonicalName) {
+            canonicalName = canonicalizeEntityName(trimmedName, app.db);
+            if (lowerKey) batchCanonicalMap.set(lowerKey, canonicalName);
+          }
+          const isTopUp = isOctopusTopUp(canonicalName);
           insert.run([
             record.tx_date,
-            record.entity_name,
-            record.category || categorizeEntity(record.entity_name),
+            canonicalName,
+            record.category || categorizeEntity(canonicalName),
             record.amount,
             record.tx_type,
             record.mode,
@@ -5163,7 +5226,8 @@
       const rows = [...document.querySelectorAll(".ocr-preview-row")];
       for (const [index, row] of rows.entries()) {
         const dateValue = row.querySelector('[data-field="date"]').value || getTodayIsoDate();
-        const entity_name = sanitizeMerchantName(row.querySelector('[data-field="entity"]').value) || "掃描交易";
+        const rawEntity = sanitizeMerchantName(row.querySelector('[data-field="entity"]').value) || "掃描交易";
+        const entity_name = canonicalizeEntityName(rawEntity);
         const amount = Number(row.querySelector('[data-field="amount"]').value);
         const selectedCategory = row.querySelector('[data-field="category"]')?.value || "AUTO";
         const tx_date = normalizeDate(dateValue);
@@ -5219,7 +5283,7 @@
 
     function submitManualEntry(event) {
       event.preventDefault();
-      const entity_name = document.getElementById("manual-merchant").value.trim();
+      const entity_name = canonicalizeEntityName(document.getElementById("manual-merchant").value);
       const txType = document.getElementById("manual-type").value;
       const selectedCategory = document.getElementById("manual-category")?.value || "AUTO";
       const paymentMethod = document.getElementById("manual-payment-method").value;
@@ -6002,7 +6066,7 @@
     }
 
     function addQuickExpense(template) {
-      const merchantName = getEffectiveQuickTemplateName(template);
+      const merchantName = canonicalizeEntityName(getEffectiveQuickTemplateName(template));
       openManualEntryModal();
       document.getElementById("manual-merchant").value = merchantName;
       document.getElementById("manual-payment-method").value =
@@ -7465,7 +7529,27 @@
     }
 
     function normalizeIouContactKey(personName, tag = "") {
-      return `${String(personName || "").trim().toLowerCase()}::${String(tag || "").trim().toLowerCase()}`;
+      const cleanName = String(personName || "").trim().replace(/\s+/g, " ").toLowerCase();
+      const cleanTag = String(tag || "").trim().replace(/\s+/g, " ").toLowerCase();
+      return `${cleanName}::${cleanTag}`;
+    }
+
+    function canonicalizeIouPersonName(rawName, tag = "") {
+      const cleaned = String(rawName || "").trim().replace(/\s+/g, " ");
+      if (!cleaned || !app.db || !ensureIouLedgerTable()) return cleaned;
+      const key = normalizeIouContactKey(cleaned, tag);
+      try {
+        const rows = runQuery(`
+          SELECT person_name
+          FROM iou_entries
+          WHERE LOWER(TRIM(contact_key)) = ?
+             OR (LOWER(TRIM(person_name)) = LOWER(TRIM(?)) AND LOWER(TRIM(COALESCE(contact_tag, ''))) = LOWER(TRIM(?)))
+          ORDER BY id ASC
+          LIMIT 1
+        `, [key, cleaned, String(tag || "").trim()]);
+        if (rows.length && rows[0].person_name) return String(rows[0].person_name).trim();
+      } catch (_) {}
+      return cleaned;
     }
 
     function formatIouContactName(personName, tag = "") {
@@ -7768,13 +7852,13 @@
       const entries = friendRows.map((row) => {
         const rawAmt = Number(row.querySelector('[data-field="amount"]').value) || equalShare;
         const cleanAmt = fromCents(toCents(rawAmt));
+        const rawPerson = sanitizeMerchantName(row.querySelector('[data-field="person"]').value);
+        const rawTag = sanitizeMerchantName(row.querySelector('[data-field="tag"]').value);
+        const canonicalPerson = canonicalizeIouPersonName(rawPerson, rawTag);
         return {
-          personName: sanitizeMerchantName(row.querySelector('[data-field="person"]').value),
-          tag: sanitizeMerchantName(row.querySelector('[data-field="tag"]').value),
-          contactKey: row.dataset.contactKey || normalizeIouContactKey(
-            row.querySelector('[data-field="person"]').value,
-            row.querySelector('[data-field="tag"]').value
-          ),
+          personName: canonicalPerson,
+          tag: rawTag,
+          contactKey: normalizeIouContactKey(canonicalPerson, rawTag),
           amount: cleanAmt,
           hkdAmount: fromCents(toCents(cleanAmt * currencyDetails.rate))
         };
@@ -7840,8 +7924,9 @@
 
     function submitIoweIou(event) {
       event.preventDefault();
-      const personName = sanitizeMerchantName(document.getElementById("iou-owe-person").value);
+      const rawPersonName = sanitizeMerchantName(document.getElementById("iou-owe-person").value);
       const tag = sanitizeMerchantName(document.getElementById("iou-owe-tag").value);
+      const personName = canonicalizeIouPersonName(rawPersonName, tag);
       const contactKey = normalizeIouContactKey(personName, tag);
       const amount = Number(document.getElementById("iou-owe-amount").value);
       const note = document.getElementById("iou-owe-note").value.trim();
@@ -7916,7 +8001,7 @@
       `);
       const grouped = new Map();
       rows.forEach((row) => {
-        const key = row.contact_key || normalizeIouContactKey(row.person_name, row.contact_tag);
+        const key = normalizeIouContactKey(row.person_name, row.contact_tag);
         if (!grouped.has(key)) {
           grouped.set(key, {
             person_name: row.person_name,
@@ -8664,11 +8749,11 @@
       `, [dateKeyOffset(-13), dateKeyOffset(-7)])[0].total);
 
       const merchants = runQuery(`
-        SELECT entity_name, COUNT(*) AS tx_count, SUM(amount) AS total_spent
+        SELECT MIN(entity_name) AS entity_name, COUNT(*) AS tx_count, SUM(amount) AS total_spent
         FROM transactions
         WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
           AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         ORDER BY total_spent DESC, tx_count DESC
         LIMIT 5
       `);
@@ -8704,7 +8789,7 @@
       }
 
       const recurring = runQuery(`
-        SELECT entity_name, COUNT(*) AS tx_count,
+        SELECT MIN(entity_name) AS entity_name, COUNT(*) AS tx_count,
           COUNT(DISTINCT substr(tx_date, 1, 10)) AS distinct_days,
           COALESCE(SUM(CASE WHEN substr(tx_date, 1, 7) = ? THEN amount ELSE 0 END), 0) AS monthly_total,
           COALESCE(AVG(amount), 0) AS avg_amount
@@ -8735,17 +8820,17 @@
             OR lower(entity_name) LIKE '%broadband%'
             OR lower(entity_name) LIKE '%mobile plan%'
           )
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         ORDER BY monthly_total DESC, avg_amount DESC, tx_count DESC
       `, [currentMonth]);
 
       const monthlyMerchants = runQuery(`
-        SELECT entity_name, SUM(amount) AS total_spent
+        SELECT MIN(entity_name) AS entity_name, SUM(amount) AS total_spent
         FROM transactions
         WHERE mode = 'PERSONAL' AND tx_type = 'PAYMENT'
           AND transaction_kind != 'WALLET_TRANSFER' AND amount > 0
           AND substr(tx_date, 1, 7) = ?
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         ORDER BY total_spent DESC
         LIMIT 3
       `, [currentMonth]);
@@ -9147,12 +9232,12 @@
         /bubble tea|chagee|heytea|comebuy|nap tea|手搖|奶茶|可樂/i.test(row.entity_name)
       ).length;
       const merchantRows = runQuery(`
-        SELECT entity_name, COUNT(*) AS visits, SUM(amount) AS total_spent
+        SELECT MIN(entity_name) AS entity_name, COUNT(*) AS visits, SUM(amount) AS total_spent
         FROM transactions AS t
         WHERE t.mode = 'PERSONAL' AND t.is_demo = 0
           AND t.tx_type = 'PAYMENT' AND t.transaction_kind != 'WALLET_TRANSFER'
           AND t.amount > 0${predicate}
-        GROUP BY entity_name
+        GROUP BY LOWER(TRIM(entity_name))
         ORDER BY total_spent DESC, visits DESC
         LIMIT 3
       `);
