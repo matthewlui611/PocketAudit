@@ -83,8 +83,8 @@
     @supports (padding: max(0px)) {
       body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     }
-    .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem) !important; }
-    .app-main { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem); }
+    .app-header { padding-top: calc(env(safe-area-inset-top, 0px) + 0.65rem) !important; }
+    .app-main { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10.25rem); }
     .bottom-nav-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -511,6 +511,97 @@
     html.dark #pet-villa-page {
       background-color: #0b1120 !important;
     }
+    html.dark #pet-villa-header {
+      background-color: rgba(15, 23, 42, 0.96) !important;
+      border-bottom-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark #pet-villa-header #pet-villa-title {
+      color: #f1f5f9 !important;
+    }
+    html.dark #pet-villa-header #villa-subtitle {
+      color: #94a3b8 !important;
+    }
+    html.dark #pet-villa-header button {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark #pet-villa-header #pet-modal-coins {
+      background-color: #1e293b !important;
+      border-color: rgba(245, 158, 11, 0.45) !important;
+      color: #fde68a !important;
+    }
+
+    /* Realistic Pet Interaction Animations (Drinking, Perching, Sleeping) */
+    @keyframes petDrinkGulp {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(6px) rotate(13deg); }
+      55% { transform: translateY(8px) rotate(16deg); }
+      75% { transform: translateY(5px) rotate(10deg); }
+    }
+    @keyframes petSleepBreathe {
+      0%, 100% { transform: scaleX(1.04) scaleY(0.92) translateY(5px); }
+      50% { transform: scaleX(1.09) scaleY(0.87) translateY(7px); }
+    }
+    @keyframes zzzFloat {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(14px, -36px) scale(1.15); opacity: 0; }
+    }
+    @keyframes dropSplash {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translate(-10px, -22px) scale(1.05); opacity: 0; }
+    }
+    .pet-state-drinking .pet-walk-body {
+      transform-box: fill-box;
+      transform-origin: 50% 80%;
+      animation: petDrinkGulp 0.85s ease-in-out infinite;
+    }
+    .pet-state-sleeping .pet-walk-body {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: petSleepBreathe 2.8s ease-in-out infinite;
+    }
+    .pet-state-sleeping .pet-tail,
+    .pet-state-sleeping .pet-ear,
+    .pet-state-sleeping .pet-shiba-head {
+      animation: none !important;
+    }
+    .pet-state-perched .pet-tail {
+      animation-duration: 0.75s !important;
+    }
+    .villa-zzz-bubble {
+      animation: zzzFloat 2.2s ease-out infinite;
+    }
+    .villa-drop-bubble {
+      animation: dropSplash 0.9s ease-out infinite;
+    }
+
+    /* Real-Time Day/Night Sunbeams & Nighttime Lights-Off Ambiance */
+    #villa-lighting-overlay {
+      pointer-events: none;
+      transition: background 0.65s ease, opacity 0.65s ease;
+    }
+    .villa-time-morning #villa-lighting-overlay {
+      background:
+        linear-gradient(122deg, rgba(254, 240, 138, 0.42) 0%, rgba(253, 224, 71, 0.18) 28%, transparent 56%),
+        linear-gradient(135deg, rgba(255, 251, 235, 0.25) 0%, transparent 45%);
+    }
+    .villa-time-afternoon #villa-lighting-overlay {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 55%);
+    }
+    .villa-time-evening #villa-lighting-overlay {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(253, 186, 116, 0.36) 0%, rgba(251, 146, 60, 0.12) 45%, transparent 72%),
+        linear-gradient(180deg, rgba(192, 132, 252, 0.18) 0%, rgba(234, 88, 12, 0.16) 55%, rgba(30, 27, 75, 0.22) 100%);
+    }
+    .villa-time-night #villa-lighting-overlay {
+      background:
+        radial-gradient(circle at 24% 72%, rgba(253, 224, 71, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, rgba(2, 6, 23, 0.52) 0%, rgba(15, 23, 42, 0.64) 100%);
+    }
     .villa-stage {
       position: relative;
       overflow: hidden;
@@ -573,6 +664,68 @@
     .villa-decor-item:active {
       cursor: grabbing;
     }
+    @keyframes petTurntableSpin {
+      0% { transform: perspective(800px) rotateY(0deg) translateY(0) scale(1); }
+      28% { transform: perspective(800px) rotateY(120deg) translateY(-12px) scale(1.07); }
+      56% { transform: perspective(800px) rotateY(240deg) translateY(-14px) scale(1.08); }
+      84% { transform: perspective(800px) rotateY(360deg) translateY(-2px) scale(1.02); }
+      100% { transform: perspective(800px) rotateY(360deg) translateY(0) scale(1); }
+    }
+    @keyframes pawStepA {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-4.5px) rotate(-14deg); }
+      70% { transform: translateY(1px) rotate(10deg); }
+    }
+    @keyframes pawStepB {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(1px) rotate(10deg); }
+      70% { transform: translateY(-4.5px) rotate(-14deg); }
+    }
+    @keyframes walkBodyBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes luckyPawWave {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-28deg) translateY(-4px); }
+      65% { transform: rotate(8deg) translateY(-2px); }
+    }
+    @keyframes corgiWiggle {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-2px) rotate(-4deg); }
+      75% { transform: translateX(2px) rotate(4deg); }
+    }
+    @keyframes shibaTilt {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(7deg); }
+      96% { transform: rotate(-4deg); }
+    }
+    .pet-anim-turntable { animation: petTurntableSpin 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .is-walking .pet-walk-body { animation: walkBodyBob 0.36s ease-in-out infinite; }
+    .is-walking .paw-fl, .is-walking .paw-br { transform-box: fill-box; transform-origin: 50% 15%; animation: pawStepA 0.36s ease-in-out infinite; }
+    .is-walking .paw-fr, .is-walking .paw-bl { transform-box: fill-box; transform-origin: 50% 15%; animation: pawStepB 0.36s ease-in-out infinite; }
+    .pet-lucky-paw { transform-box: fill-box; transform-origin: 50% 80%; animation: luckyPawWave 2.4s ease-in-out infinite; }
+    .pet-corgi-butt { transform-box: fill-box; transform-origin: 50% 50%; animation: corgiWiggle 1.4s ease-in-out infinite; }
+    .pet-shiba-head { transform-box: fill-box; transform-origin: 50% 80%; animation: shibaTilt 4.8s ease-in-out infinite; }
+
+    /* Ground-Level Walking Pet Track (directly above Bottom Tab Bar) */
+    #ground-pet-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+      height: 0;
+      z-index: 38;
+      pointer-events: none;
+    }
+    #roaming-pet-layer {
+      position: absolute;
+      bottom: 0;
+      left: 42%;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      will-change: left;
+    }
     .villa-decor-item.is-selected {
       filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.65));
     }
@@ -582,41 +735,34 @@
   <div class="pointer-events-none fixed inset-0 -z-10 soft-grid opacity-35"></div>
   <button id="shortcut-ocr-banner" type="button" class="mx-auto mt-3 hidden w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl border-2 border-violet-300 bg-violet-700 px-5 py-4 text-center text-base font-extrabold text-white shadow-xl shadow-violet-900/20 transition hover:bg-violet-800 focus:outline-none focus:ring-4 focus:ring-violet-200" data-i18n="shortcutOcrBanner">📷 立即選取收據截圖 / 影相</button>
   <main class="app-main mx-auto max-w-5xl px-4 pt-3 sm:px-6 lg:px-8">
-    <header class="app-header mb-5 flex items-center justify-between gap-3" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem) !important;">
-      <div class="flex min-w-0 items-center gap-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-600/20">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-5 w-5">
-            <path d="M4.5 18.5V12m5 6.5V5.5m5 13V9m5 9.5V7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-            <path d="M3 20.5h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+    <header class="app-header sticky top-0 z-30 -mx-4 mb-4 flex items-center justify-between gap-1.5 bg-canvas/90 px-3 pb-2.5 backdrop-blur-md sm:mx-0 sm:px-0 dark:bg-[#0b1120]/90" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.65rem) !important;">
+      <div class="flex shrink-0 items-center gap-1.5">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm shadow-blue-600/25">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path d="M4.5 18.5V12m5 6.5V5.5m5 13V9m5 9.5V7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M3 20.5h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 data-i18n="appName" class="truncate text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">PocketAudit</h1>
-            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[.12em] text-emerald-700">v1.0</span>
-          </div>
-          <p class="truncate text-[11px] text-slate-500"><span data-i18n="privacyTagline">100% 本地瀏覽器運算・零數據上傳</span></p>
-        </div>
+        <h1 data-i18n="appName" class="whitespace-nowrap text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">PocketAudit</h1>
+        <span class="rounded-full border border-emerald-300 bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-900">v1.0</span>
       </div>
 
-      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <button id="pet-header-pill" type="button" class="flex min-h-[40px] items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-900 shadow-card transition hover:brightness-95 active:scale-95" aria-label="Open Pet Villa">
+      <div class="flex shrink-0 items-center gap-1.5">
+        <button id="pet-header-pill" type="button" class="flex min-h-[36px] items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-900 shadow-card transition hover:brightness-95 active:scale-95" aria-label="Open Pet &amp; Tree Villa">
           <span aria-hidden="true">🐾</span>
-          <span id="pet-header-avatar" class="inline-flex h-6 w-6 items-center justify-center"></span>
-          <span id="pet-header-coins" class="tabular-nums">60</span>
+          <span id="pet-header-coins" class="tabular-nums">120</span>
         </button>
-        <button id="roaming-pet-toggle" type="button" class="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-slate-200 bg-white text-sm shadow-card transition hover:bg-slate-50 active:scale-95" aria-label="Toggle roaming pet" title="顯示 / 隱藏漫步寵物">👀</button>
-        <button id="theme-toggle-button" type="button" class="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-slate-200 bg-white text-base shadow-card transition hover:bg-slate-50 active:scale-95" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">🌙</button>
-        <label class="flex min-h-[40px] items-center rounded-full border border-slate-200 bg-white px-2.5 shadow-card">
+        <button id="roaming-pet-toggle" type="button" class="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-slate-200 bg-white text-sm shadow-card transition hover:bg-slate-50 active:scale-95" aria-label="Toggle walking pet" title="顯示 / 隱藏散步寵物">👀</button>
+        <button id="theme-toggle-button" type="button" class="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-slate-200 bg-white text-sm shadow-card transition hover:bg-slate-50 active:scale-95" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">🌙</button>
+        <label class="flex min-h-[36px] items-center rounded-full border border-slate-200 bg-white px-2 shadow-card">
           <span class="sr-only" data-i18n="languageLabel">Language</span>
-          <select id="language-select" class="min-h-[40px] bg-transparent text-xs font-semibold text-slate-700 outline-none" aria-label="Select language" data-i18n-aria-label="languageLabel">
+          <select id="language-select" class="min-h-[36px] bg-transparent text-xs font-bold text-slate-700 outline-none" aria-label="Select language" data-i18n-aria-label="languageLabel">
             <option value="en">EN</option>
-            <option value="zh" selected>中文</option>
+            <option value="zh" selected>中</option>
             <option value="fr">FR</option>
             <option value="es">ES</option>
           </select>
         </label>
-        <button id="help-button" type="button" class="min-h-[40px] whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-card transition hover:bg-slate-50" data-i18n="helpButton">? 使用指南</button>
       </div>
     </header>
 
@@ -1026,71 +1172,34 @@
 
     <!-- TAB 4: PLAN & TOOLS (🌱 規劃) -->
     <div id="tab-plan" data-tab-panel="plan" class="app-tab-panel hidden space-y-5">
-      <!-- Subscription Radar -->
-      <article id="subscription-radar-card" class="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-5 shadow-card">
-        <div class="flex items-start justify-between gap-3">
+      <!-- 1. Monthly & Daily Budget Settings -->
+      <section id="plan-budget-card" class="rounded-3xl border border-emerald-200/80 bg-white p-5 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-bold text-violet-900" data-i18n="subscriptionRadarTitle">📡 重複訂閱雷達</h3>
-            <p class="mt-1 text-xs text-violet-700/75" data-i18n="subscriptionRadarSubtitle">自動偵測訂閱類別與常見訂閱服務（排除交通及餐飲）</p>
+            <h2 class="text-base font-black text-slate-900">🎯 每日及每月預算設定</h2>
+            <p class="mt-0.5 text-xs text-slate-500">Monthly &amp; Daily Budget Settings · 自動聯動散步寵物提示與庭院小樹</p>
           </div>
-          <div class="text-right">
-            <p id="recurring-monthly" class="text-lg font-black text-violet-900">HK$0.00</p>
-            <p id="recurring-annual" class="text-[11px] font-semibold text-violet-600">× 12</p>
-          </div>
+          <button id="plan-open-villa-tree-btn" type="button" class="badge-healthy min-h-[34px] rounded-full px-3 py-1 text-xs transition hover:brightness-95">🌳 去別墅淋樹 →</button>
         </div>
-        <div id="subscription-radar-list" class="mt-4 space-y-2"></div>
-      </article>
-
-      <!-- What-If Saving Simulator -->
-      <section id="subscription-simulator" class="hidden overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-card">
-        <div class="border-b border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-white px-5 py-5 sm:px-6">
-          <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-            <div>
-              <h2 class="text-base font-bold text-slate-900" data-i18n="simulatorTitle">What-If 日常消費與訂閱節省模擬器</h2>
-              <p class="mt-1 text-xs text-slate-500" data-i18n="simulatorDescription">What-If Savings Simulator · 削減餐飲開支、模擬取消訂閱並估算存款滾存</p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <label class="block rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+            <span class="block text-xs font-bold text-slate-700" data-i18n="dailyTargetLabel">每日目標預算 (HK$)</span>
+            <div class="mt-2 flex items-center gap-2">
+              <span class="text-sm font-black text-slate-500">HK$</span>
+              <input id="garden-daily-target" type="number" min="1" step="1" value="150" class="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-base font-black text-slate-900 outline-none focus:border-emerald-500">
             </div>
-            <div class="grid w-full gap-4 sm:grid-cols-2 lg:max-w-2xl">
-              <label class="block">
-                <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
-                  <span data-i18n="diningCutLabel">削減餐飲／咖啡比例 / Cut Dining &amp; Coffee</span>
-                  <output id="dining-cut-output" for="dining-cut" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">20%</output>
-                </span>
-                <input id="dining-cut" type="range" min="0" max="50" step="1" value="20" class="mt-3 w-full accent-emerald-600" aria-label="削減日常餐飲及咖啡支出比例" data-i18n-aria-label="diningCutLabel">
-                <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>0%</span><span>50%</span></span>
-              </label>
-              <label class="block">
-                <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
-                  <span data-i18n="interestRateLabel">高息活期年利率 / Savings Interest Rate</span>
-                  <output id="interest-rate-output" for="interest-rate" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">3.5%</output>
-                </span>
-                <input id="interest-rate" type="range" min="0" max="6" step="0.1" value="3.5" class="mt-3 w-full accent-emerald-600" aria-label="高息活期存款年利率" data-i18n-aria-label="interestRateLabel">
-                <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="interestMinimum">0.0%</span><span data-i18n="interestMaximum">6.0%</span></span>
-              </label>
+          </label>
+          <label class="block rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+            <span class="block text-xs font-bold text-slate-700">每月預算上限 (HK$)</span>
+            <div class="mt-2 flex items-center gap-2">
+              <span class="text-sm font-black text-slate-500">HK$</span>
+              <input id="plan-monthly-budget" type="number" min="1" step="50" value="4500" class="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-base font-black text-slate-900 outline-none focus:border-blue-500">
             </div>
-          </div>
+          </label>
         </div>
-        <div class="grid gap-5 p-5 lg:grid-cols-[1.15fr_.85fr] sm:p-6">
-          <div>
-            <p class="mb-3 text-xs font-semibold text-slate-500" data-i18n="subscriptionDecisions">逐項選擇是否模擬取消 / Subscription decisions</p>
-            <div id="subscription-items" class="grid gap-2 sm:grid-cols-2"></div>
-          </div>
-          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            <article class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
-              <p class="text-xs font-semibold text-emerald-800" data-i18n="annualSavings">每年預計總節省金額</p>
-              <p class="mt-0.5 text-[10px] text-emerald-700/70" data-i18n="annualSavingsEnglish">Projected Annual Savings, HKD</p>
-              <p id="annual-savings-value" class="mt-3 text-2xl font-bold tracking-tight text-emerald-900">HK$0.00</p>
-            </article>
-            <article class="rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
-              <p class="text-xs font-semibold text-blue-800" data-i18n="futureValue">投入高息戶口一年後總價值</p>
-              <p class="mt-0.5 text-[10px] text-blue-700/70" data-i18n="futureValueEnglish">1-Year Future Value with Interest, HKD</p>
-              <p id="future-value" class="mt-3 text-2xl font-bold tracking-tight text-blue-900">HK$0.00</p>
-            </article>
-          </div>
-        </div>
-        <p class="border-t border-slate-100 px-5 py-3 text-[11px] leading-5 text-slate-400 sm:px-6" data-i18n="simulatorDisclaimer">以最近 30 日餐飲／咖啡支出年化後套用削減比例，並加上取消訂閱的平均月費年化；假設每月月底投入、按月複利一年。實際利率及存款條件以銀行為準。</p>
       </section>
 
-      <!-- Multi-Channel Savings Vault & Goal Tracker (🐷 儲蓄錢罌 & 目標追蹤) -->
+      <!-- 2. Multi-Channel Savings Vault & Goal Tracker (🐷 儲蓄錢罌 & 目標追蹤) -->
       <section id="plan-savings-card" class="overflow-hidden rounded-3xl border border-pink-200/80 bg-gradient-to-br from-pink-50/70 via-white to-amber-50/40 p-5 shadow-card">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -1161,44 +1270,68 @@
         </div>
       </section>
 
-      <!-- PocketGarden Gamified Tree -->
-      <section id="pocket-garden-card" class="hidden overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-green-50 to-lime-50 p-5 shadow-card">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <!-- Subscription Radar -->
+      <article id="subscription-radar-card" class="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-5 shadow-card">
+        <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-lg font-black text-emerald-950" data-i18n="gardenTitle">🌳 PocketGarden / 自律小森林</h2>
-            <p class="mt-1 text-xs text-emerald-700" data-i18n="gardenSubtitle">每日守住預算，養成專屬森林</p>
+            <h3 class="text-base font-bold text-violet-900" data-i18n="subscriptionRadarTitle">📡 重複訂閱雷達</h3>
+            <p class="mt-1 text-xs text-violet-700/75" data-i18n="subscriptionRadarSubtitle">自動偵測訂閱類別與常見訂閱服務（排除交通及餐飲）</p>
           </div>
-          <label class="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-semibold text-emerald-900">
-            <span data-i18n="dailyTargetLabel">每日目標預算</span>
-            <span>HK$</span>
-            <input id="garden-daily-target" type="number" min="1" step="1" value="150" class="h-8 w-20 rounded-lg border border-emerald-200 bg-white px-2 text-sm font-bold text-emerald-950">
-          </label>
-        </div>
-        <div class="mt-5 grid gap-5 md:grid-cols-[1fr_1.2fr] md:items-center">
-          <div class="flex flex-col items-center rounded-2xl bg-white/70 p-5">
-            <div id="garden-plant-stage" class="text-8xl leading-none" aria-live="polite">🌱</div>
-            <p id="garden-stage-label" class="mt-3 text-sm font-bold text-emerald-900" data-i18n="gardenStageSeed">🌱 種子</p>
-            <div class="mt-4 h-3 w-full overflow-hidden rounded-full bg-emerald-100">
-              <div id="garden-progress-fill" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div>
-            </div>
-            <p id="garden-progress-label" class="mt-2 text-xs font-semibold text-emerald-700"></p>
-          </div>
-          <div>
-            <div class="flex items-center justify-between gap-3 rounded-xl bg-white/80 px-4 py-3">
-              <div>
-                <p class="text-xs text-emerald-700" data-i18n="todaySpend">今日消費</p>
-                <p id="garden-today-spend" class="mt-1 text-xl font-black text-emerald-950">HK$0.00</p>
-              </div>
-              <p id="garden-budget-status" class="text-right text-xs font-bold text-emerald-700"></p>
-            </div>
-            <button id="garden-water-button" type="button" class="mt-3 min-h-[48px] w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" data-i18n="gardenUnderBudget">💧 今日達標 · 幫小樹淋水</button>
-            <div class="mt-4">
-              <p class="text-xs font-semibold text-emerald-800" data-i18n="gardenForest">森林收藏</p>
-              <div id="garden-forest-collection" class="mt-2 flex flex-wrap gap-2 text-2xl"></div>
-              <p id="garden-savings-bonus" class="mt-2 text-[11px] font-semibold text-emerald-700"></p>
-            </div>
+          <div class="text-right">
+            <p id="recurring-monthly" class="text-lg font-black text-violet-900">HK$0.00</p>
+            <p id="recurring-annual" class="text-[11px] font-semibold text-violet-600">× 12</p>
           </div>
         </div>
+        <div id="subscription-radar-list" class="mt-4 space-y-2"></div>
+      </article>
+
+      <!-- What-If Saving Simulator -->
+      <section id="subscription-simulator" class="hidden overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-card">
+        <div class="border-b border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-white px-5 py-5 sm:px-6">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slate-900" data-i18n="simulatorTitle">What-If 日常消費與訂閱節省模擬器</h2>
+              <p class="mt-1 text-xs text-slate-500" data-i18n="simulatorDescription">What-If Savings Simulator · 削減餐飲開支、模擬取消訂閱並估算存款滾存</p>
+            </div>
+            <div class="grid w-full gap-4 sm:grid-cols-2 lg:max-w-2xl">
+              <label class="block">
+                <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+                  <span data-i18n="diningCutLabel">削減餐飲／咖啡比例 / Cut Dining &amp; Coffee</span>
+                  <output id="dining-cut-output" for="dining-cut" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">20%</output>
+                </span>
+                <input id="dining-cut" type="range" min="0" max="50" step="1" value="20" class="mt-3 w-full accent-emerald-600" aria-label="削減日常餐飲及咖啡支出比例" data-i18n-aria-label="diningCutLabel">
+                <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span>0%</span><span>50%</span></span>
+              </label>
+              <label class="block">
+                <span class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+                  <span data-i18n="interestRateLabel">高息活期年利率 / Savings Interest Rate</span>
+                  <output id="interest-rate-output" for="interest-rate" class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 font-bold text-emerald-800">3.5%</output>
+                </span>
+                <input id="interest-rate" type="range" min="0" max="6" step="0.1" value="3.5" class="mt-3 w-full accent-emerald-600" aria-label="高息活期存款年利率" data-i18n-aria-label="interestRateLabel">
+                <span class="mt-1 flex justify-between text-[10px] text-slate-400"><span data-i18n="interestMinimum">0.0%</span><span data-i18n="interestMaximum">6.0%</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="grid gap-5 p-5 lg:grid-cols-[1.15fr_.85fr] sm:p-6">
+          <div>
+            <p class="mb-3 text-xs font-semibold text-slate-500" data-i18n="subscriptionDecisions">逐項選擇是否模擬取消 / Subscription decisions</p>
+            <div id="subscription-items" class="grid gap-2 sm:grid-cols-2"></div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <article class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
+              <p class="text-xs font-semibold text-emerald-800" data-i18n="annualSavings">每年預計總節省金額</p>
+              <p class="mt-0.5 text-[10px] text-emerald-700/70" data-i18n="annualSavingsEnglish">Projected Annual Savings, HKD</p>
+              <p id="annual-savings-value" class="mt-3 text-2xl font-bold tracking-tight text-emerald-900">HK$0.00</p>
+            </article>
+            <article class="rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+              <p class="text-xs font-semibold text-blue-800" data-i18n="futureValue">投入高息戶口一年後總價值</p>
+              <p class="mt-0.5 text-[10px] text-blue-700/70" data-i18n="futureValueEnglish">1-Year Future Value with Interest, HKD</p>
+              <p id="future-value" class="mt-3 text-2xl font-bold tracking-tight text-blue-900">HK$0.00</p>
+            </article>
+          </div>
+        </div>
+        <p class="border-t border-slate-100 px-5 py-3 text-[11px] leading-5 text-slate-400 sm:px-6" data-i18n="simulatorDisclaimer">以最近 30 日餐飲／咖啡支出年化後套用削減比例，並加上取消訂閱的平均月費年化；假設每月月底投入、按月複利一年。實際利率及存款條件以銀行為準。</p>
       </section>
 
       <!-- iPhone Shortcuts Setup Card -->
@@ -1206,11 +1339,14 @@
         <div id="shortcut-hint-mount"></div>
       </section>
 
-      <!-- Backup / Restore & Data Management -->
+      <!-- Backup / Restore, Help & Data Management -->
       <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:p-5">
-        <div class="mb-3">
-          <h3 class="text-sm font-bold text-slate-900" data-i18n="backupSectionTitle">💾 數據備份與還原</h3>
-          <p class="mt-0.5 text-xs text-slate-500" data-i18n="backupSectionSubtitle">所有資料僅儲存於你的瀏覽器本機，隨時可匯出 SQLite 備份。</p>
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900" data-i18n="backupSectionTitle">💾 數據備份與還原</h3>
+            <p class="mt-0.5 text-xs text-slate-500" data-i18n="backupSectionSubtitle">所有資料僅儲存於你的瀏覽器本機，隨時可匯出 SQLite 備份。</p>
+          </div>
+          <button id="help-button" type="button" class="min-h-[38px] whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100" data-i18n="helpButton">? 使用指南</button>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative">
@@ -1730,105 +1866,184 @@
     </div>
   </div>
 
-  <!-- Full-Screen 2D Roaming 3D Pet Companion (88x88, z-40) -->
-  <div id="roaming-pet-layer" class="pointer-events-auto fixed left-0 top-0 z-40 flex flex-col items-center select-none" style="transform: translate3d(24px, 140px, 0); will-change: transform;">
-    <div id="roaming-pet-bubble" class="pet-speech-bubble pointer-events-none mb-1 flex items-center gap-1.5 whitespace-nowrap rounded-2xl px-2.5 py-1 text-[11px] font-semibold transition-all duration-200">
-      <span id="roaming-budget-pill" class="badge-healthy rounded-full px-1.5 py-0.5 text-[10px]">預算健康</span>
-      <span id="roaming-bubble-text">今日加油！</span>
+  <!-- Ground-Level Walking Pet Track (anchored directly above 5-Tab Bottom Bar, never floating or clipping) -->
+  <div id="ground-pet-track">
+    <div id="roaming-pet-layer" class="flex flex-col items-center select-none">
+      <!-- Clamped Unclipped High-Contrast Speech Bubble + 1-Tap Quick-Water Badge -->
+      <div id="roaming-pet-bubble" class="pet-speech-bubble pointer-events-auto mb-1 flex max-w-[240px] flex-wrap items-center justify-center gap-1 whitespace-normal rounded-2xl px-2.5 py-1 text-center text-[11px] font-semibold leading-snug transition-opacity duration-200">
+        <span id="roaming-budget-pill" class="badge-healthy rounded-full px-1.5 py-0.5 text-[10px]">預算健康</span>
+        <span id="roaming-bubble-text">今日加油！</span>
+        <button id="roaming-water-pill" type="button" class="hidden min-h-[24px] rounded-full bg-sky-500 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm active:scale-95" title="一鍵幫小樹淋水">💧 淋水</button>
+      </div>
+      <!-- Grounded 4-Paw 3D-Shaded Walking Pet -->
+      <button id="roaming-pet-trigger" type="button" class="pet-3d-stage relative flex h-[84px] w-[84px] min-h-0 items-end justify-center bg-transparent p-0 focus:outline-none" aria-label="Tap walking pet for turntable spin">
+        <div id="roaming-pet-canvas-slot" class="pet-3d-avatar h-[84px] w-[84px]"></div>
+        <span id="roaming-pet-fx" class="pointer-events-none absolute left-1/2 top-0 text-2xl"></span>
+      </button>
     </div>
-    <button id="roaming-pet-trigger" type="button" class="relative flex h-[88px] w-[88px] min-h-0 items-center justify-center rounded-full bg-transparent p-0 focus:outline-none active:scale-95" aria-label="Tap roaming 3D pet">
-      <div id="roaming-pet-canvas-slot" class="h-[88px] w-[88px]"></div>
-      <span id="roaming-pet-fx" class="pointer-events-none absolute left-1/2 top-0 text-2xl"></span>
-    </button>
   </div>
 
-  <!-- Dedicated Full-Screen "🐾 豪華寵物別墅 (Pet Villa)" Page -->
+  <!-- Dedicated Full-Screen "🐾 豪華寵物別墅 & 庭院小樹 (Pet & Tree Villa)" Page -->
   <div id="pet-villa-page" class="fixed inset-0 z-50 hidden flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="pet-villa-title">
-    <header class="app-header flex shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-4 pb-3 backdrop-blur-xl" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.65rem) !important;">
-      <button id="pet-villa-back-btn" type="button" class="min-h-[40px] rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-extrabold text-slate-800 shadow-sm transition hover:bg-slate-50 active:scale-95">← 返回記帳</button>
+    <header id="pet-villa-header" class="app-header flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 pb-2.5 text-slate-900 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-100" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.65rem) !important;">
+      <button id="pet-villa-back-btn" type="button" class="min-h-[38px] shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-extrabold text-slate-800 shadow-sm transition hover:bg-slate-50 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">← 返回記帳</button>
       <div class="min-w-0 text-center">
-        <h2 id="pet-villa-title" class="truncate text-sm font-black text-slate-900 sm:text-base">🐾 豪華寵物別墅</h2>
-        <p id="villa-subtitle" class="truncate text-[10px] font-semibold text-slate-500">自由拖拉擺設 · 3D 實時互動</p>
+        <h2 id="pet-villa-title" class="truncate text-sm font-black text-slate-900 dark:text-slate-100">🐾 豪華寵物別墅</h2>
+        <p id="villa-subtitle" class="truncate text-[10px] font-semibold text-slate-500 dark:text-slate-400">寵物小屋 · 庭院小樹 · 自由佈置</p>
       </div>
       <div class="flex shrink-0 items-center gap-1.5">
-        <span id="pet-modal-coins" class="badge-warn rounded-full px-2.5 py-1 text-xs tabular-nums">🐾 60</span>
-        <button id="villa-roaming-toggle" type="button" class="flex min-h-[38px] items-center justify-center rounded-full border border-slate-200 bg-white px-2.5 text-[11px] font-bold text-slate-700" title="主畫面漫步開關">漫步: 開</button>
+        <span id="pet-modal-coins" class="rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-900 tabular-nums dark:border-amber-700/60 dark:bg-slate-800 dark:text-amber-200">🐾 120</span>
+        <button id="villa-roaming-toggle" type="button" class="flex min-h-[36px] items-center justify-center rounded-full border border-slate-200 bg-white px-2 text-[11px] font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" title="散步開關">散步:開</button>
       </div>
     </header>
 
-    <!-- Upper Half: Expansive 2.5D Perspective Villa Room -->
-    <div id="villa-stage" class="villa-stage villa-theme-nordic relative h-[46vh] min-h-[290px] max-h-[410px] w-full shrink-0 border-b border-slate-200/80">
+    <!-- Upper Half: Expansive 2.5D Perspective Villa Room + Wall Frame + Day/Night Lighting -->
+    <div id="villa-stage" class="villa-stage villa-theme-nordic villa-time-afternoon relative h-[42vh] min-h-[268px] max-h-[385px] w-full shrink-0 border-b border-slate-200/80 dark:border-slate-800">
       <div id="villa-backdrop-art" class="pointer-events-none absolute inset-0"></div>
       <div class="villa-floor"></div>
+
+      <!-- Customizable Wall Picture Frame (5 Built-in Artworks + User Photo) -->
+      <button id="villa-wall-frame" type="button" class="absolute right-6 top-11 z-[5] flex h-[64px] w-[82px] min-h-0 flex-col items-center justify-center overflow-hidden rounded-lg border-[4px] border-amber-800 bg-white p-0.5 shadow-lg transition hover:scale-105 active:scale-95" title="點擊更換牆上相框">
+        <div id="villa-wall-frame-content" class="h-full w-full overflow-hidden rounded-sm"></div>
+      </button>
 
       <!-- Free-Placement Drag-and-Drop Furniture & Decor Layer -->
       <div id="villa-items-layer" class="absolute inset-0 z-10"></div>
 
-      <!-- Live 3D Walking Pet inside Villa -->
-      <div id="villa-pet-walker" class="pointer-events-auto absolute left-0 top-0 z-20 flex flex-col items-center" style="transform: translate3d(120px, 165px, 0); will-change: transform;">
-        <div id="villa-pet-bubble" class="pet-speech-bubble pointer-events-none mb-1 whitespace-nowrap rounded-2xl px-3 py-1 text-[11px] font-semibold">歡迎返到別墅！✨</div>
-        <button id="villa-pet-btn" type="button" class="relative flex h-[96px] w-[96px] min-h-0 items-center justify-center bg-transparent p-0 focus:outline-none" aria-label="Play 3D trick in villa">
-          <div id="villa-pet-canvas-slot" class="h-[96px] w-[96px]"></div>
+      <!-- Live 4-Paw Grounded Walking Pet inside Villa (Collision & Interaction Aware) -->
+      <div id="villa-pet-walker" class="pointer-events-auto absolute left-0 top-0 z-20 flex flex-col items-center" style="transform: translate3d(120px, 145px, 0); will-change: transform;">
+        <div id="villa-pet-bubble" class="pet-speech-bubble pointer-events-none mb-1 max-w-[210px] whitespace-normal rounded-2xl px-2.5 py-1 text-center text-[11px] font-semibold">歡迎返到別墅！✨</div>
+        <button id="villa-pet-btn" type="button" class="pet-3d-stage relative flex h-[92px] w-[92px] min-h-0 items-center justify-center bg-transparent p-0 focus:outline-none" aria-label="Tap pet in villa">
+          <div id="villa-pet-canvas-slot" class="pet-3d-avatar h-[92px] w-[92px]"></div>
           <span id="villa-pet-fx" class="pointer-events-none absolute left-1/2 top-0 text-2xl"></span>
+          <span id="villa-interact-fx" class="pointer-events-none absolute -top-2 right-1 text-sm font-black text-sky-300"></span>
         </button>
       </div>
 
-      <!-- Selected Decor Floating Control Pill (Flip / Remove) -->
-      <div id="villa-decor-toolbar" class="pet-speech-bubble absolute bottom-2.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 rounded-full px-3 py-1.5 text-xs">
-        <span id="villa-selected-name" class="max-w-[110px] truncate font-bold">傢俬</span>
+      <!-- Real-Time Day/Night Sunbeam & Bedtime Lights-Off Atmospheric Overlay -->
+      <div id="villa-lighting-overlay" class="absolute inset-0 z-25"></div>
+
+      <!-- Selected Decor Floating Control Pill (Interact / Flip / Store) -->
+      <div id="villa-decor-toolbar" class="pet-speech-bubble absolute bottom-2.5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs">
+        <span id="villa-selected-name" class="max-w-[96px] truncate font-bold">傢俬</span>
+        <button id="villa-interact-btn" type="button" class="hidden min-h-[30px] rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">🐾 互動</button>
         <button id="villa-flip-btn" type="button" class="min-h-[30px] rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-bold text-white">↔️ 轉向</button>
-        <button id="villa-remove-btn" type="button" class="min-h-[30px] rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white">🗑️ 收起</button>
+        <button id="villa-remove-btn" type="button" class="min-h-[30px] rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white">📦 收起</button>
         <button id="villa-deselect-btn" type="button" class="min-h-[30px] rounded-full border border-slate-300 px-2 py-0.5 text-[11px] font-bold">✓</button>
       </div>
 
-      <!-- Compact Room Hint -->
-      <div class="pet-speech-bubble pointer-events-none absolute left-3 top-2.5 z-20 rounded-full px-2.5 py-1 text-[10px] font-semibold opacity-90">
-        ✋ 拖拉傢俬自由擺位 · 輕點翻轉
+      <!-- Compact Room Hint & Real-Time Day/Night Preview Button -->
+      <div class="pet-speech-bubble pointer-events-none absolute left-2.5 top-2 z-30 rounded-full px-2.5 py-1 text-[10px] font-semibold opacity-95">
+        ✋ 拖拉擺位 · 輕點傢俬互動
       </div>
+      <button id="villa-time-toggle" type="button" class="pet-speech-bubble absolute right-2.5 top-2 z-30 min-h-[28px] rounded-full px-2.5 py-1 text-[10px] font-extrabold transition active:scale-95" title="切換日照 / 夜晚熄燈預覽">☀️ 自動時間</button>
     </div>
 
-    <!-- Pet Status Strip (Name, Hunger, Happiness, Trick Button) -->
-    <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-4 py-2.5">
+    <!-- Pet Status Strip (Name, Hunger, Hydration, Happiness, Horizontal Spin Button) -->
+    <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-4 py-2 dark:border-slate-800 dark:bg-slate-900">
       <div class="flex min-w-0 items-center gap-3">
         <div>
-          <p id="villa-pet-name" class="text-xs font-black text-slate-900 sm:text-sm">小柴（柴犬）</p>
-          <div class="mt-1 flex items-center gap-2.5 text-[10px] font-bold text-slate-600">
-            <span class="flex items-center gap-1">🍗 <span class="inline-block h-1.5 w-14 overflow-hidden rounded-full bg-slate-200"><span id="pet-hunger-bar" class="block h-full rounded-full bg-amber-500 transition-all" style="width:80%"></span></span></span>
-            <span class="flex items-center gap-1">💖 <span class="inline-block h-1.5 w-14 overflow-hidden rounded-full bg-slate-200"><span id="pet-happy-bar" class="block h-full rounded-full bg-pink-500 transition-all" style="width:85%"></span></span></span>
+          <p id="villa-pet-name" class="text-xs font-black text-slate-900 sm:text-sm dark:text-slate-100">小柴（柴犬）</p>
+          <div class="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+            <span class="flex items-center gap-1" title="飽肚度">🍗 <span class="inline-block h-1.5 w-11 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><span id="pet-hunger-bar" class="block h-full rounded-full bg-amber-500 transition-all" style="width:80%"></span></span></span>
+            <span class="flex items-center gap-1" title="水分">💧 <span class="inline-block h-1.5 w-11 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><span id="pet-hydration-bar" class="block h-full rounded-full bg-sky-500 transition-all" style="width:80%"></span></span></span>
+            <span class="flex items-center gap-1" title="開心度">💖 <span class="inline-block h-1.5 w-11 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><span id="pet-happy-bar" class="block h-full rounded-full bg-pink-500 transition-all" style="width:85%"></span></span></span>
           </div>
         </div>
       </div>
-      <button id="villa-trick-btn" type="button" class="min-h-[36px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm active:scale-95">✨ 專屬 3D 特技</button>
+      <button id="villa-trick-btn" type="button" class="min-h-[34px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm active:scale-95">✨ 水平轉圈</button>
     </div>
 
-    <!-- Navigation Tabs inside Pet Villa -->
-    <div class="flex shrink-0 gap-1.5 overflow-x-auto border-b border-slate-200/80 bg-slate-50 px-4 py-2 no-scrollbar">
-      <button type="button" class="villa-studio-tab shrink-0 rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white" data-villa-tab="furniture">🛋️ 豪華傢俬</button>
-      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="decor">🪴 氛圍擺設</button>
-      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="food">🍔 原創食肆</button>
-      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="themes">🎨 主題牆紙</button>
-      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="adopt">🐾 領養 3D 寵物</button>
+    <!-- Navigation Tabs inside Pet Villa (Courtyard Tree, Storage, Wall Frame, Shop, Themes, Adopt) -->
+    <div class="flex shrink-0 gap-1.5 overflow-x-auto border-b border-slate-200/80 bg-slate-50 px-3 py-2 no-scrollbar dark:border-slate-800 dark:bg-slate-900/80">
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full bg-blue-600 px-3 py-1.5 text-xs font-bold text-white" data-villa-tab="garden">🌳 庭院小樹</button>
+      <button type="button" id="villa-storage-tab-btn" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="storage">📦 我的倉庫</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="frame">🖼️ 牆上相框</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="furniture">🛋️ 豪華傢俬</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="decor">🪴 氛圍擺設</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="food">🍔 原創食肆</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="themes">🎨 主題牆紙</button>
+      <button type="button" class="villa-studio-tab shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600" data-villa-tab="adopt">🐾 領養寵物</button>
     </div>
 
     <!-- Lower Half: Scrollable Villa Studio Content -->
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[calc(env(safe-area-inset-bottom,0px)+1.5rem)]">
-      <div id="villa-shop-grid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+      <!-- Merged Courtyard Tree Zone (🌳 自律小樹 / PocketGarden) -->
+      <div id="villa-garden-panel">
+        <section id="pocket-garden-card" class="overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-green-50 to-lime-50 p-4 shadow-card sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-black text-emerald-950" data-i18n="gardenTitle">🌳 庭院自律小樹 / PocketGarden</h3>
+              <p class="mt-0.5 text-xs text-emerald-700" data-i18n="gardenSubtitle">每日守住預算，幫小樹淋水養成專屬森林</p>
+            </div>
+            <p id="garden-budget-status" class="badge-healthy rounded-full px-2.5 py-1 text-[11px]"></p>
+          </div>
+          <div class="mt-4 grid gap-4 sm:grid-cols-[0.9fr_1.1fr] sm:items-center">
+            <div class="flex flex-col items-center rounded-2xl bg-white/80 p-4">
+              <div id="garden-plant-stage" class="text-7xl leading-none" aria-live="polite">🌱</div>
+              <p id="garden-stage-label" class="mt-2 text-sm font-bold text-emerald-900" data-i18n="gardenStageSeed">🌱 種子</p>
+              <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-emerald-100">
+                <div id="garden-progress-fill" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div>
+              </div>
+              <p id="garden-progress-label" class="mt-1.5 text-xs font-semibold text-emerald-700"></p>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-white/85 px-4 py-3">
+                <div>
+                  <p class="text-xs text-emerald-700" data-i18n="todaySpend">今日消費</p>
+                  <p id="garden-today-spend" class="mt-0.5 text-xl font-black text-emerald-950">HK$0.00</p>
+                </div>
+                <span class="badge-warn rounded-full px-2.5 py-1 text-[11px]">💧 淋水賞 +10 🐾</span>
+              </div>
+              <button id="garden-water-button" type="button" class="mt-3 min-h-[46px] w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" data-i18n="gardenUnderBudget">💧 今日達標 · 幫小樹淋水</button>
+              <div class="mt-3">
+                <p class="text-xs font-semibold text-emerald-800" data-i18n="gardenForest">森林收藏</p>
+                <div id="garden-forest-collection" class="mt-1.5 flex flex-wrap gap-1.5 text-2xl"></div>
+                <p id="garden-savings-bonus" class="mt-1.5 text-[11px] font-semibold text-emerald-700"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="villa-storage-panel" class="hidden space-y-3">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-3.5 text-xs text-slate-600 shadow-card">
+          📦 收起嘅傢俬與擺設會安全存放喺度，隨時可以免費重新放置入屋！
+        </div>
+        <div id="villa-storage-grid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+      </div>
+
+      <div id="villa-frame-panel" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+          <div>
+            <h3 class="text-sm font-black text-slate-900">🖼️ 牆上相框自訂</h3>
+            <p class="mt-0.5 text-xs text-slate-500">免費切換 5 款內置畫作，或上傳你嘅真實相片掛喺別墅牆上（只儲存在本機）</p>
+          </div>
+          <div>
+            <input id="villa-photo-upload" type="file" accept="image/*" class="hidden">
+            <button id="villa-photo-upload-btn" type="button" class="min-h-[38px] rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 active:scale-95">📷 上傳相片</button>
+          </div>
+        </div>
+        <div id="villa-frame-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+      </div>
+
+      <div id="villa-shop-grid" class="hidden grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
 
       <div id="villa-themes-panel" class="hidden grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
 
       <div id="villa-adopt-panel" class="hidden space-y-4">
-        <!-- Live Real-Time Three.js 3D Preview Stage for Adoption -->
+        <!-- Interactive Horizontal Turntable Preview Stage -->
         <div class="flex flex-col items-center gap-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-card sm:flex-row">
-          <div class="relative flex h-36 w-36 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 via-amber-50/70 to-pink-50 dark:from-slate-800 dark:to-slate-900">
-            <div id="adopt-3d-canvas-slot" class="h-36 w-36"></div>
+          <div class="pet-3d-stage relative flex h-36 w-36 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 via-amber-50/70 to-pink-50 dark:from-slate-800 dark:to-slate-900">
+            <div id="adopt-3d-canvas-slot" class="pet-3d-avatar h-32 w-32"></div>
             <span id="adopt-3d-fx" class="pointer-events-none absolute left-1/2 top-2 text-2xl"></span>
           </div>
           <div class="min-w-0 flex-1 text-center sm:text-left">
-            <span id="adopt-preview-badge" class="badge-healthy inline-block rounded-full px-2.5 py-0.5 text-[10px]">實時 3D 模型預覽</span>
+            <span id="adopt-preview-badge" class="badge-healthy inline-block rounded-full px-2.5 py-0.5 text-[10px]">3D 立體水平轉圈預覽</span>
             <h3 id="adopt-preview-title" class="mt-1.5 text-base font-black text-slate-900">柴犬 · Shiba Inu</h3>
             <p id="adopt-preview-voice" class="mt-1 text-xs font-semibold text-slate-600">汪汪！同你一齊守住荷包！</p>
-            <p id="adopt-preview-trick-desc" class="mt-1 text-[11px] font-medium text-blue-600">專屬特技：柴犬高速甩頭「Shiba Drill」</p>
-            <button id="adopt-replay-trick-btn" type="button" class="mt-2.5 min-h-[34px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100">🎬 重播專屬 3D 動作</button>
+            <p id="adopt-preview-trick-desc" class="mt-1 text-[11px] font-semibold text-blue-600">特色：捲尾搖擺 + 歪頭賣萌</p>
+            <button id="adopt-replay-trick-btn" type="button" class="mt-2.5 min-h-[34px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100">🎬 水平轉圈展示</button>
           </div>
         </div>
 
@@ -1836,7 +2051,7 @@
 
         <form id="pet-adopt-confirm-form" class="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-card sm:flex-row sm:items-end">
           <label class="block flex-1">
-            <span class="mb-1 block text-xs font-bold text-slate-700">幫你嘅 3D 夥伴改個名</span>
+            <span class="mb-1 block text-xs font-bold text-slate-700">幫你嘅夥伴改個名</span>
             <input id="pet-adopt-name-input" type="text" maxlength="16" class="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900" placeholder="例如：波波 / Mochi">
           </label>
           <button type="submit" class="min-h-[40px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 active:scale-95">💖 確認領養 / 切換</button>
@@ -9468,16 +9683,19 @@
     applyPocketAuditTheme(getActiveTheme(), false);
 
     // =========================================================================
-    // 1. True Three.js Procedural 3D Chibi 6-Pet Engine + Fallback 3D-SVG
-    // 2. Full-Screen 2D Roaming 3D Pet Companion (88x88)
-    // 3. Dedicated Full-Screen "🐾 豪華寵物別墅 (Pet Villa)" + 4 Themes
+    // 1. 6 Well-Proportioned Multi-Layered 3D-Shaded 4-Paw SVG Pets
+    //    (Shiba, Corgi, Toy Poodle, Calico Cat, Capybara, Penguin)
+    //    + Horizontal Y-Axis Turntable Spin ONLY (No Somersaults)
+    // 2. Ground-Level Walking Pet Track (bottom above 5-Tab Nav, 12%..72%,
+    //    Edge-Clamped Unclipped Speech Bubble + 1-Tap 💧 Quick-Water Badge)
+    // 3. Dedicated Full-Screen "🐾 豪華寵物別墅 & 🌳 庭院自律小樹" + 4 Themes
     //    + 16 Multi-Layered 2.5D Decor/Food Items + Free Drag-and-Drop/Flip
-    // 4. Boss Cashier & Dual-Box Coin Drop Animation (1.8s)
-    // 5. Multi-Channel Savings Vault & Goal Tracker (pocket_audit_savings_v1)
+    // 4. Boss Cashier Dual-Box Coin Drop & Multi-Channel Savings Vault
     // =========================================================================
     (() => {
       const PET_STORAGE_KEY = "pocket_audit_pet_v1";
       const SAVINGS_STORAGE_KEY = "pocket_audit_savings_v1";
+      const MONTHLY_BUDGET_KEY = "pocket_audit_monthly_budget";
 
       const SAVINGS_CHANNELS = [
         { id: "PayMe", icon: "🔴", label: "PayMe" },
@@ -9493,60 +9711,60 @@
           nameZh: "柴犬",
           nameEn: "Shiba Inu",
           defaultName: "小柴",
-          tagline: "忠心守財小隊長",
+          tagline: "捲尾搖擺 · 守財隊長",
           voice: "汪汪！同你一齊守住荷包！🐕💛",
-          trickName: "柴犬高速甩頭「Shiba Drill」",
-          trickSpeech: "呼嚕嚕嚕！柴犬高速電鑽甩頭！❤️"
+          traitDesc: "特色：捲尾搖擺 + 開心歪頭賣萌",
+          spinSpeech: "汪！360° 水平轉圈，記帳獎勵比心！❤️"
+        },
+        {
+          id: "corgi",
+          nameZh: "哥基犬",
+          nameEn: "Corgi",
+          defaultName: "基基",
+          tagline: "短腿彈跳 · 肥臀扭扭",
+          voice: "汪！短腿跑得快，儲錢都一樣快！🐶✨",
+          traitDesc: "特色：短腿彈跳 + 招牌毛絨肥臀搖擺",
+          spinSpeech: "扭扭肥臀水平轉一圈～超可愛！💕"
+        },
+        {
+          id: "poodle",
+          nameZh: "貴婦犬",
+          nameEn: "Toy Poodle",
+          defaultName: "布甸",
+          tagline: "蓬鬆捲耳 · 優雅輕跳",
+          voice: "汪～精明消費先係最優雅嘅生活方式！🐩💖",
+          traitDesc: "特色：蓬鬆毛球捲耳 + 優雅碎步輕跳",
+          spinSpeech: "優雅 360° 華麗轉圈～今日好自律！✨"
         },
         {
           id: "calico",
           nameZh: "三花貓",
           nameEn: "Calico Cat",
           defaultName: "三花",
-          tagline: "傲嬌招財小老闆",
-          voice: "喵～今日慳到錢就俾你摸肚肚！🐱✨",
-          trickName: "招財貓舉手洗臉",
-          trickSpeech: "喵～招財手手洗洗臉，幫你招財！✨"
+          tagline: "招財手手 · 招福進寶",
+          voice: "喵～今日守住預算就幫你招多啲財！🐱🪙",
+          traitDesc: "特色：招財貓手手揮舞 + 柔軟搖尾",
+          spinSpeech: "喵～招財手手水平轉圈幫你吸金！❤️"
         },
         {
           id: "capybara",
           nameZh: "水豚",
           nameEn: "Capybara",
           defaultName: "豚豚",
-          tagline: "佛系理財大師",
-          voice: "情緒穩定～慢慢儲錢最舒服 🍊🫧",
-          trickName: "頭頂 3D 柚子佛系開心搖擺",
-          trickSpeech: "頭頂柚子好穩陣～慢慢儲錢最Chill 🍊"
-        },
-        {
-          id: "lopbunny",
-          nameZh: "垂耳兔",
-          nameEn: "Lop Bunny",
-          defaultName: "綿綿",
-          tagline: "元氣儲蓄小跳豆",
-          voice: "蹦蹦跳！儲夠錢買紅蘿蔔大餐～🐰💕",
-          trickName: "雙耳交替拍動 + 超高 360° 兔跳",
-          trickSpeech: "呼呼～垂耳起飛 360° 兔兔跳！💕"
-        },
-        {
-          id: "redpanda",
-          nameZh: "小熊貓",
-          nameEn: "Red Panda",
-          defaultName: "赤丸",
-          tagline: "機靈精算小掌櫃",
-          voice: "舉高雙手！每一蚊我都幫你計清楚！🦝🔥",
-          trickName: "招牌站立雙手舉高威嚇賣萌",
-          trickSpeech: "雙手舉高高！唔准亂買嘢呀！🔥"
+          tagline: "頭頂柚子 · 佛系理財",
+          voice: "情緒穩定～頭頂柚子慢慢儲錢最 Chill 🍊",
+          traitDesc: "特色：頭頂平衡 3D 柚子 + 淡定散步",
+          spinSpeech: "頭頂柚子紋風不動 360° 轉圈～🍊✨"
         },
         {
           id: "penguin",
           nameZh: "小企鵝",
-          nameEn: "Emperor Penguin",
+          nameEn: "Penguin",
           defaultName: "企企",
-          tagline: "冷靜克制不剁手",
+          tagline: "拍翼搖擺 · 冷靜克制",
           voice: "保持冷靜！衝動消費唔過關喔～🐧❄️",
-          trickName: "肚皮俯衝滑行 + 拍翼擺動",
-          trickSpeech: "咻——肚皮滑冰拍拍翼，冷靜消費！❄️"
+          traitDesc: "特色：拍翼搖擺步態 + 帝王金臉頰",
+          spinSpeech: "拍拍翼水平轉圈～冷靜唔剁手！❄️💕"
         }
       ];
 
@@ -9557,9 +9775,8 @@
         { id: "ocean", name: "海景落地玻璃屋", nameEn: "Ocean View Glasshouse", desc: "無敵湛藍海景落地大窗與白沙質感地板", price: 95, preview: "linear-gradient(135deg,#7dd3fc,#38bdf8,#e2e8f0)" }
       ];
 
-      // 16 Rich Multi-Layered 2.5D Decor, Furniture & Copyright-Free Food Items
       const SHOP_ITEMS = [
-        // 🛋️ 豪華傢俬 (Furniture - 6)
+        // 🛋️ 豪華傢俬 (6)
         { id: "furn_sofa", cat: "furniture", name: "絲絨雙人梳化", desc: "柔軟祖母綠絲絨雙人梳化配實木腳與咕𠱸", price: 60, width: 108, defaultPos: { x: 26, y: 66 }, reaction: "絲絨梳化超軟熟～🛋️" },
         { id: "furn_cattree", cat: "furniture", name: "實木三層貓爬架", desc: "三層實木瞭望台、麻繩柱與毛球吊飾", price: 75, width: 78, defaultPos: { x: 80, y: 58 }, reaction: "爬上最高層望風景！🪵" },
         { id: "furn_cloudbed", cat: "furniture", name: "雲朵軟綿寵物床", desc: "馬卡龍粉雲朵造型軟床，瞓覺最香甜", price: 45, width: 82, defaultPos: { x: 20, y: 80 }, reaction: "雲朵床好暖好舒服～☁️" },
@@ -9567,7 +9784,7 @@
         { id: "furn_fireplace", cat: "furniture", name: "溫馨磚砌壁爐", desc: "暖橘紅磚壁爐配躍動小火光與壁爐架", price: 90, width: 92, defaultPos: { x: 50, y: 54 }, reaction: "壁爐暖笠笠好治癒 🔥" },
         { id: "furn_feeder", cat: "furniture", name: "雙碗實木自動餵食器", desc: "原木支架配陶瓷糧碗與清水自動補充塔", price: 50, width: 70, defaultPos: { x: 76, y: 80 }, reaction: "自動糧碗永遠滿滿！🥣" },
 
-        // 🪴 氛圍擺設 (Decor & Plants - 6)
+        // 🪴 氛圍擺設 (6)
         { id: "decor_monstera", cat: "decor", name: "龜背竹大盆栽", desc: "翠綠立體龜背竹葉配北歐陶泥花盆", price: 35, width: 62, defaultPos: { x: 12, y: 60 }, reaction: "屋企綠意盎然好清新 🌿" },
         { id: "decor_rug", cat: "decor", name: "北歐編織圓地毯", desc: "米白流蘇立體編織地毯，暖心居家必備", price: 40, width: 118, defaultPos: { x: 50, y: 79 }, reaction: "喺地毯上面轆來轆去～🧶" },
         { id: "decor_lamp", cat: "decor", name: "暖光雲朵吊燈", desc: "懸浮暖黃光暈雲朵吊燈，點亮整個別墅", price: 55, width: 74, defaultPos: { x: 50, y: 20 }, reaction: "暖暖燈光好浪漫 ✨" },
@@ -9575,14 +9792,13 @@
         { id: "decor_tent", cat: "decor", name: "童話露營小帳篷", desc: "奶油條紋波希米亞三角帳篷配小彩旗", price: 70, width: 90, defaultPos: { x: 84, y: 68 }, reaction: "秘密露營基地出發！⛺" },
         { id: "decor_bookshelf", cat: "decor", name: "落地書架", desc: "原木多層書架放滿彩色理財書與小盆栽", price: 60, width: 72, defaultPos: { x: 15, y: 52 }, reaction: "睇多啲理財書變有錢 📚" },
 
-        // 🍔 原創食肆美食 (Copyright-Free Treats - 4)
+        // 🍔 原創食肆美食 (4)
         { id: "food_burger", cat: "food", name: "黃金脆脆漢堡餐", desc: "香脆多汁原創漢堡配薯角，飽肚 +25 / 開心 +15", price: 25, emoji: "🍔", hunger: 25, happy: 15, reaction: "咔滋咔滋！黃金漢堡超好味！🍔❤️" },
         { id: "food_cloudtea", cat: "food", name: "芝士奶蓋雲朵茶", desc: "綿密鹹香奶蓋配清香烏龍，飽肚 +15 / 開心 +25", price: 20, emoji: "🧋", hunger: 15, happy: 25, reaction: "咕嚕咕嚕～奶蓋留咗白鬍鬚！🧋✨" },
         { id: "food_boloyau", cat: "food", name: "港式菠蘿油奶茶", desc: "冰火脆皮菠蘿包配香滑奶茶，飽肚 +22 / 開心 +20", price: 22, emoji: "🥐", hunger: 22, happy: 20, reaction: "冰火菠蘿油配奶茶無敵！🥐💛" },
         { id: "food_sushi", cat: "food", name: "三文魚壽司拼盤", desc: "厚切肥美三文魚慶功大餐，飽肚 +35 / 開心 +30", price: 35, emoji: "🍣", hunger: 35, happy: 30, reaction: "入口即溶！多謝老闆請食壽司！🍣💕" }
       ];
 
-      // Rich Multi-Layered 2.5D Illustrated SVGs for Every Furniture & Decor Item
       function renderDecorSvg(itemId) {
         switch (itemId) {
           case "furn_sofa":
@@ -9736,660 +9952,364 @@
         }
       }
 
-      // 3D-Shaded Fallback / Thumbnail SVG Renderer (also used for Header Pill, Adoption Cards & Boss Cashier)
+      // =======================================================================
+      // 6 High-Detail, Well-Proportioned Multi-Layered 3D-Shaded SVG Pets
+      // Complete with 4 Animated Walking Paws, Specular Eyes & Ground Contact Shadow
+      // =======================================================================
       let svgUidCounter = 0;
+
       function renderPetSvg(petId, opts = {}) {
         const uid = `p${++svgUidCounter}`;
         const boss = Boolean(opts.boss);
+        const sleeping = Boolean(opts.sleep);
         const bossOverlay = boss ? `
           <g class="pet-boss-gear">
-            <path d="M24 31c8-8 44-8 52 0l3 5c-15-5-43-5-58 0l3-5z" fill="url(#${uid}_visor)" stroke="#065f46" stroke-width="1.4"/>
-            <path d="M28 29c10-4 34-4 44 0" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
-            <polygon points="46,72 54,72 52,78 48,78" fill="#dc2626"/>
-            <polygon points="48,78 52,78 55,91 50,95 45,91" fill="url(#${uid}_tie)" stroke="#991b1b" stroke-width="0.9"/>
+            <path d="M33 27c8-7 36-7 44 0l3 5c-13-4-37-4-50 0l3-5z" fill="url(#${uid}_visor)" stroke="#065f46" stroke-width="1.3"/>
+            <path d="M36 26c9-3.5 28-3.5 38 0" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="51,64 59,64 57,70 53,70" fill="#dc2626"/>
+            <polygon points="53,70 57,70 60,82 55,86 50,82" fill="url(#${uid}_tie)" stroke="#991b1b" stroke-width="0.9"/>
           </g>` : "";
+
         const commonDefs = `
           <linearGradient id="${uid}_visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/></linearGradient>
           <linearGradient id="${uid}_tie" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#991b1b"/></linearGradient>
-          <radialGradient id="${uid}_shadow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0f172a" stop-opacity="0.3"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/></radialGradient>`;
-        const eyes = (lx, rx, y, r = 4.6) => `
+          <radialGradient id="${uid}_shadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#0f172a" stop-opacity="0.34"/>
+            <stop offset="68%" stop-color="#0f172a" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+          </radialGradient>`;
+
+        const glossyEyes = (lx, rx, y, r = 4.2) => sleeping ? `
+          <g>
+            <path d="M${lx - 4.2} ${y}c1.4 3.2 7 3.2 8.4 0" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M${rx - 4.2} ${y}c1.4 3.2 7 3.2 8.4 0" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+          </g>` : `
           <g class="pet-eye-blink">
-            <circle cx="${lx}" cy="${y}" r="${r}" fill="#1e293b"/><circle cx="${lx - 1.5}" cy="${y - 1.5}" r="${r * 0.36}" fill="#fff"/>
-            <circle cx="${rx}" cy="${y}" r="${r}" fill="#1e293b"/><circle cx="${rx - 1.5}" cy="${y - 1.5}" r="${r * 0.36}" fill="#fff"/>
+            <circle cx="${lx}" cy="${y}" r="${r}" fill="#1e293b"/>
+            <circle cx="${lx - 1.3}" cy="${y - 1.4}" r="${r * 0.38}" fill="#ffffff"/>
+            <circle cx="${lx + 1.2}" cy="${y + 1.1}" r="${r * 0.16}" fill="#ffffff" opacity="0.85"/>
+            <circle cx="${rx}" cy="${y}" r="${r}" fill="#1e293b"/>
+            <circle cx="${rx - 1.3}" cy="${y - 1.4}" r="${r * 0.38}" fill="#ffffff"/>
+            <circle cx="${rx + 1.2}" cy="${y + 1.1}" r="${r * 0.16}" fill="#ffffff" opacity="0.85"/>
           </g>`;
 
         let body = "";
-        if (petId === "calico") {
-          body = `<defs>${commonDefs}
-            <radialGradient id="${uid}_f" cx="40%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#e7d3b3"/></radialGradient></defs>
-            <ellipse cx="50" cy="92" rx="28" ry="6" fill="url(#${uid}_shadow)"/>
-            <path class="pet-tail" d="M74 78c13-3 18-16 11-23-4-4-9 1-6 7" fill="none" stroke="#d97706" stroke-width="6.5" stroke-linecap="round"/>
-            <ellipse cx="50" cy="75" rx="22" ry="17" fill="url(#${uid}_f)"/>
-            <path class="pet-ear" d="M26 39L21 15l19 13z" fill="#f59e0b"/><path class="pet-ear" d="M74 39l5-24-19 13z" fill="#334155"/>
-            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_f)"/>
-            <path d="M24 41c4-12 18-16 25-15-4 8-12 14-25 15z" fill="#f59e0b"/>
-            <path d="M76 42c-3-11-14-16-22-16 3 9 11 15 22 16z" fill="#334155"/>
-            ${eyes(38, 62, 50)}<polygon points="47.5,55 52.5,55 50,58.5" fill="#f472b6"/>
-            <path d="M44 60.5c2 2.5 5 2 6-1 1 3 4 3.5 6 1" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>`;
+
+        if (petId === "corgi") {
+          // 2. 哥基犬 (Corgi) — Huge Upright Ears, Cream Blaze, Fluffy Loaf Butt & 4 Short Bouncy Paws!
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_coat" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#fdba74"/><stop offset="58%" stop-color="#ea8c38"/><stop offset="100%" stop-color="#b45309"/>
+              </radialGradient>
+              <radialGradient id="${uid}_white" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="80%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#e7dcc8"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="52" cy="95" rx="38" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <g class="pet-walk-body">
+              <!-- Back Paws (Short Bouncy Corgi Legs) -->
+              <rect class="paw-bl" x="24" y="75" width="9.5" height="16" rx="4.5" fill="#d97706"/>
+              <ellipse class="paw-bl" cx="29.5" cy="90" rx="5.5" ry="3.5" fill="url(#${uid}_white)"/>
+              <rect class="paw-br" x="37" y="77" width="9.5" height="15" rx="4.5" fill="url(#${uid}_coat)"/>
+              <ellipse class="paw-br" cx="42.5" cy="91" rx="5.5" ry="3.5" fill="url(#${uid}_white)"/>
+              <!-- Fluffy Corgi Butt Wiggle + Nub Tail -->
+              <g class="pet-corgi-butt">
+                <ellipse cx="24" cy="63" rx="14" ry="13" fill="url(#${uid}_white)"/>
+                <circle cx="15" cy="59" r="5.5" fill="#ffffff"/>
+              </g>
+              <!-- Long Plump Loaf Torso -->
+              <rect x="20" y="51" width="54" height="29" rx="14.5" fill="url(#${uid}_coat)"/>
+              <ellipse cx="52" cy="72" rx="22" ry="9" fill="url(#${uid}_white)"/>
+              <!-- Front Paws -->
+              <rect class="paw-fl" x="56" y="75" width="9.5" height="16" rx="4.5" fill="#d97706"/>
+              <ellipse class="paw-fl" cx="61.5" cy="90" rx="5.5" ry="3.5" fill="url(#${uid}_white)"/>
+              <rect class="paw-fr" x="66" y="77" width="9.5" height="15" rx="4.5" fill="url(#${uid}_coat)"/>
+              <ellipse class="paw-fr" cx="71.5" cy="91" rx="5.5" ry="3.5" fill="url(#${uid}_white)"/>
+              <!-- Fluffy White Chest Bib -->
+              <ellipse cx="70" cy="65" rx="13" ry="12" fill="url(#${uid}_white)"/>
+              <!-- Corgi Head & Big Upright Radar Ears -->
+              <g class="pet-shiba-head">
+                <path class="pet-ear" d="M51 35L41 9c-1-3 3-5 6-3l17 17z" fill="url(#${uid}_coat)"/>
+                <path class="pet-ear" d="M52 32L45 14l13 13z" fill="#fbcfe8"/>
+                <path class="pet-ear" d="M77 35l11-26c1-3-3-5-6-3L65 23z" fill="url(#${uid}_coat)"/>
+                <path class="pet-ear" d="M76 32l7-18-12 13z" fill="#fbcfe8"/>
+                <ellipse cx="67" cy="43" rx="22" ry="19" fill="url(#${uid}_coat)"/>
+                <!-- Classic White Corgi Forehead Blaze & Muzzle -->
+                <path d="M64 25c2 0 4 0 6 0l3 18H61z" fill="url(#${uid}_white)"/>
+                <ellipse cx="68" cy="51" rx="17" ry="10.5" fill="url(#${uid}_white)"/>
+                <ellipse cx="54" cy="49" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.65"/>
+                <ellipse cx="82" cy="49" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.65"/>
+                ${glossyEyes(59, 77, 43, 4.1)}
+                <ellipse cx="68" cy="49" rx="3.8" ry="2.6" fill="#1e293b"/>
+                <path d="M63 53.5c2 2.5 4.2 2 5-0.8 0.8 2.8 3 3.3 5 0.8" fill="none" stroke="#451a03" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M66.5 55.2c0 3.2 3 3.2 3 0z" fill="#fb7185"/>
+              </g>
+            </g>`;
+        } else if (petId === "poodle") {
+          // 3. 貴婦犬 (Toy Poodle) — Curly Pom-Pom Crown & Ears, Prancing 4 Paws, Puff Tail!
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_apricot" cx="38%" cy="30%" r="66%">
+                <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#eab36a"/><stop offset="100%" stop-color="#b47134"/>
+              </radialGradient>
+              <radialGradient id="${uid}_puff" cx="40%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#d48e48"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="52" cy="95" rx="35" ry="6.2" fill="url(#${uid}_shadow)"/>
+            <g class="pet-walk-body">
+              <!-- Curly Puff Tail -->
+              <circle class="pet-tail" cx="22" cy="52" r="8" fill="url(#${uid}_puff)"/>
+              <circle class="pet-tail" cx="18" cy="49" r="5" fill="#fef3c7" opacity="0.7"/>
+              <!-- 4 Prancing Legs with Poodle Ankle Puffs -->
+              <g class="paw-bl"><rect x="27" y="70" width="8" height="20" rx="4" fill="#c07b3a"/><circle cx="31" cy="87" r="5.2" fill="url(#${uid}_puff)"/></g>
+              <g class="paw-br"><rect x="38" y="72" width="8" height="19" rx="4" fill="url(#${uid}_apricot)"/><circle cx="42" cy="88" r="5.2" fill="url(#${uid}_puff)"/></g>
+              <!-- Fluffy Cloud Torso -->
+              <ellipse cx="47" cy="64" rx="22" ry="15" fill="url(#${uid}_apricot)"/>
+              <circle cx="35" cy="60" r="10" fill="url(#${uid}_puff)"/>
+              <circle cx="47" cy="58" r="11" fill="url(#${uid}_puff)"/>
+              <circle cx="59" cy="62" r="11" fill="url(#${uid}_puff)"/>
+              <!-- Front Prancing Legs -->
+              <g class="paw-fl"><rect x="54" y="70" width="8" height="20" rx="4" fill="#c07b3a"/><circle cx="58" cy="87" r="5.2" fill="url(#${uid}_puff)"/></g>
+              <g class="paw-fr"><rect x="64" y="72" width="8" height="19" rx="4" fill="url(#${uid}_apricot)"/><circle cx="68" cy="88" r="5.2" fill="url(#${uid}_puff)"/></g>
+              <!-- Red Bow Collar -->
+              <path d="M56 54c6 3 14 3 20 0" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="66" cy="56" r="3.2" fill="#f43f5e"/>
+              <!-- Toy Poodle Head + Pom-Pom Crown & Curly Ears -->
+              <g class="pet-shiba-head">
+                <g class="pet-ear">
+                  <circle cx="47" cy="40" r="8.5" fill="url(#${uid}_apricot)"/>
+                  <circle cx="45" cy="48" r="7.5" fill="url(#${uid}_apricot)"/>
+                  <circle cx="85" cy="40" r="8.5" fill="url(#${uid}_apricot)"/>
+                  <circle cx="87" cy="48" r="7.5" fill="url(#${uid}_apricot)"/>
+                </g>
+                <!-- Fluffy Curly Top Crown -->
+                <circle cx="58" cy="24" r="9.5" fill="url(#${uid}_puff)"/>
+                <circle cx="67" cy="21" r="10.5" fill="url(#${uid}_puff)"/>
+                <circle cx="76" cy="24" r="9.5" fill="url(#${uid}_puff)"/>
+                <ellipse cx="66" cy="40" rx="19" ry="17" fill="url(#${uid}_apricot)"/>
+                <ellipse cx="66" cy="46" rx="12" ry="8.5" fill="url(#${uid}_puff)"/>
+                <ellipse cx="53" cy="44" rx="4" ry="2.4" fill="#fda4af" opacity="0.6"/>
+                <ellipse cx="79" cy="44" rx="4" ry="2.4" fill="#fda4af" opacity="0.6"/>
+                ${glossyEyes(58, 74, 38, 4.1)}
+                <ellipse cx="66" cy="43.5" rx="3.4" ry="2.5" fill="#1e293b"/>
+                <path d="M61 48c2 2.4 4 1.8 5-0.8 1 2.6 3 3.2 5 0.8" fill="none" stroke="#5c3312" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+            </g>`;
+        } else if (petId === "calico") {
+          // 4. 三花貓 (Calico Cat) — Crisp 3-Color Patches, 4 Paws & Lucky-Cat Paw Wave!
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_fur" cx="40%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="72%" stop-color="#fef7e6"/><stop offset="100%" stop-color="#dfd0b8"/>
+              </radialGradient>
+              <radialGradient id="${uid}_amber" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="52" cy="95" rx="34" ry="6.2" fill="url(#${uid}_shadow)"/>
+            <g class="pet-walk-body">
+              <path class="pet-tail" d="M24 68c-13-4-17-18-9-26 4-4 10 0 7 6" fill="none" stroke="#d97706" stroke-width="6.5" stroke-linecap="round"/>
+              <!-- Back Paws -->
+              <rect class="paw-bl" x="27" y="73" width="8.5" height="17" rx="4.2" fill="#e2d5c0"/>
+              <rect class="paw-br" x="38" y="75" width="8.5" height="16" rx="4.2" fill="url(#${uid}_fur)"/>
+              <!-- Sleek Calico Body -->
+              <ellipse cx="48" cy="65" rx="23" ry="15" fill="url(#${uid}_fur)"/>
+              <ellipse cx="38" cy="60" rx="10" ry="8" fill="url(#${uid}_amber)"/>
+              <ellipse cx="51" cy="56" rx="8" ry="6.5" fill="#334155"/>
+              <!-- Front Left Paw + Lucky-Cat Waving Right Paw -->
+              <rect class="paw-fl" x="55" y="74" width="8.5" height="17" rx="4.2" fill="url(#${uid}_fur)"/>
+              <g class="pet-lucky-paw">
+                <rect class="paw-fr" x="68" y="60" width="9" height="19" rx="4.5" transform="rotate(24 72 70)" fill="url(#${uid}_fur)" stroke="#e2d5c0" stroke-width="0.9"/>
+                <circle cx="76" cy="59" r="3" fill="#fbcfe8"/>
+              </g>
+              <!-- Calico Head -->
+              <g>
+                <path class="pet-ear" d="M47 33L42 12l16 11z" fill="url(#${uid}_amber)"/>
+                <path class="pet-ear" d="M47 29l-2-10 9 7z" fill="#fbcfe8"/>
+                <path class="pet-ear" d="M81 33l5-21-16 11z" fill="#334155"/>
+                <path class="pet-ear" d="M81 29l2-10-9 7z" fill="#fbcfe8"/>
+                <ellipse cx="64" cy="41" rx="22" ry="19" fill="url(#${uid}_fur)"/>
+                <path d="M44 35c4-10 14-14 20-13-3 7-10 12-20 13z" fill="url(#${uid}_amber)"/>
+                <path d="M84 36c-3-9-11-14-18-14 3 8 9 13 18 14z" fill="#334155"/>
+                <ellipse cx="50" cy="46" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.65"/>
+                <ellipse cx="78" cy="46" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.65"/>
+                ${glossyEyes(55, 73, 41, 4.3)}
+                <polygon points="62,45.5 66,45.5 64,48.5" fill="#f472b6"/>
+                <path d="M59 50.5c1.8 2.2 4.2 1.8 5-0.8 0.8 2.6 3.2 3 5 0.8" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M40 43l8 1M39 47l8-1M88 43l-8 1M89 47l-8-1" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+              </g>
+            </g>`;
         } else if (petId === "capybara") {
-          body = `<defs>${commonDefs}
-            <radialGradient id="${uid}_c" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#d6a271"/><stop offset="100%" stop-color="#7c4e2a"/></radialGradient></defs>
-            <ellipse cx="50" cy="92" rx="30" ry="6" fill="url(#${uid}_shadow)"/>
-            <ellipse cx="50" cy="73" rx="25" ry="18" fill="url(#${uid}_c)"/>
-            <ellipse cx="30" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/><ellipse cx="70" cy="34" rx="6.5" ry="5" fill="#7c4e2a"/>
-            <rect x="23" y="31" width="54" height="41" rx="22" fill="url(#${uid}_c)"/>
-            <rect x="33" y="48" width="34" height="22" rx="11" fill="#8b5a33"/>
-            <circle cx="50" cy="24" r="8.5" fill="#fb923c"/><path d="M50 15.5c2-3 6-3 7-1-2 2-5 2-7 1z" fill="#22c55e"/>
-            <path d="M33 46c2.5-2 6.5-2 9 0M58 46c2.5-2 6.5-2 9 0" fill="none" stroke="#29180b" stroke-width="2.6" stroke-linecap="round"/>
-            <ellipse cx="44" cy="55" rx="2.4" ry="1.6" fill="#29180b"/><ellipse cx="56" cy="55" rx="2.4" ry="1.6" fill="#29180b"/>`;
-        } else if (petId === "lopbunny") {
-          body = `<defs>${commonDefs}
-            <radialGradient id="${uid}_b" cx="40%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#f5c2d9"/></radialGradient></defs>
-            <ellipse cx="50" cy="92" rx="28" ry="6" fill="url(#${uid}_shadow)"/>
-            <ellipse cx="50" cy="75" rx="21" ry="16.5" fill="url(#${uid}_b)"/>
-            <ellipse class="pet-ear" cx="21" cy="54" rx="9" ry="21" transform="rotate(14 21 54)" fill="#f4b5d1"/>
-            <ellipse class="pet-ear" cx="79" cy="54" rx="9" ry="21" transform="rotate(-14 79 54)" fill="#f4b5d1"/>
-            <ellipse cx="50" cy="48" rx="26" ry="23" fill="url(#${uid}_b)"/>
-            ${eyes(39, 61, 49)}<ellipse cx="50" cy="55.5" rx="3" ry="2" fill="#ec4899"/>
-            <path d="M45 59.5c1.8 2.2 4.2 1.8 5-1 0.8 2.8 3.2 3.2 5 1" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>`;
-        } else if (petId === "redpanda") {
-          body = `<defs>${commonDefs}
-            <radialGradient id="${uid}_r" cx="38%" cy="28%" r="66%"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#9a3412"/></radialGradient></defs>
-            <ellipse cx="50" cy="92" rx="29" ry="6" fill="url(#${uid}_shadow)"/>
-            <path class="pet-tail" d="M70 79c14 2 22-8 17-17" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
-            <ellipse cx="50" cy="75" rx="22" ry="16" fill="#431407"/>
-            <circle cx="27" cy="31" r="9" fill="#fff"/><circle cx="27" cy="31" r="5.5" fill="#9a3412"/>
-            <circle cx="73" cy="31" r="9" fill="#fff"/><circle cx="73" cy="31" r="5.5" fill="#9a3412"/>
-            <ellipse cx="50" cy="49" rx="27" ry="23" fill="url(#${uid}_r)"/>
-            <ellipse cx="38" cy="40" rx="5" ry="3" fill="#fff7ed"/><ellipse cx="62" cy="40" rx="5" ry="3" fill="#fff7ed"/>
-            <ellipse cx="31" cy="56" rx="9" ry="7" fill="#fff7ed"/><ellipse cx="69" cy="56" rx="9" ry="7" fill="#fff7ed"/>
-            <ellipse cx="50" cy="58" rx="11" ry="8" fill="#fff7ed"/>
-            ${eyes(38, 62, 49)}<ellipse cx="50" cy="55.5" rx="3.4" ry="2.4" fill="#1e293b"/>`;
+          // 5. 水豚 (Capybara) — Plump 4-Legged Stance + Balanced 3D Orange Yuzu on Head!
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_capy" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#d6a271"/><stop offset="60%" stop-color="#a87346"/><stop offset="100%" stop-color="#7c4e2a"/>
+              </radialGradient>
+              <radialGradient id="${uid}_yuzu" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="52" cy="95" rx="38" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <g class="pet-walk-body">
+              <!-- 4 Sturdy Capybara Legs -->
+              <rect class="paw-bl" x="23" y="72" width="10" height="19" rx="5" fill="#7c4e2a"/>
+              <rect class="paw-br" x="35" y="74" width="10" height="18" rx="5" fill="#8b5a33"/>
+              <!-- Chunky Rounded Torso -->
+              <ellipse cx="46" cy="63" rx="28" ry="18" fill="url(#${uid}_capy)"/>
+              <rect class="paw-fl" x="55" y="72" width="10" height="19" rx="5" fill="#7c4e2a"/>
+              <rect class="paw-fr" x="67" y="74" width="10" height="18" rx="5" fill="#8b5a33"/>
+              <!-- Chill Capybara Head + Balanced 3D Yuzu -->
+              <g>
+                <ellipse class="pet-ear" cx="53" cy="29" rx="5.5" ry="4.5" fill="#7c4e2a"/>
+                <ellipse class="pet-ear" cx="76" cy="29" rx="5.5" ry="4.5" fill="#7c4e2a"/>
+                <rect x="47" y="27" width="42" height="33" rx="16" fill="url(#${uid}_capy)"/>
+                <rect x="64" y="37" width="26" height="21" rx="10" fill="#8b5a33"/>
+                <!-- Balanced 3D Orange Yuzu with Specular Highlight & Leaf -->
+                <circle cx="67" cy="20" r="8.5" fill="url(#${uid}_yuzu)"/>
+                <ellipse cx="64" cy="17.5" rx="2.6" ry="1.4" fill="#ffffff" opacity="0.6" transform="rotate(-22 64 17.5)"/>
+                <path d="M67 11.5c2.5-3 7-3 8-1-2 2.2-5.5 2.2-8 1z" fill="#22c55e"/>
+                <!-- Zen Squinted Eyes -->
+                <g class="pet-eye-blink">
+                  <path d="M56 39c2.5-2 6-2 8.5 0" fill="none" stroke="#29180b" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M73 39c2.5-2 6-2 8.5 0" fill="none" stroke="#29180b" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <ellipse cx="56" cy="45" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.45"/>
+                <ellipse cx="75" cy="46" rx="2.2" ry="1.4" fill="#29180b"/>
+                <ellipse cx="83" cy="46" rx="2.2" ry="1.4" fill="#29180b"/>
+                <path d="M75 52c2 2 6 2 8 0" fill="none" stroke="#29180b" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </g>`;
         } else if (petId === "penguin") {
-          body = `<defs>${commonDefs}
-            <radialGradient id="${uid}_p" cx="38%" cy="28%" r="68%"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs>
-            <ellipse cx="50" cy="92" rx="27" ry="6" fill="url(#${uid}_shadow)"/>
-            <ellipse cx="22" cy="64" rx="7" ry="15" transform="rotate(18 22 64)" fill="url(#${uid}_p)"/>
-            <ellipse cx="78" cy="64" rx="7" ry="15" transform="rotate(-18 78 64)" fill="url(#${uid}_p)"/>
-            <ellipse cx="50" cy="58" rx="26" ry="31" fill="url(#${uid}_p)"/>
-            <path d="M31 54c0-11 7-18 19-14 12-4 19 3 19 14 0 18-8 31-19 31s-19-13-19-31z" fill="#f8fafc"/>
-            <ellipse cx="33" cy="54" rx="5" ry="3.8" fill="#fde047"/><ellipse cx="67" cy="54" rx="5" ry="3.8" fill="#fde047"/>
-            ${eyes(39, 61, 47)}<path d="M44 53h12l-6 8z" fill="#fb923c"/>`;
+          // 6. 小企鵝 (Emperor Penguin) — Plump 3D Body, Animated Flippers & Webbed Waddle Feet!
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_pg" cx="38%" cy="26%" r="70%">
+                <stop offset="0%" stop-color="#64748b"/><stop offset="52%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+              </radialGradient>
+              <radialGradient id="${uid}_belly" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="78%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="52" cy="95" rx="28" ry="6" fill="url(#${uid}_shadow)"/>
+            <g class="pet-walk-body">
+              <!-- Animated Webbed Feet -->
+              <ellipse class="paw-fl" cx="40" cy="89" rx="9" ry="4.2" fill="#f97316"/>
+              <ellipse class="paw-fr" cx="64" cy="89" rx="9" ry="4.2" fill="#fb923c"/>
+              <!-- Animated Waddling Flippers -->
+              <ellipse class="paw-bl" cx="23" cy="60" rx="7.5" ry="17" transform="rotate(20 23 60)" fill="url(#${uid}_pg)"/>
+              <ellipse class="paw-br" cx="81" cy="60" rx="7.5" ry="17" transform="rotate(-20 81 60)" fill="url(#${uid}_pg)"/>
+              <!-- Plump 3D Emperor Body -->
+              <ellipse cx="52" cy="56" rx="27" ry="33" fill="url(#${uid}_pg)"/>
+              <path d="M32 52c0-11 8-18 20-14 12-4 20 3 20 14 0 19-8.5 33-20 33s-20-14-20-33z" fill="url(#${uid}_belly)"/>
+              <!-- Golden Emperor Cheeks -->
+              <ellipse cx="35" cy="48" rx="5.5" ry="4" fill="#fde047" opacity="0.88"/>
+              <ellipse cx="69" cy="48" rx="5.5" ry="4" fill="#fde047" opacity="0.88"/>
+              ${glossyEyes(41, 63, 42, 4.4)}
+              <path d="M46 48h12l-6 8.5z" fill="#fb923c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round"/>
+            </g>`;
         } else {
-          body = `<defs>${commonDefs}
-            <radialGradient id="${uid}_s" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs>
-            <ellipse cx="50" cy="92" rx="29" ry="6" fill="url(#${uid}_shadow)"/>
-            <path class="pet-tail" d="M71 78c12-2 17-12 11-18-5-5-12-1-9 5" fill="none" stroke="#f59e0b" stroke-width="7.5" stroke-linecap="round"/>
-            <ellipse cx="50" cy="75" rx="22" ry="16.5" fill="url(#${uid}_s)"/>
-            <path class="pet-ear" d="M25 40L21 15l19 13z" fill="url(#${uid}_s)"/><path class="pet-ear" d="M75 40l4-25-19 13z" fill="url(#${uid}_s)"/>
-            <ellipse cx="50" cy="49" rx="28" ry="24" fill="url(#${uid}_s)"/>
-            <path d="M24 53c5-5 14-6 26-2 12-4 21-3 26 2 0 12-11 20-26 20S24 65 24 53z" fill="#fef3c7"/>
-            <ellipse cx="38" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/><ellipse cx="62" cy="40.5" rx="3.4" ry="2.2" fill="#fffbeb"/>
-            ${eyes(38, 62, 49)}<ellipse cx="50" cy="55" rx="3.8" ry="2.7" fill="#1e293b"/>
-            <path d="M35 71c9 4 21 4 30 0" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>`;
+          // 1. 柴犬 (Shiba Inu) — Well-Proportioned 4-Paw Stance, Curled Tail Wag, Red Collar & Head Tilt!
+          body = `
+            <defs>
+              ${commonDefs}
+              <radialGradient id="${uid}_shiba" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#fcd34d"/><stop offset="58%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+              </radialGradient>
+              <radialGradient id="${uid}_cream" cx="50%" cy="40%" r="62%">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="78%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="52" cy="95" rx="36" ry="6.5" fill="url(#${uid}_shadow)"/>
+            <g class="pet-walk-body">
+              <!-- Curled Shiba Donut Tail -->
+              <path class="pet-tail" d="M23 59c-10-4-12-16-4-21 6-3 12 2 8 8" fill="none" stroke="#f59e0b" stroke-width="7.5" stroke-linecap="round"/>
+              <!-- Back Legs -->
+              <rect class="paw-bl" x="25" y="72" width="9.5" height="19" rx="4.7" fill="#d97706"/>
+              <ellipse class="paw-bl" cx="30" cy="90" rx="5.2" ry="3.2" fill="url(#${uid}_cream)"/>
+              <rect class="paw-br" x="37" y="74" width="9.5" height="18" rx="4.7" fill="url(#${uid}_shiba)"/>
+              <ellipse class="paw-br" cx="42" cy="91" rx="5.2" ry="3.2" fill="url(#${uid}_cream)"/>
+              <!-- Well-Proportioned Shiba Torso -->
+              <ellipse cx="47" cy="64" rx="24" ry="15.5" fill="url(#${uid}_shiba)"/>
+              <ellipse cx="54" cy="70" rx="18" ry="9" fill="url(#${uid}_cream)"/>
+              <!-- Front Legs -->
+              <rect class="paw-fl" x="55" y="72" width="9.5" height="19" rx="4.7" fill="#d97706"/>
+              <ellipse class="paw-fl" cx="60" cy="90" rx="5.2" ry="3.2" fill="url(#${uid}_cream)"/>
+              <rect class="paw-fr" x="66" y="74" width="9.5" height="18" rx="4.7" fill="url(#${uid}_shiba)"/>
+              <ellipse class="paw-fr" cx="71" cy="91" rx="5.2" ry="3.2" fill="url(#${uid}_cream)"/>
+              <!-- Red Collar + Gold Bell -->
+              <path d="M52 54c8 4 19 4 26 0" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="67" cy="58" r="3.4" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
+              <!-- Shiba Head with Happy Tilt -->
+              <g class="pet-shiba-head">
+                <path class="pet-ear" d="M48 34L44 13l16 11z" fill="url(#${uid}_shiba)"/>
+                <path class="pet-ear" d="M49 30l-2-10 9 7z" fill="#fef3c7"/>
+                <path class="pet-ear" d="M84 34l4-21-16 11z" fill="url(#${uid}_shiba)"/>
+                <path class="pet-ear" d="M83 30l2-10-9 7z" fill="#fef3c7"/>
+                <ellipse cx="66" cy="41" rx="22" ry="19" fill="url(#${uid}_shiba)"/>
+                <path d="M46 44c4-4 12-5 20-1.5 8-3.5 16-2.5 20 1.5 0 10-9 16-20 16s-20-6-20-16z" fill="url(#${uid}_cream)"/>
+                <ellipse cx="57" cy="34" rx="2.8" ry="1.8" fill="#fffbeb"/>
+                <ellipse cx="75" cy="34" rx="2.8" ry="1.8" fill="#fffbeb"/>
+                <ellipse cx="51" cy="47" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.6"/>
+                <ellipse cx="81" cy="47" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.6"/>
+                ${glossyEyes(57, 75, 41, 4.2)}
+                <ellipse cx="66" cy="46.5" rx="3.4" ry="2.4" fill="#1e293b"/>
+                <path d="M61 51c2 2.4 4.2 1.8 5-0.8 0.8 2.6 3 3.2 5 0.8" fill="none" stroke="#451a03" stroke-width="1.7" stroke-linecap="round"/>
+              </g>
+            </g>`;
         }
-        return `<svg viewBox="0 0 100 100" class="h-full w-full overflow-visible" aria-hidden="true">${body}${bossOverlay}</svg>`;
+
+        return `<svg viewBox="0 0 104 104" class="h-full w-full overflow-visible" aria-hidden="true">${body}${bossOverlay}</svg>`;
       }
 
       // =======================================================================
-      // True Three.js Procedural 3D Chibi Character Builder (6 Distinct Species)
+      // 5 Free Built-in Wall Artworks + Custom Photo Support
       // =======================================================================
-      function buildThreeChibiPet(petId) {
-        const T = window.THREE;
-        const root = new T.Group();
-        const bodyGroup = new T.Group();
-        const headGroup = new T.Group();
-        const parts = { root, bodyGroup, headGroup, leftEar: null, rightEar: null, tail: null, leftArm: null, rightArm: null, yuzu: null };
-
-        const mat = (hex, rough = 0.55, metal = 0.04) => new T.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal });
-        const glossyEyeMat = new T.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.08, metalness: 0.25 });
-        const whiteSpecMat = new T.MeshBasicMaterial({ color: 0xffffff });
-        const blushMat = new T.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.7 });
-
-        // Soft 3D Ground Shadow Disc
-        const shadowMesh = new T.Mesh(
-          new T.CircleGeometry(0.95, 28),
-          new T.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.22 })
-        );
-        shadowMesh.rotation.x = -Math.PI / 2;
-        shadowMesh.position.y = -0.92;
-        root.add(shadowMesh);
-
-        function addGlossyEyes(parent, xOff, yPos, zPos, radius = 0.145) {
-          [-1, 1].forEach((side) => {
-            const eye = new T.Mesh(new T.SphereGeometry(radius, 16, 16), glossyEyeMat);
-            eye.position.set(side * xOff, yPos, zPos);
-            const spec = new T.Mesh(new T.SphereGeometry(radius * 0.36, 10, 10), whiteSpecMat);
-            spec.position.set(side * xOff - 0.04, yPos + 0.05, zPos + radius * 0.82);
-            parent.add(eye, spec);
-          });
+      const WALL_ARTWORKS = [
+        {
+          id: "fuji",
+          name: "富士山日出",
+          svg: `<svg viewBox="0 0 120 84" class="h-full w-full"><defs><linearGradient id="art_fuji_s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="55%" stop-color="#fde047"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient></defs><rect width="120" height="84" fill="url(#art_fuji_s)"/><circle cx="88" cy="24" r="13" fill="#ef4444" opacity="0.9"/><polygon points="10,76 60,24 110,76" fill="#334155"/><polygon points="44,41 60,24 76,41 68,45 60,39 52,45" fill="#ffffff"/><rect y="72" width="120" height="12" fill="#38bdf8" opacity="0.75"/></svg>`
+        },
+        {
+          id: "victoria",
+          name: "維港夜景",
+          svg: `<svg viewBox="0 0 120 84" class="h-full w-full"><rect width="120" height="84" fill="#0f172a"/><circle cx="24" cy="18" r="8" fill="#fef08a"/><rect x="14" y="34" width="14" height="30" fill="#1e293b"/><rect x="31" y="22" width="16" height="42" fill="#334155"/><rect x="52" y="16" width="13" height="48" fill="#1e3a8a"/><rect x="69" y="28" width="18" height="36" fill="#312e81"/><rect x="91" y="24" width="15" height="40" fill="#1e293b"/><g fill="#fde047"><rect x="35" y="28" width="3" height="3"/><rect x="41" y="34" width="3" height="3"/><rect x="56" y="22" width="3" height="4"/><rect x="56" y="32" width="3" height="4"/><rect x="74" y="36" width="3" height="3"/><rect x="95" y="30" width="3" height="3"/></g><rect y="64" width="120" height="20" fill="#0284c7" opacity="0.45"/><path d="M18 72h20M52 75h26M86 71h18" stroke="#fde047" stroke-width="2" stroke-linecap="round" opacity="0.7"/></svg>`
+        },
+        {
+          id: "sunflower",
+          name: "向日葵油畫",
+          svg: `<svg viewBox="0 0 120 84" class="h-full w-full"><rect width="120" height="84" fill="#fef9c3"/><path d="M40 78h40l-5-26H45z" fill="#ea580c"/><line x1="60" y1="54" x2="60" y2="30" stroke="#15803d" stroke-width="4"/><line x1="60" y1="54" x2="40" y2="36" stroke="#15803d" stroke-width="3"/><line x1="60" y1="54" x2="80" y2="36" stroke="#15803d" stroke-width="3"/><g><circle cx="60" cy="26" r="14" fill="#facc15"/><circle cx="60" cy="26" r="6.5" fill="#78350f"/><circle cx="40" cy="34" r="11" fill="#fbbf24"/><circle cx="40" cy="34" r="5" fill="#78350f"/><circle cx="80" cy="34" r="11" fill="#fde047"/><circle cx="80" cy="34" r="5" fill="#78350f"/></g></svg>`
+        },
+        {
+          id: "geometric",
+          name: "極簡幾何",
+          svg: `<svg viewBox="0 0 120 84" class="h-full w-full"><rect width="120" height="84" fill="#f8fafc"/><circle cx="40" cy="40" r="24" fill="#fb923c" opacity="0.88"/><rect x="52" y="22" width="44" height="44" rx="12" fill="#0ea5e9" opacity="0.78"/><polygon points="22,74 52,32 82,74" fill="#1e293b" opacity="0.82"/><circle cx="84" cy="22" r="8" fill="#facc15"/></svg>`
+        },
+        {
+          id: "pawprint",
+          name: "萌寵爪印",
+          svg: `<svg viewBox="0 0 120 84" class="h-full w-full"><rect width="120" height="84" fill="#fce7f3"/><g fill="#f472b6"><ellipse cx="60" cy="52" rx="16" ry="13"/><circle cx="40" cy="34" r="7.5"/><circle cx="53" cy="26" r="7.5"/><circle cx="67" cy="26" r="7.5"/><circle cx="80" cy="34" r="7.5"/></g><circle cx="20" cy="20" r="4" fill="#fbbf24"/><circle cx="102" cy="64" r="5" fill="#60a5fa"/></svg>`
         }
-
-        function addBlush(parent, xOff, yPos, zPos) {
-          [-1, 1].forEach((side) => {
-            const b = new T.Mesh(new T.SphereGeometry(0.11, 12, 12), blushMat);
-            b.scale.set(1.2, 0.7, 0.45);
-            b.position.set(side * xOff, yPos, zPos);
-            parent.add(b);
-          });
-        }
-
-        if (petId === "calico") {
-          const fur = mat(0xfffbeb);
-          const orange = mat(0xf59e0b);
-          const charcoal = mat(0x334155);
-          const pink = mat(0xf472b6);
-
-          const torso = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), fur);
-          torso.scale.set(1, 0.92, 0.92);
-          torso.position.y = -0.25;
-          const patchBody = new T.Mesh(new T.SphereGeometry(0.35, 16, 16), orange);
-          patchBody.position.set(0.42, -0.2, 0.2);
-          bodyGroup.add(torso, patchBody);
-
-          // Paws (Right arm articulated for Lucky Cat raise & face-wash!)
-          const pawGeo = new T.SphereGeometry(0.2, 16, 16);
-          parts.leftArm = new T.Mesh(pawGeo, fur);
-          parts.leftArm.scale.set(0.9, 1.2, 0.9);
-          parts.leftArm.position.set(-0.48, -0.45, 0.44);
-          parts.rightArm = new T.Mesh(pawGeo, fur);
-          parts.rightArm.scale.set(0.9, 1.25, 0.9);
-          parts.rightArm.position.set(0.48, -0.45, 0.44);
-          bodyGroup.add(parts.leftArm, parts.rightArm);
-
-          // Swaying Curved Tail
-          const tail = new T.Mesh(new T.CylinderGeometry(0.09, 0.12, 0.95, 14), orange);
-          tail.position.set(0, -0.2, -0.78);
-          tail.rotation.x = -0.55;
-          parts.tail = tail;
-          bodyGroup.add(tail);
-
-          // Head + Calico Patches + Pointed Ears
-          headGroup.position.set(0, 0.48, 0.08);
-          const head = new T.Mesh(new T.SphereGeometry(0.76, 26, 26), fur);
-          head.scale.set(1.06, 0.94, 0.96);
-          const pOrange = new T.Mesh(new T.SphereGeometry(0.42, 18, 18), orange);
-          pOrange.position.set(-0.44, 0.28, 0.22);
-          const pDark = new T.Mesh(new T.SphereGeometry(0.42, 18, 18), charcoal);
-          pDark.position.set(0.44, 0.28, 0.2);
-          headGroup.add(head, pOrange, pDark);
-
-          const earGeo = new T.ConeGeometry(0.24, 0.48, 14);
-          parts.leftEar = new T.Mesh(earGeo, orange);
-          parts.leftEar.position.set(-0.48, 0.68, 0.05);
-          parts.leftEar.rotation.z = 0.26;
-          parts.rightEar = new T.Mesh(earGeo, charcoal);
-          parts.rightEar.position.set(0.48, 0.68, 0.05);
-          parts.rightEar.rotation.z = -0.26;
-          headGroup.add(parts.leftEar, parts.rightEar);
-
-          const nose = new T.Mesh(new T.SphereGeometry(0.08, 12, 12), pink);
-          nose.position.set(0, -0.06, 0.72);
-          headGroup.add(nose);
-          addGlossyEyes(headGroup, 0.3, 0.04, 0.66);
-          addBlush(headGroup, 0.46, -0.1, 0.58);
-
-        } else if (petId === "capybara") {
-          const brown = mat(0xa87346, 0.68);
-          const darkBrown = mat(0x7c4e2a, 0.68);
-          const yuzuMat = mat(0xfb923c, 0.32);
-          const leafMat = mat(0x22c55e, 0.45);
-
-          const torso = new T.Mesh(new T.SphereGeometry(0.8, 24, 24), brown);
-          torso.scale.set(1.05, 0.9, 1.12);
-          torso.position.y = -0.24;
-          bodyGroup.add(torso);
-
-          [-0.42, 0.42].forEach((x) => {
-            const foot = new T.Mesh(new T.SphereGeometry(0.2, 14, 14), darkBrown);
-            foot.position.set(x, -0.76, 0.35);
-            bodyGroup.add(foot);
-          });
-
-          headGroup.position.set(0, 0.42, 0.16);
-          const head = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), brown);
-          head.scale.set(1.04, 0.9, 1.05);
-          const snout = new T.Mesh(new T.SphereGeometry(0.46, 20, 20), darkBrown);
-          snout.scale.set(1.1, 0.85, 0.9);
-          snout.position.set(0, -0.12, 0.46);
-          headGroup.add(head, snout);
-
-          const earGeo = new T.SphereGeometry(0.16, 14, 14);
-          parts.leftEar = new T.Mesh(earGeo, darkBrown);
-          parts.leftEar.position.set(-0.56, 0.42, -0.08);
-          parts.rightEar = new T.Mesh(earGeo, darkBrown);
-          parts.rightEar.position.set(0.56, 0.42, -0.08);
-          headGroup.add(parts.leftEar, parts.rightEar);
-
-          // Chill Zen Squinted Eyes
-          [-0.32, 0.32].forEach((x) => {
-            const lid = new T.Mesh(new T.BoxGeometry(0.22, 0.055, 0.08), glossyEyeMat);
-            lid.position.set(x, 0.12, 0.65);
-            headGroup.add(lid);
-          });
-          addBlush(headGroup, 0.46, -0.04, 0.55);
-
-          // 3D Orange Yuzu balanced on top of head!
-          const yuzuGroup = new T.Group();
-          const yuzu = new T.Mesh(new T.SphereGeometry(0.26, 20, 20), yuzuMat);
-          yuzu.scale.set(1.05, 0.92, 1.05);
-          const leaf = new T.Mesh(new T.SphereGeometry(0.12, 12, 12), leafMat);
-          leaf.scale.set(1.4, 0.35, 0.7);
-          leaf.position.set(0.14, 0.25, 0.02);
-          leaf.rotation.z = 0.35;
-          yuzuGroup.add(yuzu, leaf);
-          yuzuGroup.position.set(0, 0.82, 0.05);
-          parts.yuzu = yuzuGroup;
-          headGroup.add(yuzuGroup);
-
-        } else if (petId === "lopbunny") {
-          const cream = mat(0xfff1f2);
-          const pinkEar = mat(0xf4b5d1);
-          const nosePink = mat(0xec4899);
-
-          const torso = new T.Mesh(new T.SphereGeometry(0.7, 24, 24), cream);
-          torso.scale.set(0.98, 0.95, 0.92);
-          torso.position.y = -0.26;
-          const tail = new T.Mesh(new T.SphereGeometry(0.24, 16, 16), mat(0xffffff));
-          tail.position.set(0, -0.45, -0.72);
-          parts.tail = tail;
-          bodyGroup.add(torso, tail);
-
-          [-0.34, 0.34].forEach((x) => {
-            const foot = new T.Mesh(new T.SphereGeometry(0.21, 14, 14), cream);
-            foot.scale.set(1, 0.7, 1.3);
-            foot.position.set(x, -0.78, 0.3);
-            bodyGroup.add(foot);
-          });
-
-          headGroup.position.set(0, 0.48, 0.08);
-          const head = new T.Mesh(new T.SphereGeometry(0.73, 24, 24), cream);
-          head.scale.set(1.05, 0.95, 0.96);
-          headGroup.add(head);
-
-          // Long Floppy Lop Ears pivoted near top of head
-          const earGeo = new T.SphereGeometry(0.22, 16, 16);
-          earGeo.scale(0.85, 2.35, 0.55);
-          earGeo.translate(0, -0.42, 0);
-          parts.leftEar = new T.Mesh(earGeo, pinkEar);
-          parts.leftEar.position.set(-0.66, 0.34, 0.04);
-          parts.leftEar.rotation.z = -0.22;
-          parts.rightEar = new T.Mesh(earGeo, pinkEar);
-          parts.rightEar.position.set(0.66, 0.34, 0.04);
-          parts.rightEar.rotation.z = 0.22;
-          headGroup.add(parts.leftEar, parts.rightEar);
-
-          const nose = new T.Mesh(new T.SphereGeometry(0.08, 12, 12), nosePink);
-          nose.position.set(0, -0.05, 0.7);
-          headGroup.add(nose);
-          addGlossyEyes(headGroup, 0.29, 0.06, 0.65);
-          addBlush(headGroup, 0.44, -0.1, 0.56);
-
-        } else if (petId === "redpanda") {
-          const rust = mat(0xea580c);
-          const choco = mat(0x431407);
-          const white = mat(0xfff7ed);
-
-          const torso = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), choco);
-          torso.scale.set(1, 0.96, 0.92);
-          torso.position.y = -0.26;
-          const belly = new T.Mesh(new T.SphereGeometry(0.55, 18, 18), rust);
-          belly.position.set(0, -0.18, 0.22);
-          bodyGroup.add(torso, belly);
-
-          // Articulated Dark-Brown Front Arms for Standing "Arms-Up Intimidating Cute Pose"!
-          const armGeo = new T.SphereGeometry(0.2, 14, 14);
-          armGeo.scale(0.85, 1.45, 0.85);
-          armGeo.translate(0, -0.18, 0);
-          parts.leftArm = new T.Mesh(armGeo, choco);
-          parts.leftArm.position.set(-0.62, -0.12, 0.35);
-          parts.leftArm.rotation.z = 0.3;
-          parts.rightArm = new T.Mesh(armGeo, choco);
-          parts.rightArm.position.set(0.62, -0.12, 0.35);
-          parts.rightArm.rotation.z = -0.3;
-          bodyGroup.add(parts.leftArm, parts.rightArm);
-
-          // Striped Fluffy Tail
-          const tailGroup = new T.Group();
-          for (let i = 0; i < 4; i += 1) {
-            const seg = new T.Mesh(new T.SphereGeometry(0.22 - i * 0.02, 14, 14), i % 2 === 0 ? rust : choco);
-            seg.position.set(0, i * 0.06, -0.22 * i);
-            tailGroup.add(seg);
-          }
-          tailGroup.position.set(0, -0.42, -0.68);
-          parts.tail = tailGroup;
-          bodyGroup.add(tailGroup);
-
-          headGroup.position.set(0, 0.48, 0.08);
-          const head = new T.Mesh(new T.SphereGeometry(0.74, 24, 24), rust);
-          head.scale.set(1.08, 0.94, 0.96);
-          const muzzle = new T.Mesh(new T.SphereGeometry(0.32, 16, 16), white);
-          muzzle.position.set(0, -0.14, 0.56);
-          headGroup.add(head, muzzle);
-
-          [-1, 1].forEach((side) => {
-            const brow = new T.Mesh(new T.SphereGeometry(0.13, 12, 12), white);
-            brow.scale.set(1.2, 0.7, 0.5);
-            brow.position.set(side * 0.28, 0.28, 0.62);
-            const cheek = new T.Mesh(new T.SphereGeometry(0.24, 14, 14), white);
-            cheek.position.set(side * 0.48, -0.12, 0.45);
-            const ear = new T.Mesh(new T.SphereGeometry(0.23, 14, 14), white);
-            ear.position.set(side * 0.52, 0.58, 0.02);
-            const inner = new T.Mesh(new T.SphereGeometry(0.14, 12, 12), rust);
-            inner.position.set(side * 0.52, 0.58, 0.14);
-            headGroup.add(brow, cheek, ear, inner);
-            if (side < 0) parts.leftEar = ear; else parts.rightEar = ear;
-          });
-          const nose = new T.Mesh(new T.SphereGeometry(0.09, 12, 12), glossyEyeMat);
-          nose.position.set(0, -0.06, 0.8);
-          headGroup.add(nose);
-          addGlossyEyes(headGroup, 0.3, 0.06, 0.65);
-
-        } else if (petId === "penguin") {
-          const slate = mat(0x1e293b, 0.42);
-          const snowy = mat(0xf8fafc, 0.5);
-          const gold = mat(0xfde047, 0.5);
-          const orange = mat(0xf97316, 0.4);
-
-          const torso = new T.Mesh(new T.SphereGeometry(0.8, 26, 26), slate);
-          torso.scale.set(0.95, 1.15, 0.92);
-          torso.position.y = -0.02;
-          const belly = new T.Mesh(new T.SphereGeometry(0.68, 22, 22), snowy);
-          belly.scale.set(0.88, 1.04, 0.65);
-          belly.position.set(0, -0.1, 0.35);
-          bodyGroup.add(torso, belly);
-
-          // Flippers
-          const flipGeo = new T.SphereGeometry(0.2, 16, 16);
-          flipGeo.scale(0.55, 2.0, 0.85);
-          parts.leftArm = new T.Mesh(flipGeo, slate);
-          parts.leftArm.position.set(-0.78, -0.08, 0.08);
-          parts.leftArm.rotation.z = 0.25;
-          parts.rightArm = new T.Mesh(flipGeo, slate);
-          parts.rightArm.position.set(0.78, -0.08, 0.08);
-          parts.rightArm.rotation.z = -0.25;
-          bodyGroup.add(parts.leftArm, parts.rightArm);
-
-          [-0.3, 0.3].forEach((x) => {
-            const foot = new T.Mesh(new T.SphereGeometry(0.22, 14, 14), orange);
-            foot.scale.set(1.1, 0.45, 1.4);
-            foot.position.set(x, -0.84, 0.25);
-            bodyGroup.add(foot);
-          });
-
-          headGroup.position.set(0, 0.46, 0.06);
-          const beak = new T.Mesh(new T.ConeGeometry(0.18, 0.38, 14), orange);
-          beak.rotation.x = Math.PI / 2;
-          beak.position.set(0, -0.04, 0.78);
-          headGroup.add(beak);
-          [-0.45, 0.45].forEach((x) => {
-            const cheek = new T.Mesh(new T.SphereGeometry(0.16, 14, 14), gold);
-            cheek.scale.set(0.8, 0.65, 0.5);
-            cheek.position.set(x, -0.06, 0.56);
-            headGroup.add(cheek);
-          });
-          addGlossyEyes(headGroup, 0.28, 0.1, 0.64);
-
-        } else {
-          // Default: Shiba Inu (柴犬)
-          const shibaGold = mat(0xf59e0b);
-          const cream = mat(0xfef3c7);
-          const red = mat(0xef4444, 0.4);
-          const bellGold = mat(0xfde047, 0.2, 0.55);
-
-          const torso = new T.Mesh(new T.SphereGeometry(0.72, 24, 24), shibaGold);
-          torso.scale.set(1, 0.92, 0.96);
-          torso.position.y = -0.26;
-          const chest = new T.Mesh(new T.SphereGeometry(0.54, 18, 18), cream);
-          chest.position.set(0, -0.28, 0.34);
-          const collar = new T.Mesh(new T.TorusGeometry(0.46, 0.075, 12, 24), red);
-          collar.rotation.x = Math.PI / 2 + 0.12;
-          collar.position.set(0, 0.08, 0.08);
-          const bell = new T.Mesh(new T.SphereGeometry(0.11, 14, 14), bellGold);
-          bell.position.set(0, 0.01, 0.55);
-          bodyGroup.add(torso, chest, collar, bell);
-
-          [-0.36, 0.36].forEach((x) => {
-            const paw = new T.Mesh(new T.SphereGeometry(0.2, 14, 14), cream);
-            paw.position.set(x, -0.78, 0.32);
-            bodyGroup.add(paw);
-          });
-
-          // Curled Shiba Donut Tail!
-          const tail = new T.Mesh(new T.TorusGeometry(0.24, 0.11, 14, 22, Math.PI * 1.45), shibaGold);
-          tail.position.set(0, -0.1, -0.78);
-          tail.rotation.y = Math.PI / 2;
-          parts.tail = tail;
-          bodyGroup.add(tail);
-
-          headGroup.position.set(0, 0.5, 0.08);
-          const head = new T.Mesh(new T.SphereGeometry(0.76, 26, 26), shibaGold);
-          head.scale.set(1.08, 0.94, 0.96);
-          const muzzle = new T.Mesh(new T.SphereGeometry(0.42, 18, 18), cream);
-          muzzle.scale.set(1.25, 0.82, 0.85);
-          muzzle.position.set(0, -0.16, 0.5);
-          headGroup.add(head, muzzle);
-
-          const earGeo = new T.ConeGeometry(0.24, 0.48, 14);
-          parts.leftEar = new T.Mesh(earGeo, shibaGold);
-          parts.leftEar.position.set(-0.48, 0.68, 0.04);
-          parts.leftEar.rotation.z = 0.25;
-          parts.rightEar = new T.Mesh(earGeo, shibaGold);
-          parts.rightEar.position.set(0.48, 0.68, 0.04);
-          parts.rightEar.rotation.z = -0.25;
-          headGroup.add(parts.leftEar, parts.rightEar);
-
-          // Cute Shiba Eyebrow Dots
-          [-0.27, 0.27].forEach((x) => {
-            const dot = new T.Mesh(new T.SphereGeometry(0.085, 10, 10), cream);
-            dot.scale.set(1.2, 0.75, 0.5);
-            dot.position.set(x, 0.26, 0.66);
-            headGroup.add(dot);
-          });
-          const nose = new T.Mesh(new T.SphereGeometry(0.095, 12, 12), glossyEyeMat);
-          nose.position.set(0, -0.07, 0.84);
-          headGroup.add(nose);
-          addGlossyEyes(headGroup, 0.3, 0.05, 0.67);
-          addBlush(headGroup, 0.48, -0.1, 0.56);
-        }
-
-        bodyGroup.add(headGroup);
-        root.add(bodyGroup);
-        return parts;
-      }
-
-      // Reusable Live Three.js 3D Pet Stage (with automatic SVG fallback if offline)
-      function createThreePetStage(containerEl, initialPetId, size = 88) {
-        if (!containerEl) return null;
-        let currentPetId = initialPetId;
-        let trickActiveUntil = 0;
-        let trickStartTs = 0;
-        let facingYaw = 0;
-        let isWalking = false;
-        let paused = false;
-        let rafId = null;
-
-        // Fallback mode if THREE is missing or WebGL fails
-        if (!window.THREE) {
-          const renderFallback = () => {
-            containerEl.innerHTML = `<div class="pet-3d-avatar pet-anim-idle h-full w-full">${renderPetSvg(currentPetId)}</div>`;
-          };
-          renderFallback();
-          return {
-            setPet(id) { currentPetId = id; renderFallback(); },
-            setFacing(yaw) {
-              const inner = containerEl.firstElementChild;
-              if (inner) inner.style.transform = yaw < -0.15 ? "scaleX(-1)" : "scaleX(1)";
-            },
-            setWalking(w) { isWalking = w; },
-            triggerTrick() {
-              const inner = containerEl.firstElementChild;
-              if (!inner) return;
-              inner.classList.remove("pet-anim-spin");
-              void inner.offsetWidth;
-              inner.classList.add("pet-anim-spin");
-            },
-            setPaused(p) { paused = p; }
-          };
-        }
-
-        const T = window.THREE;
-        let renderer;
-        try {
-          renderer = new T.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
-        } catch (_) {
-          containerEl.innerHTML = `<div class="pet-3d-avatar pet-anim-idle h-full w-full">${renderPetSvg(currentPetId)}</div>`;
-          return { setPet(id) { currentPetId = id; containerEl.innerHTML = `<div class="pet-3d-avatar pet-anim-idle h-full w-full">${renderPetSvg(currentPetId)}</div>`; }, setFacing() {}, setWalking() {}, triggerTrick() {}, setPaused() {} };
-        }
-
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(size, size);
-        renderer.setClearColor(0x000000, 0);
-        containerEl.replaceChildren(renderer.domElement);
-        renderer.domElement.style.width = "100%";
-        renderer.domElement.style.height = "100%";
-
-        const scene = new T.Scene();
-        const camera = new T.PerspectiveCamera(36, 1, 0.1, 30);
-        camera.position.set(0, 0.45, 4.35);
-        camera.lookAt(0, 0.08, 0);
-
-        const hemi = new T.HemisphereLight(0xffffff, 0x94a3b8, 0.95);
-        scene.add(hemi);
-        const dir = new T.DirectionalLight(0xfffbeb, 0.95);
-        dir.position.set(2.5, 4.5, 4.0);
-        scene.add(dir);
-        const rim = new T.DirectionalLight(0x93c5fd, 0.45);
-        rim.position.set(-3, 2, -2.5);
-        scene.add(rim);
-
-        let petParts = buildThreeChibiPet(currentPetId);
-        scene.add(petParts.root);
-
-        function animate(now) {
-          rafId = requestAnimationFrame(animate);
-          if (paused) return;
-          const t = now * 0.001;
-          const inTrick = now < trickActiveUntil;
-          const p = inTrick ? Math.min(1, (now - trickStartTs) / (trickActiveUntil - trickStartTs)) : 0;
-
-          // Smoothly rotate toward walking direction
-          petParts.root.rotation.y += (facingYaw - petParts.root.rotation.y) * 0.12;
-
-          // Reset base transforms cleanly before applying species animations
-          petParts.bodyGroup.position.set(0, 0, 0);
-          petParts.bodyGroup.rotation.set(0, 0, 0);
-          petParts.headGroup.rotation.set(0, 0, 0);
-          if (petParts.leftArm) petParts.leftArm.rotation.set(0, 0, currentPetId === "redpanda" || currentPetId === "penguin" ? 0.28 : 0);
-          if (petParts.rightArm) petParts.rightArm.rotation.set(0, 0, currentPetId === "redpanda" || currentPetId === "penguin" ? -0.28 : 0);
-
-          // Walking bob vs gentle breathing idle
-          if (isWalking && !inTrick) {
-            petParts.bodyGroup.position.y = Math.abs(Math.sin(t * 10)) * 0.16;
-            petParts.bodyGroup.rotation.z = Math.sin(t * 10) * 0.09;
-          } else {
-            petParts.bodyGroup.position.y = Math.sin(t * 2.6) * 0.05;
-          }
-
-          // Species-Unique Idle Animations
-          if (currentPetId === "shiba" && petParts.tail) {
-            petParts.tail.rotation.z = Math.sin(t * 9) * 0.28;
-          } else if (currentPetId === "calico" && petParts.tail) {
-            petParts.tail.rotation.z = Math.sin(t * 3.5) * 0.35;
-          } else if (currentPetId === "capybara" && petParts.yuzu) {
-            petParts.yuzu.position.y = 0.82 + Math.sin(t * 3.2) * 0.03;
-          } else if (currentPetId === "lopbunny") {
-            if (petParts.leftEar) petParts.leftEar.rotation.z = -0.22 + Math.sin(t * 3.2) * 0.08;
-            if (petParts.rightEar) petParts.rightEar.rotation.z = 0.22 - Math.sin(t * 3.2) * 0.08;
-          } else if (currentPetId === "redpanda" && petParts.tail) {
-            petParts.tail.rotation.y = Math.sin(t * 4) * 0.25;
-          } else if (currentPetId === "penguin") {
-            petParts.bodyGroup.rotation.z = Math.sin(t * (isWalking ? 11 : 4.2)) * 0.14;
-          }
-
-          // Species-Unique Tap-to-Play Signature 3D Tricks!
-          if (inTrick) {
-            const env = Math.sin(p * Math.PI);
-            if (currentPetId === "shiba") {
-              // Signature "Shiba Drill" rapid head-shake!
-              petParts.headGroup.rotation.z = Math.sin(t * 48) * 0.42 * env;
-              petParts.headGroup.rotation.y = Math.sin(t * 38) * 0.48 * env;
-              if (petParts.leftEar) petParts.leftEar.rotation.z = 0.25 + Math.sin(t * 50) * 0.35 * env;
-              if (petParts.rightEar) petParts.rightEar.rotation.z = -0.25 - Math.sin(t * 50) * 0.35 * env;
-              petParts.bodyGroup.position.y = env * 0.18;
-            } else if (currentPetId === "calico") {
-              // "Lucky Cat" paw-raise & cute face-wash!
-              if (petParts.rightArm) {
-                petParts.rightArm.rotation.x = -1.65 * env + Math.sin(t * 16) * 0.35 * env;
-                petParts.rightArm.rotation.z = 0.55 * env;
-              }
-              petParts.headGroup.rotation.z = -0.25 * env + Math.sin(t * 10) * 0.12 * env;
-            } else if (currentPetId === "capybara") {
-              // Sleepy happy wiggle + floating 3D yuzu bounce!
-              petParts.bodyGroup.rotation.z = Math.sin(t * 12) * 0.22 * env;
-              petParts.bodyGroup.position.y = Math.abs(Math.sin(t * 12)) * 0.12 * env;
-              if (petParts.yuzu) {
-                petParts.yuzu.position.y = 0.82 + Math.abs(Math.sin(t * 14)) * 0.28 * env;
-                petParts.yuzu.rotation.y += 0.12;
-              }
-            } else if (currentPetId === "lopbunny") {
-              // Alternating ear-flap & high bunny-hop 360° spin!
-              petParts.bodyGroup.position.y = Math.sin(p * Math.PI) * 0.72;
-              petParts.bodyGroup.rotation.y = p * Math.PI * 2;
-              if (petParts.leftEar) petParts.leftEar.rotation.z = -0.22 - Math.abs(Math.sin(t * 18)) * 1.1 * env;
-              if (petParts.rightEar) petParts.rightEar.rotation.z = 0.22 + Math.abs(Math.cos(t * 18)) * 1.1 * env;
-            } else if (currentPetId === "redpanda") {
-              // Standing "arms-up intimidating cute pose"!
-              petParts.bodyGroup.position.y = 0.22 * env;
-              petParts.bodyGroup.rotation.x = -0.18 * env;
-              if (petParts.leftArm) {
-                petParts.leftArm.rotation.z = 2.4 * env + Math.sin(t * 18) * 0.25 * env;
-                petParts.leftArm.rotation.x = -0.35 * env;
-              }
-              if (petParts.rightArm) {
-                petParts.rightArm.rotation.z = -2.4 * env - Math.sin(t * 18) * 0.25 * env;
-                petParts.rightArm.rotation.x = -0.35 * env;
-              }
-            } else if (currentPetId === "penguin") {
-              // Belly-slide forward tilt & rapid flipper-flap!
-              petParts.bodyGroup.rotation.x = 1.05 * env;
-              petParts.bodyGroup.position.y = -0.16 * env;
-              petParts.bodyGroup.position.z = Math.sin(p * Math.PI) * 0.45;
-              if (petParts.leftArm) petParts.leftArm.rotation.z = 0.4 + Math.sin(t * 32) * 0.85 * env;
-              if (petParts.rightArm) petParts.rightArm.rotation.z = -0.4 - Math.sin(t * 32) * 0.85 * env;
-            }
-          }
-
-          renderer.render(scene, camera);
-        }
-        rafId = requestAnimationFrame(animate);
-
-        return {
-          setPet(nextId) {
-            if (nextId === currentPetId) return;
-            currentPetId = nextId;
-            scene.remove(petParts.root);
-            petParts = buildThreeChibiPet(currentPetId);
-            scene.add(petParts.root);
-          },
-          setFacing(yaw) { facingYaw = yaw; },
-          setWalking(w) { isWalking = w; },
-          triggerTrick(durationMs = 1350) {
-            trickStartTs = performance.now();
-            trickActiveUntil = trickStartTs + durationMs;
-          },
-          setPaused(p) { paused = p; },
-          destroy() {
-            if (rafId) cancelAnimationFrame(rafId);
-            renderer.dispose();
-          }
-        };
-      }
+      ];
 
       // =======================================================================
-      // State Persistence: pocket_audit_pet_v1
+      // State Persistence: pocket_audit_pet_v1 & Monthly Budget
       // =======================================================================
       function loadPetState() {
+        const defaultOwned = ["furn_cloudbed", "furn_feeder", "decor_monstera"];
+        const defaultPlaced = [
+          { instanceId: "init_bed", itemId: "furn_cloudbed", x: 22, y: 78, flipped: false, placed: true },
+          { instanceId: "init_feeder", itemId: "furn_feeder", x: 76, y: 79, flipped: false, placed: true },
+          { instanceId: "init_plant", itemId: "decor_monstera", x: 86, y: 58, flipped: false, placed: true }
+        ];
         try {
           const saved = JSON.parse(localStorage.getItem(PET_STORAGE_KEY) || "{}");
           const validPet = PET_CATALOG.some((p) => p.id === saved.petId) ? saved.petId : "shiba";
@@ -10398,19 +10318,27 @@
           const unlockedThemes = Array.isArray(saved.unlockedThemes) && saved.unlockedThemes.length
             ? [...new Set(["nordic", ...saved.unlockedThemes])]
             : ["nordic"];
+          const validTimeMode = ["auto", "morning", "afternoon", "evening", "night"].includes(saved.timeMode)
+            ? saved.timeMode
+            : "auto";
+          const ownedItems = Array.isArray(saved.ownedItems) ? saved.ownedItems : defaultOwned;
+          const placedItems = Array.isArray(saved.placedItems)
+            ? saved.placedItems.map((p) => ({ ...p, placed: p.placed !== false })).filter((p) => p.placed)
+            : defaultPlaced;
           return {
             petId: validPet,
             petName: String(saved.petName || catalogItem.defaultName).trim() || catalogItem.defaultName,
             coins: Number.isFinite(Number(saved.coins)) ? Math.max(0, Number(saved.coins)) : 120,
             hunger: Number.isFinite(Number(saved.hunger)) ? Math.min(100, Math.max(10, Number(saved.hunger))) : 80,
+            hydration: Number.isFinite(Number(saved.hydration)) ? Math.min(100, Math.max(10, Number(saved.hydration))) : 80,
             happiness: Number.isFinite(Number(saved.happiness)) ? Math.min(100, Math.max(10, Number(saved.happiness))) : 85,
-            ownedItems: Array.isArray(saved.ownedItems) ? saved.ownedItems : ["furn_cloudbed", "decor_monstera"],
-            placedItems: Array.isArray(saved.placedItems) ? saved.placedItems : [
-              { instanceId: "init_bed", itemId: "furn_cloudbed", x: 22, y: 78, flipped: false },
-              { instanceId: "init_plant", itemId: "decor_monstera", x: 84, y: 62, flipped: false }
-            ],
+            ownedItems,
+            placedItems,
             theme: validTheme,
             unlockedThemes,
+            frameArt: String(saved.frameArt || "fuji"),
+            framePhoto: String(saved.framePhoto || ""),
+            timeMode: validTimeMode,
             showRoaming: saved.showRoaming !== false
           };
         } catch (_) {
@@ -10419,14 +10347,15 @@
             petName: "小柴",
             coins: 120,
             hunger: 80,
+            hydration: 80,
             happiness: 85,
-            ownedItems: ["furn_cloudbed", "decor_monstera"],
-            placedItems: [
-              { instanceId: "init_bed", itemId: "furn_cloudbed", x: 22, y: 78, flipped: false },
-              { instanceId: "init_plant", itemId: "decor_monstera", x: 84, y: 62, flipped: false }
-            ],
+            ownedItems: defaultOwned,
+            placedItems: defaultPlaced,
             theme: "nordic",
             unlockedThemes: ["nordic"],
+            frameArt: "fuji",
+            framePhoto: "",
+            timeMode: "auto",
             showRoaming: true
           };
         }
@@ -10457,6 +10386,13 @@
         }
       }
 
+      function canWaterTreeToday() {
+        const garden = loadPocketGardenState();
+        const today = localDateKey();
+        if (garden.lastWaterDate === today) return false;
+        return getTodayPersonalSpend() <= (Number(garden.dailyTarget) || 150);
+      }
+
       function getBudgetStatusInfo(state) {
         const garden = loadPocketGardenState();
         const todaySpend = getTodayPersonalSpend();
@@ -10468,9 +10404,9 @@
           return { pillClass: "badge-healthy", pillText: "預算健康", text: `今日 $${todaySpend.toFixed(0)} / $${target}` };
         }
         if (todaySpend <= target * 1.25) {
-          return { pillClass: "badge-warn", pillText: "超支少少", text: `已花 $${todaySpend.toFixed(0)}，留意預算喔` };
+          return { pillClass: "badge-warn", pillText: "超支少少", text: `已花 $${todaySpend.toFixed(0)}，留意預算` };
         }
-        return { pillClass: "badge-alert", pillText: "荷包告急", text: `已超出每日目標！快停手 🛑` };
+        return { pillClass: "badge-alert", pillText: "荷包告急", text: `已超出每日預算！快停手` };
       }
 
       function spawnFloatHeart(el, emoji = "❤️") {
@@ -10481,48 +10417,34 @@
         el.classList.add("pet-float-emoji");
       }
 
+      // Horizontal Y-Axis Turntable Spin ONLY (Never Somersault!)
+      function triggerHorizontalTurntableSpin(slotEl) {
+        if (!slotEl) return;
+        slotEl.classList.remove("pet-anim-turntable");
+        void slotEl.offsetWidth;
+        slotEl.classList.add("pet-anim-turntable");
+      }
+
       // =======================================================================
-      // Three.js Stages: Roaming Pet (88x88), Villa Walker (96x96), Adopt Preview (144x144)
+      // Sync Header, Ground-Level Walking Pet, and Clamped Speech Bubble
       // =======================================================================
-      const initialState = loadPetState();
-      const roamingStage = createThreePetStage(document.getElementById("roaming-pet-canvas-slot"), initialState.petId, 88);
-      let villaStage3D = null;
-      let adoptStage3D = null;
       let villaOpen = false;
-      let activeVillaTab = "furniture";
-      let selectedAdoptPetId = initialState.petId;
+      let activeVillaTab = "garden";
+      let selectedAdoptPetId = loadPetState().petId;
       let selectedDecorInstanceId = null;
 
-      function syncHeaderAndStats() {
-        const state = loadPetState();
-        const petInfo = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
-        const headerAvatar = document.getElementById("pet-header-avatar");
-        const headerCoins = document.getElementById("pet-header-coins");
-        const modalCoins = document.getElementById("pet-modal-coins");
-        const roamingToggle = document.getElementById("roaming-pet-toggle");
-        const villaRoamToggle = document.getElementById("villa-roaming-toggle");
-
-        if (headerAvatar) headerAvatar.innerHTML = renderPetSvg(state.petId);
-        if (headerCoins) headerCoins.textContent = String(state.coins);
-        if (modalCoins) modalCoins.textContent = `🐾 ${state.coins}`;
-        if (roamingToggle) {
-          roamingToggle.textContent = state.showRoaming ? "👀" : "🙈";
-          roamingToggle.setAttribute("aria-pressed", String(state.showRoaming));
+      function clampRoamingBubble() {
+        const bubble = document.getElementById("roaming-pet-bubble");
+        if (!bubble) return;
+        bubble.style.transform = "translateX(0px)";
+        const rect = bubble.getBoundingClientRect();
+        const vw = window.innerWidth || 390;
+        let shift = 0;
+        if (rect.left < 12) shift = 12 - rect.left;
+        else if (rect.right > vw - 12) shift = (vw - 12) - rect.right;
+        if (shift !== 0) {
+          bubble.style.transform = `translateX(${shift.toFixed(1)}px)`;
         }
-        if (villaRoamToggle) {
-          villaRoamToggle.textContent = state.showRoaming ? "漫步: 開" : "漫步: 關";
-        }
-        const nameEl = document.getElementById("villa-pet-name");
-        if (nameEl) nameEl.textContent = `${state.petName}（${petInfo.nameZh} · ${petInfo.nameEn}）`;
-        const hBar = document.getElementById("pet-hunger-bar");
-        const hapBar = document.getElementById("pet-happy-bar");
-        if (hBar) hBar.style.width = `${state.hunger}%`;
-        if (hapBar) hapBar.style.width = `${state.happiness}%`;
-
-        if (roamingStage) roamingStage.setPet(state.petId);
-        if (villaStage3D) villaStage3D.setPet(state.petId);
-        updateRoamingBudgetBubble();
-        updateRoamingVisibility();
       }
 
       function updateRoamingBudgetBubble() {
@@ -10530,11 +10452,24 @@
         const info = getBudgetStatusInfo(state);
         const pill = document.getElementById("roaming-budget-pill");
         const txt = document.getElementById("roaming-bubble-text");
+        const waterBtn = document.getElementById("roaming-water-pill");
         if (pill) {
           pill.className = `${info.pillClass} rounded-full px-1.5 py-0.5 text-[10px]`;
           pill.textContent = info.pillText;
         }
         if (txt) txt.textContent = info.text;
+        if (waterBtn) {
+          waterBtn.classList.toggle("hidden", !canWaterTreeToday());
+        }
+        requestAnimationFrame(clampRoamingBubble);
+      }
+
+      function renderGroundAndVillaPets(villaSleep = false) {
+        const state = loadPetState();
+        const groundSlot = document.getElementById("roaming-pet-canvas-slot");
+        const villaSlot = document.getElementById("villa-pet-canvas-slot");
+        if (groundSlot) groundSlot.innerHTML = `<div class="ground-pet-dir h-full w-full">${renderPetSvg(state.petId)}</div>`;
+        if (villaSlot) villaSlot.innerHTML = `<div class="villa-pet-dir h-full w-full">${renderPetSvg(state.petId, { sleep: villaSleep })}</div>`;
       }
 
       function isAnyBlockingOverlayOpen() {
@@ -10547,207 +10482,581 @@
       }
 
       function updateRoamingVisibility() {
-        const layer = document.getElementById("roaming-pet-layer");
-        if (!layer) return;
+        const track = document.getElementById("ground-pet-track");
+        if (!track) return;
         const state = loadPetState();
         const visible = state.showRoaming && !isAnyBlockingOverlayOpen();
-        layer.classList.toggle("hidden", !visible);
-        if (roamingStage) roamingStage.setPaused(!visible);
+        track.classList.toggle("hidden", !visible);
+        if (visible) requestAnimationFrame(clampRoamingBubble);
+      }
+
+      function syncHeaderAndStats() {
+        const state = loadPetState();
+        const petInfo = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
+        const headerCoins = document.getElementById("pet-header-coins");
+        const modalCoins = document.getElementById("pet-modal-coins");
+        const roamingToggle = document.getElementById("roaming-pet-toggle");
+        const villaRoamToggle = document.getElementById("villa-roaming-toggle");
+
+        if (headerCoins) headerCoins.textContent = String(state.coins);
+        if (modalCoins) modalCoins.textContent = `🐾 ${state.coins}`;
+        if (roamingToggle) {
+          roamingToggle.textContent = state.showRoaming ? "👀" : "🙈";
+          roamingToggle.setAttribute("aria-pressed", String(state.showRoaming));
+        }
+        if (villaRoamToggle) {
+          villaRoamToggle.textContent = state.showRoaming ? "散步:開" : "散步:關";
+        }
+        const nameEl = document.getElementById("villa-pet-name");
+        if (nameEl) nameEl.textContent = `${state.petName}（${petInfo.nameZh} · ${petInfo.nameEn}）`;
+        const hBar = document.getElementById("pet-hunger-bar");
+        const hyBar = document.getElementById("pet-hydration-bar");
+        const hapBar = document.getElementById("pet-happy-bar");
+        if (hBar) hBar.style.width = `${state.hunger}%`;
+        if (hyBar) hyBar.style.width = `${state.hydration}%`;
+        if (hapBar) hapBar.style.width = `${state.happiness}%`;
+
+        // Update Storage Tab Badge Count
+        const unplacedCount = state.ownedItems.filter((id) => !state.placedItems.some((p) => p.itemId === id)).length;
+        const storageTabBtn = document.getElementById("villa-storage-tab-btn");
+        if (storageTabBtn) {
+          storageTabBtn.textContent = unplacedCount > 0 ? `📦 我的倉庫 (${unplacedCount})` : "📦 我的倉庫";
+        }
+
+        renderGroundAndVillaPets(villaWalker.activity === "sleeping");
+        renderWallFrame();
+        updateRoamingBudgetBubble();
+        updateRoamingVisibility();
       }
 
       // =======================================================================
-      // Full-Screen 2D Roaming Pet Movement Loop (Safe Zones)
+      // Ground-Level Left-Right Walking Track (left: 12%..72%, anchored above Nav)
       // =======================================================================
-      const roam = {
-        x: 24,
-        y: 160,
-        targetX: 160,
-        targetY: 240,
-        pauseUntil: 0,
-        bubbleHideAt: 0
+      const groundWalk = {
+        pct: 28,
+        targetPct: 64,
+        facingRight: true,
+        pauseUntil: 0
       };
 
-      function pickNextRoamWaypoint() {
-        const vw = window.innerWidth || 390;
-        const vh = window.innerHeight || 844;
-        const minX = 12;
-        const maxX = Math.max(minX + 20, vw - 104);
-        const minY = 82;
-        const maxY = Math.max(minY + 40, vh - 190);
-        roam.targetX = minX + Math.random() * (maxX - minX);
-        roam.targetY = minY + Math.random() * (maxY - minY);
-      }
-      pickNextRoamWaypoint();
+      let lastGroundTs = performance.now();
+      function stepGroundPet(now) {
+        requestAnimationFrame(stepGroundPet);
+        const dt = Math.min(0.05, (now - lastGroundTs) / 1000);
+        lastGroundTs = now;
 
-      let lastRoamTs = performance.now();
-      function stepRoamingPet(now) {
-        requestAnimationFrame(stepRoamingPet);
-        const dt = Math.min(0.05, (now - lastRoamTs) / 1000);
-        lastRoamTs = now;
-
+        const track = document.getElementById("ground-pet-track");
         const layer = document.getElementById("roaming-pet-layer");
-        if (!layer) return;
+        const slot = document.getElementById("roaming-pet-canvas-slot");
+        if (!track || !layer || !slot) return;
+
         const shouldShow = loadPetState().showRoaming && !isAnyBlockingOverlayOpen();
-        if (layer.classList.contains("hidden") === shouldShow) {
-          layer.classList.toggle("hidden", !shouldShow);
-          if (roamingStage) roamingStage.setPaused(!shouldShow);
+        if (track.classList.contains("hidden") === shouldShow) {
+          track.classList.toggle("hidden", !shouldShow);
         }
         if (!shouldShow) return;
 
-        const bubble = document.getElementById("roaming-pet-bubble");
-        if (now < roam.pauseUntil) {
-          if (roamingStage) {
-            roamingStage.setWalking(false);
-            roamingStage.setFacing(0);
-          }
-          if (bubble) bubble.style.opacity = "1";
+        if (now < groundWalk.pauseUntil) {
+          slot.classList.remove("is-walking");
           return;
         }
 
-        const dx = roam.targetX - roam.x;
-        const dy = roam.targetY - roam.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 10) {
-          roam.pauseUntil = now + 2600 + Math.random() * 2400;
+        const diff = groundWalk.targetPct - groundWalk.pct;
+        if (Math.abs(diff) < 0.8) {
+          groundWalk.pauseUntil = now + 2600 + Math.random() * 2400;
+          slot.classList.remove("is-walking");
+          // Pick next safe horizontal destination between 12% and 72%
+          groundWalk.targetPct = groundWalk.pct > 44
+            ? 14 + Math.random() * 24
+            : 48 + Math.random() * 24;
           updateRoamingBudgetBubble();
-          pickNextRoamWaypoint();
           return;
         }
 
-        const speed = 44; // px per second — smooth leisurely stroll
-        const vx = (dx / dist) * speed;
-        const vy = (dy / dist) * speed;
-        roam.x += vx * dt;
-        roam.y += vy * dt;
+        const speedPct = 8.5; // gentle leisurely ground stroll
+        const dir = diff > 0 ? 1 : -1;
+        groundWalk.pct = Math.max(12, Math.min(72, groundWalk.pct + dir * speedPct * dt));
+        groundWalk.facingRight = dir > 0;
+        layer.style.left = `${groundWalk.pct.toFixed(2)}%`;
 
-        // Clamp on viewport resize
-        const maxX = Math.max(12, (window.innerWidth || 390) - 100);
-        const maxY = Math.max(82, (window.innerHeight || 844) - 185);
-        roam.x = Math.max(8, Math.min(maxX, roam.x));
-        roam.y = Math.max(76, Math.min(maxY, roam.y));
-
-        layer.style.transform = `translate3d(${roam.x.toFixed(1)}px, ${roam.y.toFixed(1)}px, 0)`;
-        if (roamingStage) {
-          roamingStage.setWalking(true);
-          roamingStage.setFacing(Math.atan2(vx, 42) * 0.85);
-        }
-        if (bubble) bubble.style.opacity = now < roam.bubbleHideAt ? "1" : "0.92";
+        slot.classList.add("is-walking");
+        const dirWrap = slot.querySelector(".ground-pet-dir");
+        if (dirWrap) dirWrap.style.transform = groundWalk.facingRight ? "scaleX(1)" : "scaleX(-1)";
+        clampRoamingBubble();
       }
-      requestAnimationFrame(stepRoamingPet);
+      requestAnimationFrame(stepGroundPet);
 
       // =======================================================================
-      // Dedicated Full-Screen Pet Villa + Free Drag-and-Drop + 4 Room Themes
+      // Dedicated Full-Screen Pet Villa: Real-Time Day/Night Cycle, Wall Frame,
+      // Storage Retrieval, and Realistic Furniture Collision & Pet Interactions
       // =======================================================================
-      const villaWalker = { x: 140, y: 170, tx: 180, ty: 185, pauseUntil: 0 };
+      const TIME_CYCLE_ORDER = ["auto", "morning", "afternoon", "evening", "night"];
+      const TIME_LABELS = {
+        auto: "☀️ 自動時間",
+        morning: "🌅 早晨日照",
+        afternoon: "☀️ 午後晴空",
+        evening: "🌇 黃昏暖燈",
+        night: "🌙 深夜熄燈"
+      };
+
+      function getEffectiveTimeOfDay(state = loadPetState()) {
+        if (state.timeMode && state.timeMode !== "auto") return state.timeMode;
+        const hour = new Date().getHours();
+        if (hour >= 6 && hour <= 11) return "morning";
+        if (hour >= 12 && hour <= 17) return "afternoon";
+        if (hour >= 18 && hour <= 21) return "evening";
+        return "night";
+      }
+
+      const villaWalker = {
+        x: 120,
+        y: 155,
+        tx: 185,
+        ty: 165,
+        pauseUntil: 0,
+        activity: "idle", // "idle" | "walking" | "drinking" | "perched" | "sleeping"
+        pendingAction: null, // { kind, placedItem }
+        activityEndAt: 0,
+        sleepRendered: false
+      };
+
+      function setVillaPetVisualState(activity, fxText = "") {
+        const slot = document.getElementById("villa-pet-canvas-slot");
+        const fx = document.getElementById("villa-interact-fx");
+        const walker = document.getElementById("villa-pet-walker");
+        if (!slot) return;
+        slot.classList.remove("is-walking", "pet-state-drinking", "pet-state-perched", "pet-state-sleeping");
+        if (activity === "walking") slot.classList.add("is-walking");
+        else if (activity === "drinking") slot.classList.add("pet-state-drinking");
+        else if (activity === "perched") slot.classList.add("pet-state-perched");
+        else if (activity === "sleeping") slot.classList.add("pet-state-sleeping");
+
+        const shouldSleep = activity === "sleeping";
+        if (villaWalker.sleepRendered !== shouldSleep) {
+          villaWalker.sleepRendered = shouldSleep;
+          const st = loadPetState();
+          slot.innerHTML = `<div class="villa-pet-dir h-full w-full">${renderPetSvg(st.petId, { sleep: shouldSleep })}</div>`;
+        }
+        if (fx) {
+          fx.className = "pointer-events-none absolute -top-2 right-1 text-sm font-black";
+          if (activity === "sleeping") {
+            fx.textContent = "Zzz...";
+            fx.classList.add("villa-zzz-bubble", "text-sky-200");
+          } else if (activity === "drinking") {
+            fx.textContent = "💧";
+            fx.classList.add("villa-drop-bubble", "text-sky-400");
+          } else {
+            fx.textContent = fxText;
+          }
+        }
+        if (walker) {
+          walker.style.zIndex = activity === "perched" ? "85" : String(Math.max(20, Math.round((villaWalker.y / 320) * 100) + 12));
+        }
+      }
+
+      function computeItemInteractionAnchor(placedItem, stageW, stageH) {
+        const px = (placedItem.x / 100) * stageW;
+        const py = (placedItem.y / 100) * stageH;
+        if (placedItem.itemId === "furn_feeder") {
+          // Stand cleanly BESIDE the water dispenser (never overlapping/walking through it!)
+          const sideOffset = px > stageW * 0.5 ? -58 : 54;
+          return {
+            kind: "drinking",
+            ax: Math.max(18, Math.min(stageW - 108, px + sideOffset - 46)),
+            ay: Math.max(stageH * 0.42, Math.min(stageH - 112, py - 58)),
+            faceRight: sideOffset < 0
+          };
+        }
+        if (placedItem.itemId === "furn_cattree") {
+          // Perched comfortably on top platform of the cat tree!
+          return {
+            kind: "perched",
+            ax: Math.max(18, Math.min(stageW - 108, px - 42)),
+            ay: Math.max(16, py - 118),
+            faceRight: true
+          };
+        }
+        if (placedItem.itemId === "furn_cloudbed" || placedItem.itemId === "decor_rug") {
+          // Curled comfortably inside the pet bed or on the cozy rug!
+          return {
+            kind: "sleeping",
+            ax: Math.max(18, Math.min(stageW - 108, px - 46)),
+            ay: Math.max(stageH * 0.4, Math.min(stageH - 108, py - 68)),
+            faceRight: true
+          };
+        }
+        return null;
+      }
+
+      function isPointBlockedBySolidFurniture(xCenterPct, yCenterPct, state) {
+        const solids = ["furn_feeder", "furn_cattree", "furn_fireplace", "furn_sofa", "furn_vinyl", "decor_bookshelf"];
+        return state.placedItems.some((p) => {
+          if (!solids.includes(p.itemId)) return false;
+          return Math.abs(xCenterPct - p.x) < 12 && Math.abs(yCenterPct - p.y) < 11;
+        });
+      }
+
+      function commandPetToInteract(placedItem, forceKind = null) {
+        const stage = document.getElementById("villa-stage");
+        if (!stage || !placedItem) return;
+        const w = stage.clientWidth || 360;
+        const h = stage.clientHeight || 300;
+        const anchor = computeItemInteractionAnchor(placedItem, w, h);
+        if (!anchor) return;
+        villaWalker.tx = anchor.ax;
+        villaWalker.ty = anchor.ay;
+        villaWalker.pendingAction = { ...anchor, kind: forceKind || anchor.kind, itemId: placedItem.itemId };
+        villaWalker.activity = "walking";
+        villaWalker.pauseUntil = 0;
+        villaWalker.activityEndAt = 0;
+        setVillaPetVisualState("walking");
+      }
+
+      function sendPetToNightBedtime() {
+        const state = loadPetState();
+        const bed = state.placedItems.find((p) => p.itemId === "furn_cloudbed")
+          || state.placedItems.find((p) => p.itemId === "decor_rug");
+        if (bed) {
+          commandPetToInteract(bed, "sleeping");
+        } else {
+          // Curl up gently on the villa floor if no bed is placed
+          villaWalker.activity = "sleeping";
+          villaWalker.pendingAction = null;
+          villaWalker.pauseUntil = Infinity;
+          setVillaPetVisualState("sleeping");
+          const vb = document.getElementById("villa-pet-bubble");
+          if (vb) vb.textContent = "夜深熄燈喇～晚安 Zzz 🌙";
+        }
+      }
+
+      function applyVillaTimeAtmosphere() {
+        const state = loadPetState();
+        const period = getEffectiveTimeOfDay(state);
+        const stage = document.getElementById("villa-stage");
+        const timeBtn = document.getElementById("villa-time-toggle");
+        if (stage) {
+          stage.classList.remove("villa-time-morning", "villa-time-afternoon", "villa-time-evening", "villa-time-night");
+          stage.classList.add(`villa-time-${period}`);
+        }
+        if (timeBtn) {
+          timeBtn.textContent = state.timeMode === "auto"
+            ? `${TIME_LABELS[period]} (自動)`
+            : TIME_LABELS[state.timeMode];
+        }
+        renderVillaBackdrop(state.theme, period);
+
+        if (villaOpen) {
+          if (period === "night") {
+            if (villaWalker.activity !== "sleeping" && villaWalker.pendingAction?.kind !== "sleeping") {
+              sendPetToNightBedtime();
+            }
+          } else if (villaWalker.activity === "sleeping" && villaWalker.pauseUntil === Infinity) {
+            // Wake up energetically when transitioning from night to day!
+            villaWalker.activity = "idle";
+            villaWalker.pauseUntil = performance.now() + 800;
+            setVillaPetVisualState("idle");
+            const vb = document.getElementById("villa-pet-bubble");
+            if (vb) vb.textContent = period === "morning" ? "早安！陽光好舒服 ☀️✨" : "精神滿滿！準備去玩啦 🐾";
+          }
+        }
+      }
 
       function stepVillaWalker(now) {
         requestAnimationFrame(stepVillaWalker);
         if (!villaOpen) return;
         const stage = document.getElementById("villa-stage");
         const walkerEl = document.getElementById("villa-pet-walker");
-        if (!stage || !walkerEl) return;
+        const slot = document.getElementById("villa-pet-canvas-slot");
+        if (!stage || !walkerEl || !slot) return;
 
         const w = stage.clientWidth || 360;
-        const h = stage.clientHeight || 320;
-        const minX = 24;
-        const maxX = Math.max(minX + 30, w - 116);
-        const minY = h * 0.42;
-        const maxY = Math.max(minY + 20, h - 120);
+        const h = stage.clientHeight || 300;
+        const minX = 18;
+        const maxX = Math.max(minX + 30, w - 108);
+        const minY = h * 0.44;
+        const maxY = Math.max(minY + 18, h - 112);
 
-        if (now < villaWalker.pauseUntil) {
-          if (villaStage3D) {
-            villaStage3D.setWalking(false);
-            villaStage3D.setFacing(0);
-          }
+        const isNight = getEffectiveTimeOfDay() === "night";
+
+        // Active timed interaction (drinking / perched / napping)
+        if (villaWalker.activity === "drinking" || villaWalker.activity === "perched" || villaWalker.activity === "sleeping") {
+          if (isNight && villaWalker.activity === "sleeping") return;
+          if (now < villaWalker.activityEndAt) return;
+          // Finish interaction and return to normal floor walk
+          villaWalker.activity = "idle";
+          villaWalker.pauseUntil = now + 900;
+          if (villaWalker.y < minY) villaWalker.y = minY + 14;
+          walkerEl.style.transform = `translate3d(${villaWalker.x.toFixed(1)}px, ${villaWalker.y.toFixed(1)}px, 0)`;
+          setVillaPetVisualState("idle");
           return;
         }
+
+        if (now < villaWalker.pauseUntil) {
+          setVillaPetVisualState("idle");
+          return;
+        }
+
         const dx = villaWalker.tx - villaWalker.x;
         const dy = villaWalker.ty - villaWalker.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 10) {
-          villaWalker.pauseUntil = now + 2200 + Math.random() * 2000;
-          const state = loadPetState();
-          // Occasionally walk near a placed furniture item and react!
-          if (state.placedItems.length && Math.random() < 0.65) {
-            const pick = state.placedItems[Math.floor(Math.random() * state.placedItems.length)];
-            const meta = SHOP_ITEMS.find((s) => s.id === pick.itemId);
-            villaWalker.tx = Math.max(minX, Math.min(maxX, (pick.x / 100) * w - 48));
-            villaWalker.ty = Math.max(minY, Math.min(maxY, (pick.y / 100) * h - 64));
+
+        if (dist < 8) {
+          // Reached destination! Trigger dedicated realistic interaction if pending
+          if (villaWalker.pendingAction) {
+            const act = villaWalker.pendingAction;
+            villaWalker.pendingAction = null;
+            villaWalker.x = act.ax;
+            villaWalker.y = act.ay;
+            walkerEl.style.transform = `translate3d(${villaWalker.x.toFixed(1)}px, ${villaWalker.y.toFixed(1)}px, 0)`;
+            const dirWrap = slot.querySelector(".villa-pet-dir");
+            if (dirWrap) dirWrap.style.transform = act.faceRight ? "scaleX(1)" : "scaleX(-1)";
+            villaWalker.activity = act.kind;
+            villaWalker.activityEndAt = act.kind === "sleeping" && isNight ? Infinity : now + 4800;
+            setVillaPetVisualState(act.kind);
+
             const vb = document.getElementById("villa-pet-bubble");
-            if (vb && meta?.reaction) vb.textContent = meta.reaction;
-          } else {
-            villaWalker.tx = minX + Math.random() * (maxX - minX);
-            villaWalker.ty = minY + Math.random() * (maxY - minY);
+            if (act.kind === "drinking") {
+              const st = loadPetState();
+              st.hydration = 100;
+              st.happiness = Math.min(100, st.happiness + 4);
+              savePetState(st);
+              const hyBar = document.getElementById("pet-hydration-bar");
+              if (hyBar) hyBar.style.width = "100%";
+              if (vb) vb.textContent = "咕嚕咕嚕～飲飽清水好健康 💧";
+            } else if (act.kind === "perched") {
+              if (vb) vb.textContent = "跳上實木跳台最高點！風景超正 🐾";
+            } else if (act.kind === "sleeping") {
+              if (vb) vb.textContent = isNight ? "夜深熄燈喇～喺床仔瞓覺 Zzz 🌙" : "喺軟綿綿床仔小睡片刻～Zzz 💤";
+            }
+            return;
+          }
+
+          villaWalker.pauseUntil = now + 2200 + Math.random() * 1800;
+          setVillaPetVisualState("idle");
+          const state = loadPetState();
+
+          if (isNight) {
+            sendPetToNightBedtime();
+            return;
+          }
+
+          // Periodically pick a realistic interactive furniture item (Water Dispenser / Cat Tree / Pet Bed)
+          const interactables = state.placedItems.filter((p) => ["furn_feeder", "furn_cattree", "furn_cloudbed"].includes(p.itemId));
+          if (interactables.length && Math.random() < 0.62) {
+            const pick = interactables[Math.floor(Math.random() * interactables.length)];
+            commandPetToInteract(pick);
+            return;
+          }
+
+          // Otherwise pick a collision-free floor point (never walking straight through water dispenser/furniture!)
+          for (let tries = 0; tries < 8; tries += 1) {
+            const candX = minX + Math.random() * (maxX - minX);
+            const candY = minY + Math.random() * (maxY - minY);
+            const pctX = ((candX + 46) / w) * 100;
+            const pctY = ((candY + 70) / h) * 100;
+            if (!isPointBlockedBySolidFurniture(pctX, pctY, state)) {
+              villaWalker.tx = candX;
+              villaWalker.ty = candY;
+              break;
+            }
           }
           return;
         }
-        const step = 0.72;
-        villaWalker.x += (dx / dist) * step;
-        villaWalker.y += (dy / dist) * step;
+
+        const speed = villaWalker.pendingAction?.kind === "perched" ? 1.35 : 0.85;
+        villaWalker.x += (dx / dist) * speed;
+        villaWalker.y += (dy / dist) * speed;
         walkerEl.style.transform = `translate3d(${villaWalker.x.toFixed(1)}px, ${villaWalker.y.toFixed(1)}px, 0)`;
-        if (villaStage3D) {
-          villaStage3D.setWalking(true);
-          villaStage3D.setFacing(Math.atan2(dx, 55) * 0.9);
-        }
+        setVillaPetVisualState("walking");
+        const dirWrap = slot.querySelector(".villa-pet-dir");
+        if (dirWrap) dirWrap.style.transform = dx >= 0 ? "scaleX(1)" : "scaleX(-1)";
       }
       requestAnimationFrame(stepVillaWalker);
 
-      function renderVillaBackdrop(themeId) {
+      function renderVillaBackdrop(themeId, period = getEffectiveTimeOfDay()) {
         const stage = document.getElementById("villa-stage");
         const art = document.getElementById("villa-backdrop-art");
         if (!stage || !art) return;
         stage.classList.remove("villa-theme-nordic", "villa-theme-tatami", "villa-theme-starry", "villa-theme-ocean");
         stage.classList.add(`villa-theme-${themeId}`);
 
+        const skyGrad = period === "night"
+          ? "from-slate-950 via-indigo-950 to-slate-900"
+          : period === "evening"
+            ? "from-purple-500 via-orange-400 to-amber-200"
+            : period === "morning"
+              ? "from-sky-300 via-amber-200 to-yellow-100"
+              : "from-sky-300 via-sky-200 to-blue-50";
+        const celestial = period === "night"
+          ? '<div class="absolute right-3 top-2.5 text-lg">🌙</div><span class="absolute left-3 top-3 text-[9px] text-yellow-200">✦</span><span class="absolute left-10 top-8 text-[8px] text-sky-200">✧</span>'
+          : period === "evening"
+            ? '<div class="absolute right-4 bottom-3 h-6 w-6 rounded-full bg-orange-300 shadow-[0_0_16px_#fb923c]"></div>'
+            : '<div class="absolute right-3 top-3 h-6 w-6 rounded-full bg-yellow-200 shadow-[0_0_16px_#fef08a]"></div>';
+        const warmLampGlow = period === "evening"
+          ? '<div class="absolute left-1/2 top-0 h-32 w-40 -translate-x-1/2 rounded-full bg-amber-300/25 blur-2xl"></div>'
+          : "";
+
         if (themeId === "tatami") {
-          art.innerHTML = `
-            <div class="absolute left-6 top-6 h-28 w-36 rounded-lg border-4 border-stone-700 bg-amber-50/90 shadow-inner">
-              <div class="grid h-full w-full grid-cols-3 grid-rows-3 border-stone-500/40">
-                ${Array(9).fill('<div class="border border-stone-400/50"></div>').join("")}
+          art.innerHTML = `${warmLampGlow}
+            <div class="absolute left-5 top-8 h-28 w-36 overflow-hidden rounded-lg border-4 border-stone-700 bg-gradient-to-b ${skyGrad} shadow-inner">
+              ${celestial}
+              <div class="grid h-full w-full grid-cols-3 grid-rows-3 opacity-50">
+                ${Array(9).fill('<div class="border border-stone-600/50"></div>').join("")}
               </div>
-              <div class="absolute right-3 top-3 h-7 w-7 rounded-full bg-amber-200/80"></div>
-            </div>
-            <div class="absolute right-8 top-8 h-24 w-24 rounded-full border-4 border-stone-700 bg-gradient-to-b from-amber-100 to-orange-100 opacity-90 shadow">
-              <div class="mt-4 text-center text-3xl">🎋</div>
             </div>`;
         } else if (themeId === "starry") {
-          art.innerHTML = `
-            <div class="absolute inset-x-8 top-4 h-28 overflow-hidden rounded-2xl border-2 border-indigo-400/40 bg-gradient-to-b from-slate-950 via-indigo-950 to-indigo-900/80 shadow-lg">
-              <div class="absolute right-6 top-3 text-2xl">🌙</div>
+          art.innerHTML = `${warmLampGlow}
+            <div class="absolute left-5 top-8 h-28 w-44 overflow-hidden rounded-2xl border-2 border-indigo-400/40 bg-gradient-to-b ${skyGrad} shadow-lg">
+              ${celestial}
               <span class="absolute left-6 top-5 text-xs text-yellow-200">✦</span>
               <span class="absolute left-20 top-12 text-[10px] text-sky-200">✧</span>
-              <span class="absolute left-1/2 top-4 text-xs text-amber-200">✦</span>
-              <span class="absolute right-20 top-14 text-[10px] text-indigo-200">✦</span>
-              <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
             </div>`;
         } else if (themeId === "ocean") {
-          art.innerHTML = `
-            <div class="absolute inset-x-4 top-3 h-36 overflow-hidden rounded-2xl border-4 border-white/80 bg-gradient-to-b from-sky-200 via-sky-300 to-cyan-500 shadow-inner">
-              <div class="absolute right-7 top-3 h-9 w-9 rounded-full bg-yellow-200 shadow-[0_0_24px_#fef08a]"></div>
-              <div class="absolute left-8 top-6 h-4 w-16 rounded-full bg-white/80"></div>
-              <div class="absolute left-28 top-10 h-3 w-12 rounded-full bg-white/70"></div>
-              <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-cyan-400 to-blue-600/80"></div>
-              <div class="absolute bottom-4 left-12 text-lg">⛵</div>
-              <div class="absolute inset-y-0 left-1/3 w-1 bg-white/60"></div>
-              <div class="absolute inset-y-0 right-1/3 w-1 bg-white/60"></div>
+          art.innerHTML = `${warmLampGlow}
+            <div class="absolute left-4 right-28 top-8 h-32 overflow-hidden rounded-2xl border-4 border-white/80 bg-gradient-to-b ${skyGrad} shadow-inner">
+              ${celestial}
+              <div class="absolute inset-x-0 bottom-0 h-11 bg-gradient-to-b from-cyan-500/80 to-blue-800/80"></div>
+              <div class="absolute bottom-3 left-10 text-base">⛵</div>
+              <div class="absolute inset-y-0 left-1/2 w-1 bg-white/60"></div>
             </div>`;
         } else {
-          // Nordic Oak
-          art.innerHTML = `
-            <div class="absolute left-6 top-6 h-28 w-28 overflow-hidden rounded-t-full border-4 border-amber-800/75 bg-gradient-to-b from-sky-200 via-sky-100 to-amber-50 shadow-inner">
-              <div class="absolute right-4 top-4 h-6 w-6 rounded-full bg-yellow-200 shadow-[0_0_14px_#fef08a]"></div>
+          art.innerHTML = `${warmLampGlow}
+            <div class="absolute left-5 top-8 h-28 w-28 overflow-hidden rounded-t-full border-4 border-amber-800/75 bg-gradient-to-b ${skyGrad} shadow-inner">
+              ${celestial}
               <div class="absolute inset-x-0 top-1/2 h-1 bg-amber-800/60"></div>
               <div class="absolute inset-y-0 left-1/2 w-1 bg-amber-800/60"></div>
-            </div>
-            <div class="absolute right-8 top-7 h-16 w-20 rounded-xl border-4 border-amber-800/70 bg-white/85 p-1.5 shadow-sm">
-              <div class="flex h-full w-full items-center justify-center rounded bg-emerald-50 text-xl">🏔️</div>
             </div>`;
         }
+      }
+
+      function renderWallFrame() {
+        const slot = document.getElementById("villa-wall-frame-content");
+        if (!slot) return;
+        const state = loadPetState();
+        if (state.frameArt === "custom" && state.framePhoto) {
+          slot.innerHTML = `<img src="${state.framePhoto}" alt="Custom villa photo" class="h-full w-full object-cover">`;
+        } else {
+          const art = WALL_ARTWORKS.find((a) => a.id === state.frameArt) || WALL_ARTWORKS[0];
+          slot.innerHTML = art.svg;
+        }
+      }
+
+      function renderFramePicker() {
+        const grid = document.getElementById("villa-frame-grid");
+        if (!grid) return;
+        const state = loadPetState();
+        grid.replaceChildren();
+
+        WALL_ARTWORKS.forEach((art) => {
+          const active = state.frameArt === art.id;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `flex flex-col items-center rounded-2xl border bg-white p-2.5 text-center shadow-card transition active:scale-95 ${
+            active ? "border-blue-500 ring-2 ring-blue-400/35" : "border-slate-200/80 hover:border-amber-300"
+          }`;
+          card.innerHTML = `
+            <div class="h-20 w-full overflow-hidden rounded-xl border-2 border-amber-800/70">${art.svg}</div>
+            <p class="mt-2 text-xs font-extrabold text-slate-900">${art.name}</p>
+            <span class="mt-0.5 text-[10px] font-bold ${active ? "text-emerald-700" : "text-slate-400"}">${active ? "✓ 展示中" : "免費套用"}</span>
+          `;
+          card.addEventListener("click", () => {
+            const cur = loadPetState();
+            cur.frameArt = art.id;
+            savePetState(cur);
+            renderWallFrame();
+            renderFramePicker();
+            showToast(`🖼️ 已掛上畫作：「${art.name}」`);
+          });
+          grid.append(card);
+        });
+
+        if (state.framePhoto) {
+          const active = state.frameArt === "custom";
+          const photoCard = document.createElement("button");
+          photoCard.type = "button";
+          photoCard.className = `flex flex-col items-center rounded-2xl border bg-white p-2.5 text-center shadow-card transition active:scale-95 ${
+            active ? "border-blue-500 ring-2 ring-blue-400/35" : "border-slate-200/80 hover:border-amber-300"
+          }`;
+          photoCard.innerHTML = `
+            <div class="h-20 w-full overflow-hidden rounded-xl border-2 border-amber-800/70"><img src="${state.framePhoto}" alt="Uploaded photo" class="h-full w-full object-cover"></div>
+            <p class="mt-2 text-xs font-extrabold text-slate-900">📷 我的相片</p>
+            <span class="mt-0.5 text-[10px] font-bold ${active ? "text-emerald-700" : "text-slate-400"}">${active ? "✓ 展示中" : "點擊套用"}</span>
+          `;
+          photoCard.addEventListener("click", () => {
+            const cur = loadPetState();
+            cur.frameArt = "custom";
+            savePetState(cur);
+            renderWallFrame();
+            renderFramePicker();
+            showToast("🖼️ 已展示你的自訂相片！");
+          });
+          grid.append(photoCard);
+        }
+      }
+
+      function renderVillaStorage() {
+        const grid = document.getElementById("villa-storage-grid");
+        if (!grid) return;
+        const state = loadPetState();
+        grid.replaceChildren();
+
+        const unplacedIds = state.ownedItems.filter((id) => !state.placedItems.some((p) => p.itemId === id));
+        if (!unplacedIds.length) {
+          const empty = document.createElement("div");
+          empty.className = "col-span-full rounded-2xl border border-dashed border-slate-300 bg-white/80 p-6 text-center text-xs text-slate-500";
+          empty.textContent = "目前所有已擁有嘅傢俬與擺設都已經擺放喺別墅入面喇！收起任何物件就會存放喺度。";
+          grid.append(empty);
+          return;
+        }
+
+        unplacedIds.forEach((itemId) => {
+          const meta = SHOP_ITEMS.find((s) => s.id === itemId);
+          if (!meta) return;
+          const card = document.createElement("div");
+          card.className = "flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-card";
+          const left = document.createElement("div");
+          left.className = "flex min-w-0 items-center gap-3";
+          const thumb = document.createElement("div");
+          thumb.className = "flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-50 p-1.5";
+          thumb.innerHTML = renderDecorSvg(meta.id);
+          const info = document.createElement("div");
+          info.className = "min-w-0";
+          info.innerHTML = `<p class="truncate text-xs font-extrabold text-slate-900">${escapeHTML(meta.name)}</p><p class="mt-0.5 text-[11px] text-slate-500">已擁有 · 倉庫存放中</p>`;
+          left.append(thumb, info);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "min-h-[38px] shrink-0 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 active:scale-95";
+          btn.textContent = "🏠 放置入屋";
+          btn.addEventListener("click", () => {
+            const cur = loadPetState();
+            const instId = `${meta.id}_${Date.now()}`;
+            cur.placedItems.push({
+              instanceId: instId,
+              itemId: meta.id,
+              x: meta.defaultPos?.x ?? 50,
+              y: meta.defaultPos?.y ?? 70,
+              flipped: false,
+              placed: true
+            });
+            selectedDecorInstanceId = instId;
+            savePetState(cur);
+            syncHeaderAndStats();
+            renderVillaDecorItems();
+            renderVillaStorage();
+            renderVillaShop();
+            showToast(`🏠 已將「${meta.name}」放返入別墅！`);
+          });
+
+          card.append(left, btn);
+          grid.append(card);
+        });
       }
 
       function updateDecorToolbar() {
         const toolbar = document.getElementById("villa-decor-toolbar");
         const nameEl = document.getElementById("villa-selected-name");
+        const interactBtn = document.getElementById("villa-interact-btn");
         if (!toolbar) return;
         if (!selectedDecorInstanceId) {
           toolbar.classList.add("hidden");
@@ -10764,6 +11073,17 @@
         }
         const meta = SHOP_ITEMS.find((s) => s.id === placed.itemId);
         if (nameEl) nameEl.textContent = meta ? meta.name : "擺設";
+        if (interactBtn) {
+          const interactLabel = placed.itemId === "furn_feeder"
+            ? "💧 叫佢飲水"
+            : placed.itemId === "furn_cattree"
+              ? "🪜 跳上跳台"
+              : (placed.itemId === "furn_cloudbed" || placed.itemId === "decor_rug")
+                ? "🛏️ 去瞓覺"
+                : "";
+          interactBtn.classList.toggle("hidden", !interactLabel);
+          if (interactLabel) interactBtn.textContent = interactLabel;
+        }
         toolbar.classList.remove("hidden");
         toolbar.classList.add("flex");
       }
@@ -10792,9 +11112,7 @@
           inner.innerHTML = renderDecorSvg(meta.id);
           wrap.append(inner);
 
-          // Free Drag-and-Drop (Touch + Mouse with e.preventDefault on touchmove)
           let dragging = false;
-          let moved = false;
           let startClientX = 0;
           let startClientY = 0;
           let origX = placed.x;
@@ -10802,7 +11120,6 @@
 
           const beginDrag = (clientX, clientY) => {
             dragging = true;
-            moved = false;
             startClientX = clientX;
             startClientY = clientY;
             const cur = loadPetState().placedItems.find((p) => p.instanceId === placed.instanceId);
@@ -10820,7 +11137,6 @@
             if (!rect.width || !rect.height) return;
             const dxPct = ((clientX - startClientX) / rect.width) * 100;
             const dyPct = ((clientY - startClientY) / rect.height) * 100;
-            if (Math.abs(clientX - startClientX) > 4 || Math.abs(clientY - startClientY) > 4) moved = true;
             const nx = Math.max(8, Math.min(92, origX + dxPct));
             const ny = Math.max(16, Math.min(90, origY + dyPct));
             wrap.style.left = `${nx.toFixed(1)}%`;
@@ -10931,7 +11247,7 @@
               savePetState(cur);
               syncHeaderAndStats();
               renderVillaShop();
-              if (villaStage3D) villaStage3D.triggerTrick(1500);
+              triggerHorizontalTurntableSpin(document.getElementById("villa-pet-canvas-slot"));
               const vb = document.getElementById("villa-pet-bubble");
               if (vb) vb.textContent = item.reaction;
               spawnFloatHeart(document.getElementById("villa-pet-fx"), `${item.emoji}❤️`);
@@ -10952,12 +11268,14 @@
                 itemId: item.id,
                 x: item.defaultPos?.x ?? 50,
                 y: item.defaultPos?.y ?? 70,
-                flipped: false
+                flipped: false,
+                placed: true
               });
               selectedDecorInstanceId = instId;
               savePetState(cur);
               syncHeaderAndStats();
               renderVillaDecorItems();
+              renderVillaStorage();
               renderVillaShop();
               showToast(`🎉 已購入「${item.name}」，可自由拖拉調整位置！`);
             } else {
@@ -10972,12 +11290,15 @@
                   itemId: item.id,
                   x: item.defaultPos?.x ?? 50,
                   y: item.defaultPos?.y ?? 70,
-                  flipped: false
+                  flipped: false,
+                  placed: true
                 });
                 selectedDecorInstanceId = instId;
               }
               savePetState(cur);
+              syncHeaderAndStats();
               renderVillaDecorItems();
+              renderVillaStorage();
               renderVillaShop();
             }
           });
@@ -11043,19 +11364,18 @@
         });
       }
 
-      function updateAdoptLivePreview(petId, playTrick = true) {
+      // Interactive Horizontal Turntable Preview (NO Somersault!)
+      function updateAdoptTurntablePreview(petId, spinNow = true) {
         selectedAdoptPetId = petId;
         const pet = PET_CATALOG.find((p) => p.id === petId) || PET_CATALOG[0];
         const state = loadPetState();
-        if (!adoptStage3D) {
-          adoptStage3D = createThreePetStage(document.getElementById("adopt-3d-canvas-slot"), pet.id, 144);
-        } else {
-          adoptStage3D.setPet(pet.id);
-          adoptStage3D.setPaused(false);
-        }
-        if (playTrick && adoptStage3D) {
-          adoptStage3D.triggerTrick(1500);
-          spawnFloatHeart(document.getElementById("adopt-3d-fx"), "❤️");
+        const slot = document.getElementById("adopt-3d-canvas-slot");
+        if (slot) {
+          slot.innerHTML = renderPetSvg(pet.id);
+          if (spinNow) {
+            triggerHorizontalTurntableSpin(slot);
+            spawnFloatHeart(document.getElementById("adopt-3d-fx"), "❤️");
+          }
         }
         const titleEl = document.getElementById("adopt-preview-title");
         const voiceEl = document.getElementById("adopt-preview-voice");
@@ -11063,7 +11383,7 @@
         const nameInput = document.getElementById("pet-adopt-name-input");
         if (titleEl) titleEl.textContent = `${pet.nameZh} · ${pet.nameEn}`;
         if (voiceEl) voiceEl.textContent = pet.voice;
-        if (trickEl) trickEl.textContent = `專屬 3D 動作：${pet.trickName}`;
+        if (trickEl) trickEl.textContent = pet.traitDesc;
         if (nameInput) nameInput.value = pet.id === state.petId ? state.petName : pet.defaultName;
       }
 
@@ -11077,21 +11397,29 @@
           const isCurrent = pet.id === state.petId;
           const card = document.createElement("button");
           card.type = "button";
-          card.className = `relative flex flex-col items-center rounded-2xl border p-3 text-center transition active:scale-95 ${
+          card.className = `pet-3d-stage relative flex flex-col items-center rounded-2xl border p-3 text-center transition active:scale-95 ${
             isSelected
               ? "border-blue-500 bg-blue-50/70 ring-2 ring-blue-400/40"
               : "border-slate-200 bg-white hover:border-amber-300"
           }`;
           card.innerHTML = `
             ${isCurrent ? '<span class="badge-healthy absolute right-2 top-2 rounded-full px-1.5 py-0.5 text-[9px]">陪伴中</span>' : ""}
-            <div class="h-16 w-16">${renderPetSvg(pet.id)}</div>
+            <span class="adopt-card-fx pointer-events-none absolute left-1/2 top-1 z-20 text-lg"></span>
+            <div class="adopt-card-avatar pet-3d-avatar h-20 w-20">${renderPetSvg(pet.id)}</div>
             <p class="mt-1 text-xs font-black text-slate-900">${pet.nameZh}</p>
             <p class="text-[10px] font-semibold text-slate-400">${pet.nameEn}</p>
             <p class="mt-0.5 text-[10px] font-semibold text-blue-600">${pet.tagline}</p>
           `;
           card.addEventListener("click", () => {
-            updateAdoptLivePreview(pet.id, true);
-            renderAdoptGrid();
+            updateAdoptTurntablePreview(pet.id, true);
+            grid.querySelectorAll("button").forEach((b) => {
+              b.classList.remove("border-blue-500", "bg-blue-50/70", "ring-2", "ring-blue-400/40");
+              b.classList.add("border-slate-200", "bg-white");
+            });
+            card.classList.remove("border-slate-200", "bg-white");
+            card.classList.add("border-blue-500", "bg-blue-50/70", "ring-2", "ring-blue-400/40");
+            triggerHorizontalTurntableSpin(card.querySelector(".adopt-card-avatar"));
+            spawnFloatHeart(card.querySelector(".adopt-card-fx"), "❤️");
           });
           grid.append(card);
         });
@@ -11111,38 +11439,35 @@
           btn.classList.toggle("font-semibold", !active);
         });
         const isShop = tabName === "furniture" || tabName === "decor" || tabName === "food";
+        document.getElementById("villa-garden-panel")?.classList.toggle("hidden", tabName !== "garden");
+        document.getElementById("villa-storage-panel")?.classList.toggle("hidden", tabName !== "storage");
+        document.getElementById("villa-frame-panel")?.classList.toggle("hidden", tabName !== "frame");
         document.getElementById("villa-shop-grid")?.classList.toggle("hidden", !isShop);
         document.getElementById("villa-themes-panel")?.classList.toggle("hidden", tabName !== "themes");
         document.getElementById("villa-adopt-panel")?.classList.toggle("hidden", tabName !== "adopt");
 
+        if (tabName === "garden") renderPocketGarden();
+        if (tabName === "storage") renderVillaStorage();
+        if (tabName === "frame") renderFramePicker();
         if (isShop) renderVillaShop();
         if (tabName === "themes") renderVillaThemes();
         if (tabName === "adopt") {
-          updateAdoptLivePreview(selectedAdoptPetId, true);
+          updateAdoptTurntablePreview(selectedAdoptPetId, true);
           renderAdoptGrid();
-        } else if (adoptStage3D) {
-          adoptStage3D.setPaused(true);
         }
       }
 
-      function openPetVillaPage(initialTab = "furniture") {
+      function openPetVillaPage(initialTab = "garden") {
         const page = document.getElementById("pet-villa-page");
         if (!page) return;
-        const state = loadPetState();
         villaOpen = true;
         page.classList.remove("hidden");
         page.classList.add("flex");
         updateRoamingVisibility();
-
-        if (!villaStage3D) {
-          villaStage3D = createThreePetStage(document.getElementById("villa-pet-canvas-slot"), state.petId, 96);
-        } else {
-          villaStage3D.setPet(state.petId);
-          villaStage3D.setPaused(false);
-        }
-        renderVillaBackdrop(state.theme);
         renderVillaDecorItems();
+        renderWallFrame();
         syncHeaderAndStats();
+        applyVillaTimeAtmosphere();
         switchVillaTab(initialTab);
       }
 
@@ -11154,8 +11479,6 @@
         updateDecorToolbar();
         page.classList.add("hidden");
         page.classList.remove("flex");
-        if (villaStage3D) villaStage3D.setPaused(true);
-        if (adoptStage3D) adoptStage3D.setPaused(true);
         updateRoamingVisibility();
       }
 
@@ -11447,9 +11770,10 @@
       }
 
       // =======================================================================
-      // Event Wiring
+      // Event Wiring (Villa, Ground Pet, Quick-Water, Monthly Budget, Savings)
       // =======================================================================
-      document.getElementById("pet-header-pill")?.addEventListener("click", () => openPetVillaPage("furniture"));
+      document.getElementById("pet-header-pill")?.addEventListener("click", () => openPetVillaPage("garden"));
+      document.getElementById("plan-open-villa-tree-btn")?.addEventListener("click", () => openPetVillaPage("garden"));
       document.getElementById("pet-villa-back-btn")?.addEventListener("click", closePetVillaPage);
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && villaOpen) closePetVillaPage();
@@ -11460,41 +11784,80 @@
         cur.showRoaming = !cur.showRoaming;
         savePetState(cur);
         syncHeaderAndStats();
-        showToast(cur.showRoaming ? "🐾 3D 漫步寵物已開啟" : "🙈 已暫時隱藏漫步寵物（隨時可再開啟）");
+        showToast(cur.showRoaming ? "🐾 散步寵物已顯示" : "🙈 已隱藏散步寵物（隨時可再開啟）");
       };
       document.getElementById("roaming-pet-toggle")?.addEventListener("click", toggleRoamingPref);
       document.getElementById("villa-roaming-toggle")?.addEventListener("click", toggleRoamingPref);
 
-      // Tap Roaming 3D Pet -> Species-Unique Signature 3D Trick + Floating Hearts
+      // 1-Tap Quick Water directly from Home Ground Pet Bubble!
+      document.getElementById("roaming-water-pill")?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const waterBtn = document.getElementById("garden-water-button");
+        if (waterBtn && !waterBtn.disabled) {
+          waterBtn.click();
+          triggerHorizontalTurntableSpin(document.getElementById("roaming-pet-canvas-slot"));
+          spawnFloatHeart(document.getElementById("roaming-pet-fx"), "💧🌱");
+          showToast("💧 已幫庭院小樹淋水！小樹成長中 (+10 🐾)");
+        }
+      });
+
+      // Award +10 Paw Coins when watering the Courtyard Tree & update quick-water badge
+      document.getElementById("garden-water-button")?.addEventListener("click", () => {
+        setTimeout(() => {
+          const cur = loadPetState();
+          cur.coins += 10;
+          savePetState(cur);
+          syncHeaderAndStats();
+        }, 20);
+      });
+
+      // Monthly Budget Input Persistence in Plan Tab
+      const monthlyBudgetInput = document.getElementById("plan-monthly-budget");
+      if (monthlyBudgetInput) {
+        try {
+          const savedMonthly = Number(localStorage.getItem(MONTHLY_BUDGET_KEY));
+          if (Number.isFinite(savedMonthly) && savedMonthly > 0) {
+            monthlyBudgetInput.value = String(savedMonthly);
+          }
+        } catch (_) {}
+        monthlyBudgetInput.addEventListener("change", () => {
+          const val = Number(monthlyBudgetInput.value);
+          if (!Number.isFinite(val) || val <= 0) return;
+          try {
+            localStorage.setItem(MONTHLY_BUDGET_KEY, String(val));
+          } catch (_) {}
+          showToast(`🎯 已更新每月預算上限：${currency.format(val)}`);
+        });
+      }
+
+      // Tap Ground Walking Pet -> Horizontal Y-Axis Turntable Spin + Floating Hearts!
       document.getElementById("roaming-pet-trigger")?.addEventListener("click", () => {
         const state = loadPetState();
         const pet = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
-        if (roamingStage) {
-          roamingStage.setFacing(0);
-          roamingStage.triggerTrick(1450);
-        }
-        roam.pauseUntil = performance.now() + 2600;
-        roam.bubbleHideAt = performance.now() + 3500;
+        const slot = document.getElementById("roaming-pet-canvas-slot");
+        groundWalk.pauseUntil = performance.now() + 2600;
+        if (slot) slot.classList.remove("is-walking");
+        triggerHorizontalTurntableSpin(slot);
         const txt = document.getElementById("roaming-bubble-text");
-        if (txt) txt.textContent = pet.trickSpeech;
+        if (txt) txt.textContent = pet.spinSpeech;
         spawnFloatHeart(document.getElementById("roaming-pet-fx"), "❤️");
+        requestAnimationFrame(clampRoamingBubble);
       });
 
-      // Tap Villa Pet or Trick Button -> Species-Unique Signature 3D Trick
-      const playVillaTrick = () => {
+      // Tap Villa Pet or Horizontal Spin Button
+      const playVillaSpin = () => {
         const state = loadPetState();
         const pet = PET_CATALOG.find((p) => p.id === state.petId) || PET_CATALOG[0];
-        if (villaStage3D) {
-          villaStage3D.setFacing(0);
-          villaStage3D.triggerTrick(1500);
-        }
+        const slot = document.getElementById("villa-pet-canvas-slot");
         villaWalker.pauseUntil = performance.now() + 2200;
+        if (slot) slot.classList.remove("is-walking");
+        triggerHorizontalTurntableSpin(slot);
         const vb = document.getElementById("villa-pet-bubble");
-        if (vb) vb.textContent = pet.trickSpeech;
+        if (vb) vb.textContent = pet.spinSpeech;
         spawnFloatHeart(document.getElementById("villa-pet-fx"), "❤️");
       };
-      document.getElementById("villa-pet-btn")?.addEventListener("click", playVillaTrick);
-      document.getElementById("villa-trick-btn")?.addEventListener("click", playVillaTrick);
+      document.getElementById("villa-pet-btn")?.addEventListener("click", playVillaSpin);
+      document.getElementById("villa-trick-btn")?.addEventListener("click", playVillaSpin);
 
       // Villa Decor Selection / Flip / Remove
       document.getElementById("villa-stage")?.addEventListener("click", (e) => {
@@ -11516,15 +11879,76 @@
       document.getElementById("villa-remove-btn")?.addEventListener("click", () => {
         if (!selectedDecorInstanceId) return;
         const cur = loadPetState();
+        const target = cur.placedItems.find((p) => p.instanceId === selectedDecorInstanceId);
+        if (target && !cur.ownedItems.includes(target.itemId)) cur.ownedItems.push(target.itemId);
         cur.placedItems = cur.placedItems.filter((p) => p.instanceId !== selectedDecorInstanceId);
         selectedDecorInstanceId = null;
         savePetState(cur);
+        syncHeaderAndStats();
         renderVillaDecorItems();
+        renderVillaStorage();
         renderVillaShop();
+        showToast("📦 已收起至「我的倉庫」，隨時可以重新放置入屋！");
+      });
+      document.getElementById("villa-interact-btn")?.addEventListener("click", () => {
+        if (!selectedDecorInstanceId) return;
+        const cur = loadPetState();
+        const target = cur.placedItems.find((p) => p.instanceId === selectedDecorInstanceId);
+        if (target) {
+          commandPetToInteract(target);
+          selectedDecorInstanceId = null;
+          renderVillaDecorItems();
+        }
       });
       document.getElementById("villa-deselect-btn")?.addEventListener("click", () => {
         selectedDecorInstanceId = null;
         renderVillaDecorItems();
+      });
+
+      // Wall Picture Frame click & User Photo Upload with Offscreen Canvas Compression (max 320px, JPEG 0.75)
+      document.getElementById("villa-wall-frame")?.addEventListener("click", () => switchVillaTab("frame"));
+      document.getElementById("villa-photo-upload-btn")?.addEventListener("click", () => {
+        document.getElementById("villa-photo-upload")?.click();
+      });
+      document.getElementById("villa-photo-upload")?.addEventListener("change", (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (!file || !file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 320;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+            const cur = loadPetState();
+            cur.framePhoto = dataUrl;
+            cur.frameArt = "custom";
+            savePetState(cur);
+            renderWallFrame();
+            renderFramePicker();
+            showToast("📷 相片已壓縮並掛上別墅牆上相框！");
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Real-Time Day/Night Preview Toggle (Auto -> Morning -> Afternoon -> Evening -> Night)
+      document.getElementById("villa-time-toggle")?.addEventListener("click", () => {
+        const cur = loadPetState();
+        const nextIdx = (TIME_CYCLE_ORDER.indexOf(cur.timeMode) + 1) % TIME_CYCLE_ORDER.length;
+        cur.timeMode = TIME_CYCLE_ORDER[nextIdx];
+        savePetState(cur);
+        applyVillaTimeAtmosphere();
       });
 
       document.querySelectorAll(".villa-studio-tab").forEach((btn) => {
@@ -11532,7 +11956,7 @@
       });
 
       document.getElementById("adopt-replay-trick-btn")?.addEventListener("click", () => {
-        updateAdoptLivePreview(selectedAdoptPetId, true);
+        updateAdoptTurntablePreview(selectedAdoptPetId, true);
       });
 
       document.getElementById("pet-adopt-confirm-form")?.addEventListener("submit", (event) => {
@@ -11545,9 +11969,9 @@
         savePetState(state);
         syncHeaderAndStats();
         renderAdoptGrid();
-        if (villaStage3D) villaStage3D.triggerTrick(1500);
+        triggerHorizontalTurntableSpin(document.getElementById("villa-pet-canvas-slot"));
         spawnFloatHeart(document.getElementById("villa-pet-fx"), "💖");
-        showToast(`🎉 歡迎新 3D 夥伴「${customName}（${petInfo.nameZh}）」入住豪華別墅！`);
+        showToast(`🎉 歡迎新夥伴「${customName}（${petInfo.nameZh}）」入住豪華別墅！`);
       });
 
       // Home & Plan Savings Vault Listeners
@@ -11604,7 +12028,9 @@
         noteInput.value = "";
       });
 
-      // Keep budget bubble synced on dashboard refresh & DB ready
+      window.addEventListener("resize", clampRoamingBubble);
+
+      // Keep budget bubble & quick-water badge synced on dashboard refresh & DB ready
       const originalRefreshForPet = refreshDashboard;
       refreshDashboard = function() {
         originalRefreshForPet();
